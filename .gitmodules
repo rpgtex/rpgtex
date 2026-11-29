@@ -1,0 +1,3 @@
+[submodule "themes/dnd4e"]
+	path = themes/dnd4e
+	url = git@github.com:vdbma/DnD-4e-template.git
