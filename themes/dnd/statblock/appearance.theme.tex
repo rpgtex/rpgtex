@@ -19,7 +19,7 @@
 			bottom           = 7pt,
 			rounded corners,
 			arc=2mm,
-			oversize         = 0pt,
+			% oversize         = 0pt,
 			colback          = StatblockBackground,
 			colbacktitle     = StatblockBackground,
 			colframe         = StatblockFrame,
@@ -43,9 +43,9 @@
 \dim_if_exist:NF  \__dnd_statParIndent  { \dim_new:N  \__dnd_statParIndent }
 \skip_if_exist:NF \__dnd_statActionSkip { \skip_new:N \__dnd_statActionSkip }
 
-\NewDocumentCommand\RpgStatParSkip    {m} { \skip_set:Nn \__dnd_statParSkip    {#1} }
-\NewDocumentCommand\RpgStatParIndent  {m} { \dim_set:Nn  \__dnd_statParIndent  {#1} }
-\NewDocumentCommand\RpgStatActionSkip {m} { \skip_set:Nn \__dnd_statActionSkip {#1} }
+\ProvideDocumentCommand\RpgStatParSkip    {m} { \skip_set:Nn \__dnd_statParSkip    {#1} }
+\ProvideDocumentCommand\RpgStatParIndent  {m} { \dim_set:Nn  \__dnd_statParIndent  {#1} }
+\ProvideDocumentCommand\RpgStatActionSkip {m} { \skip_set:Nn \__dnd_statActionSkip {#1} }
 
 %% set the initial defaults
 \skip_set:Nn \__dnd_statParSkip    {0pt}

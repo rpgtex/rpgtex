@@ -37,11 +37,9 @@
 	\noindent {
 		\bool_if:NTF{\__dnd_statInSubActions}{\gillius\bfseries}{\RpgFontParagraph }#2
 
-		\bool_if:NTF\__dnd_inLegendary
+		\bool_if:NT\__dnd_inLegendary
 		{
 			{\tl_if_blank:eF{#1}{~({\RpgPlural{#1}{action}})}}
-		}
-		{
 		}
 		.
 	}
@@ -57,6 +55,18 @@
 {
 	\RpgStatAction{#1}
 	\tl_if_blank:nF{#2}{~#2}
+	\__dnd_subactions_begin:
+}
+{ \__dnd_subactions_end: }
+
+%% Without the header: just the block, such as for a list in the middle of a trait
+%% aliased in the environment by subactions* and choices
+\DeclareDocumentEnvironment{RpgStatSubActions*}{}
+{ \__dnd_subactions_begin: }
+{ \__dnd_subactions_end: }
+
+\cs_set_protected:Npn \__dnd_subactions_begin:
+{
 	\par
 	\nobreak
 	\skip_vertical:n { 2pt }
@@ -65,6 +75,7 @@
 	\dim_set_eq:NN \linewidth \hsize
 	\bool_set_true:N \__dnd_statInSubActions
 }
+\cs_set_protected:Npn \__dnd_subactions_end:
 {
 	\par
 	%% the depth of the bottom line, for \prevdepth once the lines are back on the page
@@ -77,6 +88,9 @@
 	\vbox_unpack_drop:N \l_tmpa_box
 	\tex_prevdepth:D \g_tmpa_dim
 	\skip_vertical:n { 5pt }
+	%% as after a list: text straight after the block carries on the paragraph before it, so isn't indented (a blank
+	%% line starts a new, indented paragraph)
+	\use:c { @endpetrue }
 }
 
 %% Moves the last item of the list to the front of \l_tmpb_box, until it reaches something it cannot remove (or the
@@ -86,22 +100,22 @@
 	\int_case:nn { \lastnodetype }
 	{
 		{ 1 }  { \__dnd_subactions_take_line: }
-		{ 2 }  { \__dnd_subactions_take_line: }
-		{ 11 }
-		{
-			\skip_set:Nn \l_tmpa_skip { \lastskip }
-			\tex_unskip:D
-			\dim_add:Nn \l_tmpb_dim { \l_tmpa_skip }
-			\vbox_set:Nn \l_tmpb_box { \skip_vertical:N \l_tmpa_skip \vbox_unpack_drop:N \l_tmpb_box }
-			\__dnd_subactions_unwind:
-		}
-		{ 13 }
-		{
-			\int_set:Nn \l_tmpa_int { \tex_lastpenalty:D }
-			\tex_unpenalty:D
-			\vbox_set:Nn \l_tmpb_box { \tex_penalty:D \l_tmpa_int \vbox_unpack_drop:N \l_tmpb_box }
-			\__dnd_subactions_unwind:
-		}
+			{ 2 }  { \__dnd_subactions_take_line: }
+			{ 11 }
+			{
+				\skip_set:Nn \l_tmpa_skip { \lastskip }
+				\tex_unskip:D
+				\dim_add:Nn \l_tmpb_dim { \l_tmpa_skip }
+				\vbox_set:Nn \l_tmpb_box { \skip_vertical:N \l_tmpa_skip \vbox_unpack_drop:N \l_tmpb_box }
+				\__dnd_subactions_unwind:
+			}
+			{ 13 }
+			{
+				\int_set:Nn \l_tmpa_int { \tex_lastpenalty:D }
+				\tex_unpenalty:D
+				\vbox_set:Nn \l_tmpb_box { \tex_penalty:D \l_tmpa_int \vbox_unpack_drop:N \l_tmpb_box }
+				\__dnd_subactions_unwind:
+			}
 	}
 }
 \cs_set_protected:Npn \__dnd_subactions_take_line:
@@ -125,7 +139,7 @@
 \DeclareDocumentCommand\RpgStatReaction{m m}
 {
 	\RpgStatAction{#1}
-	\tl_if_blank:eF{#2}{~\textit{#2:}}
+	\tl_if_blank:nF{#2}{~\textit{(Trigger:\ #2)\ }}
 }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

@@ -165,16 +165,22 @@
 	\ProvideDocumentCommand		{\reaction}{m m}		{\RpgStatReaction{##1}{##2}}
 	\ProvideDocumentCommand		{\name}{}			{\RpgStatName{}}
 	\ProvideDocumentCommand		{\stat}{m}			{\RpgStatMod{##1}}
-	\ProvideDocumentCommand		{\save}{m O{}}		{\RpgStatSaveEffect{##1}[##2]}
+	\ProvideDocumentCommand		{\save}{O{} m O{}}		{\RpgStatSaveEffect[##1]{##2}[##3]}
 	%attacks
 	\ProvideDocumentCommand		{\attack}{m O{}}	{\RpgStatAttack{##1}[##2]}
 	\ProvideDocumentEnvironment	{subactions}{m m}				{\begin{RpgStatSubActions}{##1}{##2}}{\end{RpgStatSubActions}}
+	\ProvideDocumentEnvironment	{subactions*}{}					{\begin{RpgStatSubActions*}}{\end{RpgStatSubActions*}}
+	\ProvideDocumentEnvironment	{choices}{}						{\begin{RpgStatSubActions*}}{\end{RpgStatSubActions*}}
 	\ProvideDocumentEnvironment	{multiattack}{O{Multiattack} m}	{\begin{RpgStatSubActions}{##1}{##2}}{\end{RpgStatSubActions}}
 	\ProvideDocumentCommand		{\melee}{m O{}}		{\RpgStatAttack{##1}[##2,distance=melee]}
-	\ProvideDocumentEnvironment	{spells}{O{}}		{\begin{RpgStatSpells}[##1]}{\end{RpgStatSpells}}
 	\ProvideDocumentCommand		{\ranged}{m O{}}	{\RpgStatAttack{##1}[##2,distance=ranged]}
 	%spellss
 	\ProvideDocumentEnvironment	{spells}{O{}}		{\begin{RpgStatSpells}[##1]}{\end{RpgStatSpells}}
+	%spell actions: {name}{level}, then the arguments of the original
+	\ProvideDocumentCommand		{\spell}{m m O{}}			{\RpgStatSpellAction{##1}{##2}[##3]}
+	\ProvideDocumentCommand		{\spellreaction}{m m m}	{\RpgStatSpellReaction{##1}{##2}{##3}}
+	\ProvideDocumentCommand		{\spellattack}{m m O{}}	{\RpgStatSpellAttack{##1}{##2}[##3]}
+	\ProvideDocumentCommand		{\spellsave}{m m O{}}		{\RpgStatSpellSave{##1}{##2}[##3]}
 	% \ProvideDocumentCommand		{\slot}{o o m}		{\RpgStatSpellSlots[##1][##2]{##3}}
 	% \ProvideDocumentCommand		{\innate}{O{} m}	{\RpgStatSpellList[##1]{##2}}
 
@@ -204,15 +210,14 @@
 
 	% If string 2 is not present in token list #1; append it
 	% Useful for ensuring, i.e. distances always end in 'ft'.
-	\cs_set_protected:Npn \__dnd_append_if_missing:nn#1#2
-	{
-		\regex_match:nVF{#2}{#1}
-		{
-			\tl_set:Ne#1{#1#2}
-		}
-	}
 
-	%% If no nickname set, use the 'main name'
+\cs_set_protected:Npn \__dnd_append_if_missing:nn #1#2
+{
+        \str_if_eq:eeF
+                { \str_range:Nnn #1 { - \str_count:n {#2} } { -1 } }
+                { \tl_to_str:n {#2} }
+                { \tl_put_right:Nn #1 {#2} }
+}	%% If no nickname set, use the 'main name'
 	\cs_set_protected_nopar:Npn\__dnd_checkNickname:n#1
 	{
 		\tl_if_empty:eT{\__dnd_statName}

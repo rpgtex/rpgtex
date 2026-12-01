@@ -61,6 +61,8 @@
 			\Swatch[statblock frame]{StatblockFrame}
 			\Swatch[statblock background]{StatblockBackground}
 			\Swatch[legacy statblock borders]{StatblockRibbon}
+			\Swatch[statblock spell symbol]{StatblockSpellSymbol}
+			\Swatch[statblock spell symbol text]{StatblockSpellSymbolText}
 			\Swatch[Basic Rules]{BrGreen}
 			\Swatch[PHB Part 1]{PhbLightGreen}
 			\Swatch[PHB Part 2]{PhbLightCyan}
@@ -288,6 +290,8 @@
 					\\ \texttt{StatblockFrame} & The frame, and the filigree of \texttt{filigree-match}.
 					\\ \texttt{StatblockBackground} & The background, unless the \texttt{background} option is off, when it is white.
 					\\ \texttt{StatblockRibbon} & The borders at the top and bottom, in the legacy appearance \RpgPage[p]{S:DndStatLegacy}.
+					\\ \texttt{StatblockSpellSymbol} & The star in front of a spell action, which shows the level of the spell. It is black, to match the text.
+					\\ \texttt{StatblockSpellSymbolText} & The spell level in the star (white).
 				\end{RpgTable}
 				Since \cmd*{colorlet} copies a color at the moment it is used, a color defined in terms of another (such as \texttt{StatblockHeading}, which is a dark shade of \texttt{StatblockRule}) does not change when the other is redefined: each must be redefined separately. The \texttt{color} and \texttt{frame-color} properties \RpgPage[p]{S:DndStatAppearance} override these colors within a single statblock.
 

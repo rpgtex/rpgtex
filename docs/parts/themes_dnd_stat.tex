@@ -161,7 +161,11 @@
 			}
 			\RpgEnvironment{RpgStatSubActions}[subactions]{\param{name} \param{description}}
 			{
-				An action made up of other actions: the attacks of a multiattack, a set of options to choose from, or the results of a roll. The \param{name} and \param{description} are set as an ordinary \cmdref{RpgStatAction}, and the body is indented beneath it with a bar down its left side. Inside the body, \cmdref{RpgStatAction} uses a different font.
+				An action made up of other actions: the attacks of a multiattack, a set of options to choose from, or the results of a roll. The \param{name} and \param{description} are set as an ordinary \cmdref{RpgStatAction}, and the body is indented beneath it with a bar down its left side. Inside the body, \cmdref{RpgStatAction} uses a different font. The block can break across columns and pages between any two lines.
+			}
+			\RpgEnvironment{RpgStatSubActions*}[subactions*, choices]{}
+			{
+				The same indented block, without the action line above it: for a list in the middle of another action or trait, after the text which introduces it. As after a list, text straight after the block carries on the same paragraph, and is not indented; leave a blank line to start a new paragraph.
 			}
 			\RpgFunction{RpgStatReaction}[reaction]{\param{name}\param{trigger}}
 			{
@@ -255,6 +259,7 @@
 					\statRow{innate}{A flag, which says the spells are cast `without requiring components'.}{\textit{(off)}}
 					\statRow{modifier}{The spellcasting ability: \texttt{str}, \texttt{dex}, \texttt{con}, \texttt{int}, \texttt{wis} or \texttt{cha}, or the same in capitals.}{\texttt{int}}
 					\statRow{no-intro}{A flag, which leaves out the introductory sentence.}{\textit{(off)}}
+					\statRow{recharge-time}{The period over which limited uses are counted, as in `2/day': for example, \texttt{recharge-time=long rest} gives `2/long rest'.}{\texttt{day}}
 					\statRow{title}{The name of the trait.}{\texttt{Spellcasting}}
 				\end{RpgTable}
 			}
@@ -270,6 +275,7 @@
 					\item `<x>/day' (if only one spell given)
 					\item `<x>/day each' (if more than one spell given)
 				\end{enumerate}
+				Inside an \env{RpgStatSpells} with a \texttt{recharge-time}, that period replaces `day'.
 			}
 			\RpgFunction{RpgStatSpellSlots}{[<level>][<slots>]\param{spells}}
 			{
@@ -294,10 +300,38 @@
 			}
 			\RpgFunction{perDay}{\param{uses}\param{spells}}
 			{
-				Lists spells which can be cast \texttt{uses} times per day. It is the same as \cmd{RpgStatSpellList}[<uses>]\param{spells}, except that the number of \texttt{uses} is required.
+				Lists spells which can be cast \texttt{uses} times per day (or per \texttt{recharge-time}, if it is set). It is the same as \cmd{RpgStatSpellList}[<uses>]\param{spells}, except that the number of \texttt{uses} is required.
 			}
 
 			\RpgGetExample{dnd-stat-spells}
+		\subsubsection{Spell-Actions}
+
+			Modern D\&D has moved towards putting `important spells' in a monster's stat block as a separate action, rather than relying on the DM to parse out a spell list and work out which spells an enemy will rely on.
+
+			In early instances, this resulted in actions which duplicated spell effects, but neglected to mention their spell nature at all: rendering some Paladin Auras less effective, and denying chances to counterspell, for instance. The counterpoint is that specifying the full spell level in an action takes up a lot of space, and results in a lot of form-filling prose.
+
+			To avoid that, we introduce a symbolic representation: a spell-action has a star in front of its name, holding the level of the spell. The action is otherwise written as usual, and the star says at a glance that it is a spell (which can be counterspelled, or stopped by an \textit{antimagic field}) without a sentence to say so. The symbol is not a convention of the official books, so a book which uses it should explain it to its readers, such as in the introduction to its bestiary. The colors of the star and its number are \texttt{StatblockSpellSymbol} and \texttt{StatblockSpellSymbolText} \RpgPage[p]{S:DndColor}.
+
+			Each of the following is a spell version of an existing command: the \texttt{name} and \texttt{level} come first, followed by the arguments of the original command, which are passed on to it unchanged. A \texttt{level} of \texttt{0} marks a cantrip, which is shown as a smaller star with nothing inside it.
+
+			\RpgFunction{RpgStatSpellAction}[spell]{\param{name}\param{level}[<cost>]}
+			{
+				A spell cast as an action. The same as \cmd{RpgStatAction}[<cost>]\param{name}, with the star in front of the name: the optional \texttt{cost} is the number of legendary actions it costs, as for \cmd*{action}.
+			}
+			\RpgFunction{RpgStatSpellReaction}[spellreaction]{\param{name}\param{level}\param{trigger}}
+			{
+				A spell cast as a reaction, such as \textit{shield}. The same as \cmd{RpgStatReaction}\param{name}\param{trigger}, with the star in front of the name.
+			}
+			\RpgFunction{RpgStatSpellAttack}[spellattack]{\param{name}\param{level}[<options>]}
+			{
+				A spell which makes an attack roll, such as \textit{fire bolt}. The same as \cmd{RpgStatAttack}\param{name}[<options>], with the star in front of the name. To show the attack as a `Melee Spell' or `Ranged Spell' attack, include \texttt{type=spell} in the \texttt{options}.
+			}
+			\RpgFunction{RpgStatSpellSave}[spellsave]{\param{name}\param{level}[<options>]}
+			{
+				A spell which forces a saving throw, such as \textit{cone of cold}. The same as \cmd{RpgStatSaveEffect}\param{name}[<options>], with the star in front of the name.
+			}
+
+			\RpgGetExample{dnd-stat-spell-actions}
 
 		\subsubsection{Legendary \& Mythic Actions}\label{S:Legendary}
 

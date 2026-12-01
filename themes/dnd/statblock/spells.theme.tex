@@ -12,6 +12,8 @@
 
 	\RpgThemeBoolKey{innate}{\__dnd_statSpellInnate}
 	\RpgThemeBoolKey*{no-intro}{\__dnd_statSpellUseHeader}
+	\RpgThemeTLKey{recharge-time}{\__dnd_statSpellRecharge}{day}
+	\RpgThemeTLKey{fix-level}{\__dnd_statSpellLevelForce}{}
 }
 
 \DeclareDocumentEnvironment{RpgStatSpells}{ O{} +b}{
@@ -26,11 +28,16 @@
 		\tl_set:Ne \__dnd_statNiceStat{\prop_item:Ne{\__dnd_StatNames}{\__dnd_statSpellMod}}
 
 		\RpgStatAction{\__dnd_statSpellTitle} \ \RpgStatName**{}\ may\ cast\ the\ following\ spells
+		\tl_if_empty:eF{\__dnd_statSpellLevelForce}
+		{
+			\ at\ \RpgOrdinal{\__dnd_statSpellLevelForce}\ level
+		}
+
 		\bool_if:NT{\__dnd_statSpellInnate}
 		{
 			\ without\ requiring\ components
 		}
-		.\ They\ have\ \__dnd_statSpellTotal{}\ to\ hit,\ save\ DC\ \__dnd_statSpellSave
+		.\ They\ have\ \__dnd_statSpellTotal{}\ to\ hit,\ save\ DC\ \__dnd_statSpellSave.
 
 	}
 	\providecommand{\perDay[2]}{\RpgStatSpellList[##1]{##2}}
@@ -39,7 +46,7 @@
 
 	\tl_if_empty:eF{#2}
 	{
-		\begin{description}[font = \normalfont \RpgFontStatBlockBody,
+		\begin{description}[font = \normalfont\bfseries \RpgFontStatBlockBody,
 				labelsep = \__rpg_SpaceDim,
 				labelindent=1em,
 				noitemsep,
@@ -69,8 +76,8 @@
 	\item[
 	            \IfValueTF{#1}{
 		            \str_if_in:NnTF{#2}{,}
-		            { #1/day\ each }
-		            { #1/day }
+		            { #1/\__dnd_statSpellRecharge\ each }
+		            { #1/\__dnd_statSpellRecharge }
 
 
 	            }{
@@ -80,6 +87,46 @@
 	      ]
 	\RpgEmphSpellString{#2}
 }
+\tikzset{
+spell~star/pinch/.initial=0.15,
+pics/spell~star/.style={code={
+		\def\p{\pgfkeysvalueof{/tikz/spell~star/pinch}}
+		\path[pic~actions]
+		(0,1)  .. controls (\p,\p)   .. (1,0)
+		.. controls (\p,-\p)  .. (0,-1)
+		.. controls (-\p,-\p) .. (-1,0)
+		.. controls (-\p,\p)  .. cycle;
+	}},
+}
+%% The star which marks a spell, with the spell's level (#1) in it; a cantrip (level 0) is just the star
+\cs_set_protected:Npn \__dnd_spell_symbol:n #1
+{
+	%% the star is taller than a line: \smash stops it pushing the line away from the one above
+	%% a cantrip's star has no number in it, so is drawn smaller
+	\smash{\tikz[baseline=-0.35em]{
+			\str_if_eq:nnTF {#1} {0}
+			{
+				\pic[fill=StatblockSpellSymbol, x=0.45em, y=0.45em, spell~star/pinch=0.4] at (0,0) {spell~star};
+				%% but takes up the same width as the full-size star, so the names line up
+				\path (-0.6em,0) (0.6em,0);
+			}
+			{
+				\pic[fill=StatblockSpellSymbol, x=0.6em, y=0.6em, spell~star/pinch=0.4] at (0,0) {spell~star};
+				\node[inner~sep=0pt, font=\normalfont\bfseries\scriptsize, color=StatblockSpellSymbolText] at (0,0) {#1};
+			}
+		}}%
+	\hspace{0.25em}
+}
+
+%% The spell versions of the action, reaction, attack and save: {name}{level}, then the arguments of the original
+\DeclareDocumentCommand{\RpgStatSpellAction}{m m O{}}
+{ \RpgStatAction[#3]{ \__dnd_spell_symbol:n{#2} #1 } }
+\DeclareDocumentCommand{\RpgStatSpellReaction}{m m m}
+{ \RpgStatReaction{ \__dnd_spell_symbol:n{#2} #1 }{#3} }
+\DeclareDocumentCommand{\RpgStatSpellAttack}{m m O{}}
+{ \RpgStatAttack{ \__dnd_spell_symbol:n{#2} #1 }[#3] }
+\DeclareDocumentCommand{\RpgStatSpellSave}{m m O{}}
+{ \RpgStatSaveEffect{ \__dnd_spell_symbol:n{#2} #1 }[#3] }
 
 %general wrapper for printing all spells in a list, with nice parsing of commans and whitespace
 \DeclareDocumentCommand {\RpgEmphSpellString} {m}
