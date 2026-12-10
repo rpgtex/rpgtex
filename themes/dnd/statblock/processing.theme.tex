@@ -165,7 +165,7 @@
 	\ProvideDocumentCommand		{\reaction}{m m}		{\RpgStatReaction{##1}{##2}}
 	\ProvideDocumentCommand		{\name}{}			{\RpgStatName{}}
 	\ProvideDocumentCommand		{\stat}{m}			{\RpgStatMod{##1}}
-	\ProvideDocumentCommand		{\save}{O{} m O{}}		{\RpgStatSaveEffect[##1]{##2}[##3]}
+	\ProvideDocumentCommand		{\save}{O{1} m O{}}		{\RpgStatSaveEffect[##1]{##2}[##3]}
 	%attacks
 	\ProvideDocumentCommand		{\attack}{m O{}}	{\RpgStatAttack{##1}[##2]}
 	\ProvideDocumentEnvironment	{subactions}{m m}				{\begin{RpgStatSubActions}{##1}{##2}}{\end{RpgStatSubActions}}

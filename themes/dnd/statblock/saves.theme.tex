@@ -7,6 +7,8 @@
 \RpgThemeKeys{ rpg/stat/save}
 {
 	\RpgThemeTLKey{text}			{\__dnd_statSaveText}	{}
+	\RpgThemeTLKey{before-text}			{\__dnd_statSaveText}	{}
+	\RpgThemeTLKey{after-text}			{\__dnd_statSaveAfterText}	{}
 	\RpgThemeTLKey{dc}	{\__dnd_statSaveDC}	{10}
 	\RpgThemeTLChoiceKey{modifier}	{\__dnd_statSaveMod}	{str,dex,con,int,wis,cha} {dex}
 	\RpgThemeTLMapKey{modifier}		{\__dnd_statSaveMod}	{STR,DEX,CON,INT,WIS,CHA}{str,dex,con,int,wis,cha} {DEX}
@@ -44,10 +46,10 @@
 	% 	      \tl_if_empty:eF{\__dnd_statSaveSuccess}{\item[On~Success:]\ \__dnd_statSaveSuccess}
 	% \end{description}
 	\__dnd_append_if_missing:nn{\__dnd_statSaveFail}{.}
-	\ \textit{On~Failure: }\ \__dnd_statSaveFail\
+	\ \textit{On~Failure: }\ \__dnd_statSaveFail
 	\tl_if_empty:NF{\__dnd_statSaveSuccess}{
 		\__dnd_append_if_missing:nn{\__dnd_statSaveSuccess}{.}
-		\textit{On~Success:}\ \__dnd_statSaveSuccess}
+		\textit{~On~Success:}\ \__dnd_statSaveSuccess}
 	\group_end:
 }
 
