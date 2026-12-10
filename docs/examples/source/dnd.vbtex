@@ -104,11 +104,13 @@
 % highlight = RpgStat, melee, ranged, attack, RpgStatMod
 	\begin{RpgStat}{Bandit Captain}[str=15, DEX=16, cr=2,type={Humanoid (Elf)}]
 		\section{Actions}
-			\melee{Scimitar}[modifier=dex, dmg=1d6+\RpgStatMod{dex}, dmg-type=slashing]
 			\ranged{Dagger}[modifier=dex, range=20/60, dmg=1d4+2*\RpgStatMod{dex}, dmg-type=piercing]
-			\attack{Spear}[distance=both, reach=5, range=20/60, dmg=1d6+\RpgStatMod{str}, dmg-type=piercing,
-				or-dmg=1d6+2*\RpgStatMod{str}, or-type=piercing, or-when={when used with two hands}]
+			\attack{Spear}[distance=both, reach=5, range=20/60, dmg=1d6+\RpgStatMod{str}, dmg-type=piercing, or-dmg=1d6+2*\RpgStatMod{str}, or-type=piercing, or-when={when used with two hands}]
+
+			\begin{multiattack}[Spinning Swords]{The \name{} makes three attacks with any combination of its Scimitar or Flame Blade}
+			\melee{Scimitar}[modifier=dex, dmg=1d6+\RpgStatMod{dex}, dmg-type=slashing]
 			\melee{Flame Blade}[type=spell, modifier=cha, dmg=3d6, dmg-type=fire]
+			\end{multiattack}
 	\end{RpgStat}
 
 % example = dnd-stat-full
@@ -129,7 +131,10 @@
 		\section{Traits}
 			\trait{Fiery Aura} At the start of each of its turns, each creature within 5ft of \name{} takes \RpgDice{1d6} fire damage.
 		\section{Actions}
+
+			\begin{multiattack}[Raking Claws]{\name{} makes thirty attacks with its Claws}
 			\melee{Claw}[dmg=2d6+5, dmg-type=slashing, plus-dmg=1d6, plus-type=fire]
+			\end{multiattack}
 	\end{RpgStat}
 
 % example = dnd-stat-legacy
@@ -167,6 +172,8 @@
 				failure={The target begins to turn to stone.}, success={The target is unaffected.}]
 			\save{Venom Spray}[modifier=dex, dc=12, shape=cone, size=15,
 				failure={\RpgDice{3d6} poison damage}, success={Half damage}]
+
+			\save{Destroy the World}[custom-origin={All creatures in the entire world}, failure={\RpgDice{100d100} force damage}]
 	\end{RpgStat}
 
 % example = dnd-stat-spells
@@ -185,3 +192,41 @@
 				\level[9]{Wish}
 			\end{RpgStatSpells}
 	\end{RpgStat}
+
+% example = dnd-stat-spell-actions
+% title = Spell-Actions
+% highlight = RpgStat, spell, spellreaction, spellattack, spellsave
+	\begin{RpgStat}{Archmage}[int=20, cr=12]
+		\section{Actions}
+			\spellattack{Fire Bolt}{0}[distance=ranged, range=120, type=spell, modifier=int, dmg=4d10, dmg-type=fire]
+			\spellsave{Cone of Cold}{5}[modifier=con, dc=17, shape=cone, size=60,
+				failure={\RpgDice{8d8} cold damage}, success={Half damage}]
+			\spell{Misty Step}{2} The archmage teleports up to 30ft, to an unoccupied space it can see.
+		\section{Reactions}
+			\spellreaction{Shield}{1}{When hit by an attack} The archmage gains a +5 bonus to its AC until the start of its next turn.
+	\end{RpgStat}
+
+% example = dnd-tactics
+% title = RpgTactics
+% highlight = RpgTactics, tactic, section
+	\begin{RpgTactics}{Archmage}[
+		summary = {Keeps its distance},
+		engages = {From range, behind its guards.},
+		targets = {Spellcasters, {the nearest, weakest} foe, anyone else},
+		retreats = {Below half hit points, with \textit{misty step}.},
+	]
+		\tactic{Opening}{Casts \textit{cone of cold} on the largest group.}
+		\tactic{Counter}{Saves its reaction for \textit{counterspell}.}
+		\section{When Cornered}
+		\tactic{Last Resort}{Casts \textit{time stop}, then flees.}
+	\end{RpgTactics}
+
+% example = dnd-tactics-wide
+% title = RpgTactics*
+% highlight = RpgTactics*, tactic
+	\begin{RpgTactics*}{Swarm of Rats}[article=A, color=FooterGold,
+		engages = {When the lights go out.},
+		retreats = {Never, while any rats remain.}]
+		\tactic{Swarm}{The swarm flows over the nearest creature, and stays on it until it falls.}
+		\tactic{Scatter}{If hit by an area spell, the swarm splits, and regathers next turn.}
+	\end{RpgTactics*}

@@ -1,0 +1,162 @@
+\ExplSyntaxOn
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Tactics Environment
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%% A semi-structured environment for writing our monster tactics
+
+\RpgThemeNewRuleEnv{Tactics}
+\RpgTacticsAddProperty	{summary}		{\__dnd_tactics_summary}{}
+\RpgTacticsAddProperty	{article}		{\__dnd_tactics_article}{The} %% placed before the name: `A' for A Swarm of Rats, empty for Tiamat
+\RpgTacticsAddProperty	{engages}		{\__dnd_tactics_engages}{}
+\RpgTacticsAddProperty	{targets}		{\__dnd_tactics_targets}{}
+\RpgTacticsAddProperty	{retreats}		{\__dnd_tactics_retreats}{}
+\RpgTacticsAddProperty	{color}			{\__dnd_tactics_color}{StatblockRule}
+\RpgTacticsAddProperty	{header-color}	{\__dnd_tactics_headerColor}{\__dnd_tactics_color!50!black}
+\RpgTacticsAddProperty	{label-color}	{\__dnd_tactics_labelColor}{StatblockBackground}
+\RpgTacticsAddBoolean	{no-separator}	{\__dnd_tactics_noSeparator} %% a rule between the header and the body, unless the body opens with its own \section
+\RpgTacticsAddBoolean	{twocolumn}		{\__dnd_tactics_twoColumns}
+
+
+%% DEFINE THE ENVIRONMENT
+
+\RpgThemeTacticsFormat
+{
+	\__dnd_tactics_format:nn {#1} {#2}
+}
+
+%% DEFINE THE ENVIRONMENT
+%% The starred version spans the full page width, as RpgStat* does: in a two-column page it is placed in a strip
+%% (rather than squeezing two columns into one). Like RpgStat*, it cannot break across pages, since multicols
+%% cannot split inside a box.
+\DeclareDocumentEnvironment{RpgTactics*}{ m O{} +b }
+{
+	\str_if_eq:VnTF \__rpg_PageColumns {twocolumn}
+	{
+		\begin{strip}
+			\begin{RpgTactics}{#1}[#2,twocolumn] #3 \end{RpgTactics}
+		\end{strip}
+	}
+	{
+		\begin{RpgTactics}{#1}[#2,twocolumn] #3 \end{RpgTactics}
+	}
+}
+{}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Internal functions
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\dim_if_exist:NF \__dnd_tactics_labelWidth { \dim_new:N \__dnd_tactics_labelWidth }
+
+\tcbset{rpgtacticsbox/.style={
+			enhanced, breakable,
+			before~skip = 6pt~plus~3pt, after~skip = 6pt~plus~3pt,
+			boxrule = 0pt, leftrule = 11pt, sharp~corners,
+			left = 6pt, right = 4pt, top = 4pt, bottom = 5pt,
+			colback = StatblockBackground,
+			fontupper = \RpgFontStatBlockBody,
+		}
+}
+
+\cs_set_protected:Npn \__dnd_tactics_format:nn #1 #2
+{
+	\par
+	\begin{tcolorbox}[rpgtacticsbox,colframe=\__dnd_tactics_color,
+			%% Spine has to be added here because the color is custom
+			overlay = {
+					\node [ rotate = 90, inner~sep = 0pt, text = \__dnd_tactics_labelColor,
+						font = \kepler \scshape \footnotesize ]
+					at ( [xshift = 5.5pt] frame.west ) { Monster~Tactics };
+				},
+
+		]
+		% Custom overloads
+		% \begin{noindent}
+			\cs_set_eq:NN \tactic \__dnd_tactics_entry:nn
+			\cs_set_eq:NN \section \__dnd_tactics_section:n
+		% \end{noindent}
+		\skip_zero:N \parskip
+
+		%% Main title
+		\noindent { \RpgFontStatBlockSection \color{\__dnd_tactics_headerColor} \tl_if_blank:VF \__dnd_tactics_article { \__dnd_tactics_article \c_space_tl } #1 \ldots }
+
+		%% Quick summary
+		\tl_if_blank:VF \__dnd_tactics_summary
+		{
+			\hfill { \itshape \color{\__dnd_tactics_headerColor} \__dnd_tactics_summary }
+		}
+
+		%% Insert the summary block
+		\__dnd_tactics_header:
+
+		%% If requested, insert a separator block
+		%% \nopagebreak (here and in the header) keeps the title, header and rule together
+		\bool_if:NF \__dnd_tactics_noSeparator { \par\nopagebreak\addvspace{4pt} \__dnd_tactics_rule: }
+
+		%% Insert the main body of the environment
+		%% If asked for, wrap in a twocols environment
+		\bool_if:NTF \__dnd_tactics_twoColumns
+		%% \multicolsep is zeroed (locally, within the box), so the columns sit as close to the rule as a single column does
+		{ \setlength \multicolsep {0pt} \begin{multicols}{2} #2 \par \end{multicols} }
+		{ #2 \par }
+	\end{tcolorbox}
+}
+
+%% inside the box, \section is a small heading with a thin rule, and \tactic a run-in entry
+\cs_set_protected:Npn \__dnd_tactics_rule:
+{
+	{ \color{\__dnd_tactics_color} \hrule height 0.4pt } \par\nopagebreak \vspace{2pt}
+}
+
+\cs_set_protected:Npn \__dnd_tactics_section:n #1
+{
+	\par\addvspace{4pt}\noindent
+	{ \RpgFontStatBlockSection \normalsize #1 } \par\nopagebreak
+	\__dnd_tactics_rule:
+}
+
+\cs_set_protected:Npn \__dnd_tactics_entry:nn #1 #2
+{
+	%% the full stop is added only if missing, so \tactic{Opening.}{..} does not give a double one
+	\tl_set:Nn \l_tmpa_tl {#1}
+	\__dnd_append_if_missing:nn {\l_tmpa_tl} {.}
+	\par\addvspace{3pt}\noindent \textbf{\textit{\l_tmpa_tl}}~#2 \par
+}
+
+%% the header lines: labels in a column as wide as the widest, so wrapped lines align under the text
+\cs_set_protected:Npn \__dnd_tactics_label:n #1
+{
+	{ \color{\__dnd_tactics_headerColor} \bfseries #1 }
+}
+
+\cs_set_protected:Npn \__dnd_tactics_line:nn #1 #2
+{
+	\dim_zero:N \__dnd_tactics_labelWidth
+	\clist_map_inline:nn { Engages, Targets, Retreats }
+	{
+		\settowidth \l_tmpa_dim { \__dnd_tactics_label:n {##1} \enspace }
+		\dim_set:Nn \__dnd_tactics_labelWidth { \dim_max:nn { \__dnd_tactics_labelWidth } { \l_tmpa_dim } }
+	}
+	\par \group_begin: \noindent
+	\hangindent=\__dnd_tactics_labelWidth \hangafter=1
+	\makebox[\__dnd_tactics_labelWidth][l]{ \__dnd_tactics_label:n {#1} } #2 \par \nopagebreak
+	\group_end:
+}
+
+\cs_set_protected:Npn \__dnd_tactics_header:
+{
+	\par\nopagebreak\addvspace{3pt}
+	\tl_if_blank:VF \__dnd_tactics_engages { \__dnd_tactics_line:nn {Engages} { \__dnd_tactics_engages } }
+	\tl_if_blank:VF \__dnd_tactics_targets
+	{
+		\__dnd_tactics_line:nn {Targets}
+		{ \use:e { \exp_not:N \RpgPriority [ \exp_not:N \itshape ] { \exp_not:V \__dnd_tactics_targets } } }
+	}
+	\tl_if_blank:VF \__dnd_tactics_retreats { \__dnd_tactics_line:nn {Retreats} { \__dnd_tactics_retreats } }
+}
+
+
+\ExplSyntaxOff

@@ -1,0 +1,17 @@
+% title = RpgTactics
+% highlight = RpgTactics, tactic, section
+\begin{ExampleBlock}[RpgTactics, tactic, section][listing side text]{RpgTactics}
+\begin{RpgTactics}{Archmage}[
+    summary = {Keeps its distance},
+    engages = {From range, behind its guards.},
+    targets = {Spellcasters, {the nearest, weakest} foe, anyone else},
+    retreats = {Below half hit points, with \textit{misty step}.},
+]
+    \tactic{Opening}{Casts \textit{cone of cold} on the largest group.}
+    \tactic{Counter}{Saves its reaction for \textit{counterspell}.}
+    \section{When Cornered}
+    \tactic{Last Resort}{Casts \textit{time stop}, then flees.}
+\end{RpgTactics}
+
+
+\end{ExampleBlock}

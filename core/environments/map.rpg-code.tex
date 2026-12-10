@@ -157,12 +157,13 @@
 
 	\IfValueTF{#1}
 	{
-		\tl_set:Ne{\__rpg_mapElementName}{\__rpg_mapPrefix \__rpg_mapElementID :~#1}
+		%% the area name is user text: \exp_not:n keeps fragile commands (such as \textit) unexpanded
+		\tl_set:Ne{\__rpg_mapElementName}{\__rpg_mapPrefix \__rpg_mapElementID :~\exp_not:n{#1}}
 		\def\__rpg_labelName{#1}
 	}
 	{
 		\tl_set:Ne{\__rpg_mapElementName}{\__rpg_mapEmptyPrefix \__rpg_mapElementID}
-		\def\__rpg_labelName{\__rpg_mapEmptyPrefix \__rpg_mapElementID}
+		\tl_set:Ne\__rpg_labelName{\__rpg_mapEmptyPrefix \__rpg_mapElementID}
 	}
 
 	%% Actually write the headings -- getting smaller as the nesting increases
@@ -196,7 +197,8 @@
 	\tl_if_empty:eF{#1}
 	{
 		\refstepcounter{RpgArea}
-		\tl_set:Ne \@currentlabelname{#2}
+		%% one level only: #2 holds the area name, which is user text (nameref expands it safely when it writes the label)
+		\tl_set:No \@currentlabelname{#2}
 		\tl_set:Ne\@currentlabel{\__rpg_mapElementID}
 		\label{#1}	 
 	}

@@ -61,6 +61,8 @@
 			\Swatch[statblock frame]{StatblockFrame}
 			\Swatch[statblock background]{StatblockBackground}
 			\Swatch[legacy statblock borders]{StatblockRibbon}
+			\Swatch[statblock spell symbol]{StatblockSpellSymbol}
+			\Swatch[statblock spell symbol text]{StatblockSpellSymbolText}
 			\Swatch[Basic Rules]{BrGreen}
 			\Swatch[PHB Part 1]{PhbLightGreen}
 			\Swatch[PHB Part 2]{PhbLightCyan}
@@ -264,6 +266,47 @@
 
 		\input{parts/themes_dnd_stat.tex}
 
+	\section{RpgTactics}\label{S:DndTactics}
+
+		The \texttt{dnd} theme adds the \texttt{RpgTactics} environment, which describes how a monster fights: when it joins a fight, whom it attacks first, when it flees, and the tactics it uses along the way. It is intended to accompany a statblock \RpgPage[p]{S:DndStat}. It is a rules environment \RpgPage[p]{S:RuleEnvs}, but has no card mode.
+
+		\RpgEnvironment{RpgTactics}{\param{name}[<properties>]}
+		{
+			Typesets the tactics of the monster \texttt{name} in a box, titled `The \texttt{name}\ldots'. Beneath the title is a header giving the \texttt{engages}, \texttt{targets} and \texttt{retreats} properties (each left out if it is empty), then a rule, and then the body. The box may break across pages and columns.
+		}
+		\RpgEnvironment{RpgTactics*}{\param{name}[<properties>]}
+		{
+			The same as \texttt{RpgTactics}, but sets the \texttt{twocolumn} property. In a two-column document, the box spans the width of the page, using the \texttt{strip} environment of the \texttt{cuted} package. As with \texttt{RpgStat*}, the box cannot break across pages, and is fragile: placed straight after a box which has broken across a column, the two may overlap.
+		}
+
+		The following properties may be given:
+		\begin{RpgTable}[breakable]{lXl}
+			Property & Effect & Default
+			\statRow{article}{The word placed before the name in the title.}{\texttt{The}}[Set it to \texttt{A} for `A Swarm of Rats', or leave it empty (\texttt{article=}) for a name such as `Tiamat'.]
+			\statRow{color}{The color of the spine and the rules.}{\texttt{StatblockRule}}
+			\statRow{engages}{When and how the monster joins a fight.}{\textit{(none)}}
+			\statRow{header-color}{The color of the title, the summary and the labels of the header.}{\textit{(from \texttt{color})}}[By default, a darker shade of \texttt{color}.]
+			\statRow{label-color}{The color of the `Monster Tactics' label on the spine.}{\texttt{StatblockBackground}}
+			\statRow{no-separator}{A flag, which leaves out the rule between the header and the body.}{\textit{(off)}}[Useful when the body opens with a \cmd{section}, which has a rule of its own.]
+			\statRow{retreats}{When the monster flees or surrenders.}{\textit{(none)}}
+			\statRow{summary}{A short summary of the monster's approach, set in italics at the end of the title line.}{\textit{(none)}}
+			\statRow{targets}{A comma-separated list of whom the monster attacks, in order of priority.}{\textit{(none)}}[It is typeset with \cmdref{RpgPriority}, with the ordinals in italics. An item containing a comma must be wrapped in braces.]
+			\statRow{twocolumn}{A flag, which sets the body in two columns.}{\textit{(off)}}[The box then cannot break across pages: use \texttt{RpgTactics*} for wide tactics in a two-column document.]
+		\end{RpgTable}
+
+		Inside the environment, each tactic is given with \cmd*{tactic}, and tactics may be grouped under headings with \cmd*{section}, which gives a small heading and a rule (as within a statblock, only the plain form is available: not \cmd*{section*}, nor the optional short title):
+
+		\RpgFunction{tactic}{\param{name}\param{text}}
+		{
+			Typesets a single tactic, with its \texttt{name} as a run-in heading in bold italics. A full stop is added after the \texttt{name} if it is missing.
+		}
+
+		\RpgGetExample{dnd-tactics}
+
+		The starred version sets the body in two columns; since this manual is in one column, it is placed where it appears:
+
+		\RpgGetExample{dnd-tactics-wide}
+
 
 		\newpage
 	\section{Customising the \texttt{dnd} Theme}\label{S:DndDesigners}
@@ -288,6 +331,8 @@
 					\\ \texttt{StatblockFrame} & The frame, and the filigree of \texttt{filigree-match}.
 					\\ \texttt{StatblockBackground} & The background, unless the \texttt{background} option is off, when it is white.
 					\\ \texttt{StatblockRibbon} & The borders at the top and bottom, in the legacy appearance \RpgPage[p]{S:DndStatLegacy}.
+					\\ \texttt{StatblockSpellSymbol} & The star in front of a spell action, which shows the level of the spell. It is black, to match the text.
+					\\ \texttt{StatblockSpellSymbolText} & The spell level in the star (white).
 				\end{RpgTable}
 				Since \cmd*{colorlet} copies a color at the moment it is used, a color defined in terms of another (such as \texttt{StatblockHeading}, which is a dark shade of \texttt{StatblockRule}) does not change when the other is redefined: each must be redefined separately. The \texttt{color} and \texttt{frame-color} properties \RpgPage[p]{S:DndStatAppearance} override these colors within a single statblock.
 
@@ -307,6 +352,10 @@
 				{
 					Draws a tapered rule across the width of the line, in \texttt{StatblockRule}. It may also be used outside of a statblock.
 				}
+
+		\subsection{Tactics}
+
+			Each \texttt{RpgTactics} box \RpgPage[p]{S:DndTactics} is a \texttt{tcolorbox}, whose appearance is held in the \texttt{rpgtacticsbox} style. It may be adjusted in the same way as \texttt{rpgstatbox} (above). Its colors are set by the properties of each box, rather than by theme colors.
 
 		\subsection{Part Pages}
 

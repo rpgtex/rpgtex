@@ -36,7 +36,7 @@
 		\keys_set:nn { rpg / fonts } { #1 }
 
 		%% Call some global overrides to ensure everything remains in-sync
-		\renewcommand\normalfont\RpgFontBody
+		\renewcommand\normalfont{\RpgFontBody\mdseries\upshape}
 		\renewcommand{\FirstLineFont}{\RpgFontDropCapAfter}
 		\normalfont
 	}

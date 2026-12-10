@@ -24,7 +24,6 @@
 	\RpgThemeTLKey			{extra}		{\__dnd_attackExtra}	{}
 }
 
-
 %% Formats the attack into the standard form:
 %% Melee/Ranged (distance-in-ft): +x to hit. On hit [damage-calculation] damage, [optional plus] [optional or]. 
 
@@ -35,14 +34,14 @@
 	\keys_set:nn { rpg / stat / attack } {#2}
 
 	%%format the reach/range strings into the desired form
-	\__dnd_append_if_missing:nn{\__dnd_attackReach}{ft}
-	\__dnd_append_if_missing:nn{\__dnd_attackRange}{ft}
+	\__dnd_append_if_missing:nn\__dnd_attackReach{ft}
+	\__dnd_append_if_missing:nn\__dnd_attackRange{ft}
 
 	% %Compute the to-hit modifier
 	\__dnd_make_modifier:nnn{\__dnd_attackToHit}{\__dnd_attackStat}{\__dnd_attackBonus}
 
 	%%Typeset the main attack
-	\RpgStatAction{#1}~
+		\RpgStatAction{#1}~
 	\str_case_e:nn {\__dnd_attackDistance}
 	{
 		{ melee }   {\textit{Melee\__dnd_attackType{}~(\__dnd_attackReach):}~}
@@ -60,6 +59,7 @@
 }
 % \end{noindent}
 
+
 \cs_set_protected_nopar:Npn \__dnd_make_modifier:nnn#1#2#3
 {
 	\tl_set:Ne#1{\__dnd_format_signed_integer:N{\int_eval:n{\__dnd_statPB+#3+\use:c{__dnd_#2 Mod}}}}
@@ -72,7 +72,8 @@
 	\str_if_empty:NF {\__dnd_attackDmg}
 	{
 		\tl_set:Ne\l_tmpa_tl{
-			\RpgDice{\__dnd_attackDmg}\ \__dnd_attackDmgType\ damage
+			%% the damage type is user text: \exp_not:V keeps fragile commands (such as \textit) unexpanded
+			\RpgDice{\__dnd_attackDmg}\ \exp_not:V \__dnd_attackDmgType\ damage
 			\__dnd_if_or_dmg:
 			\__dnd_if_plus_dmg:
 			.\
@@ -82,7 +83,10 @@
 	% include the final full stop.
 	\str_if_empty:NF {\__dnd_attackExtra}
 	{
-		\tl_set:Ne\l_tmpa_tl{\l_tmpa_tl\__dnd_attackExtra .}
+		%% not e-expanded: fragile commands in the text (such as \textit) break when expanded
+		\tl_put_right:NV \l_tmpa_tl \__dnd_attackExtra
+		% \tl_put_right:Nn \l_tmpa_tl {.}
+		\__dnd_append_if_missing:nn{\l_tmpa_tl}{.}
 	}
 
 	%%now place the output into the stream 	

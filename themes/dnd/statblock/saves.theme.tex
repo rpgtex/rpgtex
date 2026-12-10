@@ -6,14 +6,17 @@
 
 \RpgThemeKeys{ rpg/stat/save}
 {
-	\RpgThemeTLKey{text}			{\__dnd_statSaveText}	{}
+	\RpgThemeTLKey{before-text}			{\__dnd_statSaveText}	{}
+	\RpgThemeTLKey{after-text}			{\__dnd_statSaveAfterText}	{}
 	\RpgThemeTLKey{dc}	{\__dnd_statSaveDC}	{10}
 	\RpgThemeTLChoiceKey{modifier}	{\__dnd_statSaveMod}	{str,dex,con,int,wis,cha} {dex}
 	\RpgThemeTLMapKey{modifier}		{\__dnd_statSaveMod}	{STR,DEX,CON,INT,WIS,CHA}{str,dex,con,int,wis,cha} {DEX}
-	\RpgThemeTLChoiceKey{shape}		{\__dnd_statSaveShape}	{single,cone,sphere,line,cube} {single}
+	\RpgThemeTLChoiceKey{shape}		{\__dnd_statSaveShape}	{single,self,cone,sphere,line,cube} {single}
 	\RpgThemeTLChoiceKey{target}	{\__dnd_statSaveTarget}	{creature,enemy} {creature}
 	\RpgThemeTLKey{size}			{\__dnd_statSaveSize}	{60}
 	\RpgThemeTLKey{origin}			{\__dnd_statSaveOrigin}	{}
+	\RpgThemeTLKey{custom-origin}			{\__dnd_statSaveCustomOrigin}	{}
+	\RpgThemeTLKey{custom-shape}			{\__dnd_statSaveCustomOrigin}	{}
 
 	\RpgThemeTLKey{failure}			{\__dnd_statSaveFail}	{}
 	\RpgThemeTLKey{fail}			{\__dnd_statSaveFail}	{}
@@ -25,35 +28,68 @@
 
 }
 
-\DeclareDocumentCommand{\RpgStatSaveEffect}{m O{}}
+%% DEPRECATED: `text' is the original name for before-text. It is kept so that existing documents still compile, but
+%% warns when used. Remove it at the next major release.
+\msg_set:nnn {rpg} {deprecated-save-text}
+{The~'text'~option~of~\token_to_str:N \RpgStatSaveEffect \c_space_tl is~deprecated:~use~'before-text'~instead.}
+\keys_define:nn {rpg/stat/save}
+{
+	text .code:n = {
+			\msg_warning:nn {rpg} {deprecated-save-text}
+			\tl_set:Nn \__dnd_statSaveText {#1}
+		},
+	text .value_required:n = true,
+}
+
+\DeclareDocumentCommand{\RpgStatSaveEffect}{O{} m O{}}
 {
 	\group_begin:
-	\keys_set:nn { rpg/stat/save}{#2}
+	\keys_set:nn { rpg/stat/save}{#3}
 	\tl_set:Ne \__dnd_statSaveNiceName{\prop_item:Ne{\__dnd_StatNames}{\__dnd_statSaveMod}}
 	% \RpgStatAction{#1}\ Make\ a\ \__dnd_statSaveNiceName\ save.
 
-	\RpgStatAction{#1}\
+	\RpgStatAction[#1]{#2}\
 
 	\__dnd_statSaveMakeText:
 
-	\begin{description}[itemindent=2em]
-		\item[On~Failure:]\ \__dnd_statSaveFail
-		      \tl_if_empty:eF{\__dnd_statSaveSuccess}{\item[On~Success:]\ \__dnd_statSaveSuccess}
-	\end{description}
+	% \begin{description}[itemindent=0em,nosep,topsep=-2pt]
+	% 	%%the two spaces here make on failure and on success line up!
+	% 	\item[On~Failure:]\ \ \__dnd_statSaveFail
+	% 	      \tl_if_empty:eF{\__dnd_statSaveSuccess}{\item[On~Success:]\ \__dnd_statSaveSuccess}
+	% \end{description}
+	\__dnd_append_if_missing:nn{\__dnd_statSaveFail}{.}
+	\ \textit{On~Failure: }\ \__dnd_statSaveFail
+	\tl_if_empty:NF{\__dnd_statSaveSuccess}{
+		\__dnd_append_if_missing:nn{\__dnd_statSaveSuccess}{.}
+		\textit{~On~Success:}\ \__dnd_statSaveSuccess}
+
+	\tl_if_empty:NF{\__dnd_statSaveAfterText}{
+		\__dnd_append_if_missing:nn{\__dnd_statSaveAfterText}{.}
+		\ \__dnd_statSaveAfterText}
 	\group_end:
 }
 
 
 \cs_set_protected:Npn \__dnd_statSaveMakeText:
 {
-	\__dnd_statSaveText
+	\tl_if_empty:NF\__dnd_statSaveText
+	{
+		\__dnd_append_if_missing:nn{\__dnd_statSaveText}{.}
+		\__dnd_statSaveText\
+	}
 	\__dnd_append_if_missing:nn{\__dnd_statSaveSize}{ft}
 
-	\str_if_eq:eeTF{\__dnd_statSaveShape}{single}
+	\tl_if_empty:VTF{\__dnd_statSaveCustomOrigin}
 	{
-		One\ \__dnd_statSaveTarget\ within\ \__dnd_statSaveSize	}
+		\str_if_eq:eeTF{\__dnd_statSaveShape}{single}
+		{
+			One\ \__dnd_statSaveTarget\ within\ \__dnd_statSaveSize	}
+		{
+			\__dnd_statShapeText:
+		}
+	}
 	{
-		\__dnd_statShapeText:
+		\__dnd_statSaveCustomOrigin
 	}
 	\dndSaveStringMustMake\ DC\ \__dnd_statSaveDC\ \__dnd_statSaveNiceName\ save.
 
@@ -61,9 +97,10 @@
 
 \cs_set_protected:Npn \__dnd_statShapeText:
 {
+
 	\tl_if_empty:eF{\__dnd_statSaveOrigin}
 	{
-		Choose\ a\ point\ \__dnd_statSaveOrigin.\
+		Choose\ \__dnd_statSaveOrigin.\
 	}
 	All~
 	\str_case:en{\__dnd_statSaveTarget}
@@ -77,9 +114,8 @@
 			{sphere}{\ within\ a\ \__dnd_statSaveSize\ sphere}
 			{line}{\ in\ a\ \__dnd_statSaveSize\ line}
 			{cube}{\ in\ a\ \__dnd_statSaveSize\ cube}
+			{self}{\ within\ \__dnd_statSaveSize\ of\ \RpgStatName*{}}
 	}
-
-
 }
 
 %%%%%%%%%%%%%%%%

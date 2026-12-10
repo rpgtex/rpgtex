@@ -16,7 +16,7 @@
 				\vspace {2pt}
 				\hrule height 0.6pt
 				\par
-			}}\ignorespaces\nopagebreak
+			}}\nopagebreak\ignorespaces\noindent
 }
 
 % Inline header for stat actions - similar to a paragraph
@@ -24,27 +24,122 @@
 % optional arg is used by legendary actions
 
 \bool_set_false:N \__dnd_inLegendary
+\bool_if_exist:NF \__dnd_statInSubActions { \bool_new:N \__dnd_statInSubActions }
 \DeclareDocumentCommand {\RpgStatAction} {O{} m}
 {
 	\par
-	\dim_compare:nNnT { \prevdepth } > { -999pt } { \smallskip }
-	\noindent { \RpgFontParagraph #2
+	%% no skip at the top of the box (\prevdepth is -1000pt), or straight after a \RpgStatSection (which ends with
+	%% \nopagebreak, so the last item on the list is a 10000 penalty)
+	\bool_lazy_or:nnF
+	{ \dim_compare_p:nNn { \prevdepth } < { -999pt } }
+	{ \int_compare_p:nNn { \lastpenalty } = { 10000 } }
+	{ \skip_vertical:N \__dnd_statActionSkip }
+	\noindent {
+		\bool_if:NTF{\__dnd_statInSubActions}{\gillius\bfseries}{\RpgFontParagraph }#2
 
-		\bool_if:NTF\__dnd_inLegendary
+		\bool_if:NT\__dnd_inLegendary
 		{
-			{\tl_if_blank:eF{#1}{~({\RpgPlural{#1}{action}})}}
-		}
-		{
+			{\tl_if_blank:nF{#1}{~({\RpgPlural{#1}{action}})}}
 		}
 		.
 	}
+}
+
+% An action whose body is a run of sub-actions (the attacks of a multiattack, a set of options, a roll table), indented
+% under a bar. #1 = the action's name, #2 = the text on its line, before the sub-actions
+% aliased in the environment by subactions, and by multiattack (with the name defaulting to Multiattack)
+%% A box (such as a tcolorbox) cannot be split, so in a twocolumn statblock the whole block would jump to the next
+%% column. Instead: typeset the body 10pt narrower, peel its lines off from the bottom up, give each its own piece of
+%% the bar, and put them back, so the block can break between any two lines
+\DeclareDocumentEnvironment{RpgStatSubActions}{m m}
+{
+	\RpgStatAction{#1}
+	\tl_if_blank:nF{#2}{~#2}
+	\__dnd_subactions_begin:
+}
+{ \__dnd_subactions_end: }
+
+%% Without the header: just the block, such as for a list in the middle of a trait
+%% aliased in the environment by subactions* and choices
+\DeclareDocumentEnvironment{RpgStatSubActions*}{}
+{ \__dnd_subactions_begin: }
+{ \__dnd_subactions_end: }
+
+\cs_set_protected:Npn \__dnd_subactions_begin:
+{
+	\par
+	\nobreak
+	\skip_vertical:n { 2pt }
+	\vbox_set:Nw \l_tmpa_box
+	\dim_sub:Nn \hsize { 10pt }
+	\dim_set_eq:NN \linewidth \hsize
+	\bool_set_true:N \__dnd_statInSubActions
+}
+\cs_set_protected:Npn \__dnd_subactions_end:
+{
+	\par
+	%% the depth of the bottom line, for \prevdepth once the lines are back on the page
+	\dim_gset:Nn \g_tmpa_dim { \prevdepth }
+	\box_clear:N \l_tmpb_box
+	\dim_zero:N \l_tmpb_dim
+	\__dnd_subactions_unwind:
+	\vbox_unpack_drop:N \l_tmpb_box
+	\vbox_set_end:
+	\vbox_unpack_drop:N \l_tmpa_box
+	\tex_prevdepth:D \g_tmpa_dim
+	\skip_vertical:n { 5pt }
+	%% as after a list: text straight after the block carries on the paragraph before it, so isn't indented (a blank
+	%% line starts a new, indented paragraph)
+	\use:c { @endpetrue }
+}
+
+%% Moves the last item of the list to the front of \l_tmpb_box, until it reaches something it cannot remove (or the
+%% top). \l_tmpb_dim is the space below the current line, which its bar reaches down over
+\cs_set_protected:Npn \__dnd_subactions_unwind:
+{
+	\int_case:nn { \lastnodetype }
+	{
+		{ 1 }  { \__dnd_subactions_take_line: }
+			{ 2 }  { \__dnd_subactions_take_line: }
+			{ 11 }
+			{
+				\skip_set:Nn \l_tmpa_skip { \lastskip }
+				\tex_unskip:D
+				\dim_add:Nn \l_tmpb_dim { \l_tmpa_skip }
+				\vbox_set:Nn \l_tmpb_box { \skip_vertical:N \l_tmpa_skip \vbox_unpack_drop:N \l_tmpb_box }
+				\__dnd_subactions_unwind:
+			}
+			{ 13 }
+			{
+				\int_set:Nn \l_tmpa_int { \tex_lastpenalty:D }
+				\tex_unpenalty:D
+				\vbox_set:Nn \l_tmpb_box { \tex_penalty:D \l_tmpa_int \vbox_unpack_drop:N \l_tmpb_box }
+				\__dnd_subactions_unwind:
+			}
+	}
+}
+\cs_set_protected:Npn \__dnd_subactions_take_line:
+{
+	\box_set_to_last:N \l_tmpa_box
+	\dim_set:Nn \l_tmpa_dim { \box_dp:N \l_tmpa_box }
+	\hbox_set:Nn \l_tmpa_box
+	{
+		{ \color{StatblockRule} \tex_vrule:D width 0.8pt height \box_ht:N \l_tmpa_box depth \dim_eval:n { \l_tmpa_dim + \l_tmpb_dim } }
+		\skip_horizontal:n { 9.2pt }
+		\box_use_drop:N \l_tmpa_box
+	}
+	%% the bar's extra depth would change the spacing between lines
+	\box_set_dp:Nn \l_tmpa_box { \l_tmpa_dim }
+	\vbox_set:Nn \l_tmpb_box { \box_use_drop:N \l_tmpa_box \vbox_unpack_drop:N \l_tmpb_box }
+	\dim_zero:N \l_tmpb_dim
+	\__dnd_subactions_unwind:
 }
 
 % As with action, but allows for an italicised trigger
 \DeclareDocumentCommand\RpgStatReaction{m m}
 {
 	\RpgStatAction{#1}
-	\tl_if_blank:eF{#2}{~\textit{#2:}}
+	\tl_if_blank:nF{#2}{~\textit{(Trigger:\ #2)\ }}
 }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -56,8 +151,9 @@
 	\tl_set:Nn \__dnd_statName {#1}
 }
 
-\DeclareDocumentCommand\RpgStatName{}
+\DeclareDocumentCommand\RpgStatName{s s}
 {
+	\IfBooleanT{#1}{\IfBooleanTF{#2}{\MakeTitlecase{\__dnd_statArticle}}{\__dnd_statArticle}}
 	\__dnd_statName{}
 }
 \DeclareDocumentCommand{\RpgStatMod}{m}{

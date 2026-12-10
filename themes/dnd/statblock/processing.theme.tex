@@ -87,6 +87,9 @@
 \RpgStatAddProperty {initiative}			{ \__dnd_statInitiativeBonus}{}
 \RpgStatAddProperty {source}				{ \__dnd_statSource}{}
 
+%% Other helpers
+\RpgStatAddBoolean	{singular}				{ \__dnd_statIsSingular}
+\tl_clear_new:N \__dnd_statArticle{}
 
 %% Attributes
 %%define the hooks for stats and save-bools
@@ -137,6 +140,15 @@
 	% % check if values provided; otherwise compute from default assumptions
 	\__dnd_checkInitiative:
 	\__dnd_checkPP:
+
+	%% check if singular, else set `the' as article
+	\bool_if:NTF{\__dnd_statIsSingular}
+	{
+		\tl_set:Nn\__dnd_statArticle{}
+	}
+	{
+		\tl_set:Nn\__dnd_statArticle{the\ }
+	}
 }
 
 % Defines a bunch of commands; or redefines existing ones; within the statblock scope
@@ -153,13 +165,22 @@
 	\ProvideDocumentCommand		{\reaction}{m m}		{\RpgStatReaction{##1}{##2}}
 	\ProvideDocumentCommand		{\name}{}			{\RpgStatName{}}
 	\ProvideDocumentCommand		{\stat}{m}			{\RpgStatMod{##1}}
-	\ProvideDocumentCommand		{\save}{m O{}}		{\RpgStatSaveEffect{##1}[##2]}
+	\ProvideDocumentCommand		{\save}{O{1} m O{}}		{\RpgStatSaveEffect[##1]{##2}[##3]}
 	%attacks
 	\ProvideDocumentCommand		{\attack}{m O{}}	{\RpgStatAttack{##1}[##2]}
+	\ProvideDocumentEnvironment	{subactions}{m m}				{\begin{RpgStatSubActions}{##1}{##2}}{\end{RpgStatSubActions}}
+	\ProvideDocumentEnvironment	{subactions*}{}					{\begin{RpgStatSubActions*}}{\end{RpgStatSubActions*}}
+	\ProvideDocumentEnvironment	{choices}{}						{\begin{RpgStatSubActions*}}{\end{RpgStatSubActions*}}
+	\ProvideDocumentEnvironment	{multiattack}{O{Multiattack} m}	{\begin{RpgStatSubActions}{##1}{##2}}{\end{RpgStatSubActions}}
 	\ProvideDocumentCommand		{\melee}{m O{}}		{\RpgStatAttack{##1}[##2,distance=melee]}
 	\ProvideDocumentCommand		{\ranged}{m O{}}	{\RpgStatAttack{##1}[##2,distance=ranged]}
 	%spellss
 	\ProvideDocumentEnvironment	{spells}{O{}}		{\begin{RpgStatSpells}[##1]}{\end{RpgStatSpells}}
+	%spell actions: {name}{level}, then the arguments of the original
+	\ProvideDocumentCommand		{\spell}{m m O{}}			{\RpgStatSpellAction{##1}{##2}[##3]}
+	\ProvideDocumentCommand		{\spellreaction}{m m m}	{\RpgStatSpellReaction{##1}{##2}{##3}}
+	\ProvideDocumentCommand		{\spellattack}{m m O{}}	{\RpgStatSpellAttack{##1}{##2}[##3]}
+	\ProvideDocumentCommand		{\spellsave}{m m O{}}		{\RpgStatSpellSave{##1}{##2}[##3]}
 	% \ProvideDocumentCommand		{\slot}{o o m}		{\RpgStatSpellSlots[##1][##2]{##3}}
 	% \ProvideDocumentCommand		{\innate}{O{} m}	{\RpgStatSpellList[##1]{##2}}
 
@@ -189,20 +210,27 @@
 
 	% If string 2 is not present in token list #1; append it
 	% Useful for ensuring, i.e. distances always end in 'ft'.
-	\cs_set_protected:Npn \__dnd_append_if_missing:nn#1#2
-	{
-		\regex_match:nVF{#2}{#1}
-		{
-			\tl_set:Ne#1{#1#2}
-		}
-	}
+	% Closing braces and spaces at the end are skipped before comparing, so text which
+	% ends inside a group (such as \textit{scorched.}) does not gain a second full stop.
 
-	%% If no nickname set, use the 'main name'
+%% guarded, since a theme can be loaded more than once
+\str_if_exist:NF \l__dnd_appendTail_str { \str_new:N \l__dnd_appendTail_str }
+
+\cs_set_protected:Npn \__dnd_append_if_missing:nn #1#2
+{
+        \str_set:Ne \l__dnd_appendTail_str { \tl_to_str:N #1 }
+        \regex_replace_once:nnN { [\}\s]* \Z } { } \l__dnd_appendTail_str
+        \str_if_eq:eeF
+                { \str_range:Nnn \l__dnd_appendTail_str { - \str_count:n {#2} } { -1 } }
+                { \tl_to_str:n {#2} }
+                { \tl_put_right:Nn #1 {#2} }
+}	%% If no nickname set, use the 'main name'
 	\cs_set_protected_nopar:Npn\__dnd_checkNickname:n#1
 	{
 		\tl_if_empty:eT{\__dnd_statName}
 		{
-			\tl_set:Ne\__dnd_statName{#1}
+			%% not e-expanded: fragile commands in the title (such as \textit) break when stored expanded
+			\tl_set:Nn\__dnd_statName{#1}
 		}
 	}
 
