@@ -72,7 +72,8 @@
 	\str_if_empty:NF {\__dnd_attackDmg}
 	{
 		\tl_set:Ne\l_tmpa_tl{
-			\RpgDice{\__dnd_attackDmg}\ \__dnd_attackDmgType\ damage
+			%% the damage type is user text: \exp_not:V keeps fragile commands (such as \textit) unexpanded
+			\RpgDice{\__dnd_attackDmg}\ \exp_not:V \__dnd_attackDmgType\ damage
 			\__dnd_if_or_dmg:
 			\__dnd_if_plus_dmg:
 			.\

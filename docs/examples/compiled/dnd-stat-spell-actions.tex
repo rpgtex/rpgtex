@@ -1,0 +1,14 @@
+% title = Spell-Actions
+% highlight = RpgStat, spell, spellreaction, spellattack, spellsave
+\begin{ExampleBlock}[RpgStat, spell, spellreaction, spellattack, spellsave][listing side text]{Spell-Actions}
+\begin{RpgStat}{Archmage}[int=20, cr=12]
+    \section{Actions}
+        \spellattack{Fire Bolt}{0}[distance=ranged, range=120, type=spell, modifier=int, dmg=4d10, dmg-type=fire]
+        \spellsave{Cone of Cold}{5}[modifier=con, dc=17, shape=cone, size=60,
+            failure={\RpgDice{8d8} cold damage}, success={Half damage}]
+        \spell{Misty Step}{2} The archmage teleports up to 30ft, to an unoccupied space it can see.
+    \section{Reactions}
+        \spellreaction{Shield}{1}{When hit by an attack} The archmage gains a +5 bonus to its AC until the start of its next turn.
+\end{RpgStat}
+
+\end{ExampleBlock}

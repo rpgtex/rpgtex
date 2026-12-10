@@ -44,7 +44,11 @@
 	\providecommand{\atWill[1]}{\RpgStatSpellList{##1}}
 	\providecommand{\level}{\RpgStatSpellSlots}
 
-	\tl_if_empty:eF{#2}
+	%% not e-expanded: the body is typed by the user, and fully expanding it breaks on \footnote, \label etc.
+	%% \par is removed and blank is tested (not empty), so a body of only spaces and blank lines counts as empty
+	\tl_set:Nn \l_tmpa_tl {#2}
+	\tl_remove_all:Nn \l_tmpa_tl {\par}
+	\tl_if_blank:VF \l_tmpa_tl
 	{
 		\begin{description}[font = \normalfont\bfseries \RpgFontStatBlockBody,
 				labelsep = \__rpg_SpaceDim,
