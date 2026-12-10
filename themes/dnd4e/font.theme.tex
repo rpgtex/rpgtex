@@ -1,0 +1,26 @@
+%% Fonts of the dnd4e theme
+%%
+%% TODO: the original template used Mentor Std, Mentor Sans Std, Vecna and Lolth, none of which can be redistributed.
+%% Until open-licensed replacements are chosen, the default theme's fonts are used. A replacement is loaded in the same
+%% way as in the other themes (with its OFL licence file placed beside it, in themes/dnd4e/fonts/):
+%%
+%%	\RpgIfFont{
+%%		\providefontfamily{\fourbody}{SomeFont}[Path=\RpgPackagePath/themes/dnd4e/fonts/, ...]
+%%	}
+%%
+%% and then given to the font keys below (for example, main-body-family = {\fourbody}).
+
+\RpgThemeFont{
+	%% Sections: the section banner (sections.theme.tex) sets its own color, so section-style has none
+	chapter-style		= {\Huge\bfseries\color{BookColor}},
+	section-style		= {\Large\scshape},
+	subsection-style	= {\Large\bfseries\color{BookColor}},
+	subsubsection-style	= {\large\bfseries\color{BookColor}},
+	%% Callouts
+	sidebar-title-style	= {\bfseries\large},
+	tip-title-style		= {\bfseries},
+	narration-style		= {\itshape\color{BookColor}},
+	%% Footer
+	footer-style		= {\small\scshape\color{BookColor}},
+	page-number-style	= {\bfseries\color{BookColor}},
+}

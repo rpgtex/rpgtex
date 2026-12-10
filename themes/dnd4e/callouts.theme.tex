@@ -1,0 +1,16 @@
+%% Callout boxes of the dnd4e theme
+%%
+%% The 4e books shade their boxes from PowerBeige (on the left) to white. The styles below are appended to the default
+%% theme's, so only the differences are given. The original template's overview, titlebox and textbox map onto these:
+%%	overview -> RpgSidebar,	titlebox/textbox -> RpgTip,	dndreadaloud -> RpgNarration
+\tcbset{
+	rpgsidebar/.append style={
+			no borderline, %% (appending a borderline or shadow adds another, so they are removed instead)
+			no shadow,
+			interior style = {top color=PowerBeige, bottom color=white},
+			coltitle = BookColor,
+		},
+	rpgtip/.append style={
+			interior style = {left color=PowerBeige, right color=white},
+		},
+}

@@ -1,0 +1,36 @@
+%% Colors of the dnd4e theme. The values are those of the original dnd4e template.
+
+%% The main color of each book: used for headings, bullets and the read-aloud text
+\definecolor	{PhbBlue}		{HTML}	{14324B}
+\definecolor	{DmgRed}		{HTML}	{5B1F34}
+\definecolor	{MmGreen}		{HTML}	{4D5C2E}
+
+%% Powers: the title bar is colored by how often the power may be used
+\definecolor	{PowerAtWill}	{HTML}	{5B8F62}
+\definecolor	{PowerEncounter}{HTML}	{8B1E1E}
+\definecolor	{PowerDaily}	{HTML}	{414342}
+\definecolor	{PowerItem}		{HTML}	{CD8F28}
+\definecolor	{PowerBeige}	{HTML}	{DAD9C6} % the flavor band of a power, and the background of boxes
+
+%% Monsters (not yet used: see README.md)
+\definecolor	{MonsterGreen}	{HTML}	{445129}
+\definecolor	{MonsterDark}	{HTML}	{C6C6AE}
+\definecolor	{MonsterLight}	{HTML}	{E7E5D2}
+\definecolor	{MonsterSection}{HTML}	{677344}
+
+%% Tables (not yet used: see README.md)
+\definecolor	{TableBlue}		{HTML}	{1F3A56}
+\definecolor	{TableRow}		{HTML}	{E6E6E6}
+
+%% BookColor is the main color of the document. These switch it between the three books; it may be switched part-way
+%% through a document, and affects everything which follows.
+\DeclareDocumentCommand\RpgThemeSetPHBColors{}{ \colorlet{BookColor}{PhbBlue} }
+\DeclareDocumentCommand\RpgThemeSetDMGColors{}{ \colorlet{BookColor}{DmgRed} }
+\DeclareDocumentCommand\RpgThemeSetMMColors{}{ \colorlet{BookColor}{MmGreen} }
+\RpgThemeSetPHBColors
+
+%% Colors used by the core
+\colorlet	{NarrationColor}	{PowerBeige!40!white}
+\colorlet	{ContourOuterColor}	{white}
+\colorlet	{ContourInnerColor}	{PhbBlue}
+\RpgSetThemeColor{PowerBeige}

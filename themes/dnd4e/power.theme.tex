@@ -1,0 +1,136 @@
+%% Powers: the attack, utility and item powers of 4e
+%%
+%% RpgPower is a cardable rules environment (like RpgItem and RpgSpell), so the same power may be set as a block in the
+%% text, or as a power card with \RpgSwitch{UsePowerCard}{on}. It is the worked example for the other 4e blocks (see
+%% README.md): the structured lines are properties, and anything else goes in the body, with \powerline.
+\ExplSyntaxOn
+
+\RpgThemeNewCardableRuleEnv{Power}{UsePowerCard}
+
+\RpgPowerAddProperty	{usage}			{\__dndfour_power_usage}	{at-will} %% at-will, encounter, daily or item
+\RpgPowerAddProperty	{class}			{\__dndfour_power_class}	{} %% shown at the right of the title: `Wizard Attack 1'
+\RpgPowerAddProperty	{flavor}		{\__dndfour_power_flavor}	{}
+\RpgPowerAddProperty	{keywords}		{\__dndfour_power_keywords}	{}
+\RpgPowerAddProperty	{action}		{\__dndfour_power_action}	{Standard~Action}
+\RpgPowerAddProperty	{range}			{\__dndfour_power_range}	{}
+\RpgPowerAddProperty	{trigger}		{\__dndfour_power_trigger}	{}
+\RpgPowerAddProperty	{requirement}	{\__dndfour_power_requirement}	{}
+\RpgPowerAddProperty	{target}		{\__dndfour_power_target}	{}
+\RpgPowerAddProperty	{attack}		{\__dndfour_power_attack}	{}
+\RpgPowerAddProperty	{hit}			{\__dndfour_power_hit}		{}
+\RpgPowerAddProperty	{miss}			{\__dndfour_power_miss}		{}
+\RpgPowerAddProperty	{effect}		{\__dndfour_power_effect}	{}
+\RpgPowerAddProperty	{special}		{\__dndfour_power_special}	{}
+
+\tcbset{rpgpowerbox/.style={
+			enhanced, breakable,
+			before~skip = 6pt~plus~3pt, after~skip = 6pt~plus~3pt,
+			boxrule = 0pt, sharp~corners,
+			left = 4pt, right = 4pt, top = 2pt, bottom = 4pt,
+			toptitle = 2pt, bottomtitle = 2pt,
+			colback = white,
+			coltitle = white,
+			fonttitle = \bfseries,
+		}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Internal functions
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\str_if_exist:NF \l__dndfour_power_color_str { \str_new:N \l__dndfour_power_color_str }
+\tl_if_exist:NF \l__dndfour_power_usage_tl { \tl_new:N \l__dndfour_power_usage_tl }
+
+\msg_set:nnn {rpg} {dndfour-unknown-usage}
+{Unknown~power~usage~'#1':~expected~at-will,~encounter,~daily~or~item.}
+
+%% sets the color of the title bar, and the usage text, from the usage property
+\cs_set_protected:Npn \__dndfour_power_usage:
+{
+	\str_case_e:nnF { \tl_to_str:N \__dndfour_power_usage }
+	{
+		{at-will}	{ \str_set:Nn \l__dndfour_power_color_str {PowerAtWill}		\tl_set:Nn \l__dndfour_power_usage_tl {At-Will} }
+			{encounter}	{ \str_set:Nn \l__dndfour_power_color_str {PowerEncounter}	\tl_set:Nn \l__dndfour_power_usage_tl {Encounter} }
+			{daily}		{ \str_set:Nn \l__dndfour_power_color_str {PowerDaily}		\tl_set:Nn \l__dndfour_power_usage_tl {Daily} }
+			{item}		{ \str_set:Nn \l__dndfour_power_color_str {PowerItem}		\tl_set:Nn \l__dndfour_power_usage_tl {Item} }
+	}
+	{
+		\msg_warning:nnV {rpg} {dndfour-unknown-usage} \__dndfour_power_usage
+		\str_set:Nn \l__dndfour_power_color_str {PowerDaily}
+		\tl_set_eq:NN \l__dndfour_power_usage_tl \__dndfour_power_usage
+	}
+}
+
+%% a labelled line (`Hit: ...'), left out if the property is blank
+\cs_set_protected:Npn \__dndfour_power_line:nN #1 #2
+{
+	\tl_if_blank:VF #2 { \par \noindent \textbf{#1:}~#2 \par }
+}
+
+%% `At-Will * Arcane, Force', then `Standard Action    Ranged 20'
+\cs_set_protected:Npn \__dndfour_power_header:
+{
+	\noindent \textbf{ \l__dndfour_power_usage_tl }
+	\tl_if_blank:VF \__dndfour_power_keywords { \enspace \__dndfour_diamond: \enspace \textbf{ \__dndfour_power_keywords } }
+	\par \noindent
+	\textbf{ \__dndfour_power_action }
+	\tl_if_blank:VF \__dndfour_power_range { \hfill \textbf{ \__dndfour_power_range } }
+	\par
+}
+
+\cs_set_protected:Npn \__dndfour_power_lines:
+{
+	\__dndfour_power_line:nN {Trigger} \__dndfour_power_trigger
+	\__dndfour_power_line:nN {Requirement} \__dndfour_power_requirement
+	\__dndfour_power_line:nN {Target} \__dndfour_power_target
+	\__dndfour_power_line:nN {Attack} \__dndfour_power_attack
+	\__dndfour_power_line:nN {Hit} \__dndfour_power_hit
+	\__dndfour_power_line:nN {Miss} \__dndfour_power_miss
+	\__dndfour_power_line:nN {Effect} \__dndfour_power_effect
+	\__dndfour_power_line:nN {Special} \__dndfour_power_special
+}
+
+%% \powerline{label}{text}, for lines which are not properties (such as Sustain Minor, or Aftereffect)
+\cs_set_protected:Npn \__dndfour_power_extra:nn #1 #2
+{
+	\par \noindent \textbf{#1:}~#2 \par
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Formats
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% \begin{noindent}
+\RpgThemePowerFormat
+{
+	\__dndfour_power_usage:
+	\begin{tcolorbox}[rpgpowerbox, colframe=\l__dndfour_power_color_str,
+			title = { #1 \hfill \__dndfour_power_class }]
+		\cs_set_eq:NN \powerline \__dndfour_power_extra:nn
+		\skip_zero:N \parskip
+		\tl_if_blank:VF \__dndfour_power_flavor
+		{
+			\noindent \colorbox{PowerBeige}
+			{ \parbox{ \dim_eval:n { \linewidth - 2\fboxsep } } { \itshape \__dndfour_power_flavor } }
+			\par
+		}
+		\__dndfour_power_header:
+		\__dndfour_power_lines:
+		#2
+	\end{tcolorbox}
+}
+
+%% TODO: a proper power-card layout. For now the card has the same parts as the block, without the box.
+\RpgThemePowerCardFormat
+{
+	\__dndfour_power_usage:
+	\cs_set_eq:NN \powerline \__dndfour_power_extra:nn
+	{ \centering \RpgFontCardTitle \color{\l__dndfour_power_color_str} #1 \par }
+	\tl_if_blank:VF \__dndfour_power_class { { \centering \RpgFontCardHeader \__dndfour_power_class \par } }
+	\tl_if_blank:VF \__dndfour_power_flavor { { \itshape \__dndfour_power_flavor \par } }
+	\medskip
+	{ \RpgFontCardBody \__dndfour_power_header: \__dndfour_power_lines: #2 }
+}
+% \end{noindent}
+
+\ExplSyntaxOff

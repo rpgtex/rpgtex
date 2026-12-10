@@ -1,0 +1,27 @@
+%% Section headings of the dnd4e theme
+%%
+%% TODO: the original template drew its chapter and section frames from images. Unless those can be shown to be the
+%% author's own work, they need redrawing (TikZ is the easiest route). For now, sections are set in a plain banner
+%% of BookColor, and chapters use the default layout, in BookColor.
+\ExplSyntaxOn
+
+%% A full-width bar of BookColor, with the title in white
+\cs_set_protected:Npn \__dndfour_section_banner:n #1
+{
+	\colorbox{BookColor}
+	{
+		\parbox{ \dim_eval:n { \linewidth - 2\fboxsep } } { \color{white} \strut #1 }
+	}
+}
+
+\RpgIfSections{
+	% \begin{noindent}
+	\titleformat {\section} [block]
+		{ \RpgFontSection } % format
+		{} % label
+		{ 0pt } % sep
+		{ \__dndfour_section_banner:n } % before-code: given the title
+	% \end{noindent}
+}
+
+\ExplSyntaxOff

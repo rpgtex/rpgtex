@@ -1,0 +1,17 @@
+%% Small pieces of the dnd4e theme: the diamond, lists, and (still to do) the power icons
+\ExplSyntaxOn
+
+%% The diamond used to separate the usage and keywords of a power, and as the bullet of lists
+\cs_set_protected:Npn \__dndfour_diamond:
+{
+	\raisebox{0.2ex}{ \tikz \fill [rotate=45] (0,0) rectangle (0.32em,0.32em); }
+}
+
+%% Lists have diamond bullets in BookColor
+\setlist[itemize]{ label = { \color{BookColor} \__dndfour_diamond: } }
+
+%% TODO: the power icons (melee, ranged, area, close and their basic-attack versions, and the recharge dice).
+%% The original template drew these from a font of unknown licence; they could be drawn with TikZ instead, behind a
+%% single command, such as \RpgPowerIcon{melee}.
+
+\ExplSyntaxOff
