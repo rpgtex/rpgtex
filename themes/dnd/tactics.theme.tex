@@ -50,6 +50,14 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \dim_if_exist:NF \__dnd_tactics_labelWidth { \dim_new:N \__dnd_tactics_labelWidth }
+\tl_if_exist:NF \l__dnd_tactics_body_tl { \tl_new:N \l__dnd_tactics_body_tl }
+\dim_if_exist:NF \l__dnd_tactics_minHeight_dim { \dim_new:N \l__dnd_tactics_minHeight_dim }
+
+%% the label on the spine, which is also measured to set the least height of the box
+\cs_set_protected:Npn \__dnd_tactics_spine_label:
+{
+	{ \kepler \scshape \footnotesize Monster~Tactics }
+}
 
 \tcbset{rpgtacticsbox/.style={
 			enhanced, breakable,
@@ -64,12 +72,15 @@
 \cs_set_protected:Npn \__dnd_tactics_format:nn #1 #2
 {
 	\par
+	%% the box is at least as tall as the label on its spine (plus a margin), so that the label never overhangs it
+	\settowidth \l__dnd_tactics_minHeight_dim { \__dnd_tactics_spine_label: }
+	\dim_add:Nn \l__dnd_tactics_minHeight_dim { 8pt }
 	\begin{tcolorbox}[rpgtacticsbox,colframe=\__dnd_tactics_color,
+			height~from = \l__dnd_tactics_minHeight_dim ~to~ \maxdimen,
 			%% Spine has to be added here because the color is custom
 			overlay = {
-					\node [ rotate = 90, inner~sep = 0pt, text = \__dnd_tactics_labelColor,
-						font = \kepler \scshape \footnotesize ]
-					at ( [xshift = 5.5pt] frame.west ) { Monster~Tactics };
+					\node [ rotate = 90, inner~sep = 0pt, text = \__dnd_tactics_labelColor ]
+					at ( [xshift = 5.5pt] frame.west ) { \__dnd_tactics_spine_label: };
 				},
 
 		]
@@ -92,16 +103,23 @@
 		%% Insert the summary block
 		\__dnd_tactics_header:
 
-		%% If requested, insert a separator block
-		%% \nopagebreak (here and in the header) keeps the title, header and rule together
-		\bool_if:NF \__dnd_tactics_noSeparator { \par\nopagebreak\addvspace{4pt} \__dnd_tactics_rule: }
+		%% The separator and body are left out if the body is empty: it is tested as typed (not expanded), with \par
+		%% removed, so a body of only spaces and blank lines counts as empty
+		\tl_set:Nn \l__dnd_tactics_body_tl {#2}
+		\tl_remove_all:Nn \l__dnd_tactics_body_tl {\par}
+		\tl_if_blank:VF \l__dnd_tactics_body_tl
+		{
+			%% If requested, insert a separator block
+			%% \nopagebreak (here and in the header) keeps the title, header and rule together
+			\bool_if:NF \__dnd_tactics_noSeparator { \par\nopagebreak\addvspace{4pt} \__dnd_tactics_rule: }
 
-		%% Insert the main body of the environment
-		%% If asked for, wrap in a twocols environment
-		\bool_if:NTF \__dnd_tactics_twoColumns
-		%% \multicolsep is zeroed (locally, within the box), so the columns sit as close to the rule as a single column does
-		{ \setlength \multicolsep {0pt} \begin{multicols}{2} #2 \par \end{multicols} }
-		{ #2 \par }
+			%% Insert the main body of the environment
+			%% If asked for, wrap in a twocols environment
+			\bool_if:NTF \__dnd_tactics_twoColumns
+			%% \multicolsep is zeroed (locally, within the box), so the columns sit as close to the rule as a single column does
+			{ \setlength \multicolsep {0pt} \begin{multicols}{2} #2 \par \end{multicols} }
+			{ #2 \par }
+		}
 	\end{tcolorbox}
 }
 
