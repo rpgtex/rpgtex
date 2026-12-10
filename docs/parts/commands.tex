@@ -1,9 +1,4 @@
 
-
-
-
-
-
 \chapter{Commands \& Macros}
 
 	\section{Themes \& Colours}\label{S:ThemeSelection}
@@ -234,9 +229,23 @@
 
 			\RpgGetExample{cmd-plural}
 		}
+		\RpgFunction{RpgPriority}{[<format>]\param{a,b,c}}
+		{
+			Typesets a comma-separated list as a `priority-list', ranking the elements using \cmdref{RpgSuperOrdinal}. A single-item list is printed as-is, with no ordinal. The optional argument allows for formatting to be applied to the ordinals (but leaving the text alone).
+
+			The items in the list are separated by a string which defaults to `; '. This can be changed using \cmdref{RpgPrioritySetSeparator}.
+
+			\RpgGetExample{cmd-priority}
+		}
+		\RpgFunction{RpgPrioritySetSeparator}{\param{string}}
+		{
+			Changes the separator used by \cmdref{RpgPriority}, persisting in the local group.
+
+			\RpgGetExample{cmd-priority-separator}
+		}
 		\RpgFunction{RpgSuperOrdinal}{\param{number}}
 		{
-			Equivalent to \cmd{RpgOrdinal}\texttt{[\textbackslash{}textsuperscript]}\param{number} \RpgPage[p]{Cmd:RpgOrdinal}, automatically applying a superscript style command.
+			Equivalent to \cmd{RpgOrdinal}\texttt{[\textbackslash{}textsuperscript]}\param{number} \RpgPage[p]{Cmd:RpgOrdinal}.
 
 			\RpgGetExample{cmd-super-ordinal}
 		}

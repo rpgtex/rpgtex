@@ -153,3 +153,41 @@
 
 \RpgNumberSetSeparator{,}
 \RpgNumberSetDigits{4}
+
+
+%%%%%%%%%%%%%%%%
+% Priority lists
+%%%%%%%%%%%%%%%%
+
+%% Formats an input comma-separated lists as a priority list {a,b,c} -> 1st a; 2nd b; 3rd c
+%% A single item is left unformatted {a} -> a
+%% The optional argument applies a format command to the ordinals
+\seq_if_exist:NF \__rpg_priorityItems { \seq_new:N \__rpg_priorityItems }
+\tl_if_exist:NF \__rpg_prioritySeparator { \tl_new:N \__rpg_prioritySeparator }
+
+%% noindent: latexindent misreads the `{..} = {..}' comparisons below and flattens the indentation
+% \begin{noindent}
+\DeclareDocumentCommand\RpgPriority{ O{} m }
+{
+	\seq_set_from_clist:Nn \__rpg_priorityItems {#2}
+	\int_compare:nNnTF { \seq_count:N \__rpg_priorityItems } = { 1 }
+	{ \seq_use:Nn \__rpg_priorityItems {} }
+	{
+		\seq_map_indexed_inline:Nn \__rpg_priorityItems
+		{
+			\int_compare:nNnT {##1} > {1} { \__rpg_prioritySeparator }
+			%% \nobreakspace keeps each ordinal on the same line as its item
+			{#1 { \RpgSuperOrdinal{##1} }} \nobreakspace ##2
+		}
+	}
+}
+% \end{noindent}
+
+%% Sets the text placed between the items of a priority list (default `;~')
+\NewDocumentCommand\RpgPrioritySetSeparator{m}
+{
+	\tl_set:Nn \__rpg_prioritySeparator {#1}
+}
+
+\RpgPrioritySetSeparator{;~}
+
