@@ -7,13 +7,19 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [unreleased]
 
+## [1.2.0] 2026-12-10
+
 ### New Features
 * Added the `\RpgNumber` formatter and associated setters, allows auto-formatting of numbers: `1000` -> `1,000`
 * Added `\RpgPriority`, which typesets a comma-separated list as a ranked list (1st a; 2nd b; 3rd c), and `\RpgPrioritySetSeparator`
+* Added the `RpgTactics` and `RpgTactics*` environments to the dnd theme, which describe how a monster fights: when it engages, whom it targets, when it retreats, and its individual tactics (`\tactic`)
 
 ### Bugfixes
 * Fixed `\normalfont` redefinition to reset the font shape as well as its family
 * Map area names and the visible text of `RpgSecret` may now contain fragile commands (such as `\textit`), `\footnote` and `\label`
+
+### Deprecated
+* The `text` option of `\RpgStatSaveEffect` (`\save`) is deprecated in favour of `before-text`. It still works, but gives a warning, and will be removed at the next major release
 
 ### Rpgstat Tweaks 
 A large number of changes and improvements to the dnd-theme implementation of `RpgStat`:
@@ -28,7 +34,7 @@ A large number of changes and improvements to the dnd-theme implementation of `R
 * Added the proper handling of indents and skips 
 * Added the `\RpgStatSpellAction` (`\spell`) command for compact syntax of modern spellcasting
 * Added an optional legendary-action cost to `\RpgStatSaveEffect` (`\save`), as with `\action`
-* Added the `before-text` and `after-text` options for saves. The `text` option is now deprecated in favour of `before-text`: it still works, but gives a warning
+* Added the `before-text` and `after-text` options for saves (`text` is now deprecated: see above)
 * The `failure`, `success`, `before-text` and `after-text` of a save now gain a full stop only if they don't already end with one (failure was previously always given one, and success never)
 * Fragile commands (such as `\textit`) no longer cause errors in statblock titles, attack damage types or the text of an attack's `extra` field
 * `\footnote`, `\label` and similar commands may now be used inside `RpgStatSpells`, and an empty `RpgStatSpells` no longer causes an error
@@ -36,6 +42,7 @@ A large number of changes and improvements to the dnd-theme implementation of `R
 * `RpgStatSubActions` can now split across columns and pages
 * Removed a spurious space from saves in `self`-shape mode
 * Statblocks no longer extend beyond the column width (they overlapped in two-column layouts)
+
 ## [1.1.0] 2026-11-10
 
 * Added a `source` field to the D&D statblocks
