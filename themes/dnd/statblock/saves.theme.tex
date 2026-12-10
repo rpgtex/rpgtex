@@ -6,7 +6,6 @@
 
 \RpgThemeKeys{ rpg/stat/save}
 {
-	\RpgThemeTLKey{text}			{\__dnd_statSaveText}	{}
 	\RpgThemeTLKey{before-text}			{\__dnd_statSaveText}	{}
 	\RpgThemeTLKey{after-text}			{\__dnd_statSaveAfterText}	{}
 	\RpgThemeTLKey{dc}	{\__dnd_statSaveDC}	{10}
@@ -27,6 +26,19 @@
 	% \RpgThemeTLKey{origin}			{\__dnd_statSaveOrigin}	{}
 
 
+}
+
+%% DEPRECATED: `text' is the original name for before-text. It is kept so that existing documents still compile, but
+%% warns when used. Remove it at the next major release.
+\msg_set:nnn {rpg} {deprecated-save-text}
+{The~'text'~option~of~\token_to_str:N \RpgStatSaveEffect \c_space_tl is~deprecated:~use~'before-text'~instead.}
+\keys_define:nn {rpg/stat/save}
+{
+	text .code:n = {
+			\msg_warning:nn {rpg} {deprecated-save-text}
+			\tl_set:Nn \__dnd_statSaveText {#1}
+		},
+	text .value_required:n = true,
 }
 
 \DeclareDocumentCommand{\RpgStatSaveEffect}{O{} m O{}}
@@ -50,6 +62,10 @@
 	\tl_if_empty:NF{\__dnd_statSaveSuccess}{
 		\__dnd_append_if_missing:nn{\__dnd_statSaveSuccess}{.}
 		\textit{~On~Success:}\ \__dnd_statSaveSuccess}
+
+	\tl_if_empty:NF{\__dnd_statSaveAfterText}{
+		\__dnd_append_if_missing:nn{\__dnd_statSaveAfterText}{.}
+		\ \__dnd_statSaveAfterText}
 	\group_end:
 }
 

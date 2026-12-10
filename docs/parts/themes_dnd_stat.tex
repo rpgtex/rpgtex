@@ -132,7 +132,7 @@
 			}
 			\RpgVariable{RpgStatName*}[RpgStatName**]
 			{
-				Variants of \cmd{RpgStatName} which include a definitive article, unless the \texttt{singular} command is set.
+				Variants of \cmd{RpgStatName} which include a definitive article, unless the \texttt{singular} option is set.
 
 				In \texttt{singular} mode, \cmd{RpgStatName*} and \cmd{RpgStatName**} are equal to the unstarred version.
 
@@ -193,7 +193,7 @@
 						Unlike to-hit, the modifier is not added here, but may be included in the calculation using \cmd{RpgStatMod}, which allows numerical expressions.
 					]
 					\statRow{dmg-type}{The type of the damage.}{\texttt{bludgeoning}}
-					\statRow{extra}{Any further effect of a hit, added after the damage.}{\textit{(none)}}[Do not end it with a full stop, which is added for you.]
+					\statRow{extra}{Any further effect of a hit, added after the damage.}{\textit{(none)}}[A full stop is added if missing.]
 					\statRow{modifier}{The ability used by the attack: \texttt{str}, \texttt{dex}, \texttt{con}, \texttt{int}, \texttt{wis} or \texttt{cha}, or the same in capitals.}{\texttt{str}}
 					\statRow{or-dmg}{Alternative damage, such as for a weapon used with two hands.}{\textit{(none)}}
 					\statRow{or-type}{The type of the alternative damage.}{\textit{(none)}}
@@ -227,22 +227,23 @@
 		\subsubsection{Saving Throws}
 
 			A `saving throw' in the context of the main body of an \env{RpgStat} is \textit{an action which forces creatures to perform a saving throw}, such as a dragon's breath weapon.
-			\RpgFunction{RpgStatSaveEffect}[save]{\param{name}[<options>]}
+			\RpgFunction{RpgStatSaveEffect}[save]{[<cost>]\param{name}[<options>]}
 			{
-				Typesets an effect called \texttt{name} which forces a saving throw, such as a breath weapon, followed by its effects on a failed and a successful save. The \texttt{options} are:
+				Typesets an effect called \texttt{name} which forces a saving throw, such as a breath weapon, followed by its effects on a failed and a successful save. As with \cmdref{RpgStatAction}, the \texttt{cost} is the number of legendary actions it uses. The \texttt{options} are:
 				\begin{RpgTable}{lXl}
 					Option & Effect & Default
+					\statRow{after-text}{Text placed after the effects of the save.}{\textit{(none)}}[A full stop is added if missing.]
+					\statRow{before-text}{Text placed before the description of the save.}{\textit{(none)}}[A full stop is added if missing.]
 					\statRow{dc}{The difficulty class of the save.}{\texttt{10}}
-					\statRow{failure, fail}{The effect on a failed save.}{\textit{(none)}}
+					\statRow{failure, fail}{The effect on a failed save.}{\textit{(none)}}[A full stop is added if missing.]
 					\statRow{modifier}{The ability used for the save: \texttt{str}, \texttt{dex}, \texttt{con}, \texttt{int}, \texttt{wis} or \texttt{cha}, or the same in capitals.}{\texttt{dex}}
 					\statRow{origin}{Where an area effect is centred.}{\textit{(none)}}[Shown as `Choose a point \ldots' before the area.]
 					\statRow{shape}{\texttt{single}, \texttt{self}, \texttt{cone}, \texttt{sphere}, \texttt{line} or \texttt{cube}.}{\texttt{single}}[\texttt{single} affects one target within the \texttt{size}; the others affect every target in an area of that shape and \texttt{size}. The \texttt{self} option is used for effects that emanate from a creature (and so don't have a single point source, as they depend on creature size).]
 					\statRow{size}{The range, or the size of the area, in feet.}{\texttt{60}}[The units are added if missing.]
-					\statRow{success, succeed}{The effect on a successful save.}{\textit{(none)}}[Left out if it is empty.]
+					\statRow{success, succeed}{The effect on a successful save.}{\textit{(none)}}[Left out if it is empty. A full stop is added if missing.]
 					\statRow{target}{\texttt{creature} or \texttt{enemy}.}{\texttt{creature}}
-					\statRow{text}{Text placed before the description of the save.}{\textit{(none)}}
 					\statRow{custom-origin}{If present, this key overrides the \texttt{origin}, \texttt{shape} and \texttt{size} keys with the verbatim text supplied.}{\textit{(empty)}}
-					\statRow{custom-shape}{An alias for \texttt{custom-origin}. They last-used instance takes priority.}{\textit{(empty)}}
+					\statRow{custom-shape}{An alias for \texttt{custom-origin}. The last-used instance takes priority.}{\textit{(empty)}}
 				\end{RpgTable}
 			}
 
@@ -316,7 +317,7 @@
 
 			\RpgFunction{RpgStatSpellAction}[spell]{\param{name}\param{level}[<cost>]}
 			{
-				A spell cast as an action. The same as \cmd{RpgStatAction}[<cost>]\param{name}, with the star in front of the name: the optional \texttt{cost} is the number of legendary actions it costs, as for \cmd*{action}.
+				A spell cast as an action. The same as \cmd{RpgStatAction}[<cost>]\param{name}, with the star in front of the name: the optional \texttt{cost} is the number of legendary actions it costs, as with \cmd*{action}.
 			}
 			\RpgFunction{RpgStatSpellReaction}[spellreaction]{\param{name}\param{level}\param{trigger}}
 			{
