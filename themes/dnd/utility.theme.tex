@@ -5,15 +5,15 @@
 	\tl_if_blank:VTF {#1}
 	{
 		% CASE: called without a dice count (i.e. d8), equal to 1d8
-		\tl_set:Nn\l__temp_dice{1}
+		\tl_set:Nn\__dnd_diceCount{1}
 	}
 	{
-		\tl_set:Nn \l__temp_dice{#1}
+		\tl_set:Nn \__dnd_diceCount{#1}
 	}
-	\tl_set:Nn \l_tmp_mean_tl { \fp_eval:n {
-			floor (\tl_use:N{\l__temp_dice} * ( #2 + 1 ) / 2 ) + (#3)
+	\tl_set:Nn \__dnd_diceMean { \fp_eval:n {
+			floor (\tl_use:N{\__dnd_diceCount} * ( #2 + 1 ) / 2 ) + (#3)
 		}}
-	\l_tmp_mean_tl{}~(\l__temp_dice d#2
+	\__dnd_diceMean{}~(\__dnd_diceCount d#2
 	\fp_compare:nNnTF { #3 } { = } { 0 }{}{#3})
 }
 \ExplSyntaxOff

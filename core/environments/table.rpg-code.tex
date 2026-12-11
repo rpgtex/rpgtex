@@ -37,7 +37,7 @@
 	\gdef\currentRpgRowStyle{#1}#1\ignorespaces
 }
 % Matches {, }, >,  , and any other character
-\regex_const:Nn \c__preamble_regex {\|+|>\s*{.*}\s*\S|\S}
+\regex_const:Nn \__rpg_TablePreambleRegex {\|+|>\s*{.*}\s*\S|\S}
 
 
 
@@ -165,9 +165,9 @@
 		%%% Uses a regex to automatically parse the column specifiers and apply UK TeX FAQ fix 282 to a row
 		%%% This allows automatic formatting of the entire first row 
 		%%% This is inspired by but rewritten from the original DnD-Latex-5e-Template package to allow i.e. "|"
-		\regex_extract_all:NnNTF \c__preamble_regex {#2} \l_tmpa_seq
+		\regex_extract_all:NnNTF \__rpg_TablePreambleRegex {#2} \l_tmpa_seq
 		{
-			\bool_set_true:N \l__rpg_table_firstcol_bool
+			\bool_set_true:N \__rpg_tableFirstCol
 				\seq_map_inline:Nn \l_tmpa_seq
 				{
 					\regex_match:nnTF {^\|+$} {##1}
@@ -177,10 +177,10 @@
 					}
 					{
 						% a real column
-						\bool_if:NTF \l__rpg_table_firstcol_bool
+						\bool_if:NTF \__rpg_tableFirstCol
 						{
 							\seq_put_right:Nn \l_tmpb_seq {`##1}
-							\bool_set_false:N \l__rpg_table_firstcol_bool
+							\bool_set_false:N \__rpg_tableFirstCol
 						}
 						{
 							\seq_put_right:Nn \l_tmpb_seq {^##1}

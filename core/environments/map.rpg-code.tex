@@ -38,7 +38,7 @@
 	% Inside a map, can use \area like you would \item in a list.
 	\DeclareDocumentCommand{\area}{O{} g}{\__RpgArea{##1}{##2}}
 }
-{	\seq_gpop_right:NN \__rpg_MapStack {\l__map_tmp} %%remove the final element from the stack
+{	\seq_gpop_right:NN \__rpg_MapStack {\__rpg_mapPoppedDepth} %%remove the final element from the stack
 	\addtocounter{RpgAreaDepth}{-1}		%% Decrement nesting depth
 
 	\group_end:
@@ -145,8 +145,8 @@
 %(Weirdly is the most optimal way to increment a value in a sequence)
 \cs_new_protected:Npn \__rpg_mapIncrementStack:
 {
-	\seq_gpop_right:NN \__rpg_MapStack \l__tmpa_tl
-	\tl_set:Ne \__rpg_MapCurrentDepth { \int_eval:n {1 + \l__tmpa_tl} }
+	\seq_gpop_right:NN \__rpg_MapStack \__rpg_mapPoppedDepth
+	\tl_set:Ne \__rpg_MapCurrentDepth { \int_eval:n {1 + \__rpg_mapPoppedDepth} }
 	\seq_gput_right:Ne \__rpg_MapStack {\__rpg_MapCurrentDepth}
 }
 

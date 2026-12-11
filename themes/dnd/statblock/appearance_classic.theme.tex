@@ -48,7 +48,7 @@ fontlower        = \RpgFontStatBlockBody,
 				\\
 				\textbf{Speed} & \__dnd_statSpeed
 				% &
-				% \textbf{Initiative} &\l__initiative_bonus_tl
+				% \textbf{Initiative} &\__dnd_statInitiativeBonus
 			\end{tabularx}
 		}
 }
@@ -96,8 +96,8 @@ fontlower        = \RpgFontStatBlockBody,
 
 \cs_set_protected_nopar:Npn \LEGACY__dnd_stat_details:
 {
-	\tl_clear:N\l_tmpa_saves
-	\LEGACY__dnd_format_saves:n{\l_tmpa_saves}
+	\tl_clear:N\__dnd_legacySaves
+	\LEGACY__dnd_format_saves:n{\__dnd_legacySaves}
 	%% Each item is wrapped in command that ensures it only appears 
 	%% if the value is non-empty
 	\begin {description}[
@@ -106,7 +106,7 @@ fontlower        = \RpgFontStatBlockBody,
 		labelsep = \__rpg_SpaceDim,
 		nosep]
 
-	\__maybe_item:nn {Saving~Throws}			{\l_tmpa_saves}
+	\__maybe_item:nn {Saving~Throws}			{\__dnd_legacySaves}
 	\__maybe_item:ne {Skills}					{\__dnd_statProcessedSkills}
 	\__maybe_item:nn {Damage~Vulnerabilities}	{\__dnd_statDamageWeak}
 	\__maybe_item:nn {Damage~Resistances}		{\__dnd_statDamageResist}

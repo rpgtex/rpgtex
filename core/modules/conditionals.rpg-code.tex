@@ -67,18 +67,25 @@
 }
 
 %% Runs code only if the colours are equal
+%% Private variables rather than the scratch \l_tmpa_tl etc., so that a user's own use of those is not overwritten
+\tl_new:N \__rpg_firstModel
+\tl_new:N \__rpg_firstSpec
+\tl_new:N \__rpg_firstRGB
+\tl_new:N \__rpg_secondModel
+\tl_new:N \__rpg_secondSpec
+\tl_new:N \__rpg_secondRGB
 \NewDocumentCommand\RpgIfColoursEqualTF{m m +m +m}
 {
 	% Extract and convert Color 1 to RGB
-	\extractcolorspecs {#1} \l_tmpa_tl \l_tmpb_tl
-	\convertcolorspec \l_tmpa_tl \l_tmpb_tl { rgb } \l_tmpa_tl
+	\extractcolorspecs {#1} \__rpg_firstModel \__rpg_firstSpec
+	\convertcolorspec \__rpg_firstModel \__rpg_firstSpec { rgb } \__rpg_firstRGB
 
 	% Extract and convert Color 2 to RGB
-	\extractcolorspecs {#2} \l_tmpc_tl \l_tmpd_tl
-	\convertcolorspec \l_tmpc_tl \l_tmpd_tl { rgb } \l_tmpb_tl
+	\extractcolorspecs {#2} \__rpg_secondModel \__rpg_secondSpec
+	\convertcolorspec \__rpg_secondModel \__rpg_secondSpec { rgb } \__rpg_secondRGB
 
 	% Compare normalized RGB component strings
-	\str_if_eq:NNTF \l_tmpa_tl \l_tmpb_tl
+	\str_if_eq:NNTF \__rpg_firstRGB \__rpg_secondRGB
 	{#3}
 	{#4}
 }

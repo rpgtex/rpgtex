@@ -393,22 +393,22 @@
 	%% If a 'bad skill' is passed (or a manual override), it just inserts the plain text
 	\cs_set_protected:Npn \__dnd_statProcessSkills:
 	{
-		\seq_clear:N \l__seq_holder
+		\seq_clear:N \__dnd_statSkillHolder
 
 		%%do expertise first (2x prof)
 		\clist_map_inline:Nn\__dnd_statRawExpertise
 		{
-			\seq_put_right:Nn\l__seq_holder{\text_titlecase_all:n{\__dnd_statComputeBonuses:nn{##1}{2}}}
+			\seq_put_right:Nn\__dnd_statSkillHolder{\text_titlecase_all:n{\__dnd_statComputeBonuses:nn{##1}{2}}}
 		}
 
 		%%then normal skills (1x prof)
 		\clist_map_inline:Nn\__dnd_statRawSkills
 		{
-			\seq_put_right:Nn\l__seq_holder{\text_titlecase_all:n{\__dnd_statComputeBonuses:nn{##1}{1}}}
+			\seq_put_right:Nn\__dnd_statSkillHolder{\text_titlecase_all:n{\__dnd_statComputeBonuses:nn{##1}{1}}}
 		}
 
 		%%save the sequence as a string; use seq to automatically format the list delimiters
-		\tl_set:Nn{\__dnd_statProcessedSkills }{\seq_use:Nn{\l__seq_holder}{,~}}
+		\tl_set:Nn{\__dnd_statProcessedSkills }{\seq_use:Nn{\__dnd_statSkillHolder}{,~}}
 	}
 
 % \end{noindent}

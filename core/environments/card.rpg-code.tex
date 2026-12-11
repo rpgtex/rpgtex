@@ -73,14 +73,14 @@
 \NewDocumentCommand\RpgCardSet{+m}
 {
 	%%intercept the known values
-	\keys_set_known:nnN {rpg/card}{#1}{\l__tmpa_tl}
+	\keys_set_known:nnN {rpg/card}{#1}{\__rpg_card_unknownKeys}
 
 	%%insert the rest in a specific order to ensure the correct resolution (color overrides colback etc)
 	%%Rule out titles from being inserted (they break the card splitting rules)
 	\exp_args:Nx \tcbset
 	{
 		rpgcard/.append~style={
-		\l__tmpa_tl, 
+		\__rpg_card_unknownKeys, 
 		title={},
 		colback=\__rpg_card_color,
 		opacityback=\__rpg_card_opacity,

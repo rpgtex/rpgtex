@@ -69,9 +69,9 @@
 {
 	\__rpg_checkColorList:
 
-	\seq_gpop_left:NN \__rpg_ColorCycle \l__tmpa_tl
-	\RpgSetThemeColor{\l__tmpa_tl}
-	\seq_gput_right:NV \__rpg_ColorCycle \l__tmpa_tl
+	\seq_gpop_left:NN \__rpg_ColorCycle \__rpg_nextColor
+	\RpgSetThemeColor{\__rpg_nextColor}
+	\seq_gput_right:NV \__rpg_ColorCycle \__rpg_nextColor
 }
 
 \DeclareDocumentCommand\RpgThemeSetColorCycle{m}
