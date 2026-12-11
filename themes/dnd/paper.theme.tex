@@ -1,7 +1,9 @@
+%% expl3 syntax, for the theme folder (\__dnd_ThemeDir, set in dnd.cfg)
+\ExplSyntaxOn
 %% Set the textured paper (off by default)
 \DeclareDocumentCommand\RpgSetDndPaper{}
 {
-	\RpgThemePaperImage{\RpgPackagePath/themes/dnd/img/paper}
+	\RpgThemePaperImage{\__dnd_ThemeDir/img/paper}
 }
 
 %% only load this if the paper option was set, since we're altering primitives here
@@ -20,16 +22,17 @@
 			\fancyfoot[LE]{%
 				\RpgFontFooter \leftmark
 
-				\RpgThemeFooterDecoration*{!}{\RpgPackagePath/themes/dnd/img/footerscroll}{\RpgThemePageNumberAt{0.28in}{0.29in}}
+				\RpgThemeFooterDecoration*{!}{\__dnd_ThemeDir/img/footerscroll}{\RpgThemePageNumberAt{0.28in}{0.29in}}
 
 			}
 		}
 		% % Right-odd page footer
 		\fancyfoot[RO]{%
 			\RpgFontFooter \leftmark
-			\RpgThemeFooterDecoration{!}{\RpgPackagePath/themes/dnd/img/footerscroll}{\RpgThemePageNumberAt{\paperwidth-0.28in}{0.29in}}
+			\RpgThemeFooterDecoration{!}{\__dnd_ThemeDir/img/footerscroll}{\RpgThemePageNumberAt{\paperwidth-0.28in}{0.29in}}
 		}
 	}
 
 	\pagestyle{fancy}
 }
+\ExplSyntaxOff

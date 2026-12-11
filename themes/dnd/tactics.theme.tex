@@ -50,8 +50,8 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \dim_if_exist:NF \__dnd_tactics_labelWidth { \dim_new:N \__dnd_tactics_labelWidth }
-\tl_if_exist:NF \l__dnd_tactics_body_tl { \tl_new:N \l__dnd_tactics_body_tl }
-\dim_if_exist:NF \l__dnd_tactics_minHeight_dim { \dim_new:N \l__dnd_tactics_minHeight_dim }
+\tl_if_exist:NF \__dnd_tactics_body { \tl_new:N \__dnd_tactics_body }
+\dim_if_exist:NF \__dnd_tactics_minHeight { \dim_new:N \__dnd_tactics_minHeight }
 
 %% the label on the spine, which is also measured to set the least height of the box
 \cs_set_protected:Npn \__dnd_tactics_spine_label:
@@ -73,15 +73,16 @@
 {
 	\par
 	%% the box is at least as tall as the label on its spine (plus a margin), so that the label never overhangs it
-	\settowidth \l__dnd_tactics_minHeight_dim { \__dnd_tactics_spine_label: }
-	\dim_add:Nn \l__dnd_tactics_minHeight_dim { 8pt }
+	\settowidth \__dnd_tactics_minHeight { \__dnd_tactics_spine_label: }
+	\dim_add:Nn \__dnd_tactics_minHeight { 8pt }
 	\begin{tcolorbox}[rpgtacticsbox,colframe=\__dnd_tactics_color,
-			height~from = \l__dnd_tactics_minHeight_dim ~to~ \maxdimen,
-			%% Spine has to be added here because the color is custom
-			overlay = {
-					\node [ rotate = 90, inner~sep = 0pt, text = \__dnd_tactics_labelColor ]
-					at ( [xshift = 5.5pt] frame.west ) { \__dnd_tactics_spine_label: };
-				},
+		%% braced: a space straight after a control word is skipped, so `to' would lose the space before it
+		height~from = {\__dnd_tactics_minHeight}~to~{\maxdimen},
+		%% Spine has to be added here because the color is custom
+		overlay = {
+				\node [ rotate = 90, inner~sep = 0pt, text = \__dnd_tactics_labelColor ]
+				at ( [xshift = 5.5pt] frame.west ) { \__dnd_tactics_spine_label: };
+			},
 
 		]
 		% Custom overloads
@@ -100,26 +101,32 @@
 			\hfill { \itshape \color{\__dnd_tactics_headerColor} \__dnd_tactics_summary }
 		}
 
+		% \begin{noindent}
+		\bool_if:NT\__dnd_tactics_twoColumns
+		{ \setlength \multicolsep {0pt} \begin{multicols}{2} }
+		% \end{noindent}
+
 		%% Insert the summary block
 		\__dnd_tactics_header:
 
 		%% The separator and body are left out if the body is empty: it is tested as typed (not expanded), with \par
 		%% removed, so a body of only spaces and blank lines counts as empty
-		\tl_set:Nn \l__dnd_tactics_body_tl {#2}
-		\tl_remove_all:Nn \l__dnd_tactics_body_tl {\par}
-		\tl_if_blank:VF \l__dnd_tactics_body_tl
+		\tl_set:Nn \__dnd_tactics_body {#2}
+		\tl_remove_all:Nn \__dnd_tactics_body {\par}
+		\tl_if_blank:VF \__dnd_tactics_body
 		{
 			%% If requested, insert a separator block
 			%% \nopagebreak (here and in the header) keeps the title, header and rule together
 			\bool_if:NF \__dnd_tactics_noSeparator { \par\nopagebreak\addvspace{4pt} \__dnd_tactics_rule: }
 
 			%% Insert the main body of the environment
-			%% If asked for, wrap in a twocols environment
-			\bool_if:NTF \__dnd_tactics_twoColumns
-			%% \multicolsep is zeroed (locally, within the box), so the columns sit as close to the rule as a single column does
-			{ \setlength \multicolsep {0pt} \begin{multicols}{2} #2 \par \end{multicols} }
-			{ #2 \par }
+			#2 \par
 		}
+
+		% \begin{noindent}
+		\bool_if:NT\__dnd_tactics_twoColumns
+		{ \end{multicols}}
+		% \end{noindent}
 	\end{tcolorbox}
 }
 
@@ -167,7 +174,10 @@
 \cs_set_protected:Npn \__dnd_tactics_header:
 {
 	\par\nopagebreak\addvspace{3pt}
-	\tl_if_blank:VF \__dnd_tactics_engages { \__dnd_tactics_line:nn {Engages} { \__dnd_tactics_engages } }
+	\tl_if_blank:VF \__dnd_tactics_engages {
+		\__dnd_tactics_line:nn {Engages}
+		{ \use:e { \exp_not:N \RpgPriority [ \exp_not:N \itshape ] { \exp_not:V \__dnd_tactics_engages } } }
+	}
 	\tl_if_blank:VF \__dnd_tactics_targets
 	{
 		\__dnd_tactics_line:nn {Targets}

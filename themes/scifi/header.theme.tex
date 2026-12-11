@@ -15,7 +15,7 @@
 		% Left-even page footer (even pages only exist in two-sided documents)
 		\RpgIfTwoSide{
 			\fancyfoot[LE]{%
-				\RpgThemeFooterDecoration{1.5cm}{\RpgPackagePath/themes/scifi/img/scifi_scroll}{
+				\RpgThemeFooterDecoration{1.5cm}{\__scifi_ThemeDir/img/scifi_scroll}{
 					\RpgPut[\linewidth][\flushleft](l){0.1\paperwidth}{0.45in}{\RpgFontFooter \leftmark}
 					\RpgPut{0.43in}{0.15in}{\RpgFontPageNumber {\thepage}}
 				}
@@ -23,7 +23,7 @@
 		}
 		% % Right-odd page footer
 		\fancyfoot[RO]{%
-			\RpgThemeFooterDecoration*{1.5cm}{\RpgPackagePath/themes/scifi/img/scifi_scroll}
+			\RpgThemeFooterDecoration*{1.5cm}{\__scifi_ThemeDir/img/scifi_scroll}
 			{
 				\RpgPut[\linewidth][\flushright](r){0.9\paperwidth}{0.45in}{\RpgFontFooter \leftmark}
 				\RpgPut{\paperwidth-0.43in}{0.15in}{\RpgFontPageNumber {\thepage}}

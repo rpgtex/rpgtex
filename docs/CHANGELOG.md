@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [unreleased]
 
+### Style Changes
+* `RpgTactics` leaves out the rule beneath its header when the body is empty (or holds only spaces and blank lines)
+* `RpgTactics` boxes are now at least as tall as the 'Monster Tactics' label on their spine, so that the label no longer overhangs short boxes
+* The chapter name in the dnd theme's right-hand footer is now flush with the margin (a stray space after it has been removed)
+
+### Theme Design
+* The built-in themes now find their own files with `\CurrentFilePath`, rather than `\RpgPackagePath/themes/<name>`, so a theme works wherever it is stored. The designer docs describe the pattern, including how to keep the theme's folder for fonts and images, which are used after the theme has been read
+
 ## [1.2.0] 2026-12-10
 
 ### New Features

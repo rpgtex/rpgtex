@@ -4,7 +4,8 @@
 % Stat block made to look like stat blocks in the PHB.
 % Some some modifications made to include 2024 updates
 
-\DeclareDocumentCommand\statInclude{m}{\input{\RpgPackagePath/themes/dnd/statblock/#1}}
+%% only used in this file, so \CurrentFilePath is this folder
+\DeclareDocumentCommand\statInclude{m}{\input{\CurrentFilePath/#1}}
 
 \statInclude{processing.theme.tex}
 \statInclude{appearance.theme.tex}

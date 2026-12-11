@@ -214,14 +214,14 @@
 	% ends inside a group (such as \textit{scorched.}) does not gain a second full stop.
 
 %% guarded, since a theme can be loaded more than once
-\str_if_exist:NF \l__dnd_appendTail_str { \str_new:N \l__dnd_appendTail_str }
+\str_if_exist:NF \__dnd_appendTail { \str_new:N \__dnd_appendTail }
 
 \cs_set_protected:Npn \__dnd_append_if_missing:nn #1#2
 {
-        \str_set:Ne \l__dnd_appendTail_str { \tl_to_str:N #1 }
-        \regex_replace_once:nnN { [\}\s]* \Z } { } \l__dnd_appendTail_str
+        \str_set:Ne \__dnd_appendTail { \tl_to_str:N #1 }
+        \regex_replace_once:nnN { [\}\s]* \Z } { } \__dnd_appendTail
         \str_if_eq:eeF
-                { \str_range:Nnn \l__dnd_appendTail_str { - \str_count:n {#2} } { -1 } }
+                { \str_range:Nnn \__dnd_appendTail { - \str_count:n {#2} } { -1 } }
                 { \tl_to_str:n {#2} }
                 { \tl_put_right:Nn #1 {#2} }
 }	%% If no nickname set, use the 'main name'

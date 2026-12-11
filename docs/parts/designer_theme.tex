@@ -27,14 +27,15 @@
 		\end{Code}
 		Where \texttt{<theme path>} is the value set by the theme path option \RpgPage[p]{S:ThemePath} or by \cmdref{RpgSetThemePath}. The theme ``\texttt{name}'' is therefore defined by a directory, \texttt{<theme path>/name}, containing the file \texttt{name.cfg}. This file (the `theme configuration file') may then execute any \LaTeX{} code.
 
-		If the theme config file separates out the concerns across multiple files, it is important to \cmd*{input} them using the full file path to prevent name collisions. For example, the default theme's configuration file begins:
+		If the theme configuration file separates out its concerns across multiple files, it must \cmd*{input} them by their full path: \TeX{} looks for an \cmd*{input} relative to the document being compiled, not to the file which contains it, and several themes have files of the same name. The directory of the file being read is given by \cmd*{CurrentFilePath}, which \LaTeX{} sets as each file is input, and so the default theme's configuration file begins:
 		\begin{Code}
-			\cmd*{input}\{\cmd*{RpgPackagePath}/themes/default/colors.theme.tex\}
+			\cmd*{input}\{\cmd*{CurrentFilePath}/colors.theme.tex\}
 
-			\cmd*{input}\{\cmd*{RpgPackagePath}/themes/default/utility.theme.tex\}
+			\cmd*{input}\{\cmd*{CurrentFilePath}/utility.theme.tex\}
 
 			\ldots
 		\end{Code}
+		The same lines work wherever the theme is stored. A file in a subdirectory of the theme (such as the \texttt{dnd} theme's \texttt{statblock/}) finds its own directory in \cmd*{CurrentFilePath}, rather than the theme's.
 
 		\subsection{Theme Code}\label{S:ThemeCode}
 
@@ -56,12 +57,21 @@
 
 			It is possible to ship non-\TeX{} resources, such as fonts and images, with a theme. By convention, these are kept in subdirectories of the theme's directory, such as \texttt{fonts/} and \texttt{img/}.
 
-			\TeX{}, \texttt{graphicx} and \texttt{fontspec} search for these files relative to the document being compiled, not to the theme, and so each resource must be referred to by its full path. For example, the \texttt{dnd} theme sets its paper texture with:
+			\TeX{}, \texttt{graphicx} and \texttt{fontspec} search for these files relative to the document being compiled, not to the theme, and so each resource must be referred to by its full path. Unlike the theme's files, a resource is often used some time after the theme has been read (a footer image, for example, is drawn as each page is output), by which point \cmd*{CurrentFilePath} refers to some other file. The theme's directory should therefore be stored while its configuration file is being read, and the stored value used for its resources. The \texttt{dnd} theme does so at the start of \texttt{dnd.cfg}:
 			\begin{Code}
-				\cmd*{RpgThemePaperImage}\{\cmd*{RpgPackagePath}/themes/dnd/img/paper\}
-			\end{Code}
+				\cmd*{ExplSyntaxOn}
 
-			Note that this uses \cmd{RpgPackagePath} because the theme is bundled with a package; for a general theme which is stored elsewhere, the designer must give the full path.
+				\cmd*{tl_gclear_new:N} \cmd*{__dnd_ThemeDir}
+
+				\cmd*{tl_gset:Ne} \cmd*{__dnd_ThemeDir} \{ \cmd*{CurrentFilePath} \}
+
+				\cmd*{ExplSyntaxOff}
+			\end{Code}
+			and then sets its paper texture with:
+			\begin{Code}
+				\cmd*{RpgThemePaperImage}\{\cmd*{__dnd_ThemeDir}/img/paper\}
+			\end{Code}
+			Each theme should store its directory under a name of its own, since one theme may load another (as the \texttt{dnd} theme loads the default theme).
 
 			Fonts are loaded by giving \texttt{fontspec} the location of the font files. For example, the \texttt{scifi} theme loads its body font with:
 			\begin{Code}
@@ -69,7 +79,7 @@
 
 				\quad\cmd*{providefontfamily}\{\cmd*{jura}\}\{Jura\}[
 
-				\quad\quad Path = \cmd*{RpgPackagePath}/themes/scifi/fonts/,
+				\quad\quad Path = \cmd*{__scifi_ThemeDir}/fonts/,
 
 				\quad\quad UprightFont = *-Regular,
 
