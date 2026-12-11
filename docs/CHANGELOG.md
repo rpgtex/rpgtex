@@ -7,7 +7,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [unreleased]
 
+### Bugfixes
+* A statblock skill given more than once (in both `skills` and `skills-expertise`, or twice in one list) is now listed only once, with expertise taking priority. Previously it was listed twice, and a doubled Perception also inflated the passive Perception
+* Spaces around the items of `skills` and `skills-expertise` (such as `skills={stealth , perception}`) no longer stop a skill from being recognised, and a trailing comma no longer adds an empty skill
+
 ### Style Changes
+* The D&D skills of a statblock are shown in the same case however they are typed (`skills={PERCEPTION}` gives `Perception`)
 * `RpgTactics` leaves out the rule beneath its header when the body is empty (or holds only spaces and blank lines)
 * `RpgTactics` boxes are now at least as tall as the 'Monster Tactics' label on their spine, so that the label no longer overhangs short boxes
 * The chapter name in the dnd theme's right-hand footer is now flush with the margin (a stray space after it has been removed)

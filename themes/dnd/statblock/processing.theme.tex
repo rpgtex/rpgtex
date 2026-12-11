@@ -59,7 +59,9 @@
 	% Some helper variables....
 	\msg_set:nnn{rpg}{bad-ability}{Cannot~parse~#1~as~a~valid~ability~score}
 	\bool_if_exist:NF \__dnd_searchPerception { \bool_new:N \__dnd_searchPerception }
-	\seq_clear_new:N \__dnd_seqHolder
+	\seq_clear_new:N \__dnd_statSkillHolder %% the skills, as they will be listed
+	\seq_clear_new:N \__dnd_statSkillsSeen %% the (lowercase) D&D skills already listed, so that none is listed twice
+	\str_clear_new:N \__dnd_statSkillKey
 	\tl_clear_new:N \__dnd_boxOptions
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -363,29 +365,40 @@
 	% Compute Skills
 	%%%%%%%%%%%%%%%%%%%%%%%
 
-	%% check if each skill is in the list, and if so, compute the modifier
-	\cs_set_protected:Npn \__dnd_statComputeBonuses:nn#1#2
+	%% typesets a D&D skill with its bonus: the ability modifier + #2 times the proficiency bonus, with a +/- sign.
+	%% #1 is the skill's lowercase name, worked out by \__dnd_statAddSkill:nn, and is title-cased here
+	\cs_set_protected:Npn \__dnd_statComputeBonuses:nn #1 #2
 	{
-		\tl_set:Nn \l_tmpa_tl {\prop_item:Ne\__dnd_Skills{\str_lowercase:f{#1}}}
-
-		\tl_if_empty:eTF\l_tmpa_tl
-		{
-			%if not in the list, either a `non D&D skill', or a manual override
-			% in either case, just insert the text
-			#1
-		}
-		{
-			%otherwise, compute mod + n * prof; and make sure it has a +/- sign
-			\tl_set:Ne\l_tmpa_tl{\__dnd_format_signed_integer:N{\fp_eval:n{\l_tmpa_tl + +#2*\__dnd_statPB}}}
-			#1~(\l_tmpa_tl)
-		}
+		\tl_set:Ne \l_tmpa_tl {\prop_item:Nn \__dnd_Skills {#1}}
+		\tl_set:Ne\l_tmpa_tl{\__dnd_format_signed_integer:N{\fp_eval:n{\l_tmpa_tl + +#2*\__dnd_statPB}}}
+		\text_titlecase_all:n {#1}~(\l_tmpa_tl)
 
 		\bool_if:NT{\__dnd_searchPerception}
 		{
-			\str_compare:eNeT{\str_lowercase:f{#1}}{=}{perception}
+			\str_if_eq:nnT {#1} {perception}
 			{
 				\tl_set:Ne{\__dnd_statPP}{\fp_eval:n{\__dnd_statPP +#2*\__dnd_statPB}}
 			}
+		}
+	}
+
+	%% Adds a skill to the list, with #2 times the proficiency bonus. Each of the D&D skills is only listed once, the first
+	%% time it is seen (so expertise, which is processed first, wins over proficiency, and a skill given twice in the same
+	%% list appears once); anything else (such as a manual override) is always listed, as written.
+	\cs_set_protected:Npn \__dnd_statAddSkill:nn #1 #2
+	{
+		\str_set:Ne \__dnd_statSkillKey { \str_lowercase:f {#1} }
+		\prop_if_in:NVTF \__dnd_Skills \__dnd_statSkillKey
+		{
+			\seq_if_in:NVF \__dnd_statSkillsSeen \__dnd_statSkillKey
+			{
+				\seq_put_right:NV \__dnd_statSkillsSeen \__dnd_statSkillKey
+				\seq_put_right:Ne \__dnd_statSkillHolder
+				{ \exp_not:N \__dnd_statComputeBonuses:nn { \__dnd_statSkillKey } {#2} }
+			}
+		}
+		{
+			\seq_put_right:Nn \__dnd_statSkillHolder { \text_titlecase_all:n {#1} }
 		}
 	}
 
@@ -394,18 +407,14 @@
 	\cs_set_protected:Npn \__dnd_statProcessSkills:
 	{
 		\seq_clear:N \__dnd_statSkillHolder
+		\seq_clear:N \__dnd_statSkillsSeen
 
+		%% the lists are mapped as :nn to trim the spaces around each skill and drops empty items
 		%%do expertise first (2x prof)
-		\clist_map_inline:Nn\__dnd_statRawExpertise
-		{
-			\seq_put_right:Nn\__dnd_statSkillHolder{\text_titlecase_all:n{\__dnd_statComputeBonuses:nn{##1}{2}}}
-		}
+		\exp_args:NV \clist_map_inline:nn \__dnd_statRawExpertise { \__dnd_statAddSkill:nn {##1} {2} }
 
 		%%then normal skills (1x prof)
-		\clist_map_inline:Nn\__dnd_statRawSkills
-		{
-			\seq_put_right:Nn\__dnd_statSkillHolder{\text_titlecase_all:n{\__dnd_statComputeBonuses:nn{##1}{1}}}
-		}
+		\exp_args:NV \clist_map_inline:nn \__dnd_statRawSkills { \__dnd_statAddSkill:nn {##1} {1} }
 
 		%%save the sequence as a string; use seq to automatically format the list delimiters
 		\tl_set:Nn{\__dnd_statProcessedSkills }{\seq_use:Nn{\__dnd_statSkillHolder}{,~}}
