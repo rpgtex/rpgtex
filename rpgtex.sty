@@ -20,10 +20,12 @@
 
 	\input {core/rpgoptions.clo}
 }
+\ExplSyntaxOn %% rpgoptions.clo turns expl3 syntax off at its end, which also turns it off here
 
 
 %% Load the core definitions 
 \input {core/rpgcore.def}
+\ExplSyntaxOn %% as does rpgcore.def
 
 %% Then set the theme (if none set as option, go to Default)
 \RpgSetTheme{\__rpg_Theme}

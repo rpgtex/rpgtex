@@ -14,6 +14,7 @@
 \tl_set:Nn \__rpg_ClassDefaults {font,background,sections,title}
 
 \input {core/rpgoptions.clo}
+\ExplSyntaxOn %% rpgoptions.clo turns expl3 syntax off at its end, which also turns it off here
 \LoadClass[a4paper]{ \__rpg_BaseClass }
 
 

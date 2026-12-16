@@ -1,3 +1,4 @@
+\ExplSyntaxOn
 % Spit out a warning if wrong compiler used
 \RpgIfFont{
 	\sys_if_engine_pdftex:T
@@ -23,12 +24,13 @@
 \ExplSyntaxOn
 
 
-\input{core/modules/fonts/define_fonts.rpg-code.tex}
-\input{core/modules/fonts/emph.rpg-code.tex}
-\input{core/modules/fonts/dropcap.rpg-code.tex}
-\input{core/modules/fonts/contour.rpg-code.tex}
+\__rpg_InputModule:n {core/modules/fonts/define_fonts.rpg-code.tex}
+\__rpg_InputModule:n {core/modules/fonts/emph.rpg-code.tex}
+\__rpg_InputModule:n {core/modules/fonts/dropcap.rpg-code.tex}
+\__rpg_InputModule:n {core/modules/fonts/contour.rpg-code.tex}
 
 %ensure the assigned normalfont is loaded when document begins
 \AtBeginDocument{
 	\normalfont
 }
+\ExplSyntaxOff

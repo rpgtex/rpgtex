@@ -74,33 +74,41 @@
 	\setitemize{noitemsep,topsep=0.5ex,label=\footnotesize{\textbullet}}
 }
 
+%% Inputs a module. Every module turns expl3 syntax on and off itself, and expl3 syntax does not nest: the
+%% \ExplSyntaxOff at the end of a module also turns it off here, so it is turned back on after each module
+\cs_new_protected:Npn \__rpg_InputModule:n #1
+{
+	\input {#1}
+	\ExplSyntaxOn
+}
+
 % % % Load other modules of this package after all dependencies to avoid load order
 % % % conflicts (e.g., package options).
 % % % Low-level modules first.
 
-\input {core/modules/	conditionals	.rpg-code.tex}
-\input {core/modules/	themes			.rpg-code.tex}
-\input {core/modules/	colors			.rpg-code.tex}
-\input {core/modules/	dice			.rpg-code.tex}
-\input {core/modules/	lengths			.rpg-code.tex}
-\input {core/modules/	text_utility	.rpg-code.tex}
-\input {core/modules/	fonts/fonts		.rpg-code.tex}
-\input {core/modules/	paper			.rpg-code.tex}
-\input {core/modules/	images			.rpg-code.tex}
-\input {core/modules/	sections		.rpg-code.tex}
-\input {core/modules/	parts			.rpg-code.tex}
-\input {core/modules/	switch			.rpg-code.tex}
-\input {core/modules/	titles			.rpg-code.tex}
+\__rpg_InputModule:n {core/modules/	conditionals	.rpg-code.tex}
+\__rpg_InputModule:n {core/modules/	themes			.rpg-code.tex}
+\__rpg_InputModule:n {core/modules/	colors			.rpg-code.tex}
+\__rpg_InputModule:n {core/modules/	dice			.rpg-code.tex}
+\__rpg_InputModule:n {core/modules/	lengths			.rpg-code.tex}
+\__rpg_InputModule:n {core/modules/	text_utility	.rpg-code.tex}
+\__rpg_InputModule:n {core/modules/	fonts/fonts		.rpg-code.tex}
+\__rpg_InputModule:n {core/modules/	paper			.rpg-code.tex}
+\__rpg_InputModule:n {core/modules/	images			.rpg-code.tex}
+\__rpg_InputModule:n {core/modules/	sections		.rpg-code.tex}
+\__rpg_InputModule:n {core/modules/	parts			.rpg-code.tex}
+\__rpg_InputModule:n {core/modules/	switch			.rpg-code.tex}
+\__rpg_InputModule:n {core/modules/	titles			.rpg-code.tex}
 
-\input {core/environments/	callouts		.rpg-code.tex}
-\input {core/environments/	filigree		.rpg-code.tex}
-\input {core/environments/	table			.rpg-code.tex}
-\input {core/environments/	abstract		.rpg-code.tex}
-\input {core/environments/	map				.rpg-code.tex}
-\input {core/environments/	ifEnv			.rpg-code.tex}
-\input {core/environments/	secret			.rpg-code.tex}
-\input {core/environments/	card			.rpg-code.tex}
-\input {core/environments/	make-env		.rpg-code.tex}
+\__rpg_InputModule:n {core/environments/	callouts		.rpg-code.tex}
+\__rpg_InputModule:n {core/environments/	filigree		.rpg-code.tex}
+\__rpg_InputModule:n {core/environments/	table			.rpg-code.tex}
+\__rpg_InputModule:n {core/environments/	abstract		.rpg-code.tex}
+\__rpg_InputModule:n {core/environments/	map				.rpg-code.tex}
+\__rpg_InputModule:n {core/environments/	ifEnv			.rpg-code.tex}
+\__rpg_InputModule:n {core/environments/	secret			.rpg-code.tex}
+\__rpg_InputModule:n {core/environments/	card			.rpg-code.tex}
+\__rpg_InputModule:n {core/environments/	make-env		.rpg-code.tex}
 % \RequirePackage {core/environments/switchenv}
 %
 % % % % Main modules in alphabetical order
@@ -110,3 +118,5 @@
 % \RequirePackage {core/environments/map}   % section styling and special section headers
 % \RequirePackage {core/environments/secret}
 % \RequirePackage {core/environments/table}      % tables
+
+\ExplSyntaxOff

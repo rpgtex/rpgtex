@@ -8,6 +8,7 @@
 
 %% Define the nice simple key-wrappers
 \input {core/modules/helpers.rpg-code.tex}
+\ExplSyntaxOn %% the module turns expl3 syntax off at its end, which also turns it off here
 \bool_new:N \__rpg_ShowBackground
 \bool_new:N \__rpg_ShowFooterDecoration
 
@@ -87,5 +88,4 @@
 		\PassOptionsToClass{ oneside }{\__rpg_BaseClass }
 	}
 }
-
-
+\ExplSyntaxOff

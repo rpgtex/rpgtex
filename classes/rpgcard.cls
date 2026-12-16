@@ -16,6 +16,7 @@
 \tl_set:Nn \__rpg_ClassDefaults {font,background,sections,columns=1}
 
 \input {core/rpgoptions.clo}
+\ExplSyntaxOn %% rpgoptions.clo turns expl3 syntax off at its end, which also turns it off here
 
 %% The base class depends on the bg option, which is only known once the options have been read.
 %% rpgoptions.clo has passed its options to standalone, so pass the font size on to article when it is used instead.
@@ -51,3 +52,5 @@
 {
 	\setlength{\footskip}{\baselineskip}
 }
+
+\ExplSyntaxOff
