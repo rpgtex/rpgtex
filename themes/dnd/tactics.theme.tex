@@ -174,10 +174,7 @@
 \cs_set_protected:Npn \__dnd_tactics_header:
 {
 	\par\nopagebreak\addvspace{3pt}
-	\tl_if_blank:VF \__dnd_tactics_engages {
-		\__dnd_tactics_line:nn {Engages}
-		{ \use:e { \exp_not:N \RpgPriority [ \exp_not:N \itshape ] { \exp_not:V \__dnd_tactics_engages } } }
-	}
+	\tl_if_blank:VF \__dnd_tactics_engages { \__dnd_tactics_line:nn {Engages} { \__dnd_tactics_engages } }
 	\tl_if_blank:VF \__dnd_tactics_targets
 	{
 		\__dnd_tactics_line:nn {Targets}

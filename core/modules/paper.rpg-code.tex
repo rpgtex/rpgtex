@@ -37,7 +37,9 @@
 		\ClearShipoutPictureBG
 		\tl_if_empty:nF{#1}
 		{
-			\AddToShipoutPictureBG{\includegraphics[width=\paperwidth,height=\paperheight]{#1}}
+			%% in a \put, so that the image does not move eso-pic's current point (which would push anything else in the
+			%% background layer, such as \AddToShipoutPictureBG* content, a page-width to the right)
+			\AddToShipoutPictureBG{\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{#1}}}
 		}
 	}
 }

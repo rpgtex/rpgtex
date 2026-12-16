@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Bugfixes
 * A statblock skill given more than once (in both `skills` and `skills-expertise`, or twice in one list) is now listed only once, with expertise taking priority. Previously it was listed twice, and a doubled Perception also inflated the passive Perception
 * Spaces around the items of `skills` and `skills-expertise` (such as `skills={stealth , perception}`) no longer stop a skill from being recognised, and a trailing comma no longer adds an empty skill
+* Content added to a single page's background with eso-pic's `\AddToShipoutPictureBG*` is now visible above a paper image (`\RpgThemePaperImage`, such as the dnd theme's paper). Previously the paper image pushed it a page-width to the right, off the page
 
 ### Style Changes
 * The D&D skills of a statblock are shown in the same case however they are typed (`skills={PERCEPTION}` gives `Perception`)
