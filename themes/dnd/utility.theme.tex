@@ -1,4 +1,5 @@
 \ExplSyntaxOn
+% \begin{noindent}
 \RpgThemeDiceFormat
 {
 	% #1: Dice Number, #2: Dice Sides, #3: Modifier
@@ -16,6 +17,7 @@
 	\__dnd_diceMean{}~(\__dnd_diceCount d#2
 	\fp_compare:nNnTF { #3 } { = } { 0 }{}{#3})
 }
+% \end{noindent}
 \ExplSyntaxOff
 
 

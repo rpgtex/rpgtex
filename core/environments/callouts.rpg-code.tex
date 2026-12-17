@@ -4,6 +4,7 @@
 
 % Callouts are boxed text that highlight information to the reader
 \ExplSyntaxOn
+% \begin{noindent}
 
 \DeclareTColorBox	{__RpgTip}		{O{}} { rpgtip, #1		}
 \DeclareTColorBox	{__RpgNarration}{O{}} { rpgnarration, #1	}
@@ -24,7 +25,6 @@
 \cs_generate_variant:Nn\__rpg_ExpandBegin:nn{nx}
 \tl_new:N \__rpg_boxArgs
 
-% \begin{noindent}
 \NewDocumentEnvironment {RpgTip}	{ O{} m }
 {
 	\group_begin:

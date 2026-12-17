@@ -1,10 +1,11 @@
-% \begin{noindent}
 
 \ExplSyntaxOn
+% \begin{noindent}
 \DeclareDocumentCommand\ConditionalRagged{}
 {
 	\bool_if:NF \__rpg_IsJustified {\RaggedRight}
 }
+% \end{noindent}
 \ExplSyntaxOff
  
 %%% Sidebar
@@ -87,4 +88,3 @@
 		rounded corners,
 	}
 }
-% \end{noindent}

@@ -1,0 +1,36 @@
+# latexindent settings for rpgtex. Run as:
+#     latexindent -l=.latexindent.yaml -s -w <file>
+# (latexindent does not find this file by itself: see STYLE.md.)
+# expl3 code is not indented by latexindent at all: every expl3 region is wrapped in % \begin{noindent} ... % \end{noindent}
+
+# Indent with tabs
+defaultIndent: "\t"
+
+# Indent the body of the document environment
+noAdditionalIndent:
+  document: 0
+
+# Indent everything after a heading, by its level, so that the level is visible at a glance
+indentAfterHeadings:
+  part:
+    indentAfterThisHeading: 1
+    level: 1
+  chapter:
+    indentAfterThisHeading: 1
+    level: 2
+  section:
+    indentAfterThisHeading: 1
+    level: 3
+  subsection:
+    indentAfterThisHeading: 1
+    level: 4
+  subsubsection:
+    indentAfterThisHeading: 1
+    level: 5
+
+indentRules:
+  part: "\t"
+  chapter: "\t"
+  section: "\t"
+  subsection: "\t"
+  subsubsection: "\t"

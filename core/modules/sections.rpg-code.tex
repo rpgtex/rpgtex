@@ -1,4 +1,5 @@
 \ExplSyntaxOn
+% \begin{noindent}
 %%%%%%%%%%%%%%%%%%%%%%%%%%
 % Section manipulation
 %%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -29,7 +30,6 @@
 	}
 }
 
-% \begin{noindent}
 \NewDocumentCommand\RpgFake{m m}
 {
 	\phantomsection
@@ -63,7 +63,6 @@
 	\def\subsectionmark#1{\__rpg_subsectionmark{#1}\def\RpgSubsectionName{#1}}
 	\def\subsubsectionmark#1{\__rpg_subsubsectionmark{#1}\def\RpgSubsubsectionName{#1}}
 }
-% \end{noindent}
 
 
 %% A variant of the usual \titleline command, but which respects the current \linewidth. 
@@ -77,4 +76,5 @@
 	\leavevmode #1\endgraf         % \endgraf, not \par: wrapfig doesn't count this as a line
 	\endgroup
 	\hrule\@height\z@ \nobreak}
+% \end{noindent}
 \ExplSyntaxOff

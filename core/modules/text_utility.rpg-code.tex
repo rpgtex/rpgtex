@@ -2,6 +2,7 @@
 %% Text formatting & manipulation
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \ExplSyntaxOn
+% \begin{noindent}
 
 %% Outputs a ``page \pageref{}'', optionally wrapped in braces
 %% [t] = no wrapping, [c] = {curly}, [c] = (parenthesis), [b] = [braces]
@@ -166,7 +167,6 @@
 \tl_if_exist:NF \__rpg_prioritySeparator { \tl_new:N \__rpg_prioritySeparator }
 
 %% noindent: latexindent misreads the `{..} = {..}' comparisons below and flattens the indentation
-% \begin{noindent}
 \DeclareDocumentCommand\RpgPriority{ O{} m }
 {
 	\seq_set_from_clist:Nn \__rpg_priorityItems {#2}
@@ -181,7 +181,6 @@
 		}
 	}
 }
-% \end{noindent}
 
 %% Sets the text placed between the items of a priority list (default `;~')
 \NewDocumentCommand\RpgPrioritySetSeparator{m}
@@ -190,4 +189,5 @@
 }
 
 \RpgPrioritySetSeparator{;~}
+% \end{noindent}
 \ExplSyntaxOff

@@ -22,3 +22,9 @@ It is helpful to enforce some consistent styling rules to be used throughout thi
 
 * Braces use Allman-style formatting, with each nested level indented
 * When defining large blocks of variables, use whitespace/tabs to align them visually
+
+## expl3 Syntax in Files
+
+* Every file containing expl3 code turns expl3 syntax on itself (`\ExplSyntaxOn`) and off at its end (`\ExplSyntaxOff`). Never rely on the file that loaded it, or a file loaded before it, to have left the syntax on.
+* expl3 syntax does not nest: the `\ExplSyntaxOff` at the end of an input file also turns it off in the file that loaded it. So after an `\input`, turn expl3 syntax back on before any expl3 code that follows (in `rpgcore.def`, `\__rpg_InputModule:n` does this for each module).
+* Theme `.cfg` files are always read in normal syntax by `\RpgSetTheme`, wherever it is called from.

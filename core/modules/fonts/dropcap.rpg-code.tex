@@ -3,6 +3,7 @@
 % % RpgDropCap
 % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \ExplSyntaxOn
+% \begin{noindent}
 \renewcommand{\LettrineFontHook} { \RpgFontDropCap} %feed the desired font into the lettrine pipeline
 \renewcommand{\LettrineTextFont}{\RpgFontDropCapAfter}
 
@@ -39,4 +40,5 @@
 	\int_set:Nn\__rpg_DropCapHeight{#1}
 }
 \RpgThemeDropCapHeight{4}
+% \end{noindent}
 \ExplSyntaxOff

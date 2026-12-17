@@ -2,6 +2,7 @@
 %% Map Areas
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \ExplSyntaxOn
+% \begin{noindent}
 
 \RpgThemeKeys{ rpg / map }
 {
@@ -93,7 +94,6 @@
 \seq_new:N \__rpg_MapStack %% The length of this array is the nesting depth, the value at each element is the current no. of elements at that depth
 \msg_new:nnn{rpg}{bad-map}{Cannot~activate~an~area~without~an~RpgMap~environment}
 
-% \begin{noindent}
 %% Dispatch function for \area and RpgArea
 %%	#1	Label name for the area
 %%	#2	Display name for the area
@@ -106,7 +106,6 @@
 	\__rpg_mapMakeLabels:nn{#1}{\__rpg_labelName}
 	\group_end:
 }
-% \end{noindent}
 
 %% Each area constructs a parent prefix used for descending 
 \cs_new_protected:Npn \__rpg_mapMakePrefix:
@@ -172,7 +171,6 @@
 
 
 %% Choose which \section/\subsection to write the header with
-% \begin{noindent}
 \cs_new_protected:Npn \__rpg_mapRenderHeadings:nn#1#2
 {
 	\def\__rpg_inserter{}

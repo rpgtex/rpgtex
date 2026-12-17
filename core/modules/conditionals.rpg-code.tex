@@ -3,6 +3,7 @@
 %% Runs code depending on the active package options, or on the current position in the document
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \ExplSyntaxOn
+% \begin{noindent}
 
 %% Runs #1 if the font option is active, and #2 otherwise
 \NewDocumentCommand\RpgIfFontTF{+m +m}
@@ -93,4 +94,5 @@
 {
 	\RpgIfColoursEqualTF{#1}{#2}{#3}{}
 }
+% \end{noindent}
 \ExplSyntaxOff

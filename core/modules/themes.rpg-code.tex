@@ -1,8 +1,11 @@
 %%%%%% Theme switching
 \ExplSyntaxOn
+% \begin{noindent}
 
 
 %% The function used to switch themes. Immediately loads in the new overloads, overloading any previous definitions
+%% A theme's .cfg is always read in normal (not expl3) syntax, wherever \RpgSetTheme is called from, and expl3 syntax
+%% is left off afterwards
 %% I
 \NewDocumentCommand\RpgSetTheme { m }
 {
@@ -11,18 +14,21 @@
 	\def\temp@themePath{\__rpg_ThemePath/#1/#1.cfg}
 	\file_if_exist:nTF \temp@themePath
 	{
+		\ExplSyntaxOff
 		\input{\tl_use:N \temp@themePath}
 	}
 	{
 		%%% Then try looking in my *original* path
 		\file_if_exist:nTF{\RpgPackagePath/themes/#1/#1.cfg}
 		{
+			\ExplSyntaxOff
 			\input{\RpgPackagePath/themes/#1/#1.cfg}
 		}
 		{
 			%%%if not found then try reading it as a direct reference
 			\file_if_exist:nTF{#1}
 			{
+				\ExplSyntaxOff
 				\input{#1}
 			}
 			{
@@ -40,4 +46,5 @@
 {
 	\tl_set:Nn \__rpg_ThemePath {#1}
 }
+% \end{noindent}
 \ExplSyntaxOff

@@ -41,6 +41,7 @@
 
 \usetikzlibrary{calc}
 \ExplSyntaxOn
+% \begin{noindent}
 
 \sys_if_engine_luatex:T
 {
@@ -119,4 +120,5 @@
 % \RequirePackage {core/environments/secret}
 % \RequirePackage {core/environments/table}      % tables
 
+% \end{noindent}
 \ExplSyntaxOff

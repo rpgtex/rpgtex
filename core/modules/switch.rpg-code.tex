@@ -2,6 +2,7 @@
 % Switches
 %%%%%%%%%%%%%%%%%%%%%%
 \ExplSyntaxOn
+% \begin{noindent}
 
 \prop_new:N \__rpg_SwitchList
 \msg_new:nnn {rpg} {bad-switch} {Cannot~load~Switch~with~key~'#1':~key~not~in~registry}
@@ -63,4 +64,5 @@
 		\msg_error:nnn{rpg}{bad-switch}{#1}
 	}
 }
+% \end{noindent}
 \ExplSyntaxOff

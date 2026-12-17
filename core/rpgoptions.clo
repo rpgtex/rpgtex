@@ -1,4 +1,5 @@
 \ExplSyntaxOn
+% \begin{noindent}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Class / Package options
@@ -88,4 +89,5 @@
 		\PassOptionsToClass{ oneside }{\__rpg_BaseClass }
 	}
 }
+% \end{noindent}
 \ExplSyntaxOff

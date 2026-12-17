@@ -4,6 +4,7 @@
 \RequirePackage {expl3}
 \input{core/rpgversion.def} %% sets \RpgVersion and \RpgDate
 \ProvidesExplClass{rpghandout}{\RpgDate} {\RpgVersion} { Handout Template for RPG material }
+% \begin{noindent}
 
 \bool_new:N \__rpg_IsClass
 \bool_set_true:N \__rpg_IsClass
@@ -37,4 +38,5 @@
 \setlength {\RaggedRightRightskip} {0pt plus 1em}
 \setlength {\RaggedRightParindent} {\parindent}
 
+% \end{noindent}
 \ExplSyntaxOff

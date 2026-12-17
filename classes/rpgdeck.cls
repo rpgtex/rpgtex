@@ -3,6 +3,7 @@
 \RequirePackage {expl3}
 \input{core/rpgversion.def} %% sets \RpgVersion and \RpgDate
 \ProvidesExplClass{rpgdeck}{\RpgDate} {\RpgVersion} { Deck Template for RPG material }
+% \begin{noindent}
 
 \bool_new:N \__rpg_IsClass
 \bool_set_true:N \__rpg_IsClass
@@ -33,4 +34,5 @@
 \RpgThemeTitleMode{header}
 \pagestyle{empty}
 
+% \end{noindent}
 \ExplSyntaxOff

@@ -4,6 +4,7 @@
 \RequirePackage{expl3}
 \input{core/rpgversion.def} %% sets \RpgVersion and \RpgDate
 \ProvidesExplPackage{rpgtex}{\RpgDate} {\RpgVersion} { Template for RPG material }
+% \begin{noindent}
 
 
 
@@ -20,14 +21,14 @@
 
 	\input {core/rpgoptions.clo}
 }
-\ExplSyntaxOn %% rpgoptions.clo turns expl3 syntax off at its end, which also turns it off here
 
 
 %% Load the core definitions 
 \input {core/rpgcore.def}
-\ExplSyntaxOn %% as does rpgcore.def
+\ExplSyntaxOn %% rpgcore.def (like every code file) turns expl3 syntax off at its end, which also turns it off here
 
 %% Then set the theme (if none set as option, go to Default)
 \RpgSetTheme{\__rpg_Theme}
 
+% \end{noindent}
 \ExplSyntaxOff

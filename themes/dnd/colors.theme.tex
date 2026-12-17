@@ -65,6 +65,7 @@
 }
 
 \ExplSyntaxOn
+% \begin{noindent}
 \DeclareDocumentCommand\RpgAdvanceColors{}
 {
 	\__rpg_checkColorList:
@@ -97,5 +98,6 @@
 \seq_clear_new:N \__rpg_ColorCycle
 \msg_set:nnn {rpg}{empty-colors}{No~colors~in~color~cycle.~Call~RpgThemeSetColorCycle}
 
+% \end{noindent}
 \ExplSyntaxOff
 \RpgSetPHBColors{}

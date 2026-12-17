@@ -1,5 +1,6 @@
 %% Declare the syntax used here, rather than relying on the file loaded before (themes may be loaded mid-document)
 \ExplSyntaxOn
+% \begin{noindent}
 %%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Helpful user macros
 %%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -42,7 +43,6 @@ This~cantrip~improves~with~your~character~level:
 %% Text Format
 %%%%%%%%%%%%%%%%%%%%
 
-% \begin{noindent}
 \RpgThemeSpellFormat{
 	 
 	\subsubsection{#1}
@@ -71,7 +71,6 @@ This~cantrip~improves~with~your~character~level:
 	%% spell body
 	#2
 }
-% \end{noindent}
 
 %% Formats `3rd level conjuration' or `Evocation cantrip'
 \cs_set_protected:Npn \__rpg_dnd_spell_header:
@@ -171,4 +170,5 @@ This~cantrip~improves~with~your~character~level:
 	}
 }
 
+% \end{noindent}
 \ExplSyntaxOff

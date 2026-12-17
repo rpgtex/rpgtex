@@ -1,4 +1,5 @@
 \ExplSyntaxOn
+% \begin{noindent}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Tactics Environment
@@ -86,10 +87,8 @@
 
 		]
 		% Custom overloads
-		% \begin{noindent}
 			\cs_set_eq:NN \tactic \__dnd_tactics_entry:nn
 			\cs_set_eq:NN \section \__dnd_tactics_section:n
-		% \end{noindent}
 		\skip_zero:N \parskip
 
 		%% Main title
@@ -101,10 +100,8 @@
 			\hfill { \itshape \color{\__dnd_tactics_headerColor} \__dnd_tactics_summary }
 		}
 
-		% \begin{noindent}
 		\bool_if:NT\__dnd_tactics_twoColumns
 		{ \setlength \multicolsep {0pt} \begin{multicols}{2} }
-		% \end{noindent}
 
 		%% Insert the summary block
 		\__dnd_tactics_header:
@@ -123,10 +120,8 @@
 			#2 \par
 		}
 
-		% \begin{noindent}
 		\bool_if:NT\__dnd_tactics_twoColumns
 		{ \end{multicols}}
-		% \end{noindent}
 	\end{tcolorbox}
 }
 
@@ -184,4 +179,5 @@
 }
 
 
+% \end{noindent}
 \ExplSyntaxOff

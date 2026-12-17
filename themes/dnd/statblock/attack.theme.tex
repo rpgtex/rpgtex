@@ -1,4 +1,5 @@
 \ExplSyntaxOn
+% \begin{noindent}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Attacks
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -28,7 +29,6 @@
 %% Formats the attack into the standard form:
 %% Melee/Ranged (distance-in-ft): +x to hit. On hit [damage-calculation] damage, [optional plus] [optional or]. 
 
-%\begin{noindent}
 \DeclareDocumentCommand {\RpgStatAttack} {m O{}}
 {
 	\group_begin:
@@ -58,7 +58,6 @@
 	}
 	\group_end:
 }
-% \end{noindent}
 
 
 \cs_set_protected_nopar:Npn \__dnd_make_modifier:nnn#1#2#3
@@ -112,4 +111,5 @@
 	}
 }
 
+% \end{noindent}
 \ExplSyntaxOff

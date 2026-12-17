@@ -3,6 +3,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \ExplSyntaxOn
+% \begin{noindent}
 
 \NewDocumentEnvironment{RpgCard}{ O{} +b }
 {
@@ -46,7 +47,6 @@
 	\RpgThemeTLKey{opacity}{\__rpg_card_opacity}{}
 }
 
-% \begin{noindent}
 \NewDocumentCommand\RpgCardReset{}
 {
 	\tcbset{rpgcard-composite/.style={rpgcard}} %% resets the composite back to the baseline
@@ -111,7 +111,6 @@
 
 }
 
-%\end{noindent}
 
 \tcbset{rpgcard-composite/.style={}}
 \newtcolorbox{__RpgCard}[1][]{
@@ -240,4 +239,5 @@
 %%%%% And at the very end....
 
 \RpgCardReset{} %(place it into a default state after everything has been declared)
+% \end{noindent}
 \ExplSyntaxOff
