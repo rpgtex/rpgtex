@@ -34,3 +34,7 @@ indentRules:
   section: "\t"
   subsection: "\t"
   subsubsection: "\t"
+
+# One level of indentation per brace, also for key = {...} (as in STYLE.md), rather than latexindent's two
+noAdditionalIndentGlobal:
+  keyEqualsValuesBracesBrackets: 1

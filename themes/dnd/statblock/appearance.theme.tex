@@ -6,26 +6,26 @@
 %% The appearance of the box which wraps each statblock 
 %% \RpgStatLegacyMode replaces it with the legacy appearance
 \tcbset{rpgstatbox/.style={
-			enhanced jigsaw,
-			opacityback= 0.8,
-			before skip      = 6pt plus 3pt minus 3pt,
-			boxrule          = 2pt,
-			parbox           = false,
-			boxsep           = 2pt,
-			toptitle         = 8pt,
-			top              = 0pt,
-			left             = 2pt,
-			right            = 2pt,
-			bottom           = 7pt,
-			rounded corners,
-			arc=2mm,
-			% oversize         = 0pt,
-			colback          = StatblockBackground,
-			colbacktitle     = StatblockBackground,
-			colframe         = StatblockFrame,
-			fontupper        = \RpgFontStatBlockBody,
-			fontlower        = \RpgFontStatBlockBody,
-		}}
+		enhanced jigsaw,
+		opacityback= 0.8,
+		before skip      = 6pt plus 3pt minus 3pt,
+		boxrule          = 2pt,
+		parbox           = false,
+		boxsep           = 2pt,
+		toptitle         = 8pt,
+		top              = 0pt,
+		left             = 2pt,
+		right            = 2pt,
+		bottom           = 7pt,
+		rounded corners,
+		arc=2mm,
+		% oversize         = 0pt,
+		colback          = StatblockBackground,
+		colbacktitle     = StatblockBackground,
+		colframe         = StatblockFrame,
+		fontupper        = \RpgFontStatBlockBody,
+		fontlower        = \RpgFontStatBlockBody,
+	}}
 
 %% The optional argument is used by the statblock to add the filigree frame
 \DeclareTColorBox {RpgStatBox} { O{}} {rpgstatbox, #1}

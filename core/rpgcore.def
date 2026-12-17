@@ -26,11 +26,11 @@
 \RequirePackage{adjustbox}					%% For RpgCard boxes
 
 %% For strip environment -- needs some care as cuted can drop content if its the last thing on the page
-\RequirePackage{cuted}					
+\RequirePackage{cuted}
 \AtEndDocument{\ifvoid\hold@viper\else\ifdim\pagegoal=\maxdimen\par\null\fi\fi} %% should fix the cuted issue
 \RequirePackage{nameref}					%% For \nameref command
 \RequirePackage {xparse}					% expl3 programming layer
-\RequirePackage {multicol}					
+\RequirePackage {multicol}
 \RequirePackage {microtype} % Improve ragged2e hyphenation and overfull boxes
 \RequirePackage {ragged2e}
 \RequirePackage {siunitx}					% number formatting (\RpgNumber)
