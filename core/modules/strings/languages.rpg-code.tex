@@ -175,6 +175,17 @@
 }
 \cs_generate_variant:Nn \__rpg_LanguageFollow:n {e}
 
+%% Reapplies the current language if a language whose strings have changed is part of it (rather than waiting for the
+%% next change of language), so that the change takes effect, and a later language in the chain still overrides it
+%% Arguments:	#1 The language whose strings have changed
+\cs_new_protected:Npn \__rpg_LanguageUpdate:n #1
+{
+	\prop_if_in:NnT \__rpg_languageChain {#1}
+	{
+		\__rpg_LanguageSet:V \__rpg_currentLanguage
+	}
+}
+
 %% Applies a language's list, after applying what it falls back to: a dialect's parent (which in turn applies its own
 %% parent, and so on), or English for a language. Parents must be declared before their dialects, so they cannot form
 %% a loop. The languages applied are recorded in \__rpg_languageChain, for \RpgStringSet
