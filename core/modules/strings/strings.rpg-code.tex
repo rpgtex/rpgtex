@@ -32,6 +32,8 @@
 \seq_new:N \__rpg_StringKeys				%% every declared key, in order, for the report of missing translations
 \prop_new:N \__rpg_LanguageParents			%% map[dialect] = its parent (languages have no entry: they fall back to English)
 \tl_new:N \__rpg_Language_english			%% The definitions saved for the english language. Each language declared gets a corresponding variable
+\seq_new:N \__rpg_Languages				%% every declared language and dialect (including English), for clearing all strings
+\seq_gput_right:Nn \__rpg_Languages {english}
 \tl_set:Nn \__rpg_currentLanguage {english}	%% The language currently applied (defaults to English)
 
 %% the languages applied by the last \RpgSetLanguage (the language, its ancestors, and English), and every language

@@ -25,6 +25,7 @@
 		{
 			%% It is new: create a token list which will be replayed when the language is activated
 			\tl_new:c {__rpg_Language_#1}
+			\seq_gput_right:Nn \__rpg_Languages {#1}
 		}
 	}
 }
@@ -48,6 +49,7 @@
 
 		%% token list which will be replayed when the dialect is activated
 		\tl_new:c {__rpg_Language_#1}
+		\seq_gput_right:Nn \__rpg_Languages {#1}
 	}
 }
 
