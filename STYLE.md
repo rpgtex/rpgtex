@@ -9,6 +9,8 @@ It is helpful to enforce some consistent styling rules to be used throughout thi
 * All global-scope user-facing code begins with the prefix `\Rpg`
 * Exceptions are allowed for locally redefined functions (the `\area` function/environment for RpgMaps, for example)
 * All functions used to modify the theme (i.e. those called by designers, not by users) begin with the prefix `RpgTheme`
+* All functions used to declare, set or translate strings (i.e. those called by designers and translators to manage the generated text) begin with the prefix `RpgString`
+	* String keys use lowercase letters, digits and hyphens (`hit-points`). Strings used by only one theme put the theme's name and a slash in front (`dnd/legendary-actions`); strings shared between themes have no prefix
 
 ### Internal Code
 
@@ -22,6 +24,29 @@ It is helpful to enforce some consistent styling rules to be used throughout thi
 
 * Braces use Allman-style formatting, with each nested level indented
 * When defining large blocks of variables, use whitespace/tabs to align them visually
+
+## Structure
+
+* User-facing commands read as a summary of what they do, with only the baseline logic: the mechanics belong in named internal functions, after the user-facing commands
+* Code comes in cascade order, both within a file and across a module's files: the order in which things are declared, set, used and reported (in `strings/`, for example, languages come before the strings set in them)
+* A module which outgrows one file becomes a folder, with a header file of the same name (such as `fonts/fonts.rpg-code.tex`). The header holds the module's overview and the state its parts share, and inputs the parts; each part declares the variables and messages only it uses
+
+## Comments
+
+* Comments use `%%`, including inside code (indented with the code) and after a declaration on the same line. A single `%` is reserved for the `noindent` markers (see below) and for code which has been commented out.
+* Each file starts with a banner naming what it contains, and a second banner separates the internal functions, which come after the user-facing commands:
+	```latex
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	%% Strings & Translations
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	```
+* Every command and internal function has a `%%` description above it, saying what it does (without a full stop at the end of the line), followed by its arguments, one per line and aligned with tabs. Optional arguments are given in square brackets, with their default:
+	```latex
+	%% Declares a string, with its number of arguments and its English text
+	%% Arguments:	#1 The key of the string
+	%%				[#2] The number of arguments the string takes (default: 0)
+	%%				#3 The English text, using #1, #2... for its arguments
+	```
 
 ## expl3 Syntax in Files
 

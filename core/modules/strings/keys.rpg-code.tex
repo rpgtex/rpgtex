@@ -1,0 +1,123 @@
+%%%%%%%%%%%%%%%%
+%% Strings: Keys
+%%%%%%%%%%%%%%%%
+%% Declaring strings, setting their text in a language, and using them
+\ExplSyntaxOn
+% \begin{noindent}
+
+%% Declares a string, with its number of arguments and its English text
+%% Arguments:	#1 The key of the string
+%%				[#2] The number of arguments the string takes (default: 0)
+%%				#3 The English text, using #1, #2... for its arguments
+\NewDocumentCommand\RpgStringDeclare{m O{0} +m}
+{
+	\cs_if_exist:cTF {__rpg_StringArity/\tl_to_str:n {#1}}
+	{
+		\msg_error:nnn {rpg} {string-exists} {#1}
+	}
+	{
+		\str_set:Nn \__rpg_stringKey {#1}
+		\tl_const:cn {__rpg_StringArity/\__rpg_stringKey} {#2}
+		\seq_gput_right:NV \__rpg_StringKeys \__rpg_stringKey
+		\__rpg_StringStore:nnn {english} {#1} {#3}
+		%% applied straight away, so that it can be used before any language is applied
+		\cs_set_eq:cc {__rpg_String_\__rpg_stringKey} {__rpg_String/english/\__rpg_stringKey}
+	}
+}
+
+%% Outputs a string. Expandable, so that strings can be title-cased, used in bookmarks, and so on
+%% Arguments:	#1 The key of the string, followed by the string's own arguments (\RpgString{damage}{7 (1d8)}{fire})
+\cs_new:Npn \RpgString #1
+{
+	\cs_if_exist_use:cF {__rpg_String_\tl_to_str:n {#1}}
+	{
+		\msg_expandable_error:nnn {rpg} {string-undefined} {#1}
+	}
+}
+
+%% Sets a string in a language (stored, and applied when the language is next applied)
+%% Arguments:	#1 The language
+%%				#2 The key of the string
+%%				#3 The text, using #1, #2... for the string's arguments
+\NewDocumentCommand\RpgStringSet{m m +m}
+{
+	\tl_if_exist:cTF {__rpg_Language_#1}
+	{
+		\cs_if_exist:cTF {__rpg_StringArity/\tl_to_str:n {#2}}
+		{
+			\__rpg_StringStore:nnn {#1} {#2} {#3}
+			%% if the language is already in use, reapply it now (rather than at the next change of language), so that
+			%% the change takes effect, and a later language in the chain still overrides it (see languages)
+			\prop_if_in:NnT \__rpg_languageChain {#1}
+			{
+				\__rpg_LanguageSet:V \__rpg_currentLanguage
+			}
+		}
+		{
+			\msg_warning:nnn {rpg} {string-unknown} {#2}
+		}
+	}
+	{
+		\msg_error:nnn {rpg} {string-language-unknown} {#1}
+	}
+}
+
+%% Sets many strings in one language (for a translation, or a theme changing some of its parent's text): within the
+%% block, \set{key}{text} is \RpgStringSet with this language
+%% Arguments:	#1 The language
+%%				#2 The block of \set commands
+\NewDocumentCommand\RpgStringBlock{m +m}
+{
+	%% the language is checked once here, so that a misspelt language gives one error rather than one for each string
+	\tl_if_exist:cTF {__rpg_Language_#1}
+	{
+		%% not a group: a language reapplied by \RpgStringSet (when the block is used in the document, for the language
+		%% in use) would be undone at the end of the group. Instead, any existing \set is saved, and restored afterwards
+		\cs_set_eq:NN \__rpg_stringSavedSet \set
+		\cs_set_protected:Npn \set ##1 ##2
+		{
+			\RpgStringSet {#1} {##1} {##2}
+		}
+		#2
+		\cs_set_eq:NN \set \__rpg_stringSavedSet
+	}
+	{
+		\msg_error:nnn {rpg} {string-language-unknown} {#1}
+	}
+}
+
+%%%%%%%%%%%%%%%%%%%%
+%% Internal functions
+%%%%%%%%%%%%%%%%%%%%
+
+\str_new:N \__rpg_stringKey			%% working variable: the key being declared or stored, as plain characters
+
+\msg_new:nnn {rpg} {string-exists}		{The~string~'#1'~has~already~been~declared.}
+\msg_new:nnn {rpg} {string-unknown}		{Cannot~set~the~string~'#1':~no~theme~has~declared~it~(check~the~spelling).}
+\msg_new:nnn {rpg} {string-undefined}	{The~string~'#1'~has~not~been~declared.}
+\msg_new:nnn {rpg} {string-language-unknown}	{Cannot~set~strings~in~language~'#1':~it~has~not~been~declared~(check~the~
+											spelling,~or~declare~it~with~\token_to_str:N \RpgStringDeclareLanguage).}
+
+%% Stores a string in a language: its text becomes a global macro, \__rpg_String/<language>/<key>, and the language's
+%% list gains a line which copies that macro into place (the first time the key is set in the language). Applying a
+%% language is then only a matter of copying macros, which is quick; the work of building them is done here, once
+%% Arguments:	#1 The language
+%%				#2 The key of the string
+%%				#3 The text
+\cs_new_protected:Npn \__rpg_StringStore:nnn #1#2#3
+{
+	\str_set:Nn \__rpg_stringKey {#2}
+	%% a key already set in this language is already in its list: only the macro changes
+	\cs_if_exist:cF {__rpg_String/#1/\__rpg_stringKey}
+	{
+		\tl_gput_right:ce {__rpg_Language_#1}
+		{
+			\cs_set_eq:NN \exp_not:c {__rpg_String_\__rpg_stringKey} \exp_not:c {__rpg_String/#1/\__rpg_stringKey}
+		}
+	}
+	\cs_generate_from_arg_count:cNnn {__rpg_String/#1/\__rpg_stringKey} \cs_gset:Npn
+		{ \tl_use:c {__rpg_StringArity/\__rpg_stringKey} } {#3}
+}
+
+% \end{noindent}
+\ExplSyntaxOff

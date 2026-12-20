@@ -1,0 +1,40 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Strings: Language List
+%%%%%%%%%%%%%%%%%%%%%%%%%
+%% The languages declared by default, and following the document's language
+\ExplSyntaxOn
+% \begin{noindent}
+
+%% The common languages, and babel's names for their dialects (polyglossia uses the base names)
+%% (a bare name is a language; dialect = parent is a dialect, and comes after its parent)
+\keyval_parse:nnn \RpgStringDeclareLanguage \RpgStringDeclareDialect
+{
+	french, german, spanish, italian, portuguese, dutch, polish, russian, ukrainian, czech, swedish, danish, norsk,
+	finnish, greek, hungarian, catalan, turkish, latin,
+	british = english, UKenglish = english, american = english, USenglish = english, canadian = english,
+	australian = english, newzealand = english,
+	acadian = french, canadien = french,
+	ngerman = german, austrian = german, naustrian = german, swissgerman = german, nswissgerman = german,
+	brazil = portuguese, brazilian = portuguese, portuges = portuguese,
+	nynorsk = norsk
+}
+
+%% Follows the document's language: at the start of the document, and (with babel) whenever the language changes
+%% polyglossia sets \languagename too, so its documents get their main language
+\AtBeginDocument
+{
+	\cs_if_exist:NT \AddBabelHook
+	{
+		\AddBabelHook {rpgtex} {afterextras} { \__rpg_LanguageFollow:e {\languagename} }
+	}
+	\cs_if_exist:NTF \languagename
+	{
+		\__rpg_LanguageFollow:e {\languagename}
+	}
+	{
+		\__rpg_LanguageSet:n {english}
+	}
+}
+
+% \end{noindent}
+\ExplSyntaxOff

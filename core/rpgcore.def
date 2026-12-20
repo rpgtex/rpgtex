@@ -88,6 +88,7 @@
 % % % Low-level modules first.
 
 \__rpg_InputModule:n {core/modules/	conditionals	.rpg-code.tex}
+\__rpg_InputModule:n {core/modules/	strings/strings	.rpg-code.tex}
 \__rpg_InputModule:n {core/modules/	themes			.rpg-code.tex}
 \__rpg_InputModule:n {core/modules/	colors			.rpg-code.tex}
 \__rpg_InputModule:n {core/modules/	dice			.rpg-code.tex}
