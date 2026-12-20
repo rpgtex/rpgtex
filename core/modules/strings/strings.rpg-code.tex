@@ -31,20 +31,20 @@
 
 \seq_new:N \__rpg_StringKeys				%% every declared key, in order, for the report of missing translations
 \prop_new:N \__rpg_LanguageParents			%% map[dialect] = its parent (languages have no entry: they fall back to English)
-\tl_new:N \__rpg_Language_english			%% The definitions saved for the english language. Each language declared gets a corresponding variable
+\tl_new:N \__rpg_Language_english			%% the strings set in English (each declared language has a list of its own)
 \seq_new:N \__rpg_Languages				%% every declared language and dialect (including English), for clearing all strings
 \seq_gput_right:Nn \__rpg_Languages {english}
-\tl_set:Nn \__rpg_currentLanguage {english}	%% The language currently applied (defaults to English)
+\tl_set:Nn \__rpg_currentLanguage {english}	%% the language currently applied (English to begin with)
 
 %% the languages applied by the last \RpgSetLanguage (the language, its ancestors, and English), and every language
 %% applied in the document (for the summary of missing translations). Both are property lists, with the languages as
 %% their keys, because keys are compared as strings: babel's \languagename is not made of the same characters as a
 %% language typed in a document, so the two would never be equal as items of a sequence
-\prop_new:N \__rpg_languageChain			%% A chain of parent languages, beginning with the current language (end ending with English), used to detect which languages are active.
+\prop_new:N \__rpg_languageChain			%% the current language, its parents, and English
 \prop_gput:Nnn \__rpg_languageChain {english} {}		%% English is in use until another language is applied
-\prop_new:N \__rpg_UsedLanguages			%% A list of all languages used in the document (from all chains). Used for summarising missing translations.
+\prop_new:N \__rpg_UsedLanguages			%% every language applied in the document
 \tl_new:N \__rpg_languageParent				%% working variable for following a language's parents
-\tl_new:N \__rpg_LanguageChosen				%% The language last given to \RpgSetLanguage, if any: one chosen in the preamble is applied at the start of the document, instead of the document's own language
+\tl_new:N \__rpg_LanguageChosen				%% the language last given to \RpgSetLanguage, if any: one chosen in the preamble is applied at the start of the document, instead of the document's own language
 
 \__rpg_InputModule:n {core/modules/strings/languages.rpg-code.tex}
 \__rpg_InputModule:n {core/modules/strings/keys.rpg-code.tex}
@@ -57,12 +57,13 @@
 
 
 %%%%%%%%%%%%%%%%%%%%%%
-% Design Decisions
+%% Design Decisions
 %%%%%%%%%%%%%%%%%%%%%%
 
 %% 1. We decided that all strings must be formally declared a part of a language. No implicit language-tagging allowed
 %% 2. We allowed a small amount of English-chauvinism: English is the default base language, and all strings must have an English definition
-%% 3. Strings are stored as macros (rather than in prop_lists) to make access linear.
+%% 3. Strings are stored as macros (rather than in prop_lists), so that finding one is a single step rather than a search through a list
 %% 4. Strings are given a fixed arity, but are not obliged to use all of their arguments
-%% 5. The language-changing function is hooked into babel and polyglossia (via \languagename), so a document begins with a declared language
-%% 6. Dialects form chains -- they inherit the definitions from their parents, and then apply their own tweaks (i.e. quebecois inherits french by default, then modifies on top). Languages are translations, with english as their baseline, and every chain of dialects ends at a language or english (coupled with #2 this means it is impossible for a string to be undefined in a language -- it will just revert back to english)
+%% 5. Where it is convenient, strings follow the document's own language (babel's changes of language, and the main language set with babel or polyglossia); where they do not, \RpgSetLanguage sets it directly
+%% 6. Dialects form chains -- they inherit the definitions from their parents, and then apply their own tweaks (i.e. canadien inherits french by default, then modifies on top). Languages are translations, with english as their baseline, and every chain of dialects ends at a language or english (coupled with #2 this means it is impossible for a string to be undefined in a language -- it will just revert back to english)
+%% 7. Redeclaring a string is always an error, to catch accidental name collisions. Instead of allowing redeclaration, \RpgStringClearAll wipes every string (keeping the languages declared), so a theme can be reloaded -- or replaced by another which declares the same keys differently -- by starting from a blank slate (default.cfg is intended to call it, so every theme built on default starts afresh)

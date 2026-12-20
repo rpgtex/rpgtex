@@ -20,12 +20,7 @@
 		%% for 2.5); a string with an invalid number is not declared
 		\str_case:nnTF {#2} { {0}{} {1}{} {2}{} {3}{} {4}{} {5}{} {6}{} {7}{} {8}{} {9}{} }
 		{
-			\str_set:Nn \__rpg_stringKey {#1}
-			\tl_const:cn {__rpg_StringArity/\__rpg_stringKey} {#2}
-			\seq_gput_right:NV \__rpg_StringKeys \__rpg_stringKey
-			\__rpg_StringStore:nnn {english} {#1} {#3}
-			%% applied straight away, so that it can be used before any language is applied
-			\cs_set_eq:cc {__rpg_String_\__rpg_stringKey} {__rpg_String/english/\__rpg_stringKey}
+			\__rpg_StringNew:nnn {#1} {#2} {#3}
 		}
 		{
 			\msg_error:nnnn {rpg} {string-arity} {#1} {#2}
@@ -120,6 +115,20 @@
 \msg_new:nnn {rpg} {string-undefined}	{The~string~'#1'~has~not~been~declared.}
 \msg_new:nnn {rpg} {string-language-unknown}	{Cannot~set~strings~in~language~'#1':~it~has~not~been~declared~(check~the~
 											spelling,~or~declare~it~with~\token_to_str:N \RpgStringDeclareLanguage).}
+
+%% Creates a string: records its key and number of arguments, and stores its English text
+%% Arguments:	#1 The key of the string
+%%				#2 The number of arguments
+%%				#3 The English text
+\cs_new_protected:Npn \__rpg_StringNew:nnn #1#2#3
+{
+	\str_set:Nn \__rpg_stringKey {#1}
+	\tl_const:cn {__rpg_StringArity/\__rpg_stringKey} {#2}
+	\seq_gput_right:NV \__rpg_StringKeys \__rpg_stringKey
+	\__rpg_StringStore:nnn {english} {#1} {#3}
+	%% applied straight away, so that it can be used before any language is applied
+	\cs_set_eq:cc {__rpg_String_\__rpg_stringKey} {__rpg_String/english/\__rpg_stringKey}
+}
 
 %% Stores a string in a language: its text becomes a global macro, \__rpg_String/<language>/<key>, and the language's
 %% list gains a line which copies that macro into place (the first time the key is set in the language). Applying a

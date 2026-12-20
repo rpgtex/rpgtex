@@ -56,7 +56,7 @@
 %% Applies a language: English, then (for a dialect) its parents (oldest first), then the language itself
 %% Local, so a change of language inside a group (such as babel's otherlanguage) is undone when the group ends
 %% An undeclared language is an error here, since the author has named it (and so has probably misspelt it); when
-%% babel or polyglossia switches to one, it is only a warning (see \__rpg_LanguageFollow:n)
+%% the document's own language is one, it is only a warning (see \__rpg_LanguageFollow:n)
 %% Arguments:	#1 The language
 \NewDocumentCommand\RpgSetLanguage{m}
 {
@@ -164,9 +164,10 @@
 }
 \cs_generate_variant:Nn \__rpg_LanguageSet:n {e, V}
 
-%% Applies a language that babel or polyglossia has switched to. An undeclared language gives a warning, the first
-%% time it is used: babel supports far more languages than are declared here, and English is the right result for
-%% a language with no translations, so the document should still compile cleanly
+%% Applies the document's own language, where it is followed from babel or polyglossia (see language_list). An
+%% undeclared language gives a warning, the first time it is used: babel supports far more languages than are declared
+%% here, and English is the right result for a language with no translations, so the document should still compile
+%% cleanly
 %% Arguments:	#1 The language
 \cs_new_protected:Npn \__rpg_LanguageFollow:n #1
 {
