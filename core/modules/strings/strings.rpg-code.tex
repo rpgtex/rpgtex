@@ -41,6 +41,7 @@
 \prop_new:N \__rpg_languageChain			%% A chain of parent languages, beginning with the current language (end ending with English), used to detect which languages are active.
 \prop_new:N \__rpg_UsedLanguages			%% A list of all languages used in the document (from all chains). Used for summarising missing translations.
 \tl_new:N \__rpg_languageParent				%% working variable for following a language's parents
+\tl_new:N \__rpg_LanguageChosen				%% The language last given to \RpgSetLanguage, if any: one chosen in the preamble is applied at the start of the document, instead of the document's own language
 
 \__rpg_InputModule:n {core/modules/strings/languages.rpg-code.tex}
 \__rpg_InputModule:n {core/modules/strings/keys.rpg-code.tex}

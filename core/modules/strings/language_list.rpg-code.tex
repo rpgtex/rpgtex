@@ -20,19 +20,22 @@
 }
 
 %% Follows the document's language: at the start of the document, and (with babel) whenever the language changes
-%% polyglossia sets \languagename too, so its documents get their main language
-\AtBeginDocument
+%% polyglossia sets \languagename too, so its documents get their main language. A language chosen with
+%% \RpgSetLanguage in the preamble is applied instead, at the start (later switches still follow babel)
+%% This runs at the end of \begin{document}, after everything added with \AtBeginDocument: babel selects its own
+%% language there, which would otherwise replace the choice
+\hook_gput_code:nnn {begindocument/end} {rpgtex}
 {
 	\cs_if_exist:NT \AddBabelHook
 	{
 		\AddBabelHook {rpgtex} {afterextras} { \__rpg_LanguageFollow:e {\languagename} }
 	}
-	\cs_if_exist:NTF \languagename
+	\tl_if_empty:NTF \__rpg_LanguageChosen
 	{
 		\__rpg_LanguageFollow:e {\languagename}
 	}
 	{
-		\__rpg_LanguageSet:n {english}
+		\__rpg_LanguageSet:V \__rpg_LanguageChosen
 	}
 }
 

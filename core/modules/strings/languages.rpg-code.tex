@@ -63,6 +63,9 @@
 		\msg_error:nne {rpg} {string-language-switch} {#1}
 	}
 	\__rpg_LanguageSet:e {#1}
+	%% remembered for the start of the document, so that a choice made in the preamble is not replaced by the
+	%% document's own language (see language_list)
+	\tl_gset:Ne \__rpg_LanguageChosen {#1}
 }
 
 %%%%%%%%%%%%%%%%%%%%%
