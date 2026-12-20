@@ -7,22 +7,29 @@
 
 %% Lists the strings which have no translation in a language (for a dialect, counting those inherited from its
 %% parents), and so are shown in English. Written to the terminal and the log
+%% An undeclared language is an error, since it has probably been misspelt
 %% Arguments:	#1 The language
 \NewDocumentCommand\RpgStringReport{m}
 {
-	\str_if_eq:eeTF {#1} {english}
+	\tl_if_exist:cTF {__rpg_Language_#1}
 	{
-		\msg_note:nn {rpg} {string-report-english}
+		\str_if_eq:eeTF {#1} {english}
+		{
+			\msg_note:nn {rpg} {string-report-english}
+		}
+		{
+			\__rpg_StringFindMissing:e {#1}
+			\bool_if:NTF \__rpg_reportEnglishDialect
+			{
+				\msg_note:nne {rpg} {string-report-english-dialect} {#1}
+			}
+			{
+				\__rpg_StringReportMessage:n {#1}
+			}
+		}
 	}
 	{
-		\__rpg_StringFindMissing:e {#1}
-		\bool_if:NTF \__rpg_reportEnglishDialect
-		{
-			\msg_note:nne {rpg} {string-report-english-dialect} {#1}
-		}
-		{
-			\__rpg_StringReportMessage:n {#1}
-		}
+		\msg_error:nnn {rpg} {string-report-unknown} {#1}
 	}
 }
 
@@ -38,6 +45,7 @@
 \bool_new:N \__rpg_reportFound
 \bool_new:N \__rpg_reportEnglishDialect
 
+\msg_new:nnn {rpg} {string-report-unknown}	{Cannot~report~on~language~'#1':~it~has~not~been~declared~(check~the~spelling).}
 \msg_new:nnn {rpg} {string-report}		{Strings~with~no~'#1'~translation,~so~shown~in~English~(#2):~#3.}
 \msg_new:nnn {rpg} {string-report-complete}	{Every~string~has~a~'#1'~translation.}
 \msg_new:nnn {rpg} {string-report-none}	{No~strings~have~been~translated~into~'#1',~so~English~is~used~throughout.}
