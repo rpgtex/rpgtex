@@ -75,6 +75,7 @@
 %%%%%%%%%%%%%%%%%%%%%
 
 \tl_new:N \__rpg_languageNewParent	%% working variable for \RpgStringDeclareDialect
+\int_new:N \__rpg_languageReapplyLevel	%% the group level at whose end the language will be reapplied (set locally)
 
 \msg_new:nnn {rpg} {string-parent}			{'#1'~was~declared~as~a~dialect~of~'#2',~so~cannot~be~declared~again~as~a~
 											dialect~of~'#3'.}
@@ -179,6 +180,8 @@
 
 %% Reapplies the current language if a language whose strings have changed is part of it (rather than waiting for the
 %% next change of language), so that the change takes effect, and a later language in the chain still overrides it
+%% Inside a group, the language is also reapplied when the group ends: languages are applied locally (so that babel's
+%% environments undo them), but strings are stored globally, so the old text would otherwise come back after the group
 %% Arguments:	#1 The language whose strings have changed
 \cs_new_protected:Npn \__rpg_LanguageUpdate:n #1
 {
@@ -186,6 +189,29 @@
 	{
 		\__rpg_LanguageSet:V \__rpg_currentLanguage
 	}
+	\__rpg_LanguageReapplyAfterGroup:
+}
+
+%% Arranges for the current language to be reapplied when the current group ends (once, however many strings change
+%% within it). The reapply does the same in turn, so it climbs out of nested groups to the top level
+\cs_new_protected:Npn \__rpg_LanguageReapplyAfterGroup:
+{
+	\int_compare:nNnT {\tex_currentgrouplevel:D} > {0}
+	{
+		%% local, so it reverts when the group ends: a group within this one has a different level, and schedules its own
+		\int_compare:nNnF {\__rpg_languageReapplyLevel} = {\tex_currentgrouplevel:D}
+		{
+			\int_set:Nn \__rpg_languageReapplyLevel {\tex_currentgrouplevel:D}
+			\group_insert_after:N \__rpg_LanguageReapply:
+		}
+	}
+}
+
+%% Reapplies the language in use (whatever it is once the group has ended), then arranges the same for the group around it
+\cs_new_protected:Npn \__rpg_LanguageReapply:
+{
+	\__rpg_LanguageSet:V \__rpg_currentLanguage
+	\__rpg_LanguageReapplyAfterGroup:
 }
 
 %% Applies a language's list, after applying what it falls back to: a dialect's parent (which in turn applies its own

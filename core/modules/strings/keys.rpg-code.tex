@@ -16,12 +16,20 @@
 		\msg_error:nnn {rpg} {string-exists} {#1}
 	}
 	{
-		\str_set:Nn \__rpg_stringKey {#1}
-		\tl_const:cn {__rpg_StringArity/\__rpg_stringKey} {#2}
-		\seq_gput_right:NV \__rpg_StringKeys \__rpg_stringKey
-		\__rpg_StringStore:nnn {english} {#1} {#3}
-		%% applied straight away, so that it can be used before any language is applied
-		\cs_set_eq:cc {__rpg_String_\__rpg_stringKey} {__rpg_String/english/\__rpg_stringKey}
+		%% checked here, rather than left to TeX, which gives a confusing error each time the string is set (or none,
+		%% for 2.5); a string with an invalid number is not declared
+		\str_case:nnTF {#2} { {0}{} {1}{} {2}{} {3}{} {4}{} {5}{} {6}{} {7}{} {8}{} {9}{} }
+		{
+			\str_set:Nn \__rpg_stringKey {#1}
+			\tl_const:cn {__rpg_StringArity/\__rpg_stringKey} {#2}
+			\seq_gput_right:NV \__rpg_StringKeys \__rpg_stringKey
+			\__rpg_StringStore:nnn {english} {#1} {#3}
+			%% applied straight away, so that it can be used before any language is applied
+			\cs_set_eq:cc {__rpg_String_\__rpg_stringKey} {__rpg_String/english/\__rpg_stringKey}
+		}
+		{
+			\msg_error:nnnn {rpg} {string-arity} {#1} {#2}
+		}
 	}
 }
 
@@ -107,6 +115,7 @@
 \str_new:N \__rpg_stringKey			%% working variable: the key being declared or stored, as plain characters
 
 \msg_new:nnn {rpg} {string-exists}		{The~string~'#1'~has~already~been~declared.}
+\msg_new:nnn {rpg} {string-arity}		{Cannot~declare~the~string~'#1':~its~number~of~arguments~must~be~from~0~to~9,~not~'#2'.}
 \msg_new:nnn {rpg} {string-unknown}		{Cannot~set~the~string~'#1':~no~theme~has~declared~it~(check~the~spelling).}
 \msg_new:nnn {rpg} {string-undefined}	{The~string~'#1'~has~not~been~declared.}
 \msg_new:nnn {rpg} {string-language-unknown}	{Cannot~set~strings~in~language~'#1':~it~has~not~been~declared~(check~the~
