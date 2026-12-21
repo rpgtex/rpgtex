@@ -44,7 +44,7 @@
 \prop_gput:Nnn \__rpg_languageChain {english} {}		%% English is in use until another language is applied
 \prop_new:N \__rpg_UsedLanguages			%% every language applied in the document
 \tl_new:N \__rpg_languageParent				%% working variable for following a language's parents
-\tl_new:N \__rpg_LanguageChosen				%% the language last given to \RpgSetLanguage, if any: one chosen in the preamble is applied at the start of the document, instead of the document's own language
+\bool_new:N \__rpg_languageManual			%% whether \RpgSetLanguage has been used, so that the document's own language is no longer followed (set locally)
 
 \__rpg_InputModule:n {core/modules/strings/languages.rpg-code.tex}
 \__rpg_InputModule:n {core/modules/strings/keys.rpg-code.tex}

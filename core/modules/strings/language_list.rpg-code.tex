@@ -21,23 +21,17 @@
 
 %% Follows the document's language where it is convenient: at the start of the document (from \languagename, which
 %% babel and polyglossia both set), and whenever babel changes language. Changes which are not followed (such as
-%% polyglossia's \textgerman) need \RpgSetLanguage. A language chosen with \RpgSetLanguage in the preamble is applied
-%% instead, at the start (later switches still follow babel)
-%% This runs at the end of \begin{document}, after everything added with \AtBeginDocument: babel selects its own
-%% language there, which would otherwise replace the choice
+%% polyglossia's \textgerman) need \RpgSetLanguage, after which nothing is followed (see \__rpg_LanguageFollow:n): a
+%% language chosen in the preamble is already applied, and stays
+%% This runs at the end of \begin{document}, after everything added with \AtBeginDocument, so that \languagename is
+%% the language babel has selected for the start of the document
 \hook_gput_code:nnn {begindocument/end} {rpgtex}
 {
 	\cs_if_exist:NT \AddBabelHook
 	{
 		\AddBabelHook {rpgtex} {afterextras} { \__rpg_LanguageFollow:e {\languagename} }
 	}
-	\tl_if_empty:NTF \__rpg_LanguageChosen
-	{
-		\__rpg_LanguageFollow:e {\languagename}
-	}
-	{
-		\__rpg_LanguageSet:V \__rpg_LanguageChosen
-	}
+	\__rpg_LanguageFollow:e {\languagename}
 }
 
 % \end{noindent}

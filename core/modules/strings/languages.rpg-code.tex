@@ -54,7 +54,8 @@
 }
 
 %% Applies a language: English, then (for a dialect) its parents (oldest first), then the language itself
-%% Local, so a change of language inside a group (such as babel's otherlanguage) is undone when the group ends
+%% From then on, the document's own language is no longer followed (babel's changes of language are ignored): the
+%% author has taken over choosing the language. Both are local, so a call inside a group ends with the group
 %% An undeclared language is an error here, since the author has named it (and so has probably misspelt it); when
 %% the document's own language is one, it is only a warning (see \__rpg_LanguageFollow:n)
 %% Arguments:	#1 The language
@@ -65,9 +66,7 @@
 		\msg_error:nne {rpg} {string-language-switch} {#1}
 	}
 	\__rpg_LanguageSet:e {#1}
-	%% remembered for the start of the document, so that a choice made in the preamble is not replaced by the
-	%% document's own language (see language_list)
-	\tl_gset:Ne \__rpg_LanguageChosen {#1}
+	\bool_set_true:N \__rpg_languageManual
 }
 
 %%%%%%%%%%%%%%%%%%%%%
@@ -151,12 +150,14 @@
 	\tl_set:Nn \__rpg_currentLanguage {#1}
 	\prop_clear:N \__rpg_languageChain
 	%% a declared language's chain of parents ends at English; an undeclared language has no strings (or parent) of its
-	%% own, so is simply English
+	%% own, so is simply English. It is still put in the chain, so that strings set in it later (once it is declared)
+	%% are applied straight away
 	\tl_if_exist:cTF {__rpg_Language_#1}
 	{
 		\__rpg_LanguageApply:n {#1}
 	}
 	{
+		\prop_put:Nnn \__rpg_languageChain {#1} {}
 		\__rpg_LanguageApply:n {english}
 	}
 	%% remembered for the summary of missing translations at the end of the document
@@ -164,18 +165,21 @@
 }
 \cs_generate_variant:Nn \__rpg_LanguageSet:n {e, V}
 
-%% Applies the document's own language, where it is followed from babel or polyglossia (see language_list). An
-%% undeclared language gives a warning, the first time it is used: babel supports far more languages than are declared
-%% here, and English is the right result for a language with no translations, so the document should still compile
-%% cleanly
+%% Applies the document's own language, where it is followed from babel or polyglossia (see language_list), unless
+%% \RpgSetLanguage has been used. An undeclared language gives a warning, the first time it is used: babel supports far
+%% more languages than are declared here, and English is the right result for a language with no translations, so the
+%% document should still compile cleanly
 %% Arguments:	#1 The language
 \cs_new_protected:Npn \__rpg_LanguageFollow:n #1
 {
-	\bool_lazy_or:nnF { \tl_if_exist_p:c {__rpg_Language_#1} } { \prop_if_in_p:Nn \__rpg_UsedLanguages {#1} }
+	\bool_if:NF \__rpg_languageManual
 	{
-		\msg_warning:nnn {rpg} {string-language-follow} {#1}
+		\bool_lazy_or:nnF { \tl_if_exist_p:c {__rpg_Language_#1} } { \prop_if_in_p:Nn \__rpg_UsedLanguages {#1} }
+		{
+			\msg_warning:nnn {rpg} {string-language-follow} {#1}
+		}
+		\__rpg_LanguageSet:n {#1}
 	}
-	\__rpg_LanguageSet:n {#1}
 }
 \cs_generate_variant:Nn \__rpg_LanguageFollow:n {e}
 

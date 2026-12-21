@@ -126,8 +126,10 @@
 	\tl_const:cn {__rpg_StringArity/\__rpg_stringKey} {#2}
 	\seq_gput_right:NV \__rpg_StringKeys \__rpg_stringKey
 	\__rpg_StringStore:nnn {english} {#1} {#3}
-	%% applied straight away, so that it can be used before any language is applied
-	\cs_set_eq:cc {__rpg_String_\__rpg_stringKey} {__rpg_String/english/\__rpg_stringKey}
+	%% applied straight away, so that it can be used before any language is applied. Global, like the rest of the
+	%% declaration, so that a string declared inside a group can still be used after it: a new string has only English
+	%% text, so this is right at every level, and a language applied later still overrides it locally
+	\cs_gset_eq:cc {__rpg_String_\__rpg_stringKey} {__rpg_String/english/\__rpg_stringKey}
 }
 
 %% Stores a string in a language: its text becomes a global macro, \__rpg_String/<language>/<key>, and the language's
