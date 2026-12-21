@@ -1,10 +1,87 @@
 \chapter{Defining Strings, Languages, \& Translations}\label{C:DesignerStrings}
 
+	The text which \rpgtex{} generates by itself (headings such as ``Hit Points'', labels such as ``page~12'') is held in named \textit{strings}. Strings belong to the theme layer: a theme declares each string once, giving its English text, and then uses it wherever that text is needed. Translations supply the text of the same strings in other languages; anything which has not been translated is shown in English \RpgPage[p]{C:Strings}.
+
+	This chapter is for theme designers, and for anyone providing a translation. Translating a theme does not require any knowledge of how the theme itself is built: only the names of its strings, and the text they should have.
+
 	\section{Using Strings}
+
+		Once declared, a string is used by its \textit{key}, a short name which stays the same in every language:
+
+		\RpgFunction{RpgString}{\param{key}\param{arguments}}
+		{
+			The text of the string \texttt{key} in the current language, followed by the string's own arguments, if it takes any (one \param{argument} for each, as with any other command). A key which has not been declared is an error.
+
+			\cmd{RpgString} is expandable, so a string may be used wherever text is expected: in headings, in bookmarks, and within commands such as \cmd*{MakeUppercase}. As a consequence, the text of a string may be fully expanded when it is used, and should only contain robust commands.
+		}
 
 	\section{Declaring Strings}
 
-	\section{Declaring Languages}
+		Every string must be declared before it is used or translated. The declaration fixes the string's key and the number of arguments it takes, and gives its English text:
+
+		\RpgFunction{RpgStringDeclare}{\param{key}[<arguments>]\param{text}}
+		{
+			Declares the string \texttt{key}, taking \texttt{arguments} arguments (a number from 0 to 9; the default is 0), with the English \texttt{text}. Within the text, the arguments are written \texttt{\#1}, \texttt{\#2}, and so on, as in \cmd*{newcommand}. Every translation of the string takes the same number of arguments, but need not use all of them.
+
+			Declaring a key which has already been declared is an error, so that two strings cannot accidentally share a name. A theme which needs to declare its strings again (because it is being reloaded) should first clear them \RpgPage[p]{S:ClearStrings}.
+
+			\RpgGetExample{des-string-declare}
+		}
+
+		\subsection{Choosing Keys}
+
+			Keys can contain almost any character, with the exception of TeX control characters such as `\#', spaces at the beginning or end, `\%' and unbalanced braces. Actually \textit{exercising} this flexibility is highly unwise, however. A series of conventions can help keep things organised:
+
+			\begin{itemize}
+				\item Don't use commas. The missing-translation mechanism store keys in \cmd{cs\_list}s, and having commas in the names would cause this to render oddly.
+				\item Use only lower case letters and digits.
+				\item Use hyphens rather than spaces
+				\item Use forward slashes for similar names in different categories (such as \texttt{stat/hit-points} and \texttt{character-sheet/hit-points})
+			\end{itemize}
+
+			We don't generally advocate using categories for each theme: \texttt{dnd/hit-points}, for example. A theme which defines a swathe of language is encouraged to use \cmdref{RpgStringClearAll}, which prevents collisions and makes such disambiguation unnecessary.
+
+
+		\subsection{Reloading Themes}\label{S:ClearStrings}
+
+			Because a string cannot be declared twice, a theme which is loaded a second time (or replaced by another theme which declares the same keys differently) must start from a blank slate:
+
+			% TODO: once default.cfg calls \RpgStringClearAll, say so here (every theme built on default then starts afresh)
+			\RpgFunction{RpgStringClearAll}{\param{}}
+			{
+				Removes every string: its key, its number of arguments, and its text in every language, so that all of them may be declared again. The languages, dialects and aliases themselves stay declared, but with no strings set in them. The clearing is global: it is not undone at the end of a group.
+			}
+
+			Clearing removes translations as well as the theme's own text, so any translations (and any changes to the English text) must be set again after a theme which clears the strings is loaded.
+
+	\section{Translating Strings}
+
+		A translation gives a string's text in another language. Strings may be translated one at a time, or many at once:
+
+		\RpgFunction{RpgStringBlock}{\param{language}\param{definitions}}
+		{
+			Sets many strings in one \texttt{language}. Within the \texttt{definitions}, \cmd{set}\param{key}\param{text} sets the text of the string \texttt{key}; \cmd{set} is only defined within the block, and any existing meaning of \cmd{set} is restored afterwards. The language is applied once, at the end of the block, so a block is quicker than setting each string separately with \cmdref{RpgStringSet}.
+
+			\RpgGetExample{des-string-block}
+		}
+
+		\RpgFunction{RpgStringSet}{\param{language}\param{key}\param{text}}
+		{
+			Sets the text of the string \texttt{key} in \texttt{language}. If the language is in use, the change takes effect straight away; otherwise it takes effect when the language is next applied.
+		}
+
+		Strings are translated in the same way, whoever provides the translation: a theme may include its own translations, or a translation may be provided separately and loaded after the theme. The following rules apply to both commands:
+
+		\begin{itemize}
+			\item The language must already be declared \RpgPage[p]{S:DeclaringLanguages}: setting a string in an undeclared language is an error, since the language has most probably been misspelt.
+			\item The string must already be declared. Setting a string which has not been declared gives a warning, and the text is discarded, so a translation must be loaded \textit{after} the theme which declares its strings.
+			\item Setting a string in \texttt{english} changes its English text. This is how a variant of a theme can reword some of its parent's text, without declaring anything new.
+			\item Strings are stored globally: a string set inside a group or environment keeps its new text after the group ends.
+		\end{itemize}
+
+	\section{Declaring Languages}\label{S:DeclaringLanguages}
+
+		\rpgtex{} declares the common languages, along with many of their dialects and alternative names \RpgPage[p]{S:SupportedLanguages}. A theme or translation which needs a language that is not in that list (or a dialect of its own) declares it before setting any strings in it.
 
 		\subsection{Languages vs. Dialects}\label{S:LangVDialect}
 			Whilst the precise distinction between a language and a dialect is a thorny one (and often highly political), we have taken a pragmatic approach:
@@ -14,5 +91,61 @@
 				\item[An Alias] is another name for an existing language or dialect, with no strings of its own: setting a string in an alias, or switching to it, is exactly the same as using the language it names. \texttt{babel}'s alternative names for the same language (\texttt{UKenglish} for \texttt{british}) are aliases.
 			\end{description}
 
-			Canadian-French is, in our terminology, a dialect of the parent language (French) since it might explicitly define only a handful of strings (\cmd{set}{\tt\param{backstory}\param{historique}} to override French's default {\tt background} ), and expect to fall back to French without an error for every other string.
+			Canadian-French is, in our terminology, a dialect of the parent language (French), since it might explicitly define only a handful of strings, and expect to fall back to French without a warning for every other string. A dialect may itself have dialects: \texttt{australian} is a dialect of \texttt{british}, which is a dialect of English.
 
+			Dialects are equally useful for the language of a particular setting: a theme for a world with its own terms for common things can declare a dialect, change only those terms, and inherit everything else.
+
+			\RpgGetExample{des-string-dialect}
+
+		\subsection{Declaration Commands}
+
+			Each of the following may be repeated harmlessly with the same arguments (so that a theme may be loaded more than once), but a name may only ever be one of a language, a dialect or an alias:
+
+			\RpgFunction{RpgStringDeclareAlias}{\param{alias}\param{language}}
+			{
+				Declares \texttt{alias} as another name for \texttt{language}, which must already be declared (as a language, a dialect, or another alias). The two names then share the same strings entirely. An alias may not take the name of a language or dialect, nor be redeclared as an alias of a different language.
+			}
+
+			\RpgFunction{RpgStringDeclareDialect}{\param{dialect}\param{parent}}
+			{
+				Declares \texttt{dialect}, which falls back to \texttt{parent}: a language, another dialect, or an alias of either, which must already be declared. An empty or undeclared parent is an error; if the document is compiled regardless, the dialect falls back to English instead. A dialect may not be redeclared with a different parent, nor as a language.
+			}
+
+			\RpgFunction{RpgStringDeclareLanguage}{\param{language}}
+			{
+				Declares \texttt{language}, which falls back to English. English itself always exists, and declaring it is an error. A language may not be redeclared as a dialect.
+			}
+
+	\section{Checking Translations}
+
+		At the end of every compilation, \rpgtex{} warns about each language used in the document which is missing translations \RpgPage[p]{C:Strings}. A translator can also check any language directly, whether or not the document uses it:
+
+		\RpgFunction{RpgStringReport}{\param{language}}
+		{
+			Lists the strings which have no translation in \texttt{language} (for a dialect, counting those its parents provide), and which are therefore shown in English. A language with strings missing gives a warning; a complete one gives a note. An alias is reported as the language it names, and an undeclared language is an error.
+		}
+
+		For example, if a theme declares \texttt{hit-points}, \texttt{armor-class} and \texttt{speed}, but its German translation only sets the first two, \cmd{RpgStringReport}\param{german} gives:
+
+		%\begin{noindent}
+		\begin{BashBlock}
+Package rpg Warning: Strings with no 'german' translation, so shown in English
+(rpg)                (1): speed.
+		\end{BashBlock}
+		%\end{noindent}
+
+		whilst a complete translation gives a note instead:
+
+		%\begin{noindent}
+		\begin{BashBlock}
+Package rpg Info: Every string has 'french' text.
+		\end{BashBlock}
+		%\end{noindent}
+
+	\section{How Languages Are Applied}
+
+		Applying a language (whether automatically, or with \cmdref{RpgSetLanguage}) applies the English text of every string, then the text of each of the language's parents, oldest first, and finally the language's own text. Each overrides the one before, so a string takes its text from the most specific language which sets it, and anything which none of them sets stays in English. For \texttt{australian}, the order is English, \texttt{british}, then \texttt{australian}.
+
+		Applying a language is local: a language applied inside a group (such as one of \texttt{babel}'s language environments) is undone when the group ends. Strings, on the other hand, are declared and set globally, and a change to a string in a language which is in use takes effect straight away, even inside a group.
+
+		Switching languages is designed to be quick, since \texttt{babel} may switch many times in a document (for each \cmd*{foreignlanguage}, for example): the work of preparing each translation is done once, when its strings are set, rather than at every switch.
