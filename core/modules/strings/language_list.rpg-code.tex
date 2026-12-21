@@ -16,12 +16,13 @@
 	acadian = french, canadien = french,
 	ngerman = german, austrian = german, naustrian = german, swissgerman = german, nswissgerman = german,
 	brazil = portuguese, brazilian = portuguese, portuges = portuguese,
-	nynorsk = norsk, norwegian = norsk
+	nynorsk = norsk, norwegian = norsk,
+	magyar = hungarian
 }
 
 %% Follows the document's language where it is convenient: at the start of the document (from \languagename, which
 %% babel and polyglossia both set), and whenever babel changes language. Changes which are not followed (such as
-%% polyglossia's \textgerman) need \RpgSetLanguage, after which nothing is followed (see \__rpg_LanguageFollow:n): a
+%% polyglossia's \textgerman) need \RpgSetLanguage, after which nothing is followed (see \__rpg_languageFollow:n): a
 %% language chosen in the preamble is already applied, and stays
 %% This runs at the end of \begin{document}, after everything added with \AtBeginDocument, so that \languagename is
 %% the language babel has selected for the start of the document
@@ -29,9 +30,9 @@
 {
 	\cs_if_exist:NT \AddBabelHook
 	{
-		\AddBabelHook {rpgtex} {afterextras} { \__rpg_LanguageFollow:e {\languagename} }
+		\AddBabelHook {rpgtex} {afterextras} { \__rpg_languageFollow:e {\languagename} }
 	}
-	\__rpg_LanguageFollow:e {\languagename}
+	\__rpg_languageFollow:e {\languagename}
 }
 
 % \end{noindent}

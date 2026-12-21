@@ -14,10 +14,10 @@ It is helpful to enforce some consistent styling rules to be used throughout thi
 
 ### Internal Code
 
-* LaTeX3 variables are named according to the following rules:
+* LaTeX3 variables and functions are named according to the following rules:
     * If not intended for public access, the name begins `\__rpg_`, if a user may modify it, `\rpg_`
     * An optional sub-namespace may be provided in the form `module_`: but if one variable gets a sub-namespace, then all variables in that submodule must use one.
-    * The variable name itself uses CamelCase if it is a global variable, camelCase if local
+    * The name itself uses CamelCase if it is global, camelCase if local. A function is global if other modules use it (`\__rpg_InputModule:n`), and local if only its own module does (`\__rpg_languageSet:n`)
     * Variable type may be appended for disambiguation purposes (`__bool`), but is not required
 
 ## Code Formatting 

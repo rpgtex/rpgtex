@@ -5,7 +5,7 @@
 \ExplSyntaxOn
 % \begin{noindent}
 
-%% Declares a language: a translation, which falls back to English, and whose missing strings are reported.
+%% Declares a language: a translation, which falls back to English, and whose missing strings are reported
 %% Redeclaring a language is allowed, but not as a dialect
 %% Arguments:	#1 The language
 \NewDocumentCommand\RpgStringDeclareLanguage{m}
@@ -31,7 +31,7 @@
 }
 
 %% Declares a dialect: a variant of an already-declared language (or dialect), which only lists its differences from
-%% it. A dialect falls back to its parent, and is judged by its parent's coverage when missing strings are reported.
+%% it. A dialect falls back to its parent, and is judged by its parent's coverage when missing strings are reported
 %% Redeclaring a dialect is allowed (as a no-op), iff the parents match
 %% Arguments:	#1 The dialect
 %%				#2 The parent, which must already be declared (such as french, for Quebecois)
@@ -57,7 +57,7 @@
 %% From then on, the document's own language is no longer followed (babel's changes of language are ignored): the
 %% author has taken over choosing the language. Both are local, so a call inside a group ends with the group
 %% An undeclared language is an error here, since the author has named it (and so has probably misspelt it); when
-%% the document's own language is one, it is only a warning (see \__rpg_LanguageFollow:n)
+%% the document's own language is one, it is only a warning (see \__rpg_languageFollow:n)
 %% Arguments:	#1 The language
 \NewDocumentCommand\RpgSetLanguage{m}
 {
@@ -65,7 +65,7 @@
 	{
 		\msg_error:nne {rpg} {string-language-switch} {#1}
 	}
-	\__rpg_LanguageSet:e {#1}
+	\__rpg_languageSet:e {#1}
 	\bool_set_true:N \__rpg_languageManual
 }
 
@@ -73,6 +73,13 @@
 %% Internal functions
 %%%%%%%%%%%%%%%%%%%%%
 
+\tl_set:Nn \__rpg_currentLanguage {english}	%% the language currently applied (English to begin with)
+\bool_new:N \__rpg_languageManual		%% whether \RpgSetLanguage has been used, so that the document's own language is no
+										%% longer followed (set locally)
+%% the current language, its parents, and English: the languages whose strings are in use. A property list, like
+%% \__rpg_UsedLanguages (see strings), since babel's language names are not the same characters as typed ones
+\prop_new:N \__rpg_languageChain
+\prop_put:Nnn \__rpg_languageChain {english} {}	%% English is in use until another language is applied
 \tl_new:N \__rpg_languageNewParent	%% working variable for \RpgStringDeclareDialect
 \int_new:N \__rpg_languageReapplyLevel	%% the group level at whose end the language will be reapplied (set locally)
 
@@ -143,9 +150,10 @@
 }
 
 
-%% The top-of the chain for applying a language or dialect
+%% Makes a language the current one: rebuilds the chain (applying the language, its parents and English), and records
+%% that the language has been used, for the summary of missing translations
 %% Arguments:	#1 The language
-\cs_new_protected:Npn \__rpg_LanguageSet:n #1
+\cs_new_protected:Npn \__rpg_languageSet:n #1
 {
 	\tl_set:Nn \__rpg_currentLanguage {#1}
 	\prop_clear:N \__rpg_languageChain
@@ -154,23 +162,23 @@
 	%% are applied straight away
 	\tl_if_exist:cTF {__rpg_Language_#1}
 	{
-		\__rpg_LanguageApply:n {#1}
+		\__rpg_languageApply:n {#1}
 	}
 	{
 		\prop_put:Nnn \__rpg_languageChain {#1} {}
-		\__rpg_LanguageApply:n {english}
+		\__rpg_languageApply:n {english}
 	}
 	%% remembered for the summary of missing translations at the end of the document
 	\prop_gput:Nnn \__rpg_UsedLanguages {#1} {}
 }
-\cs_generate_variant:Nn \__rpg_LanguageSet:n {e, V}
+\cs_generate_variant:Nn \__rpg_languageSet:n {e, V}
 
 %% Applies the document's own language, where it is followed from babel or polyglossia (see language_list), unless
 %% \RpgSetLanguage has been used. An undeclared language gives a warning, the first time it is used: babel supports far
 %% more languages than are declared here, and English is the right result for a language with no translations, so the
 %% document should still compile cleanly
 %% Arguments:	#1 The language
-\cs_new_protected:Npn \__rpg_LanguageFollow:n #1
+\cs_new_protected:Npn \__rpg_languageFollow:n #1
 {
 	\bool_if:NF \__rpg_languageManual
 	{
@@ -178,28 +186,29 @@
 		{
 			\msg_warning:nnn {rpg} {string-language-follow} {#1}
 		}
-		\__rpg_LanguageSet:n {#1}
+		\__rpg_languageSet:n {#1}
 	}
 }
-\cs_generate_variant:Nn \__rpg_LanguageFollow:n {e}
+\cs_generate_variant:Nn \__rpg_languageFollow:n {e}
 
 %% Reapplies the current language if a language whose strings have changed is part of it (rather than waiting for the
 %% next change of language), so that the change takes effect, and a later language in the chain still overrides it
 %% Inside a group, the language is also reapplied when the group ends: languages are applied locally (so that babel's
 %% environments undo them), but strings are stored globally, so the old text would otherwise come back after the group
 %% Arguments:	#1 The language whose strings have changed
-\cs_new_protected:Npn \__rpg_LanguageUpdate:n #1
+\cs_new_protected:Npn \__rpg_languageUpdate:n #1
 {
 	\prop_if_in:NnT \__rpg_languageChain {#1}
 	{
-		\__rpg_LanguageSet:V \__rpg_currentLanguage
+		\__rpg_languageSet:V \__rpg_currentLanguage
 	}
-	\__rpg_LanguageReapplyAfterGroup:
+	\__rpg_languageReapplyAfterGroup:
 }
 
 %% Arranges for the current language to be reapplied when the current group ends (once, however many strings change
-%% within it). The reapply does the same in turn, so it climbs out of nested groups to the top level
-\cs_new_protected:Npn \__rpg_LanguageReapplyAfterGroup:
+%% within it). The reapply does the same in turn, so it climbs out of nested groups (the document body is itself a
+%% group, which only ends with the document, so a reapply scheduled for it never runs: this is harmless)
+\cs_new_protected:Npn \__rpg_languageReapplyAfterGroup:
 {
 	\int_compare:nNnT {\tex_currentgrouplevel:D} > {0}
 	{
@@ -207,39 +216,39 @@
 		\int_compare:nNnF {\__rpg_languageReapplyLevel} = {\tex_currentgrouplevel:D}
 		{
 			\int_set:Nn \__rpg_languageReapplyLevel {\tex_currentgrouplevel:D}
-			\group_insert_after:N \__rpg_LanguageReapply:
+			\group_insert_after:N \__rpg_languageReapply:
 		}
 	}
 }
 
 %% Reapplies the language in use (whatever it is once the group has ended), then arranges the same for the group around it
-\cs_new_protected:Npn \__rpg_LanguageReapply:
+\cs_new_protected:Npn \__rpg_languageReapply:
 {
-	\__rpg_LanguageSet:V \__rpg_currentLanguage
-	\__rpg_LanguageReapplyAfterGroup:
+	\__rpg_languageSet:V \__rpg_currentLanguage
+	\__rpg_languageReapplyAfterGroup:
 }
 
 %% Applies a language's list, after applying what it falls back to: a dialect's parent (which in turn applies its own
 %% parent, and so on), or English for a language. Parents must be declared before their dialects, so they cannot form
-%% a loop. The languages applied are recorded in \__rpg_languageChain, for \RpgStringSet
+%% a loop. The languages applied are recorded in \__rpg_languageChain, for \__rpg_languageUpdate:n
 %% Arguments:	#1 The language
-\cs_new_protected:Npn \__rpg_LanguageApply:n #1
+\cs_new_protected:Npn \__rpg_languageApply:n #1
 {
 	\prop_put:Nnn \__rpg_languageChain {#1} {}
 	%% the parent's value is used straight away, so the nested call may reuse \__rpg_languageParent
 	\prop_get:NnNTF \__rpg_LanguageParents {#1} \__rpg_languageParent
 	{
-		\__rpg_LanguageApply:V \__rpg_languageParent
+		\__rpg_languageApply:V \__rpg_languageParent
 	}
 	{
 		\str_if_eq:nnF {#1} {english}
 		{
-			\__rpg_LanguageApply:n {english}
+			\__rpg_languageApply:n {english}
 		}
 	}
 	\tl_use:c {__rpg_Language_#1}
 }
-\cs_generate_variant:Nn \__rpg_LanguageApply:n {V}
+\cs_generate_variant:Nn \__rpg_languageApply:n {V}
 
 % \end{noindent}
 \ExplSyntaxOff

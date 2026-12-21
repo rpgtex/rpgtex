@@ -13,53 +13,37 @@
 {
 	\tl_if_exist:cTF {__rpg_Language_#1}
 	{
-		\str_if_eq:eeTF {#1} {english}
-		{
-			\msg_note:nn {rpg} {string-report-english}
-		}
-		{
-			\__rpg_StringFindMissing:e {#1}
-			\bool_if:NTF \__rpg_reportEnglishDialect
-			{
-				\msg_note:nne {rpg} {string-report-english-dialect} {#1}
-			}
-			{
-				\__rpg_StringReportMessage:n {#1}
-			}
-		}
+		\__rpg_stringFindMissing:e {#1}
+		\__rpg_stringReportMessage:n {#1}
 	}
 	{
 		\msg_error:nnn {rpg} {string-report-unknown} {#1}
 	}
 }
 
-\AtEndDocument { \__rpg_StringSummary: }
+\AtEndDocument { \__rpg_stringSummary: }
 
 %%%%%%%%%%%%%%%%%%%%
 %% Internal functions
 %%%%%%%%%%%%%%%%%%%%
 
-\seq_new:N \__rpg_reportVisited		%% working variables for \__rpg_StringFindMissing:n: the language and its parents,
-\int_new:N \__rpg_reportCovered		%% the number of keys they set, the keys left in English, whether the key being
-\seq_new:N \__rpg_reportMissing		%% looked at has been found, and whether the language is a dialect of English
-\bool_new:N \__rpg_reportFound
-\bool_new:N \__rpg_reportEnglishDialect
+\seq_new:N \__rpg_reportVisited		%% working variable: the language being reported on, and its parents
+\seq_new:N \__rpg_reportMissing		%% working variable: the keys which none of them sets
+\bool_new:N \__rpg_reportFound		%% working variable: whether the key being looked at has been found
 
 \msg_new:nnn {rpg} {string-report-unknown}	{Cannot~report~on~language~'#1':~it~has~not~been~declared~(check~the~spelling).}
 \msg_new:nnn {rpg} {string-report}		{Strings~with~no~'#1'~translation,~so~shown~in~English~(#2):~#3.}
-\msg_new:nnn {rpg} {string-report-complete}	{Every~string~has~a~'#1'~translation.}
+\msg_new:nnn {rpg} {string-report-complete}	{Every~string~has~'#1'~text.}
 \msg_new:nnn {rpg} {string-report-none}	{No~strings~have~been~translated~into~'#1',~so~English~is~used~throughout.}
-\msg_new:nnn {rpg} {string-report-english}	{English~is~the~base~language:~every~string~has~English~text.}
-\msg_new:nnn {rpg} {string-report-english-dialect}	{'#1'~is~a~dialect~of~English:~every~string~has~text,~from~English~
-											where~'#1'~does~not~change~it.}
 \msg_new:nnn {rpg} {string-report-summary}	{Strings~with~no~'#1'~translation,~so~shown~in~English:~#2.~
 											Use~\token_to_str:N \RpgStringReport {#1}~for~a~list.}
 
-%% Reports the result of \__rpg_StringFindMissing:n: no strings translated, all of them, or the list of those missing
+%% Reports the result of \__rpg_stringFindMissing:n: no strings translated (every key missing), all of them, or the
+%% list of those missing
 %% Arguments:	#1 The language
-\cs_new_protected:Npn \__rpg_StringReportMessage:n #1
+\cs_new_protected:Npn \__rpg_stringReportMessage:n #1
 {
-	\int_compare:nNnTF \__rpg_reportCovered = 0
+	\int_compare:nNnTF { \seq_count:N \__rpg_reportMissing } = { \seq_count:N \__rpg_StringKeys }
 	{
 		\msg_note:nne {rpg} {string-report-none} {#1}
 	}
@@ -76,31 +60,14 @@
 }
 
 %% Finds the declared strings which neither a language nor (for a dialect) any of its parents sets: these are shown
-%% in English. The number of keys they do set is put in \__rpg_reportCovered (English is not counted, since it sets
-%% every string), and the keys missing, sorted, in \__rpg_reportMissing. A dialect of English (or of a dialect of
-%% English) is never missing anything: falling back to English is what it is for
+%% in English. They are put, sorted, in \__rpg_reportMissing. A chain of dialects which reaches English (or English
+%% itself) is never missing anything, since English sets every string
 %% Arguments:	#1 The language
-\cs_new_protected:Npn \__rpg_StringFindMissing:n #1
+\cs_new_protected:Npn \__rpg_stringFindMissing:n #1
 {
 	\seq_clear:N \__rpg_reportVisited
-	\bool_set_false:N \__rpg_reportEnglishDialect
-	\__rpg_LanguageCollectParents:n {#1}
-	\int_zero:N \__rpg_reportCovered
+	\__rpg_languageCollectParents:n {#1}
 	\seq_clear:N \__rpg_reportMissing
-	\bool_if:NTF \__rpg_reportEnglishDialect
-	{
-		\int_set:Nn \__rpg_reportCovered { \seq_count:N \__rpg_StringKeys }
-	}
-	{
-		\__rpg_StringCollectMissing:
-	}
-}
-\cs_generate_variant:Nn \__rpg_StringFindMissing:n {e}
-
-%% Counts the keys set by the languages in \__rpg_reportVisited, in \__rpg_reportCovered, and puts those set by none of
-%% them, sorted, in \__rpg_reportMissing
-\cs_new_protected:Npn \__rpg_StringCollectMissing:
-{
 	\seq_map_inline:Nn \__rpg_StringKeys
 	{
 		\bool_set_false:N \__rpg_reportFound
@@ -112,10 +79,7 @@
 				\seq_map_break:
 			}
 		}
-		\bool_if:NTF \__rpg_reportFound
-		{
-			\int_incr:N \__rpg_reportCovered
-		}
+		\bool_if:NF \__rpg_reportFound
 		{
 			\seq_put_right:Nn \__rpg_reportMissing {##1}
 		}
@@ -125,35 +89,32 @@
 		\str_compare:nNnTF {##1} > {##2} { \sort_return_swapped: } { \sort_return_same: }
 	}
 }
+\cs_generate_variant:Nn \__rpg_stringFindMissing:n {e}
 
 %% Adds a language to \__rpg_reportVisited, then (for a dialect) its parent, and so on, following the parents as
-%% \__rpg_LanguageApply:n does. A chain which reaches English through a dialect sets \__rpg_reportEnglishDialect
+%% \__rpg_languageApply:n does. A language (which has no parent) ends the walk; so does English
 %% Arguments:	#1 The language
-\cs_new_protected:Npn \__rpg_LanguageCollectParents:n #1
+\cs_new_protected:Npn \__rpg_languageCollectParents:n #1
 {
 	\seq_put_right:Nn \__rpg_reportVisited {#1}
 	\prop_get:NnNT \__rpg_LanguageParents {#1} \__rpg_languageParent
 	{
-		\str_if_eq:VnTF \__rpg_languageParent {english}
-		{
-			\bool_set_true:N \__rpg_reportEnglishDialect
-		}
-		{
-			\__rpg_LanguageCollectParents:V \__rpg_languageParent
-		}
+		\__rpg_languageCollectParents:V \__rpg_languageParent
 	}
 }
-\cs_generate_variant:Nn \__rpg_LanguageCollectParents:n {V}
+\cs_generate_variant:Nn \__rpg_languageCollectParents:n {V}
 
 %% At the end of the document, writes a one-line summary to the log for each language used which has some
 %% translations but not all (a language with none is simply English, and a dialect of English is never missing any,
 %% so neither is mentioned)
-\cs_new_protected:Npn \__rpg_StringSummary:
+\cs_new_protected:Npn \__rpg_stringSummary:
 {
 	\prop_map_inline:Nn \__rpg_UsedLanguages
 	{
-		\__rpg_StringFindMissing:n {##1}
-		\bool_lazy_or:nnF { \int_compare_p:nNn \__rpg_reportCovered = 0 } { \seq_if_empty_p:N \__rpg_reportMissing }
+		\__rpg_stringFindMissing:n {##1}
+		\bool_lazy_or:nnF
+			{ \int_compare_p:nNn { \seq_count:N \__rpg_reportMissing } = { \seq_count:N \__rpg_StringKeys } }
+			{ \seq_if_empty_p:N \__rpg_reportMissing }
 		{
 			\msg_info:nnee {rpg} {string-report-summary} {##1} { \seq_count:N \__rpg_reportMissing }
 		}

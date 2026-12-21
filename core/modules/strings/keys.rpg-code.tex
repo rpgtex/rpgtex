@@ -20,7 +20,7 @@
 		%% for 2.5); a string with an invalid number is not declared
 		\str_case:nnTF {#2} { {0}{} {1}{} {2}{} {3}{} {4}{} {5}{} {6}{} {7}{} {8}{} {9}{} }
 		{
-			\__rpg_StringNew:nnn {#1} {#2} {#3}
+			\__rpg_stringNew:nnn {#1} {#2} {#3}
 		}
 		{
 			\msg_error:nnnn {rpg} {string-arity} {#1} {#2}
@@ -46,8 +46,8 @@
 {
 	\tl_if_exist:cTF {__rpg_Language_#1}
 	{
-		\__rpg_StringStore:nnn {#1} {#2} {#3}
-		\__rpg_LanguageUpdate:n {#1}
+		\__rpg_stringStore:nnn {#1} {#2} {#3}
+		\__rpg_languageUpdate:n {#1}
 	}
 	{
 		\msg_error:nnn {rpg} {string-language-unknown} {#1}
@@ -69,11 +69,11 @@
 		\group_begin:
 			\cs_set_protected:Npn \set ##1 ##2
 			{
-				\__rpg_StringStore:nnn {#1} {##1} {##2}
+				\__rpg_stringStore:nnn {#1} {##1} {##2}
 			}
 			#2
 		\group_end:
-		\__rpg_LanguageUpdate:n {#1}
+		\__rpg_languageUpdate:n {#1}
 	}
 	{
 		\msg_error:nnn {rpg} {string-language-unknown} {#1}
@@ -120,12 +120,12 @@
 %% Arguments:	#1 The key of the string
 %%				#2 The number of arguments
 %%				#3 The English text
-\cs_new_protected:Npn \__rpg_StringNew:nnn #1#2#3
+\cs_new_protected:Npn \__rpg_stringNew:nnn #1#2#3
 {
 	\str_set:Nn \__rpg_stringKey {#1}
 	\tl_const:cn {__rpg_StringArity/\__rpg_stringKey} {#2}
 	\seq_gput_right:NV \__rpg_StringKeys \__rpg_stringKey
-	\__rpg_StringStore:nnn {english} {#1} {#3}
+	\__rpg_stringStore:nnn {english} {#1} {#3}
 	%% applied straight away, so that it can be used before any language is applied. Global, like the rest of the
 	%% declaration, so that a string declared inside a group can still be used after it: a new string has only English
 	%% text, so this is right at every level, and a language applied later still overrides it locally
@@ -136,11 +136,11 @@
 %% list gains a line which copies that macro into place (the first time the key is set in the language). Applying a
 %% language is then only a matter of copying macros, which is quick; the work of building them is done here, once
 %% A key which has not been declared gives a warning, and is not stored. The language is not applied (see
-%% \__rpg_LanguageUpdate:n)
+%% \__rpg_languageUpdate:n)
 %% Arguments:	#1 The language
 %%				#2 The key of the string
 %%				#3 The text
-\cs_new_protected:Npn \__rpg_StringStore:nnn #1#2#3
+\cs_new_protected:Npn \__rpg_stringStore:nnn #1#2#3
 {
 	\str_set:Nn \__rpg_stringKey {#2}
 	\cs_if_exist:cTF {__rpg_StringArity/\__rpg_stringKey}

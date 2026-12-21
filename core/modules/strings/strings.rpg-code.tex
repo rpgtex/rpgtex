@@ -11,9 +11,9 @@
 %% Strings can only be set in a declared language, so that a misspelt language is an error rather than a translation
 %% which is never used. The common languages (and babel's names for their dialects) are declared in language_list; others,
 %% such as a dialect particular to a setting, are declared with their parent: \RpgStringDeclareDialect{eberron}{french}
-%% Setting a string only stores it in its language's list. \RpgSetLanguage{eberron} then applies (locally) the
-%% English list, then Eberron's parents (oldest first: here, French), then Eberron: later settings override earlier
-%% ones, and anything not translated stays in English
+%% Setting a string stores it in its language's list (and applies it straight away, if that language is in use)
+%% \RpgSetLanguage{eberron} applies (locally) the English list, then Eberron's parents (oldest first: here, French),
+%% then Eberron: later settings override earlier ones, and anything not translated stays in English
 %% Keys use lowercase letters, digits and hyphens, with a slash after a theme's prefix for strings only it uses
 %% (hit-points, dnd/legendary-actions). Other characters work, but these keep keys readable and unambiguous
 %% The parts, in the order a string passes through them: languages (declaring and switching), keys (declaring,
@@ -34,17 +34,12 @@
 \tl_new:N \__rpg_Language_english			%% the strings set in English (each declared language has a list of its own)
 \seq_new:N \__rpg_Languages				%% every declared language and dialect (including English), for clearing all strings
 \seq_gput_right:Nn \__rpg_Languages {english}
-\tl_set:Nn \__rpg_currentLanguage {english}	%% the language currently applied (English to begin with)
 
-%% the languages applied by the last \RpgSetLanguage (the language, its ancestors, and English), and every language
-%% applied in the document (for the summary of missing translations). Both are property lists, with the languages as
-%% their keys, because keys are compared as strings: babel's \languagename is not made of the same characters as a
-%% language typed in a document, so the two would never be equal as items of a sequence
-\prop_new:N \__rpg_languageChain			%% the current language, its parents, and English
-\prop_gput:Nnn \__rpg_languageChain {english} {}		%% English is in use until another language is applied
-\prop_new:N \__rpg_UsedLanguages			%% every language applied in the document
+%% every language applied in the document (for the summary of missing translations). A property list, with the
+%% languages as its keys, because keys are compared as strings: babel's \languagename is not made of the same
+%% characters as a language typed in a document, so the two would never be equal as items of a sequence
+\prop_new:N \__rpg_UsedLanguages
 \tl_new:N \__rpg_languageParent				%% working variable for following a language's parents
-\bool_new:N \__rpg_languageManual			%% whether \RpgSetLanguage has been used, so that the document's own language is no longer followed (set locally)
 
 \__rpg_InputModule:n {core/modules/strings/languages.rpg-code.tex}
 \__rpg_InputModule:n {core/modules/strings/keys.rpg-code.tex}
