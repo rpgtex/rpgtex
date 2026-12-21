@@ -1,0 +1,24 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Core Strings: Catalan
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% The Catalan text of the core strings declared in english.strings.tex (see core_strings.rpg-code.tex). Read in normal
+%% syntax
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% TRANSLATED WITH AI, AND NOT YET CHECKED BY A HUMAN. If you speak this language, please check these translations
+%% (and the conventions: number separators, ordinals, the dice letter), correct them, and then delete this notice.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Check: ordinal: 1r, 2n, 3r, 4t, then è (masculine)
+
+\RpgStringBlock{catalan}{
+	\set{part-label}{Part~#1}
+	\set{chapter-label}{Capítol~#1}
+	\set{appendix-label}{Apèndix~#1}
+	\set{page-reference}{pàgina~#1}
+	\set{dice-letter}{d}
+	\set{number/ordinal-suffix}{\ifcase\numexpr#1\relax è\or r\or n\or r\or t\else è\fi}
+	\set{number/group-separator}{.}
+	\set{number/decimal-marker}{,}
+	\set{secret/label-public}{Text normal}
+	\set{secret/label-secret}{Text ocult}
+	\set{area-prefix}{Zona~}
+}
