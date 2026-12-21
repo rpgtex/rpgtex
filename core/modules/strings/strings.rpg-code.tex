@@ -16,11 +16,13 @@
 %% Setting a string stores it in its language's list (and applies it straight away, if that language is in use)
 %% \RpgSetLanguage{eberron} applies (locally) the English list, then Eberron's parents (oldest first: here, French),
 %% then Eberron: later settings override earlier ones, and anything not translated stays in English
-%% Keys use lowercase letters, digits and hyphens, with a slash after a theme's prefix for strings only it uses
-%% (hit-points, dnd/legendary-actions). Other characters work, but these keep keys readable and unambiguous
+%% Keys use lowercase letters, digits, hyphens, and slashes to separate categories (hit-points, stat/hit-points).
+%% Other characters (except #) work, but these keep keys readable and unambiguous
+%% The strings rpgtex itself uses (such as page-reference) are core strings: they are always declared, whatever the theme,
+%% and \RpgStringReset (which clears every string, for a theme starting afresh) loads them and their translations again
 %% The parts, in the order a string passes through them: languages (declaring and switching), keys (declaring,
-%% setting and using strings), report (missing translations), and language_list (the languages declared by default,
-%% and following babel's language)
+%% setting and using strings), report (missing translations), language_list (the languages declared by default,
+%% and following babel's language), and core_strings (loading the core strings, from the files in core/)
 
 
 \ExplSyntaxOn
@@ -47,6 +49,7 @@
 \__rpg_InputModule:n {core/modules/strings/keys.rpg-code.tex}
 \__rpg_InputModule:n {core/modules/strings/report.rpg-code.tex}
 \__rpg_InputModule:n {core/modules/strings/language_list.rpg-code.tex}
+\__rpg_InputModule:n {core/modules/strings/core_strings.rpg-code.tex}
 
 % \end{noindent}
 \ExplSyntaxOff
@@ -63,4 +66,5 @@
 %% 4. Strings are given a fixed arity, but are not obliged to use all of their arguments
 %% 5. Where it is convenient, strings follow the document's own language (babel's changes of language, and the main language set with babel or polyglossia); where they do not, \RpgSetLanguage sets it directly
 %% 6. Dialects form chains -- they inherit the definitions from their parents, and then apply their own tweaks (i.e. canadien inherits french by default, then modifies on top). Languages are translations, with english as their baseline, and every chain of dialects ends at a language or english (coupled with #2 this means it is impossible for a string to be undefined in a language -- it will just revert back to english)
-%% 7. Redeclaring a string is always an error, to catch accidental name collisions. Instead of allowing redeclaration, \RpgStringClearAll wipes every string (keeping the languages declared), so a theme can be reloaded -- or replaced by another which declares the same keys differently -- by starting from a blank slate (default.cfg is intended to call it, so every theme built on default starts afresh)
+%% 7. Redeclaring a string is always an error, to catch accidental name collisions. Instead of allowing redeclaration, \RpgStringReset wipes every string (keeping the languages declared), so a theme can be reloaded -- or replaced by another which declares the same keys differently -- by starting from a blank slate (default.cfg is intended to call it, so every theme built on default starts afresh)
+%% 8. The strings rpgtex itself uses are core strings, not a theme's: a reset loads them (and their translations) again, so they are always declared, and never keep a previous theme's changes to them

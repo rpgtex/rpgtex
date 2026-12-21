@@ -4,16 +4,14 @@
 
 	This chapter is for theme designers, and for anyone providing a translation. Translating a theme does not require any knowledge of how the theme itself is built: only the names of its strings, and the text they should have.
 
-	\section{Using Strings}
+	\begin{RpgSidebar}{Strings are functions}
+		A na\"ive implementation of this framework would have each string stored as a simple variable, and then composite them together into the sentences we wish to render.
 
-		Once declared, a string is used by its \textit{key}, a short name which stays the same in every language:
+		The problem with this approach is that this `compositing' is itself highly language dependent: in English it would suffice to have ``{\tt \#1 \cmd*{RpgString}\param{damage}}'' which could render as `fire damage' or `bludgeoning damage' in English. A quick Google Translate would then allow us to set the translation, and it would render as `contondant dommage' -- except the standard French way of expressing this would be ``d\'eg\^ats contondants'', and in Japanese `damage' would precede the amount\footnote{I base this claim off an \href{https://github.com/rpgtex/DND-5e-LaTeX-Template/issues/190}{issue raised in the original project.}}.
 
-		\RpgFunction{RpgString}{\param{key}\param{arguments}}
-		{
-			The text of the string \texttt{key} in the current language, followed by the string's own arguments, if it takes any (one \param{argument} for each, as with any other command). A key which has not been declared is an error.
+		As such, the strings must be \textit{functions}, accepting arguments. A damage expression should (in English) be `\#1 \#2 damage', and called with (for example) \cmd*{RpgString}\param{damage-expr}\param{1d6}\param{fire} -- other languages may then take these ingredients, and arrange them as they need.
+	\end{RpgSidebar}
 
-			\cmd{RpgString} is expandable, so a string may be used wherever text is expected: in headings, in bookmarks, and within commands such as \cmd*{MakeUppercase}. As a consequence, the text of a string may be fully expanded when it is used, and should only contain robust commands.
-		}
 
 	\section{Declaring Strings}
 
@@ -30,29 +28,46 @@
 
 		\subsection{Choosing Keys}
 
-			Keys can contain almost any character, with the exception of TeX control characters such as `\#', spaces at the beginning or end, `\%' and unbalanced braces. Actually \textit{exercising} this flexibility is highly unwise, however. A series of conventions can help keep things organised:
+			Keys can contain almost any character, with the exception of \TeX{} control characters such as `\#', spaces at the beginning or end, `\%' and unbalanced braces. Actually \textit{exercising} this flexibility is highly unwise, however. A series of conventions can help keep things organised:
 
 			\begin{itemize}
-				\item Don't use commas. The missing-translation mechanism store keys in \cmd{cs\_list}s, and having commas in the names would cause this to render oddly.
-				\item Use only lower case letters and digits.
-				\item Use hyphens rather than spaces
-				\item Use forward slashes for similar names in different categories (such as \texttt{stat/hit-points} and \texttt{character-sheet/hit-points})
+				\item Don't use commas: the missing-translation report lists keys separated by commas, so a key containing one is ambiguous.
+				\item Use only lowercase letters, digits, hyphens (rather than spaces) and forward slashes. Slashes separate similar names in different categories (such as \texttt{stat/hit-points} and \texttt{character-sheet/hit-points}).
 			\end{itemize}
 
-			We don't generally advocate using categories for each theme: \texttt{dnd/hit-points}, for example. A theme which defines a swathe of language is encouraged to use \cmdref{RpgStringClearAll}, which prevents collisions and makes such disambiguation unnecessary.
+			We don't generally advocate using categories for each theme: \texttt{dnd/hit-points}, for example. A theme which defines a swathe of language is encouraged to use \cmdref{RpgStringReset}, which removes the previous theme's strings, and makes such disambiguation unnecessary.
 
 
-		\subsection{Reloading Themes}\label{S:ClearStrings}
+		\subsection{Core Strings}
+
+			A few strings are used by \rpgtex{} itself, whatever the theme: \texttt{page-reference}, for example, gives the text of a page reference (``page~12''). These \textit{core strings} are always declared, along with their translations, and may be used (or translated, or reworded in English) by any theme.
+
+			The core strings are declared in \texttt{core/modules/strings/core/english.strings.tex}, and translated in a file for each language in the same folder. A translation of them into a new language is a file containing a single \cmdref{RpgStringBlock}, along with the language's name in the list at the top of \texttt{core\_strings.rpg-code.tex}.
+
+		\subsection{Resetting Strings}\label{S:ClearStrings}
 
 			Because a string cannot be declared twice, a theme which is loaded a second time (or replaced by another theme which declares the same keys differently) must start from a blank slate:
 
-			% TODO: once default.cfg calls \RpgStringClearAll, say so here (every theme built on default then starts afresh)
-			\RpgFunction{RpgStringClearAll}{\param{}}
+			% TODO: once default.cfg calls \RpgStringReset, say so here (every theme built on default then starts afresh)
+			\RpgFunction{RpgStringReset}{\param{}}
 			{
-				Removes every string: its key, its number of arguments, and its text in every language, so that all of them may be declared again. The languages, dialects and aliases themselves stay declared, but with no strings set in them. The clearing is global: it is not undone at the end of a group.
+				Removes every string: its key, its number of arguments, and its text in every language, so that all of them may be declared again. The core strings are then loaded again, with their translations, exactly as they were when \rpgtex{} was loaded. The languages, dialects and aliases themselves stay declared. The reset is global: it is not undone at the end of a group.
 			}
 
-			Clearing removes translations as well as the theme's own text, so any translations (and any changes to the English text) must be set again after a theme which clears the strings is loaded.
+			Resetting removes translations as well as the theme's own text, so any translations (and any changes to the English text, including of the core strings) must be set again after a theme which resets the strings is loaded.
+
+			As such, this command should only be used at the top of themes which define an entirely new rules system, and thus require a complete blank slate. Variant themes (i.e. an \textit{eberron} theme which modifies \texttt{dnd}) should not call it, as they rely on their `parent theme' to provide a baseline of strings.
+
+	\section{Using Strings}
+
+		Once declared, a string is used by its \textit{key}, a short name which stays the same in every language:
+
+		\RpgFunction{RpgString}{\param{key}\param{arg1}\param{arg2}\ldots}
+		{
+			The text of the string \texttt{key} in the current language, followed by the string's own arguments, if it takes any (one \param{argument} for each, as with any other command). A key which has not been declared is an error.
+
+			\cmd{RpgString} is expandable, so a string may be used wherever text is expected: in headings, in bookmarks, and within commands such as \cmd*{MakeUppercase}. As a consequence, the text of a string may be fully expanded when it is used, and should only contain robust commands.
+		}
 
 	\section{Translating Strings}
 

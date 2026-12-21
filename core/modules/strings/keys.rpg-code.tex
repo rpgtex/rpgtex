@@ -80,14 +80,16 @@
 	}
 }
 
-%% Clears every string: each key, its number of arguments, and its text in every language, so that all of them can be
-%% declared again (for a theme which starts afresh, rather than adding to the strings of the theme before it)
-%% Languages and dialects stay declared, but with no strings set in them
+%% Resets the strings to rpgtex's core strings: clears every string (each key, its number of arguments, and its text in
+%% every language), so that all of them can be declared again, then loads the core strings and their translations
+%% afresh (see core_strings). For a theme which starts afresh, rather than adding to the strings of the theme before it
+%% Languages, dialects and aliases stay declared
 %% Global, like the strings themselves: it is not undone at the end of a group
 %% TODO: call this at the start of default.cfg, so that every theme which builds on default starts afresh
-\NewDocumentCommand\RpgStringClearAll{}
+\NewDocumentCommand\RpgStringReset{}
 {
 	\__rpg_stringClearAll:
+	\__rpg_stringLoadCore:
 }
 
 %%%%%%%%%%%%%%%%%%%%
