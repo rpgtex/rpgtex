@@ -30,23 +30,23 @@
 
 % example = des-string-declare
 % highlight = RpgStringDeclare, RpgString
-	\RpgStringDeclare{docs/damage}[2]{#1 #2 damage}
+	\RpgStringDeclare{damage}[2]{#1 #2 damage}
 
-	The dragon deals \RpgString{docs/damage}{7 (2d6)}{fire}.
+	The dragon deals \RpgString{damage}{7 (2d6)}{fire}.
 
 % example = des-string-block
 % highlight = RpgStringBlock, set
 	\RpgStringBlock{german}{
-		\set{docs/damage}{#1 #2schaden}
+		\set{damage}{#1 #2schaden}
 	}
 
 	\RpgSetLanguage{german}
-	Der Drache verursacht \RpgString{docs/damage}{7 (2d6)}{Feuer}.
+	Der Drache verursacht \RpgString{damage}{7 (2d6)}{Feuer}.
 
 % example = des-string-dialect
 % highlight = RpgStringDeclareDialect
 	\RpgStringDeclareDialect{eberron}{german}
-	\RpgStringSet{eberron}{docs/damage}{#1 #2schaden (Khorvaire)}
+	\RpgStringSet{eberron}{damage}{#1 #2schaden (Khorvaire)}
 
 	\RpgSetLanguage{eberron}
-	\RpgString{docs/damage}{7 (2d6)}{Feuer}, \RpgString{page-reference}{\pageref{S:PackageOptions}}
+	\RpgString{damage}{7 (2d6)}{Feuer}, \RpgString{page-reference}{\pageref{S:PackageOptions}}

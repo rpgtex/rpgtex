@@ -11,7 +11,7 @@
 {
 	french, german, spanish, italian, portuguese, dutch, polish, russian, ukrainian, czech, swedish, danish, norsk,
 	finnish, greek, hungarian, catalan, turkish, latin,
-	british = english, canadian = english, australian = british, newzealand = british,
+	british = english,
 	acadian = french, canadien = french,
 	austrian = german, swissgerman = german,
 	brazilian = portuguese,
@@ -23,6 +23,10 @@
 \keyval_parse:nnn \use_none:n \RpgStringDeclareAlias
 {
 	UKenglish = british, english-gb = british, american = english, USenglish = english, english-us = english,
+	%% the other Commonwealth Englishes do not differ enough from British English in rpgtex's text to need their own
+	%% (Canadian English is a hybrid, but its visible differences, such as colour and armour, follow British): if one
+	%% ever needs to, it is trivial to split it out as a dialect of british (moving it to the list above)
+	australian = british, newzealand = british, canadian = british,
 	ngerman = german, naustrian = austrian, nswissgerman = swissgerman,
 	brazil = brazilian, portuges = portuguese,
 	norwegian = norsk,

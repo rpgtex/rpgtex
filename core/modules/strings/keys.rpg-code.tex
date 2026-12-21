@@ -34,7 +34,7 @@
 {
 	\cs_if_exist_use:cF {__rpg_String_\tl_to_str:n {#1}}
 	{
-		\msg_expandable_error:nnn {rpg} {string-undefined} {#1}
+		\msg_expandable_error:nnn {rpg} {string-use-undeclared} {#1}
 	}
 }
 
@@ -101,8 +101,8 @@
 
 \msg_new:nnn {rpg} {string-exists}		{The~string~'#1'~has~already~been~declared.}
 \msg_new:nnn {rpg} {string-arity}		{Cannot~declare~the~string~'#1':~its~number~of~arguments~must~be~from~0~to~9,~not~'#2'.}
-\msg_new:nnn {rpg} {string-unknown}		{Cannot~set~the~string~'#1':~no~theme~has~declared~it~(check~the~spelling).}
-\msg_new:nnn {rpg} {string-undefined}	{The~string~'#1'~has~not~been~declared.}
+\msg_new:nnn {rpg} {string-set-undeclared}	{Cannot~set~the~string~'#1':~no~theme~has~declared~it~(check~the~spelling).}
+\msg_new:nnn {rpg} {string-use-undeclared}	{The~string~'#1'~has~not~been~declared.}
 \msg_new:nnn {rpg} {string-language-unknown}	{Cannot~set~strings~in~language~'#1':~it~has~not~been~declared~(check~the~
 											spelling,~or~declare~it~with~\token_to_str:N \RpgStringDeclareLanguage).}
 
@@ -125,7 +125,7 @@
 %% Stores a string in a language: its text becomes a global macro, \__rpg_String/<language>/<key>, and the language's
 %% list gains a line which copies that macro into place (the first time the key is set in the language). Applying a
 %% language is then only a matter of copying macros, which is quick; the work of building them is done here, once
-%% A key which has not been declared gives a warning, and is not stored. The language is not applied (see
+%% A key which has not been declared is an error, and is not stored. The language is not applied (see
 %% \__rpg_languageUpdate:n)
 %% Arguments:	#1 The language (or an alias of it)
 %%				#2 The key of the string
@@ -149,7 +149,7 @@
 			{ \tl_use:c {__rpg_StringArity/\__rpg_stringKey} } {#3}
 	}
 	{
-		\msg_warning:nnn {rpg} {string-unknown} {#2}
+		\msg_error:nnn {rpg} {string-set-undeclared} {#2}
 	}
 }
 

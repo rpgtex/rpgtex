@@ -7,9 +7,9 @@
 	\begin{RpgSidebar}{Strings are functions}
 		A na\"ive implementation of this framework would have each string stored as a simple variable, and then composite them together into the sentences we wish to render.
 
-		The problem with this approach is that this `compositing' is itself highly language dependent: in English it would suffice to have ``{\tt \#1 \cmd*{RpgString}\param{damage}}'' which could render as `fire damage' or `bludgeoning damage' in English. A quick Google Translate would then allow us to set the translation, and it would render as `contondant dommage' -- except the standard French way of expressing this would be ``d\'eg\^ats contondants'', and in Japanese `damage' would precede the amount\footnote{I base this claim off an \href{https://github.com/rpgtex/DND-5e-LaTeX-Template/issues/190}{issue raised in the original project.}}.
+		The problem with this approach is that this `compositing' is itself highly language dependent: in English it would suffice to have ``{\tt \#1 \cmd*{RpgString}\param{damage}}'' which could render as `fire damage' or `bludgeoning damage' in English. A quick Google Translate would then allow us to set the translation, and it would render as `contondant dommage' -- except the standard French way of expressing this would be ``d\'eg\^ats contondants'', and in Japanese `damage' would precede the amount\footnote{I base this claim off an \href{https://github.com/rpgtex/DND-5e-LaTeX-Template/issues/190\#issuecomment-510753340}{issue raised in the original project.}}.
 
-		As such, the strings must be \textit{functions}, accepting arguments. A damage expression should (in English) be `\#1 \#2 damage', and called with (for example) \cmd*{RpgString}\param{damage-expr}\param{1d6}\param{fire} -- other languages may then take these ingredients, and arrange them as they need.
+		As such, the strings must be \textit{functions}, accepting arguments. A damage expression should (in English) be `\#1 \#2 damage', and called with (for example) \cmd*{RpgString}\param{damage}\param{1d6}\param{fire} -- other languages may then take these ingredients, and arrange them as they need.
 	\end{RpgSidebar}
 
 
@@ -56,7 +56,7 @@
 
 			Resetting removes translations as well as the theme's own text, so any translations (and any changes to the English text, including of the core strings) must be set again after a theme which resets the strings is loaded.
 
-			As such, this command should only be used at the top of themes which define an entirely new rules system, and thus require a complete blank slate. Variant themes (i.e. an \textit{eberron} theme which modifies \texttt{dnd}) should not call it, as they rely on their `parent theme' to provide a baseline of strings.
+			As such, this command should only be used at the top of themes which define an entirely new rules system, and thus require a complete blank slate. Variant themes (e.g. an \textit{eberron} theme which modifies \texttt{dnd}) should not call it, as they rely on their `parent theme' to provide a baseline of strings.
 
 	\section{Using Strings}
 
@@ -75,7 +75,7 @@
 
 		\RpgFunction{RpgStringBlock}{\param{language}\param{definitions}}
 		{
-			Sets many strings in one \texttt{language}. Within the \texttt{definitions}, \cmd{set}\param{key}\param{text} sets the text of the string \texttt{key}; \cmd{set} is only defined within the block, and any existing meaning of \cmd{set} is restored afterwards. The language is applied once, at the end of the block, so a block is quicker than setting each string separately with \cmdref{RpgStringSet}.
+			Sets many strings in one \texttt{language}. Within the \texttt{definitions}, \cmd{set}\param{key}\param{text} sets the text of the string \texttt{key}; \cmd{set} is only defined within the block, and any existing meaning of \cmd{set} is restored afterwards. The block is a group, so any other definitions made within it (such as a helper macro) are also lost at its end. The language is applied once, at the end of the block, so a block is quicker than setting each string separately with \cmdref{RpgStringSet}.
 
 			\RpgGetExample{des-string-block}
 		}
@@ -89,7 +89,7 @@
 
 		\begin{itemize}
 			\item The language must already be declared \RpgPage[p]{S:DeclaringLanguages}: setting a string in an undeclared language is an error, since the language has most probably been misspelt.
-			\item The string must already be declared. Setting a string which has not been declared gives a warning, and the text is discarded, so a translation must be loaded \textit{after} the theme which declares its strings.
+			\item The string must already be declared. Setting a string which has not been declared is an error (the key has most probably been misspelt), so a translation must be loaded \textit{after} the theme which declares its strings.
 			\item Setting a string in \texttt{english} changes its English text. This is how a variant of a theme can reword some of its parent's text, without declaring anything new.
 			\item Strings are stored globally: a string set inside a group or environment keeps its new text after the group ends.
 		\end{itemize}

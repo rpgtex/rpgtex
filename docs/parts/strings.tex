@@ -16,16 +16,25 @@
 	\section{Changing Languages}
 		% TODO: once \RpgPage generates its text through the core string page-reference, mention that here
 
-
 		Most users only need to tell \rpgtex{} which language to use -- and most of those won't even need to do that, since the standard \LaTeX{} tools already do it for them:
 
 		\subsection{Automatic Integration}
 
 			The standard \LaTeX{} tools for changing inbuilt strings and language support are \texttt{babel} and \texttt{polyglossia}. \rpgtex{} integrates with the hooks these packages provide, meaning that, when {\tt \cmd{begin}\param{document}} is called, \rpgtex{} automatically switches to the languages the user has selected, with no further intervention required.
 
-			The \texttt{babel} package provides additional hooks which mean that changes in the \textit{middle} of a document are also automatically handled:
+
+
 
 			\RpgGetExample{auto-language}
+
+			\begin{RpgSidebar}{Babel vs. Polyglossia}
+				Babel and Polyglossia do similar things, but slightly differently. They do both set \cmd*{languagename}, which is what we use to set the language at document-start.
+
+				The \texttt{babel} package provides additional hooks which mean that changes in the \textit{middle} of a document (\cmd*{selectlanguage}, \cmd*{foreignlanguage}, and environments such as \texttt{otherlanguage}) are also automatically handled, as in the example above.
+
+				\texttt{polyglossia} provides no such hooks, so only its main language is followed. Changes in the middle of the document (such as \cmd*{textgerman}, or the \texttt{german} environment) are not followed, and nor are variants: \cmd*{setmainlanguage}\texttt{[variant=british]}\param{english} selects \texttt{english}, rather than \texttt{british}. In these cases, use \cmdref{RpgSetLanguage}.
+			\end{RpgSidebar}
+
 
 		\subsection{Manual Selection}
 
@@ -39,7 +48,7 @@
 				\RpgGetExample{change-language}
 			}
 
-			If this command is used in the preamble, `the local group' is the entire document, and so the automatic integration is disabled everywhere.
+			If this command is used in the preamble, `the current group' is the entire document, and so the automatic integration is disabled everywhere.
 
 	\section{Errors \& Warnings}
 
@@ -56,7 +65,16 @@
 (rpg)                \RpgStringDeclareLanguage); using English.
 			\end{BashBlock}
 			%\end{noindent}
-			      In interactive mode, if you continue past this message, the document will render with English as the language. \rpgtex{}-core defines a number of languages which are always guaranteed to exist, but some themes may provide more.
+			      In interactive mode, if you continue past this message, the document will render with English as the language. \rpgtex{}-core defines a number of languages which are always guaranteed to exist \RpgPage[p]{S:SupportedLanguages}, but some themes may provide more.
+
+			      If \texttt{babel} switches to a language \rpgtex{} does not know (for example, \texttt{icelandic}), you will instead see a warning, once for each such language:
+			      %\begin{noindent}
+			\begin{BashBlock}
+Package rpg Warning: Language 'icelandic' has not been declared, so rpgtex's
+(rpg)                generated text will be in English. Declare it with
+(rpg)                \RpgStringDeclareLanguage to translate it.
+			\end{BashBlock}
+			%\end{noindent}
 			\item[Missing Strings] Just because a language is `valid' does not imply it has a translation for every string. For example, if `hit-points' had yet to be translated into Hungarian, the document would fall back to English and at the end of the compilation it would report the following missing strings:
 			      %\begin{noindent}
 			\begin{BashBlock}
@@ -64,22 +82,30 @@ Package rpg Warning: Strings with no 'hungarian' translation, so shown in
 (rpg)                English (1): hit-points.
 			\end{BashBlock}
 			%\end{noindent}
-			      Everything else would render properly in Hungarian, it is only the missing strings which revert to English. If the language has \textit{no} translations (i.e. it falls back to English for every single string), it reports a different error:
+			      Everything else would render properly in Hungarian, it is only the missing strings which revert to English. If the language has \textit{no} translations (i.e. it falls back to English for every single string), it gives a different warning:
 			      %\begin{noindent}
-			  \begin{BashBlock}
-  Package rpg Warning: No strings have been translated into 'swedish' so
-  (rpg)                English is used throughout.
-			  \end{BashBlock}
-			  %\end{noindent}
+			\begin{BashBlock}
+Package rpg Warning: No strings have been translated into 'swedish', so
+(rpg)                English is used throughout.
+			\end{BashBlock}
+			%\end{noindent}
 
 		\end{description}
+
+		\subsection{Over-Eager Reports}
+
+			The report of missing translations can be a little over-eager. If \cmd{RpgSetLanguage} is used in the document \textit{body}, and the document has a table of contents, you may see a missing-translation warning for a language whose strings were never used (from the second compilation onwards).
+
+			This is because \texttt{babel} records each change of language in the \texttt{.toc} file, and reading the table of contents back in counts as `activating the language' -- the table of contents is usually read before \cmd{RpgSetLanguage} is reached, whilst the automatic integration is still active. Babel does not provide a stable interface to prevent this behaviour, so it remains as a known edge case: the reports it generates remain true (the language \textit{is} missing translations), they're just not relevant to the document, as those strings were never used.
+
+			Calling \cmd{RpgSetLanguage} in the preamble avoids this, since the automatic integration is then disabled for the whole document, table of contents included.
 
 	\section{Supported Languages}\label{S:SupportedLanguages}
 
 		\begin{RpgTable}{llX}
 			Language & Status & Notes
 			\\
-			English (\texttt{english}) & Fully Supported & Default language; all languages fall back to it. Dialects: \texttt{british} (also \texttt{UKenglish}, \texttt{english-gb}), \texttt{australian} and \texttt{newzealand} (both dialects of \texttt{british}), \texttt{canadian}. Also accepted: \texttt{american}, \texttt{USenglish}, \texttt{english-us}
+			English (\texttt{english}) & Fully Supported & Default language; all languages fall back to it. Dialects: \texttt{british} (also \texttt{UKenglish}, \texttt{english-gb}, \texttt{australian}, \texttt{newzealand}, \texttt{canadian}). Also accepted: \texttt{american}, \texttt{USenglish}, \texttt{english-us}
 			\\
 			Catalan (\texttt{catalan}) & No translations yet &
 			\\
@@ -132,23 +158,3 @@ Package rpg Warning: Strings with no 'hungarian' translation, so shown in
 		The mechanics of \textit{how} strings are defined and translated lives in the `Theme layer', and is therefore beyond the scope of the `\RpgGetName{part}' section.
 
 		That being said, providing missing translations is perhaps one of the least technical aspects of the `For Designers' section, and so a user who wishes to augment their string-set is encouraged to read that section, beginning on \RpgPage{C:DesignerStrings}.
-
-
-		%%%%%% TO BE MOVED TO DESIGNER SECTION
-
-		% \section{Using Strings}
-		%
-		% \section{Declaring Strings}
-		%
-		% \section{Declaring Languages}
-		%
-		% \subsection{Languages vs. Dialects}\label{S:LangVDialect}
-		% 	Whilst the precise distinction between a language and a dialect is a thorny one (and often highly political), we have taken a pragmatic approach:
-		% 	\begin{description}
-		% 		\item[A Language] is a series of string overrides with no parent: if a string-override is missing, it falls back to English, and an error report is generated at the end of the compilation.
-		% 		\item[A Dialect] is a series of string overrides with a parent: if a string-override is missing, it falls back to its parent's override, and no error is generated.
-		% 	\end{description}
-		%
-		% 		Canadian-French is, in our terminology, a dialect of the parent language (French) since it might explicitly define only a handful of strings (\cmd{set}{\tt\param{backstory}\param{historique}} to override French's default {\tt background} ), and expect to fall back to French without an error for every other string.
-		%
-

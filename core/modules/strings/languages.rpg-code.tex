@@ -6,7 +6,7 @@
 % \begin{noindent}
 
 %% Declares a language: a translation, which falls back to English, and whose missing strings are reported
-%% Redeclaring a language is allowed, but not as a dialect
+%% Redeclaring a language does nothing; redeclaring a dialect or an alias as a language is an error
 %% Arguments:	#1 The language
 \NewDocumentCommand\RpgStringDeclareLanguage{m}
 {
@@ -273,7 +273,6 @@
 	}
 }
 \cs_generate_variant:Nn \__rpg_languageFollow:n {e}
-\prg_generate_conditional_variant:Nnn \prop_if_in:Nn {Ne} {T}
 
 %% Reapplies the current language if a language whose strings have changed is part of it (rather than waiting for the
 %% next change of language), so that the change takes effect, and a later language in the chain still overrides it
@@ -288,10 +287,11 @@
 	}
 	\__rpg_languageReapplyAfterGroup:
 }
+\prg_generate_conditional_variant:Nnn \prop_if_in:Nn {Ne} {T}
 
 %% Arranges for the current language to be reapplied when the current group ends (once, however many strings change
-%% within it). The reapply does the same in turn, so it climbs out of nested groups (the document body is itself a
-%% group, which only ends with the document, so a reapply scheduled for it never runs: this is harmless)
+%% within it). The reapply does the same in turn, so it climbs out of nested groups (at group level 0, in the preamble
+%% or the document body, nothing is scheduled)
 \cs_new_protected:Npn \__rpg_languageReapplyAfterGroup:
 {
 	\int_compare:nNnT {\tex_currentgrouplevel:D} > {0}
