@@ -7,7 +7,11 @@
 		{
 			Loads the theme called \texttt{name}, replacing the appearance of any previously loaded theme. The theme is first searched for at \texttt{<themepath>/<name>/<name>.cfg}; if no such file exists, \texttt{name} is instead treated as a direct path to a theme file. An error is raised if neither file exists.
 
-			The initial theme is set by the \texttt{theme} option \RpgPage[p]{S:PackageOptions}. \cmd{RpgSetTheme} may be called at any point in the document, but since its effects are immediate, it is best called at the start of a new page.
+			The initial theme is set by the \texttt{theme} option \RpgPage[p]{S:PackageOptions}.
+
+			\cmd{RpgSetTheme} may be called anywhere on the page, but this may cause unpredictable effects due to the order in which, for example, headers are rendered. As such, it is best called at the start of a new page.
+
+			This command can \textit{only} be used at `group level 0' -- in the preamble, or directly in the document body. Attempting to modify the theme whilst nested inside a group or environment will cause an error.
 		}
 		\RpgFunction{RpgSetThemeColor}{\param{colour}}
 		{
