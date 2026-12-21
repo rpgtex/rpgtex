@@ -51,7 +51,23 @@
 
 %% Overload '[x]mark' commands to store the names in the names as well 
 
-\let\__rpg_chaptermark\chaptermark
+%% The chapter's mark (\leftmark, used in running headers and footers), made as the book class makes it ("CHAPTER 3.
+%% NAME"), but labelled with \RpgChapterLabel (rather than LaTeX's \chaptername), so that it is translated
+\cs_new:Npn \__rpg_chaptermark #1
+{
+	\markboth
+	{
+		\MakeUppercase
+		{
+			\int_compare:nNnT { \c@secnumdepth } > { -1 }
+			{
+				\legacy_if:nT { @mainmatter } { \RpgChapterLabel{\thechapter}.~\ }
+			}
+			#1
+		}
+	}
+	{}
+}
 \let\__rpg_sectionmark\sectionmark
 \let\__rpg_subsectionmark\subsectionmark
 \let\__rpg_subsubsectionmark\subsubsectionmark

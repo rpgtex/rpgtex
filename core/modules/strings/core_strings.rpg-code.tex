@@ -10,7 +10,11 @@
 % \begin{noindent}
 
 %% the languages the core strings are translated into (each must be declared in language_list), in the order they load
-\clist_const:Nn \__rpg_CoreStringLanguages {german}
+\clist_const:Nn \__rpg_CoreStringLanguages
+{
+	french, german, spanish, italian, portuguese, dutch, polish, russian, ukrainian, czech, swedish, danish, norsk,
+	finnish, greek, hungarian, catalan, turkish, latin
+}
 
 %% Loads the core strings: the English, then each translation
 %% The files are read in normal (not expl3) syntax, wherever this is called from. This is done in a group, so that the

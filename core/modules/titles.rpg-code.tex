@@ -110,15 +110,45 @@
 \cs_new_protected:Nn\__rpg_CoverPage:{\__rpg_OriginalMakeTitle}
 \subtitle{}
 \cover{}
-%% Values for the chapter entries of the table of contents, which change after \appendix
-%% (written into the .toc, so they only change within the contents itself)
-%%	\RpgTocChapterName	The word placed before the chapter number: empty, then `Appendix'
-%%	\RpgTocChapterPage	The filler and page number: empty, then a dotted leader and the page number
-\newcommand\RpgTocChapterName{}
+%% The label of a chapter heading, such as "Chapter 3", or "Appendix A" after \appendix
+%% Arguments:	#1 The chapter's number
+\bool_new:N \__rpg_InAppendix
+\NewExpandableDocumentCommand\RpgChapterLabel{m}
+{
+	\bool_if:NTF \__rpg_InAppendix
+	{
+		\RpgString{appendix-label}{#1}
+	}
+	{
+		\RpgString{chapter-label}{#1}
+	}
+}
+
+%% Values for the chapter entries of the table of contents, which change after \appendix. The contents are read before
+%% \appendix is reached in the document, so the change is written into the .toc, where it only lasts until the end of
+%% the contents (\RpgTocStartAppendix is local, and the contents are read in a group)
+%%	\RpgTocChapterLabel{#1}	The label: the number alone, then "Appendix A" (or its translation)
+%%	\RpgTocChapterPage		The filler and page number: empty, then a dotted leader and the page number
+\bool_new:N \__rpg_tocInAppendix
+\NewExpandableDocumentCommand\RpgTocChapterLabel{m}
+{
+	\bool_if:NTF \__rpg_tocInAppendix
+	{
+		\RpgString{appendix-label}{#1}
+	}
+	{
+		#1
+	}
+}
 \newcommand\RpgTocChapterPage{}
+\NewDocumentCommand\RpgTocStartAppendix{}
+{
+	\bool_set_true:N \__rpg_tocInAppendix
+}
 \g@addto@macro\appendix{%
-	\addtocontents{toc}{\protect\renewcommand{\protect\@chapapp}{Appendix}}%
-	\addtocontents{toc}{\protect\renewcommand{\protect\RpgTocChapterName}{Appendix}}%
+	\bool_gset_true:N \__rpg_InAppendix
+	\addtocontents{toc}{\protect\renewcommand{\protect\@chapapp}{\protect\appendixname}}%
+	\addtocontents{toc}{\protect\RpgTocStartAppendix}%
 	\addtocontents{toc}{\protect\renewcommand{\protect\RpgTocChapterPage}{\protect\titlerule*{.}\protect\contentspage}}%
 }
 % \end{noindent}

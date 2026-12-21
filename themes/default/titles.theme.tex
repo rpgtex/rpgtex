@@ -10,7 +10,7 @@
 {
 	\RpgPut[0.8\paperwidth]{0.5\paperwidth}{0.5\paperheight+5cm}{
 
-		\MakeUppercase{\RpgFontPart Part \thepart} \par
+		\MakeUppercase{\RpgFontPart \RpgString{part-label}{\thepart}} \par
 		\vspace{3em}
 		{\RpgFontPart #1}
 
@@ -79,7 +79,7 @@
 	\titlecontents{part}
 	[0pt] % left
 	{ \addvspace{.06in} \RpgFontTocPart } % above-code
-	{Part\ \thecontentslabel :~ } % numbered-entry-format
+	{\RpgString{part-label}{\thecontentslabel}:~ } % numbered-entry-format
 	{} % numberless-entry-format
 	{} % filler-page-format
 	[ \addvspace{-.03in} \titleline{ \color{black} \titlerule[1pt] } \addvspace{.05in } ] % below-code
@@ -87,7 +87,7 @@
 	\titlecontents{chapter}
 	[0pt] % left
 	{ \addvspace{.1in} \RpgFontTocChapter } % above-code
-	{ \RpgTocChapterName\ \thecontentslabel :~ } % numbered-entry-format
+	{ \RpgTocChapterLabel{\thecontentslabel}:~ } % numbered-entry-format
 	{} % numberless-entry-format
 	{ \RpgTocChapterPage} % filler-page-format
 
@@ -121,7 +121,7 @@
 	% Chapter
 		\titleformat {\chapter}
 		{ \RpgFontChapter } % format
-		{ {\chaptertitlename\ \thechapter :} } % label
+		{ {\RpgChapterLabel{\thechapter}:} } % label
 		{ \wordsep } % sep
 		{  } % before-code
 

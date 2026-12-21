@@ -1,8 +1,22 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Core Strings: English
 %%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% The strings rpgtex itself uses, whatever the theme, and their English text (see core_strings.rpg-code.tex)
-%% Read in normal syntax, so spaces are written as usual (~ is a non-breaking space)
+%% The strings rpgtex itself uses, whatever the theme (see core_strings.rpg-code.tex). Read in normal syntax
 
-%% A reference to a page, such as "page 12". #1: the page number
-\RpgStringDeclare{page-reference}[1]{page~#1}
+
+%%% Technically babel already provides definitions of these; we elect to explicitly define them for consistency
+\RpgStringDeclare{part-label}[1]{Part~#1}			% #1: part number
+\RpgStringDeclare{chapter-label}[1]{Chapter~#1}		% #1: chapter number
+\RpgStringDeclare{appendix-label}[1]{Appendix~#1}	% #1: appendix letter
+
+%%% Other strings
+
+\RpgStringDeclare{page-reference}[1]{page~#1}	% #1: page number
+\RpgStringDeclare{dice-letter}{d}
+\RpgStringDeclare{number/ordinal-suffix}[1]{\UseName{__rpg_ComputeOrdinal:n}{#1}}	% #1: the number; gives only its suffix
+\RpgStringDeclare{number/group-separator}{,}
+\RpgStringDeclare{number/decimal-marker}{.}
+
+\RpgStringDeclare{secret/label-public}{Normal text}
+\RpgStringDeclare{secret/label-secret}{Hidden text}
+\RpgStringDeclare{area-prefix}{Area~}

@@ -70,7 +70,7 @@
 	\cs_set:Nn\__rpg_PartPage:n{#1}
 }
 \RpgThemePartPage{
-	\RpgPut{0.5\paperwidth}{0.5\paperheight}{\RpgFontPart Part~\thepart \\#1} 
+	\RpgPut{0.5\paperwidth}{0.5\paperheight}{\RpgFontPart \RpgString{part-label}{\thepart} \\#1} 
 }
 
 \NewDocumentCommand\RpgThemeOnPartChange{+m}

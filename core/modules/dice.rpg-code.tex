@@ -26,7 +26,10 @@
 % Dice parsing Regex
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\cs_new:Nn		\__rpg_DiceFormatter:nnn{#1d#2#3}						 % This is where the RpgThemeDiceFormat is stored
+\cs_new:Nn		\__rpg_DiceFormatter:nnn{#1\RpgString{dice-letter}#2#3}						 % This is where the RpgThemeDiceFormat is stored
+%% TODO: accept each language's dice letter as well as d/D (German 1W6), through a per-language regex: compiled once by
+%% a helper (\RpgDiceAcceptLetters{language}{letters}) and copied into place when the language is applied (see the
+%% strings module). d/D must always be accepted, so that 1d6 works in every language
 \regex_const:Nn	\__rpg_ValidDiceRegex	{ \A\s*(\d*)[dD](\d+)(.*)\s*\Z } % This regex matches allowed input strings
 
 

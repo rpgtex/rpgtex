@@ -11,7 +11,7 @@
 	% O{t}: Optional argument #1 (default is 't' for standard 'text' style)
 	% m: Mandatory argument #2 (the label)
 
-	\def\temp@content{page~\pageref{#2}}
+	\def\temp@content{\RpgString{page-reference}{\pageref{#2}}}
 
 	\str_case:nnF {#1}
 	{
@@ -64,11 +64,11 @@
 	%then the calculated suffix
 	\IfNoValueTF{#1}
 	{
-		\__rpg_ComputeOrdinal:n { #2 }
+		\RpgString{number/ordinal-suffix}{#2}
 	}
 	{
 		%Allow for arbitrary token insertion between the two (i.e. for formatting)
-		#1{\__rpg_ComputeOrdinal:n { #2 }}
+		#1{\RpgString{number/ordinal-suffix}{#2}}
 	}
 }
 
@@ -134,6 +134,7 @@
 			input-decimal-markers = {.},
 			input-ignore          = {,},
 			group-separator       = {\__rpg_numberSeparator},
+			output-decimal-marker = {\RpgString{number/decimal-marker}},
 			group-minimum-digits  = {\__rpg_numberGroupDigits},
 			mode                  = text,
 			reset-text-family     = false,
@@ -152,7 +153,8 @@
 	\tl_set:Nn \__rpg_numberGroupDigits {#1}
 }
 
-\RpgNumberSetSeparator{,}
+%% by default, the separator is the language's (a separator set explicitly replaces it, in every language)
+\RpgNumberSetSeparator{\RpgString{number/group-separator}}
 \RpgNumberSetDigits{4}
 
 
@@ -163,6 +165,8 @@
 %% Formats an input comma-separated lists as a priority list {a,b,c} -> 1st a; 2nd b; 3rd c
 %% A single item is left unformatted {a} -> a
 %% The optional argument applies a format command to the ordinals
+%% TODO: consider not superscripting the ordinals by default: in languages whose ordinal suffix is a full stop
+%% (German 1.), a superscript full stop looks wrong. A theme wanting superscripts can pass the format itself
 \seq_if_exist:NF \__rpg_priorityItems { \seq_new:N \__rpg_priorityItems }
 \tl_if_exist:NF \__rpg_prioritySeparator { \tl_new:N \__rpg_prioritySeparator }
 
