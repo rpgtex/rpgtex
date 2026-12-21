@@ -121,8 +121,6 @@ Package rpg Warning: No strings have been translated into 'swedish', so
 			\\
 			German (\texttt{german}) & No translations yet & Dialects: \texttt{austrian} (also \texttt{naustrian}), \texttt{swissgerman} (also \texttt{nswissgerman}). Also accepted: \texttt{ngerman}
 			\\
-			Greek (\texttt{greek}) & No translations yet &
-			\\
 			Hungarian (\texttt{hungarian}) & No translations yet & Also accepted: \texttt{magyar}
 			\\
 			Italian (\texttt{italian}) & No translations yet &
@@ -135,16 +133,14 @@ Package rpg Warning: No strings have been translated into 'swedish', so
 			\\
 			Portuguese (\texttt{portuguese}) & No translations yet & Dialects: \texttt{brazilian} (also \texttt{brazil}). Also accepted: \texttt{portuges}
 			\\
-			Russian (\texttt{russian}) & No translations yet &
-			\\
 			Spanish (\texttt{spanish}) & No translations yet &
 			\\
 			Swedish (\texttt{swedish}) & No translations yet &
 			\\
 			Turkish (\texttt{turkish}) & No translations yet &
-			\\
-			Ukrainian (\texttt{ukrainian}) & No translations yet &
 		\end{RpgTable}
+
+		No languages written in a non-Latin alphabet are yet supported, as our bundled fonts are all Latin-only.
 
 
 		We discuss our particular definition of a `dialect' on \RpgPage{S:LangVDialect}; for now it suffices to note that dialects change the `fallback' routine: if a string has not been translated into \texttt{brazilian}, it falls back to \texttt{portuguese} first, and then English. The names marked `also' and `also accepted' are aliases: other names for the same language or dialect (mostly those used by \texttt{babel}). An alias shares its language's strings entirely, so \texttt{UKenglish} and \texttt{british} always give the same text, whichever name a document or a translation uses. For the same reason, \texttt{babel}'s names for the newer German spelling (\texttt{ngerman} and its relatives) are aliases rather than dialects: German is translated once, for both spellings. This is a matter of practicality and coding, not intended to make a political or cultural statement.
