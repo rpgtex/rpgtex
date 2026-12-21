@@ -5,18 +5,27 @@
 \ExplSyntaxOn
 % \begin{noindent}
 
-%% The common languages, and babel's names for their dialects (polyglossia uses the base names)
+%% The common languages, and the real variants of them which babel has names for (polyglossia uses the base names)
 %% (a bare name is a language; dialect = parent is a dialect, and comes after its parent)
 \keyval_parse:nnn \RpgStringDeclareLanguage \RpgStringDeclareDialect
 {
 	french, german, spanish, italian, portuguese, dutch, polish, russian, ukrainian, czech, swedish, danish, norsk,
 	finnish, greek, hungarian, catalan, turkish, latin,
-	british = english, UKenglish = english, american = english, USenglish = english, canadian = english,
-	australian = english, newzealand = english,
+	british = english, canadian = english, australian = british, newzealand = british,
 	acadian = french, canadien = french,
-	ngerman = german, austrian = german, naustrian = german, swissgerman = german, nswissgerman = german,
-	brazil = portuguese, brazilian = portuguese, portuges = portuguese,
-	nynorsk = norsk, norwegian = norsk,
+	austrian = german, swissgerman = german,
+	brazilian = portuguese,
+	nynorsk = norsk
+}
+
+%% babel's other names for the same languages (alias = language), including its names for the new German spelling:
+%% translations into German are written once, for german, rather than once for each spelling
+\keyval_parse:nnn \use_none:n \RpgStringDeclareAlias
+{
+	UKenglish = british, english-gb = british, american = english, USenglish = english, english-us = english,
+	ngerman = german, naustrian = austrian, nswissgerman = swissgerman,
+	brazil = brazilian, portuges = portuguese,
+	norwegian = norsk,
 	magyar = hungarian
 }
 

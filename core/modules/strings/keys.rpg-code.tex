@@ -44,7 +44,7 @@
 %%				#3 The text, using #1, #2... for the string's arguments
 \NewDocumentCommand\RpgStringSet{m m +m}
 {
-	\tl_if_exist:cTF {__rpg_Language_#1}
+	\__rpg_languageIfExist:nTF {#1}
 	{
 		\__rpg_stringStore:nnn {#1} {#2} {#3}
 		\__rpg_languageUpdate:n {#1}
@@ -62,7 +62,7 @@
 \NewDocumentCommand\RpgStringBlock{m +m}
 {
 	%% the language is checked once here, so that a misspelt language gives one error rather than one for each string
-	\tl_if_exist:cTF {__rpg_Language_#1}
+	\__rpg_languageIfExist:nTF {#1}
 	{
 		%% a group, so that \set is only defined within the block (blocks can be nested): the strings are stored
 		%% globally, so they outlast it, and the language is applied after it ends
@@ -87,20 +87,7 @@
 %% TODO: call this at the start of default.cfg, so that every theme which builds on default starts afresh
 \NewDocumentCommand\RpgStringClearAll{}
 {
-	\seq_map_inline:Nn \__rpg_StringKeys
-	{
-		\cs_undefine:c {__rpg_StringArity/##1}
-		\cs_undefine:c {__rpg_String_##1}
-		\seq_map_inline:Nn \__rpg_Languages
-		{
-			\cs_undefine:c {__rpg_String/####1/##1}
-		}
-	}
-	\seq_map_inline:Nn \__rpg_Languages
-	{
-		\tl_gclear:c {__rpg_Language_##1}
-	}
-	\seq_gclear:N \__rpg_StringKeys
+	\__rpg_stringClearAll:
 }
 
 %%%%%%%%%%%%%%%%%%%%
@@ -108,6 +95,7 @@
 %%%%%%%%%%%%%%%%%%%%
 
 \str_new:N \__rpg_stringKey			%% working variable: the key being declared or stored, as plain characters
+\tl_new:N \__rpg_stringLanguage		%% working variable: the language a string is being stored in (never an alias)
 
 \msg_new:nnn {rpg} {string-exists}		{The~string~'#1'~has~already~been~declared.}
 \msg_new:nnn {rpg} {string-arity}		{Cannot~declare~the~string~'#1':~its~number~of~arguments~must~be~from~0~to~9,~not~'#2'.}
@@ -137,28 +125,50 @@
 %% language is then only a matter of copying macros, which is quick; the work of building them is done here, once
 %% A key which has not been declared gives a warning, and is not stored. The language is not applied (see
 %% \__rpg_languageUpdate:n)
-%% Arguments:	#1 The language
+%% Arguments:	#1 The language (or an alias of it)
 %%				#2 The key of the string
 %%				#3 The text
 \cs_new_protected:Npn \__rpg_stringStore:nnn #1#2#3
 {
 	\str_set:Nn \__rpg_stringKey {#2}
+	\tl_set:Ne \__rpg_stringLanguage { \__rpg_languageName:n {#1} }
 	\cs_if_exist:cTF {__rpg_StringArity/\__rpg_stringKey}
 	{
 		%% a key already set in this language is already in its list: only the macro changes
-		\cs_if_exist:cF {__rpg_String/#1/\__rpg_stringKey}
+		\cs_if_exist:cF {__rpg_String/\__rpg_stringLanguage/\__rpg_stringKey}
 		{
-			\tl_gput_right:ce {__rpg_Language_#1}
+			\tl_gput_right:ce {__rpg_Language_\__rpg_stringLanguage}
 			{
-				\cs_set_eq:NN \exp_not:c {__rpg_String_\__rpg_stringKey} \exp_not:c {__rpg_String/#1/\__rpg_stringKey}
+				\cs_set_eq:NN \exp_not:c {__rpg_String_\__rpg_stringKey}
+					\exp_not:c {__rpg_String/\__rpg_stringLanguage/\__rpg_stringKey}
 			}
 		}
-		\cs_generate_from_arg_count:cNnn {__rpg_String/#1/\__rpg_stringKey} \cs_gset:Npn
+		\cs_generate_from_arg_count:cNnn {__rpg_String/\__rpg_stringLanguage/\__rpg_stringKey} \cs_gset:Npn
 			{ \tl_use:c {__rpg_StringArity/\__rpg_stringKey} } {#3}
 	}
 	{
 		\msg_warning:nnn {rpg} {string-unknown} {#2}
 	}
+}
+
+%% Removes every key's number of arguments, its active text and its text in each language, then empties every
+%% language's list and the list of keys
+\cs_new_protected:Npn \__rpg_stringClearAll:
+{
+	\seq_map_inline:Nn \__rpg_StringKeys
+	{
+		\cs_undefine:c {__rpg_StringArity/##1}
+		\cs_undefine:c {__rpg_String_##1}
+		\seq_map_inline:Nn \__rpg_Languages
+		{
+			\cs_undefine:c {__rpg_String/####1/##1}
+		}
+	}
+	\seq_map_inline:Nn \__rpg_Languages
+	{
+		\tl_gclear:c {__rpg_Language_##1}
+	}
+	\seq_gclear:N \__rpg_StringKeys
 }
 
 % \end{noindent}

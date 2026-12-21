@@ -11,6 +11,8 @@
 %% Strings can only be set in a declared language, so that a misspelt language is an error rather than a translation
 %% which is never used. The common languages (and babel's names for their dialects) are declared in language_list; others,
 %% such as a dialect particular to a setting, are declared with their parent: \RpgStringDeclareDialect{eberron}{french}
+%% Other names for the same language (such as babel's UKenglish, for british) are aliases, which share its strings:
+%% \RpgStringDeclareAlias{UKenglish}{british}
 %% Setting a string stores it in its language's list (and applies it straight away, if that language is in use)
 %% \RpgSetLanguage{eberron} applies (locally) the English list, then Eberron's parents (oldest first: here, French),
 %% then Eberron: later settings override earlier ones, and anything not translated stays in English

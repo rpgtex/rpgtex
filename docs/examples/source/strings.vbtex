@@ -1,0 +1,29 @@
+% example = change-language
+% highlight = RpgSetLanguage
+
+	\RpgString{page-number} {\pageref{S:PackageOptions}}
+
+	{ %sets only in a local group
+		\RpgSetLanguage{german}
+		\RpgString{page-number} {\pageref{S:PackageOptions}}
+
+		\begin{otherlanguage}{spanish}
+			?`En español? \RpgString{page-number} {\pageref{S:PackageOptions}}
+			% Not in spanish; as auto-hooks disabled
+		\end{otherlanguage}
+	}
+
+	% back to english after group change
+	\RpgString{page-number} {\pageref{S:PackageOptions}}
+
+% example = auto-language
+% highlight = otherlanguage, foreignlanguage
+
+	% In preamble: \usepackage[german,english]{babel}
+	\RpgString{page-number} {\pageref{S:PackageOptions}}
+
+	\begin{otherlanguage}{german}
+		\RpgString{page-number} {\pageref{S:PackageOptions}}
+	\end{otherlanguage}
+
+	Inline: \foreignlanguage{german} {\RpgString{page-number} {\pageref{S:PackageOptions}}}, on the same line as we go back to English: \RpgString{page-number} {\pageref{S:PackageOptions}}

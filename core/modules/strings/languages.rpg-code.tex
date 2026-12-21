@@ -23,9 +23,12 @@
 			\__rpg_checkLanguageType:n{#1}
 		}
 		{
-			%% It is new: create a token list which will be replayed when the language is activated
-			\tl_new:c {__rpg_Language_#1}
-			\seq_gput_right:Nn \__rpg_Languages {#1}
+			%% It is new (unless it is an alias): create a token list which will be replayed when the language is activated
+			\__rpg_checkNotAlias:nn {#1}
+			{
+				\tl_new:c {__rpg_Language_#1}
+				\seq_gput_right:Nn \__rpg_Languages {#1}
+			}
 		}
 	}
 }
@@ -43,13 +46,50 @@
 		\__rpg_checkDialectType:nn{#1}{#2}
 	}
 	{
-		%% the parent to use (English, if it is not valid), in \__rpg_languageNewParent
-		\__rpg_checkParentValid:nn{#1}{#2}
-		\prop_gput:NnV \__rpg_LanguageParents {#1} \__rpg_languageNewParent
+		\__rpg_checkNotAlias:nn {#1}
+		{
+			%% the parent to use (English, if it is not valid), in \__rpg_languageNewParent
+			\__rpg_checkParentValid:nn{#1}{#2}
+			\prop_gput:NnV \__rpg_LanguageParents {#1} \__rpg_languageNewParent
 
-		%% token list which will be replayed when the dialect is activated
-		\tl_new:c {__rpg_Language_#1}
-		\seq_gput_right:Nn \__rpg_Languages {#1}
+			%% token list which will be replayed when the dialect is activated
+			\tl_new:c {__rpg_Language_#1}
+			\seq_gput_right:Nn \__rpg_Languages {#1}
+		}
+	}
+}
+
+%% Declares an alias: another name for an already-declared language or dialect (such as babel's UKenglish, for
+%% british). The two names share the same strings: setting a string in either, switching to either, or reporting on
+%% either, is the same as using the language itself. Redeclaring an alias is allowed (as a no-op), iff it names the
+%% same language
+%% Arguments:	#1 The alias
+%%				#2 The language or dialect it names (or another alias of it)
+\NewDocumentCommand\RpgStringDeclareAlias{m m}
+{
+	\cs_if_exist:cTF {__rpg_LanguageAlias/#1}
+	{
+		%% already an alias: only an error if it names a different language
+		\str_if_eq:eeF { \__rpg_languageName:n {#1} } { \__rpg_languageName:n {#2} }
+		{
+			\msg_error:nneee {rpg} {string-alias-differs} {#1} { \__rpg_languageName:n {#1} } {#2}
+		}
+	}
+	{
+		\tl_if_exist:cTF {__rpg_Language_#1}
+		{
+			\msg_error:nnnn {rpg} {string-alias-taken} {#1} {#2}
+		}
+		{
+			%% stored as the language itself, so that an alias of an alias does not need following
+			\__rpg_languageIfExist:nTF {#2}
+			{
+				\tl_const:ce {__rpg_LanguageAlias/#1} { \__rpg_languageName:n {#2} }
+			}
+			{
+				\msg_error:nnnn {rpg} {string-alias-unknown} {#1} {#2}
+			}
+		}
 	}
 }
 
@@ -61,7 +101,7 @@
 %% Arguments:	#1 The language
 \NewDocumentCommand\RpgSetLanguage{m}
 {
-	\tl_if_exist:cF {__rpg_Language_#1}
+	\__rpg_languageIfExist:nF {#1}
 	{
 		\msg_error:nne {rpg} {string-language-switch} {#1}
 	}
@@ -93,6 +133,13 @@
 \msg_new:nnn {rpg} {string-parent-empty}	{Dialect~'#1'~cannot~have~an~empty~parent;~using~English.}
 \msg_new:nnn {rpg} {string-parent-unknown}	{Cannot~declare~'#1'~as~a~dialect~of~'#2':~'#2'~has~not~been~declared;~using~
 											English.}
+\msg_new:nnn {rpg} {string-was-alias}		{'#1'~was~declared~as~an~alias~of~'#2',~so~cannot~be~declared~as~a~language~
+											or~dialect.}
+\msg_new:nnn {rpg} {string-alias-taken}		{Cannot~declare~'#1'~as~an~alias~of~'#2':~'#1'~was~declared~as~a~language~or~
+											dialect.}
+\msg_new:nnn {rpg} {string-alias-unknown}	{Cannot~declare~'#1'~as~an~alias~of~'#2':~'#2'~has~not~been~declared.}
+\msg_new:nnn {rpg} {string-alias-differs}	{'#1'~was~declared~as~an~alias~of~'#2',~so~cannot~be~declared~again~as~an~
+											alias~of~'#3'.}
 \msg_new:nnn {rpg} {string-language-switch}	{Cannot~switch~to~language~'#1':~it~has~not~been~declared~(check~the~
 											spelling,~or~declare~it~with~\token_to_str:N \RpgStringDeclareLanguage);~
 											using~English.}
@@ -100,8 +147,44 @@
 											in~English.~Declare~it~with~\token_to_str:N \RpgStringDeclareLanguage
 											\c_space_tl to~translate~it.}
 
+%% The language a name refers to: the language an alias names, or otherwise the name itself. Expandable
+%% Arguments:	#1 The name
+\cs_new:Npn \__rpg_languageName:n #1
+{
+	\cs_if_exist_use:cF {__rpg_LanguageAlias/#1} {#1}
+}
+
+%% Whether a name refers to a declared language or dialect (directly, or as an alias)
+%% Arguments:	#1 The name
+\prg_new_conditional:Npnn \__rpg_languageIfExist:n #1 {p, T, F, TF}
+{
+	\tl_if_exist:cTF {__rpg_Language_\__rpg_languageName:n {#1}}
+	{
+		\prg_return_true:
+	}
+	{
+		\prg_return_false:
+	}
+}
+
+%% Checks that a language or dialect being declared does not have the name of an alias (an error), then (if not) runs
+%% the code which declares it
+%% Arguments:	#1 The name
+%%				#2 The code which declares it
+\cs_new_protected:Npn \__rpg_checkNotAlias:nn #1#2
+{
+	\cs_if_exist:cTF {__rpg_LanguageAlias/#1}
+	{
+		\msg_error:nnne {rpg} {string-was-alias} {#1} { \__rpg_languageName:n {#1} }
+	}
+	{
+		#2
+	}
+}
+
 %% Puts the parent a new dialect is being declared with in \__rpg_languageNewParent, after checking that it is valid:
-%% not empty, and already declared. An invalid parent is an error; carrying on, the parent is English
+%% not empty, and already declared (an alias gives the language it names). An invalid parent is an error; carrying on,
+%% the parent is English
 %% Arguments:	#1 The dialect
 %%				#2 The parent
 \cs_new_protected:Npn \__rpg_checkParentValid:nn #1#2
@@ -112,9 +195,9 @@
 		\msg_error:nnn {rpg} {string-parent-empty} {#1}
 	}
 	{
-		\tl_if_exist:cTF {__rpg_Language_#2}
+		\__rpg_languageIfExist:nTF {#2}
 		{
-			\tl_set:Nn \__rpg_languageNewParent {#2}
+			\tl_set:Ne \__rpg_languageNewParent { \__rpg_languageName:n {#2} }
 		}
 		{
 			\msg_error:nnnn {rpg} {string-parent-unknown} {#1} {#2}
@@ -139,7 +222,7 @@
 {
 	\prop_get:NnNTF \__rpg_LanguageParents {#1} \__rpg_languageParent
 	{
-		\str_if_eq:VnF \__rpg_languageParent {#2}
+		\str_if_eq:eeF { \__rpg_languageParent } { \__rpg_languageName:n {#2} }
 		{
 			\msg_error:nneee {rpg} {string-parent} {#1} {\__rpg_languageParent} {#2}
 		}
@@ -150,26 +233,26 @@
 }
 
 
-%% Makes a language the current one: rebuilds the chain (applying the language, its parents and English), and records
-%% that the language has been used, for the summary of missing translations
+%% Makes a language the current one (for an alias, the language it names): rebuilds the chain (applying the language,
+%% its parents and English), and records that the language has been used, for the summary of missing translations
 %% Arguments:	#1 The language
 \cs_new_protected:Npn \__rpg_languageSet:n #1
 {
-	\tl_set:Nn \__rpg_currentLanguage {#1}
+	\tl_set:Ne \__rpg_currentLanguage { \__rpg_languageName:n {#1} }
 	\prop_clear:N \__rpg_languageChain
 	%% a declared language's chain of parents ends at English; an undeclared language has no strings (or parent) of its
 	%% own, so is simply English. It is still put in the chain, so that strings set in it later (once it is declared)
 	%% are applied straight away
-	\tl_if_exist:cTF {__rpg_Language_#1}
+	\tl_if_exist:cTF {__rpg_Language_\__rpg_currentLanguage}
 	{
-		\__rpg_languageApply:n {#1}
+		\__rpg_languageApply:V \__rpg_currentLanguage
 	}
 	{
-		\prop_put:Nnn \__rpg_languageChain {#1} {}
+		\prop_put:NVn \__rpg_languageChain \__rpg_currentLanguage {}
 		\__rpg_languageApply:n {english}
 	}
 	%% remembered for the summary of missing translations at the end of the document
-	\prop_gput:Nnn \__rpg_UsedLanguages {#1} {}
+	\prop_gput:NVn \__rpg_UsedLanguages \__rpg_currentLanguage {}
 }
 \cs_generate_variant:Nn \__rpg_languageSet:n {e, V}
 
@@ -182,7 +265,7 @@
 {
 	\bool_if:NF \__rpg_languageManual
 	{
-		\bool_lazy_or:nnF { \tl_if_exist_p:c {__rpg_Language_#1} } { \prop_if_in_p:Nn \__rpg_UsedLanguages {#1} }
+		\bool_lazy_or:nnF { \__rpg_languageIfExist_p:n {#1} } { \prop_if_in_p:Nn \__rpg_UsedLanguages {#1} }
 		{
 			\msg_warning:nnn {rpg} {string-language-follow} {#1}
 		}
@@ -190,15 +273,16 @@
 	}
 }
 \cs_generate_variant:Nn \__rpg_languageFollow:n {e}
+\prg_generate_conditional_variant:Nnn \prop_if_in:Nn {Ne} {T}
 
 %% Reapplies the current language if a language whose strings have changed is part of it (rather than waiting for the
 %% next change of language), so that the change takes effect, and a later language in the chain still overrides it
 %% Inside a group, the language is also reapplied when the group ends: languages are applied locally (so that babel's
 %% environments undo them), but strings are stored globally, so the old text would otherwise come back after the group
-%% Arguments:	#1 The language whose strings have changed
+%% Arguments:	#1 The language whose strings have changed (or an alias of it)
 \cs_new_protected:Npn \__rpg_languageUpdate:n #1
 {
-	\prop_if_in:NnT \__rpg_languageChain {#1}
+	\prop_if_in:NeT \__rpg_languageChain { \__rpg_languageName:n {#1} }
 	{
 		\__rpg_languageSet:V \__rpg_currentLanguage
 	}

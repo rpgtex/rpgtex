@@ -11,10 +11,11 @@
 %% Arguments:	#1 The language
 \NewDocumentCommand\RpgStringReport{m}
 {
-	\tl_if_exist:cTF {__rpg_Language_#1}
+	\__rpg_languageIfExist:nTF {#1}
 	{
-		\__rpg_stringFindMissing:e {#1}
-		\__rpg_stringReportMessage:n {#1}
+		%% an alias is reported as the language it names
+		\__rpg_stringFindMissing:e { \__rpg_languageName:n {#1} }
+		\__rpg_stringReportMessage:e { \__rpg_languageName:n {#1} }
 	}
 	{
 		\msg_error:nnn {rpg} {string-report-unknown} {#1}
@@ -35,29 +36,28 @@
 \msg_new:nnn {rpg} {string-report}		{Strings~with~no~'#1'~translation,~so~shown~in~English~(#2):~#3.}
 \msg_new:nnn {rpg} {string-report-complete}	{Every~string~has~'#1'~text.}
 \msg_new:nnn {rpg} {string-report-none}	{No~strings~have~been~translated~into~'#1',~so~English~is~used~throughout.}
-\msg_new:nnn {rpg} {string-report-summary}	{Strings~with~no~'#1'~translation,~so~shown~in~English:~#2.~
-											Use~\token_to_str:N \RpgStringReport {#1}~for~a~list.}
 
-%% Reports the result of \__rpg_stringFindMissing:n: no strings translated (every key missing), all of them, or the
-%% list of those missing
+%% Reports the result of \__rpg_stringFindMissing:n: all strings translated (a note), or none of them, or the list of
+%% those missing (both warnings, since the document is then partly or wholly in English when it should not be)
 %% Arguments:	#1 The language
 \cs_new_protected:Npn \__rpg_stringReportMessage:n #1
 {
-	\int_compare:nNnTF { \seq_count:N \__rpg_reportMissing } = { \seq_count:N \__rpg_StringKeys }
+	\seq_if_empty:NTF \__rpg_reportMissing
 	{
-		\msg_note:nne {rpg} {string-report-none} {#1}
+		\msg_note:nne {rpg} {string-report-complete} {#1}
 	}
 	{
-		\seq_if_empty:NTF \__rpg_reportMissing
+		\int_compare:nNnTF { \seq_count:N \__rpg_reportMissing } = { \seq_count:N \__rpg_StringKeys }
 		{
-			\msg_note:nne {rpg} {string-report-complete} {#1}
+			\msg_warning:nne {rpg} {string-report-none} {#1}
 		}
 		{
-			\msg_note:nneee {rpg} {string-report} {#1}
+			\msg_warning:nneee {rpg} {string-report} {#1}
 				{ \seq_count:N \__rpg_reportMissing } { \seq_use:Nn \__rpg_reportMissing {,~} }
 		}
 	}
 }
+\cs_generate_variant:Nn \__rpg_stringReportMessage:n {e}
 
 %% Finds the declared strings which neither a language nor (for a dialect) any of its parents sets: these are shown
 %% in English. They are put, sorted, in \__rpg_reportMissing. A chain of dialects which reaches English (or English
@@ -104,19 +104,21 @@
 }
 \cs_generate_variant:Nn \__rpg_languageCollectParents:n {V}
 
-%% At the end of the document, writes a one-line summary to the log for each language used which has some
-%% translations but not all (a language with none is simply English, and a dialect of English is never missing any,
-%% so neither is mentioned)
+%% At the end of the document, reports each language used which is missing strings (as \RpgStringReport does), so
+%% that a document which is partly or wholly in English, when it should not be, says so. A language which is not
+%% missing any (English, a dialect of English, or a complete translation) is not mentioned; nor is an undeclared
+%% language, which has already had a warning when it was switched to
 \cs_new_protected:Npn \__rpg_stringSummary:
 {
 	\prop_map_inline:Nn \__rpg_UsedLanguages
 	{
-		\__rpg_stringFindMissing:n {##1}
-		\bool_lazy_or:nnF
-			{ \int_compare_p:nNn { \seq_count:N \__rpg_reportMissing } = { \seq_count:N \__rpg_StringKeys } }
-			{ \seq_if_empty_p:N \__rpg_reportMissing }
+		\tl_if_exist:cT {__rpg_Language_##1}
 		{
-			\msg_info:nnee {rpg} {string-report-summary} {##1} { \seq_count:N \__rpg_reportMissing }
+			\__rpg_stringFindMissing:n {##1}
+			\seq_if_empty:NF \__rpg_reportMissing
+			{
+				\__rpg_stringReportMessage:n {##1}
+			}
 		}
 	}
 }

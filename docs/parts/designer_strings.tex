@@ -1,0 +1,18 @@
+\chapter{Defining Strings, Languages, \& Translations}\label{C:DesignerStrings}
+
+	\section{Using Strings}
+
+	\section{Declaring Strings}
+
+	\section{Declaring Languages}
+
+		\subsection{Languages vs. Dialects}\label{S:LangVDialect}
+			Whilst the precise distinction between a language and a dialect is a thorny one (and often highly political), we have taken a pragmatic approach:
+			\begin{description}
+				\item[A Language] is a series of string overrides with no parent: if a string-override is missing, it falls back to English, and a warning is generated at the end of the compilation.
+				\item[A Dialect] is a series of string overrides with a parent: if a string-override is missing, it falls back to its parent's override. A warning is only generated if the parent is missing the string too (i.e. the text really is in English).
+				\item[An Alias] is another name for an existing language or dialect, with no strings of its own: setting a string in an alias, or switching to it, is exactly the same as using the language it names. \texttt{babel}'s alternative names for the same language (\texttt{UKenglish} for \texttt{british}) are aliases.
+			\end{description}
+
+			Canadian-French is, in our terminology, a dialect of the parent language (French) since it might explicitly define only a handful of strings (\cmd{set}{\tt\param{backstory}\param{historique}} to override French's default {\tt background} ), and expect to fall back to French without an error for every other string.
+
