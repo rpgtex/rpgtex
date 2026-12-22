@@ -74,7 +74,7 @@
 
 		\RpgFunction{RpgStringBlock}{\param{language}\param{definitions}}
 		{
-			Sets many strings in one \texttt{language}. Within the \texttt{definitions}, \cmd{set}\param{key}\param{text} sets the text of the string \texttt{key}; \cmd{set} is only defined within the block, and any existing meaning of \cmd{set} is restored afterwards. The block is a group, so any other definitions made within it (such as a helper macro) are also lost at its end. The language is applied once, at the end of the block, so a block is quicker than setting each string separately with \cmdref{RpgStringSet}.
+			Sets many strings in one \texttt{language}. Within the \texttt{definitions}, \cmd{set}\param{key}\param{text} sets the text of the string \texttt{key}, and \cmd{plural}\param{rules}\param{default} sets the language's plural rule (as \cmdref{RpgStringPluralRules}). Both are only defined within the block, and any existing meanings of \cmd{set} and \cmd{plural} are restored afterwards. The block is a group, so any other definitions made within it (such as a helper macro) are also lost at its end. The language is applied once, at the end of the block, so a block is quicker than setting each string separately with \cmdref{RpgStringSet}.
 
 			\RpgGetExample{des-string-block}
 		}
@@ -82,6 +82,17 @@
 		\RpgFunction{RpgStringSet}{\param{language}\param{key}\param{text}}
 		{
 			Sets the text of the string \texttt{key} in \texttt{language}. If the language is in use, the change takes effect straight away; otherwise it takes effect when the language is next applied.
+		}
+
+		\RpgFunction{RpgStringPluralRules}{\param{language}\param{rules}\param{default}}
+		{
+			Sets the plural rule of \texttt{language}: which form of a word follows a number, for \cmdref{RpgPlural}. The \texttt{rules} and \texttt{default} are those of \cmdref{RpgByNumber}, applied to the count, and give the number of the form: \texttt{1} for the singular, \texttt{2} for the first plural form, and so on. English is the singular for 1, and the plural otherwise; Polish has two plural forms, one after numbers ending in 2--4 (except 12--14), and another after the rest:
+			\begin{Code}
+				\cmd*{RpgStringPluralRules}\{english\}\{ \{\}\{1\}\{1\} \}\{2\}
+
+				\cmd*{RpgStringPluralRules}\{polish\}\{ \{\}\{1\}\{1\} \{100\}\{12-14\}\{3\} \{10\}\{2-4\}\{2\} \}\{3\}
+			\end{Code}
+			Within an \cmdref{RpgStringBlock}, \cmd{plural}\param{rules}\param{default} does the same for the block's language. A language which does not set a rule uses the rule of its parent, or of English. As with a string (see the rules below), the language must be declared, the rule is stored globally, and it takes effect straight away if the language is in use. It is not a string, though, so it is not listed by \cmdref{RpgStringReport}. The plural suffix, used when no plural forms are given, is the string \texttt{plural-suffix}.
 		}
 
 		Strings are translated in the same way, whoever provides the translation: a theme may include its own translations, or a translation may be provided separately and loaded after the theme. The following rules apply to both commands:
@@ -92,6 +103,11 @@
 			\item Setting a string in \texttt{english} changes its English text. This is how a variant of a theme can reword some of its parent's text, without declaring anything new.
 			\item Strings are stored globally: a string set inside a group or environment keeps its new text after the group ends.
 		\end{itemize}
+
+		Other text which depends on a number (such as an ordinal suffix) may be chosen with \cmdref{RpgByNumber}, which can be used within a string. The Swedish ordinal suffix, for example, is `:a' after a last digit of 1 or 2, except after 11 and 12, and `:e' otherwise:
+		\begin{Code}
+			\cmd*{set}\{number/ordinal-suffix\}\{\cmd*{RpgByNumber}\{\#1\}\{ \{100\}\{11,12\}\{:e\} \{10\}\{1,2\}\{:a\} \}\{:e\}\}
+		\end{Code}
 
 	\section{Declaring Languages}\label{S:DeclaringLanguages}
 

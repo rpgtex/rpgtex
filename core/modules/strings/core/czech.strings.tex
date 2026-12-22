@@ -7,17 +7,23 @@
 %% TRANSLATED WITH AI, AND NOT YET CHECKED BY A HUMAN. If you speak this language, please check these translations
 %% (and the conventions: number separators, ordinals, the dice letter), correct them, and then delete this notice.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Check: plural rule: 1 rok; 2-4 roky; otherwise let (compound numbers, such as 22, take the third form)
 
 \RpgStringBlock{czech}{
+	%% Labels
 	\set{part-label}{Část~#1}
 	\set{chapter-label}{Kapitola~#1}
 	\set{appendix-label}{Příloha~#1}
 	\set{page-reference}{strana~#1}
+	\set{area-label}{Oblast~#1}
+	\set{secret/label-public}{Běžný text}
+	\set{secret/label-secret}{Skrytý text}
+	%% Numbers
 	\set{dice-letter}{k}
 	\set{number/ordinal-suffix}{.}
 	\set{number/group-separator}{\,}
 	\set{number/decimal-marker}{,}
-	\set{secret/label-public}{Běžný text}
-	\set{secret/label-secret}{Skrytý text}
-	\set{area-label}{Oblast~#1}
+	%% Grammar
+	\set{plural-suffix}{}
+	\plural{ {}{1}{1} {}{2-4}{2} }{3}
 }

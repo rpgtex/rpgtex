@@ -26,31 +26,21 @@
 }
 
 
-%% Pluralises words based on the tokens
-%% Arguments: [optional non-s based plural]{number}{word to pluralise}
-%% Unstarred includes the number (\RpgPlural{3}{hat} = 3 hats)
-%% Starred version just outputs the word (\RpgPlural*{1}{hat} = hat)
-%% Complex plurals handles by the optional argument (\RpgPlural[octopodes]{5}{octopus} = 5 octopodes)
-\NewDocumentCommand{\RpgPlural}{s o m m }
+%% Gives a word in the form which follows a number, by the plural rule of the current language (see
+%% \RpgStringPluralRules): form 1 is the word itself, and forms 2, 3... are the optional list (the last is used for any
+%% form beyond it). Without the list, every plural form is the word followed by the plural-suffix string
+%% Arguments: (*) omits the number; [optional list of plural forms]{number}{word}
+%% \RpgPlural{3}{hat} = 3 hats; \RpgPlural*{1}{hat} = hat; \RpgPlural[octopodes]{5}{octopus} = 5 octopodes
+%% In Polish, \RpgPlural[lata, lat]{5}{rok} = 5 lat
+\NewDocumentCommand{\RpgPlural}{s o m m}
 {
-	%if unstarred, add no.
-	\IfBooleanF{#1}
-	{
-		#3~
-	}
-	% #2: override plural (replaces +s) #3 count #4 word/phrase to be checked
-	\int_compare:nTF {#3  = 1 }
-	{
-		#4
-	}
+	\IfBooleanF{#1} { #3~ }
+	\int_compare:nNnTF { \__rpg_PluralForm:n {#3} } = { 1 }
+	{ #4 }
 	{
 		\IfNoValueTF{#2}
-		{
-			#4s
-		}
-		{
-			#2
-		}
+		{ #4 \RpgString{plural-suffix} }
+		{ \clist_item:nn {#2} { \int_min:nn { \__rpg_PluralForm:n {#3} - 1 } { \clist_count:n {#2} } } }
 	}
 }
 
@@ -68,7 +58,7 @@
 	}
 	{
 		%Allow for arbitrary token insertion between the two (i.e. for formatting)
-		#1{\RpgString{number/ordinal-suffix}{#2}}
+		{#1{\RpgString{number/ordinal-suffix}{#2}}}
 	}
 }
 
@@ -77,45 +67,6 @@
 {
 	\RpgOrdinal[\textsuperscript]{#1}
 }
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% Internal functions for ordinal
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-% Ordinal wrapper function, compute the suffix: checks for 11, 12, 13 first
-\cs_new:Npn \__rpg_ComputeOrdinal:n #1
-{
-
-	% Check special cases 11, 12, 13 (modulo 100)
-	\int_case:nnF {  \int_mod:nn { #1 } { 100 } }
-	{
-		{11} {th}
-			{12} {th}
-			{13} {th}
-	}
-	{
-		% If not a teen, defer to the single-digit check
-		\__rpg_ComputeNormalOrdinal:n { #1 }
-	}
-}
-
-% compute the suffix based on the last digit
-\cs_new:Npn \__rpg_ComputeNormalOrdinal:n #1
-{
-	% Get the last digit (modulo 10)
-
-	\int_case:nnF{\int_mod:nn{#1}{10}}
-	{
-		{1} {st}
-			{2} {nd}
-			{3} {rd}
-	}
-	{
-		% Default case
-		{th}
-	}
-}
-
 
 %%%%%%%%%%%%%%%%%%%
 % Number formatter
@@ -164,16 +115,17 @@
 
 %% Formats an input comma-separated lists as a priority list {a,b,c} -> 1st a; 2nd b; 3rd c
 %% A single item is left unformatted {a} -> a
-%% The optional argument applies a format command to the ordinals
-%% TODO: consider not superscripting the ordinals by default: in languages whose ordinal suffix is a full stop
-%% (German 1.), a superscript full stop looks wrong. A theme wanting superscripts can pass the format itself
+%% The first optional argument applies a format command to the whole of each ordinal, and the second to its suffix only
+%% (it is passed to \RpgOrdinal)
+%% The ordinals are not superscripted by default: in languages whose ordinal suffix is a full stop (German 1.), a
+%% superscript full stop looks wrong. [][\textsuperscript] superscripts the suffixes
 \seq_if_exist:NF \__rpg_priorityItems { \seq_new:N \__rpg_priorityItems }
 \tl_if_exist:NF \__rpg_prioritySeparator { \tl_new:N \__rpg_prioritySeparator }
 
 %% noindent: latexindent misreads the `{..} = {..}' comparisons below and flattens the indentation
-\DeclareDocumentCommand\RpgPriority{ O{} m }
+\DeclareDocumentCommand\RpgPriority{ O{} O{} m }
 {
-	\seq_set_from_clist:Nn \__rpg_priorityItems {#2}
+	\seq_set_from_clist:Nn \__rpg_priorityItems {#3}
 	\int_compare:nNnTF { \seq_count:N \__rpg_priorityItems } = { 1 }
 	{ \seq_use:Nn \__rpg_priorityItems {} }
 	{
@@ -181,7 +133,7 @@
 		{
 			\int_compare:nNnT {##1} > {1} { \__rpg_prioritySeparator }
 			%% \nobreakspace keeps each ordinal on the same line as its item
-			{#1 { \RpgSuperOrdinal{##1} }} \nobreakspace ##2
+			{#1 { \RpgOrdinal[#2]{##1} }} \nobreakspace ##2
 		}
 	}
 }

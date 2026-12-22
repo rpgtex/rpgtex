@@ -9,7 +9,7 @@
 \RpgDropCap{T}{he example: this text runs over the first line, and then revert back to the normal font. It almost works! However, because it's wrapped in a text box, it goes slightly over the edges.}
 
 
-% example = section-names	
+% example = section-names
 	We are in Chapter `\RpgGetName{chapter}', section `\RpgGetName{section}'.
 
 	\subsubsection{An example subsubsection}
@@ -46,7 +46,7 @@
 	\RpgThemeCreateFont{\MyFont}{myfont}
 	\newfontfamily{\courier}{Courier}
 	\RpgThemeFont{
-		myfont-family = \courier, 
+		myfont-family = \courier,
 		myfont-style = \slshape
 	}
 
@@ -89,6 +89,11 @@
 
 	\RpgPlural*{3}{hat}
 
+	{
+		\RpgSetLanguage{polish}
+		\RpgPlural[lata, lat]{2}{rok}, \RpgPlural[lata, lat]{5}{rok}
+	}
+
 % example = cmd-priority
 % highlight = RpgPriority
 	\RpgPriority{a,b,c}
@@ -96,6 +101,8 @@
 	\RpgPriority{{a,b,c}} is one item
 
 	\RpgPriority[\textbf]{and, now, with, fancy, formatting}
+
+	\RpgPriority[][\textsuperscript]{a,b,c}
 % example = cmd-priority-separator
 % highlight = RpgPrioritySetSeparator
 	{
@@ -135,6 +142,6 @@
 
 	\RpgNumber{123456789}
 
-	\RpgNumberSetDigits{4}
+	\RpgNumberSetDigits{5}
 
 	\RpgNumber{1234} % no formatting applied

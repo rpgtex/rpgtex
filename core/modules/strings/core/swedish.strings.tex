@@ -10,15 +10,19 @@
 %% Check: ordinal: 1:a, 2:a, then :e (11:e and 12:e)
 
 \RpgStringBlock{swedish}{
+	%% Labels
 	\set{part-label}{Del~#1}
 	\set{chapter-label}{Kapitel~#1}
 	\set{appendix-label}{Bilaga~#1}
 	\set{page-reference}{sidan~#1}
-	\set{dice-letter}{T}
-	\set{number/ordinal-suffix}{\ifnum\UseName{int_mod:nn}{#1}{100}=11 :e\else\ifnum\UseName{int_mod:nn}{#1}{100}=12 :e\else\ifcase\UseName{int_mod:nn}{#1}{10} :e\or:a\or:a\else:e\fi\fi\fi}
-	\set{number/group-separator}{\,}
-	\set{number/decimal-marker}{,}
+	\set{area-label}{Område~#1}
 	\set{secret/label-public}{Vanlig text}
 	\set{secret/label-secret}{Dold text}
-	\set{area-label}{Område~#1}
+	%% Numbers
+	\set{dice-letter}{T}
+	\set{number/ordinal-suffix}{\RpgByNumber{#1}{ {100}{11,12}{:e} {10}{1,2}{:a} }{:e}}
+	\set{number/group-separator}{\,}
+	\set{number/decimal-marker}{,}
+	%% Grammar
+	\set{plural-suffix}{}
 }

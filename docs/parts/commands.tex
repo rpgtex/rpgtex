@@ -213,7 +213,7 @@
 		}
 		\RpgFunction{RpgNumberSetDigits}{\param{count}}
 		{
-			Sets the minimum number of digits required by \cmd{RpgNumber} before the formatting applies. The default value is 3.
+			Sets the minimum number of digits a number must have before \cmd{RpgNumber} groups it. The default is 4, so that 1234 is typeset as `1,234'; with 5, four-digit numbers are left as they are.
 		}
 
 
@@ -229,15 +229,17 @@
 
 			\RpgGetExample{cmd-page}
 		}
-		\RpgFunction{RpgPlural}{(*)[<plural>]\param{count}\param{word}}
+		\RpgFunction{RpgPlural}{(*)[<plurals>]\param{count}\param{word}}
 		{
-			Typesets \texttt{count} followed by \texttt{word}, adding an `s' to the word unless \texttt{count} is \texttt{1}. Irregular plurals may be given in the optional argument, which replaces the word whenever \texttt{count} is not \texttt{1}. The starred form omits the count, printing only the word.
+			Typesets \texttt{count} followed by \texttt{word}, in the form which follows that count in the current language. In English, the word is singular for a count of \texttt{1}, and plural otherwise: the plural adds an `s' to the word, unless an irregular plural is given in the optional argument. The starred form omits the count, printing only the word.
+
+			Some languages have more than one plural form: Polish, for example, says `2~lata' and `22~lata', but `5~lat' and `12~lat'. These forms are given as a comma-separated list in the optional argument, after the singular: \cmd{RpgPlural}\texttt{[lata, lat]\{5\}\{rok\}} gives `5~lat' in Polish. If fewer forms are given than the language uses, the last is used for the rest (so a single irregular plural works in every language); if none are given, each plural form is the word followed by the language's plural suffix (`s' in English, and nothing in languages, such as German, whose plurals are not made by a suffix). Some languages, such as Hungarian and Turkish, keep the word singular after any number: \cmd{RpgPlural}\texttt{\{3\}\{ház\}} gives `3~ház'. The languages whose plurals differ from English are noted in the table of supported languages \RpgPage[p]{S:SupportedLanguages}, with the order of their forms; each language's rule is set with \cmdref{RpgStringPluralRules}.
 
 			\RpgGetExample{cmd-plural}
 		}
-		\RpgFunction{RpgPriority}{[<format>]\param{a,b,c}}
+		\RpgFunction{RpgPriority}{[<format>][<suffix format>]\param{a,b,c}}
 		{
-			Typesets a comma-separated list as a `priority-list', ranking the elements using \cmdref{RpgSuperOrdinal}. A single-item list is printed as-is, with no ordinal. The optional argument allows for formatting to be applied to the ordinals (but leaving the text alone).
+			Typesets a comma-separated list as a `priority-list', ranking the elements using \cmdref{RpgOrdinal}. A single-item list is printed as-is, with no ordinal. The first optional argument applies a format to the whole of each ordinal (but leaves the text alone); the second is passed to \cmd{RpgOrdinal}, and so applies to the suffix only. The ordinals are not superscripted by default, as a superscript looks wrong in languages whose suffix is a full stop (such as German `1.'); \cmd{RpgPriority}\texttt{[][\textbackslash{}textsuperscript]}\param{a,b,c} superscripts the suffixes.
 
 			The items in the list are separated by a string which defaults to `; '. This can be changed using \cmdref{RpgPrioritySetSeparator}.
 

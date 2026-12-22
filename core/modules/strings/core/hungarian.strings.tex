@@ -7,19 +7,25 @@
 %% TRANSLATED WITH AI, AND NOT YET CHECKED BY A HUMAN. If you speak this language, please check these translations
 %% (and the conventions: number separators, ordinals, the dice letter), correct them, and then delete this notice.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Check: plural rule: a noun after a number stays singular (3 ház)
 %% Check: the number comes first ("3. fejezet")
 %% Check: area-label puts the number first, as the other labels do; does "1B-iii. terület" read well for nested areas?
 
 \RpgStringBlock{hungarian}{
+	%% Labels
 	\set{part-label}{#1.~rész}
 	\set{chapter-label}{#1.~fejezet}
 	\set{appendix-label}{#1.~függelék}
 	\set{page-reference}{#1.~oldal}
+	\set{area-label}{#1.~terület}
+	\set{secret/label-public}{Normál szöveg}
+	\set{secret/label-secret}{Rejtett szöveg}
+	%% Numbers
 	\set{dice-letter}{k}
 	\set{number/ordinal-suffix}{.}
 	\set{number/group-separator}{\,}
 	\set{number/decimal-marker}{,}
-	\set{secret/label-public}{Normál szöveg}
-	\set{secret/label-secret}{Rejtett szöveg}
-	\set{area-label}{#1.~terület}
+	%% Grammar
+	\set{plural-suffix}{}
+	\plural{}{1}
 }

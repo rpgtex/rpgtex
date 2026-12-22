@@ -8,9 +8,10 @@
 {
 	\RpgThemeTLKey	{header-offset}	{\__rpg_mapHeaderOffset}{0}
 	\RpgThemeTLKey	{title}			{\__rpg_mapTitle}		{}
-	%% Empty by default, so the area-label string is used; setting one replaces the string, for this map only
-	\RpgThemeTLKey	{prefix}		{\__rpg_mapPrefix}		{}
-	\RpgThemeTLKey	{empty-prefix}	{\__rpg_mapEmptyPrefix}	{}
+	%% Unset (no value) by default, so the area-label string is used; setting one replaces the string, for this map only,
+	%% and an empty one gives the number alone
+	\RpgThemeTLKey	{prefix}		{\__rpg_mapPrefix}		{\c_novalue_tl}
+	\RpgThemeTLKey	{empty-prefix}	{\__rpg_mapEmptyPrefix}	{\c_novalue_tl}
 }
 \RpgThemeKeys{ rpg / area }
 {
@@ -150,11 +151,15 @@
 	\seq_gput_right:Ne \__rpg_MapStack {\__rpg_MapCurrentDepth}
 }
 
-%% The label of an area: #1 the prefix (if not empty), #2 the area's number
+%% The label of an area: #1 the prefix (if it has been set), #2 the area's number
 %% Used inside e-expansion: the prefix is user text, so \exp_not:o keeps fragile commands (such as \textit) unexpanded
+%% The default is stored as the token \c_novalue_tl, so the test expands twice: the variable, then \c_novalue_tl (the
+%% second expansion of a set prefix only affects the test, not the label)
 \cs_new:Npn \__rpg_mapLabel:Nn #1#2
 {
-	\tl_if_empty:NTF #1 { \RpgString{area-label}{#2} } { \exp_not:o {#1} #2 }
+	\exp_args:NNo \exp_args:No \tl_if_novalue:nTF {#1}
+	{ \RpgString{area-label}{#2} }
+	{ \exp_not:o {#1} #2 }
 }
 
 % Creates the area heading (or sets a default name)

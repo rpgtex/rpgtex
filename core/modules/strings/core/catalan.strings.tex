@@ -10,15 +10,19 @@
 %% Check: ordinal: 1r, 2n, 3r, 4t, then è (masculine)
 
 \RpgStringBlock{catalan}{
+	%% Labels
 	\set{part-label}{Part~#1}
 	\set{chapter-label}{Capítol~#1}
 	\set{appendix-label}{Apèndix~#1}
 	\set{page-reference}{pàgina~#1}
+	\set{area-label}{Zona~#1}
+	\set{secret/label-public}{Text normal}
+	\set{secret/label-secret}{Text ocult}
+	%% Numbers
 	\set{dice-letter}{d}
 	\set{number/ordinal-suffix}{\ifcase\numexpr#1\relax è\or r\or n\or r\or t\else è\fi}
 	\set{number/group-separator}{.}
 	\set{number/decimal-marker}{,}
-	\set{secret/label-public}{Text normal}
-	\set{secret/label-secret}{Text ocult}
-	\set{area-label}{Zona~#1}
+	%% Grammar
+	\set{plural-suffix}{s}
 }
