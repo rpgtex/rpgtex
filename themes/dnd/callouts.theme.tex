@@ -1,14 +1,14 @@
 
-% \begin{noindent}
-
 \ExplSyntaxOn
+% \begin{noindent}
 \ProvideDocumentCommand\ConditionalRagged{}
 {
 	\bool_if:NF \__rpg_IsJustified {\RaggedRight}
 }
 %%% Sidebar
+% \end{noindent}
 \ExplSyntaxOff
- 
+
 \tcbset{
 	rpgsidebar/.style={
 		before upper     = \ConditionalRagged{},
@@ -61,10 +61,10 @@
 		borderline west = {1pt} {-0.5pt} {TitleRed},
 		borderline east = {1pt} {-0.5pt} {TitleRed},
 		overlay         =
-			{
-				\foreach\n   in   { {north east},{north west},{south east},{south west}}
+		{
+			\foreach\n   in   { {north east},{north west},{south east},{south west}}
 				{\draw [ TitleRed, fill = TitleRed ] ( frame.\n ) circle (1.5pt); };
-			},
+		},
 	}
 }
 
@@ -95,4 +95,3 @@
 		rounded corners,
 	}
 }
-% \end{noindent}

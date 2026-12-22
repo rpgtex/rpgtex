@@ -6,9 +6,14 @@
 %% The function used to switch themes. Immediately loads in the new overloads, overloading any previous definitions
 %% A theme's .cfg is always read in normal (not expl3) syntax, wherever \RpgSetTheme is called from, and expl3 syntax
 %% is left off afterwards
-%% I
 \NewDocumentCommand\RpgSetTheme { m }
 {
+	%% Most of a theme is local, but some of it (such as its strings) is global, so a theme set inside a group would
+	%% only be partly undone at the end of the group. The document body is at group level 0, as with the preamble
+	\int_compare:nNnT { \tex_currentgrouplevel:D } > { 0 }
+	{
+		\msg_error:nnn {rpg} {theme-in-group} {#1}
+	}
 
 	%%%first try looking in the package themes
 	\def\temp@themePath{\__rpg_ThemePath/#1/#1.cfg}
@@ -40,6 +45,9 @@
 	\RpgThemePaperColor{PaperColor}
 }
 
+\msg_new:nnn {rpg} {theme-in-group}	{The~theme~'#1'~was~set~inside~a~group~or~environment:~most~of~it~would~be~
+										undone~at~the~end~of~the~group,~but~not~all~of~it~(such~as~its~strings).~Set~
+										themes~outside~any~group.~Continuing~will~load~the~theme~regardless.}
 \msg_new:nnn { rpg } { theme_missing } {Could~not~locate~theme~#1~directly,~and~is~not~on~theme~path(#2)}
 
 \NewDocumentCommand\RpgSetThemePath { m }

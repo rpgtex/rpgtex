@@ -1,0 +1,53 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Strings: Language List
+%%%%%%%%%%%%%%%%%%%%%%%%%
+%% The languages declared by default, and following the document's language
+\ExplSyntaxOn
+% \begin{noindent}
+
+%% The common languages, and the real variants of them which babel has names for (polyglossia uses the base names)
+%% (a bare name is a language; dialect = parent is a dialect, and comes after its parent)
+\keyval_parse:nnn \RpgStringDeclareLanguage \RpgStringDeclareDialect
+{
+	%% only languages written in the Latin alphabet: the bundled themes' fonts cannot display any other
+	french, german, spanish, italian, portuguese, dutch, polish, czech, swedish, danish, norsk, finnish, hungarian,
+	catalan, turkish, latin,
+	british = english,
+	acadian = french, canadien = french,
+	austrian = german, swissgerman = german,
+	brazilian = portuguese,
+	nynorsk = norsk
+}
+
+%% babel's other names for the same languages (alias = language), including its names for the new German spelling:
+%% translations into German are written once, for german, rather than once for each spelling
+\keyval_parse:nnn \use_none:n \RpgStringDeclareAlias
+{
+	UKenglish = british, english-gb = british, american = english, USenglish = english, english-us = english,
+	%% the other Commonwealth Englishes do not differ enough from British English in rpgtex's text to need their own
+	%% (Canadian English is a hybrid, but its visible differences, such as colour and armour, follow British): if one
+	%% ever needs to, it is trivial to split it out as a dialect of british (moving it to the list above)
+	australian = british, newzealand = british, canadian = british,
+	ngerman = german, naustrian = austrian, nswissgerman = swissgerman,
+	brazil = brazilian, portuges = portuguese,
+	norwegian = norsk,
+	magyar = hungarian
+}
+
+%% Follows the document's language where it is convenient: at the start of the document (from \languagename, which
+%% babel and polyglossia both set), and whenever babel changes language. Changes which are not followed (such as
+%% polyglossia's \textgerman) need \RpgSetLanguage, after which nothing is followed (see \__rpg_languageFollow:n): a
+%% language chosen in the preamble is already applied, and stays
+%% This runs at the end of \begin{document}, after everything added with \AtBeginDocument, so that \languagename is
+%% the language babel has selected for the start of the document
+\hook_gput_code:nnn {begindocument/end} {rpgtex}
+{
+	\cs_if_exist:NT \AddBabelHook
+	{
+		\AddBabelHook {rpgtex} {afterextras} { \__rpg_languageFollow:e {\languagename} }
+	}
+	\__rpg_languageFollow:e {\languagename}
+}
+
+% \end{noindent}
+\ExplSyntaxOff

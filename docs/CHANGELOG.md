@@ -21,6 +21,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Theme Design
 * The built-in themes now find their own files with `\CurrentFilePath`, rather than `\RpgPackagePath/themes/<name>`, so a theme works wherever it is stored. The designer docs describe the pattern, including how to keep the theme's folder for fonts and images, which are used after the theme has been read
 
+### Compiler & configuration
+* Added a `.latexindent.yaml`, which formats LaTeX in the project style (tabs, one level per brace, and everything after a heading indented by its level). latexindent does not find it by itself: run `latexindent -l=.latexindent.yaml`, as described in `STYLE.md`. Every file has been formatted with it, and all expl3 code is wrapped in `noindent` markers, so that latexindent leaves it alone
+
 ## [1.2.0] 2026-12-10
 
 ### New Features

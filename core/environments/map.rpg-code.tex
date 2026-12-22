@@ -8,8 +8,9 @@
 {
 	\RpgThemeTLKey	{header-offset}	{\__rpg_mapHeaderOffset}{0}
 	\RpgThemeTLKey	{title}			{\__rpg_mapTitle}		{}
-	\RpgThemeTLKey	{prefix}		{\__rpg_mapPrefix}		{Area~}
-	\RpgThemeTLKey	{empty-prefix}	{\__rpg_mapEmptyPrefix}	{Area~}
+	%% Empty by default, so the area-label string is used; setting one replaces the string, for this map only
+	\RpgThemeTLKey	{prefix}		{\__rpg_mapPrefix}		{}
+	\RpgThemeTLKey	{empty-prefix}	{\__rpg_mapEmptyPrefix}	{}
 }
 \RpgThemeKeys{ rpg / area }
 {
@@ -149,6 +150,13 @@
 	\seq_gput_right:Ne \__rpg_MapStack {\__rpg_MapCurrentDepth}
 }
 
+%% The label of an area: #1 the prefix (if not empty), #2 the area's number
+%% Used inside e-expansion: the prefix is user text, so \exp_not:o keeps fragile commands (such as \textit) unexpanded
+\cs_new:Npn \__rpg_mapLabel:Nn #1#2
+{
+	\tl_if_empty:NTF #1 { \RpgString{area-label}{#2} } { \exp_not:o {#1} #2 }
+}
+
 % Creates the area heading (or sets a default name)
 \cs_new_protected:Npn \__rpg_mapMakeHeader:n#1
 {
@@ -157,12 +165,12 @@
 	\IfValueTF{#1}
 	{
 		%% the area name is user text: \exp_not:n keeps fragile commands (such as \textit) unexpanded
-		\tl_set:Ne{\__rpg_mapElementName}{\__rpg_mapPrefix \__rpg_mapElementID :~\exp_not:n{#1}}
+		\tl_set:Ne{\__rpg_mapElementName}{\__rpg_mapLabel:Nn \__rpg_mapPrefix {\__rpg_mapElementID} :~\exp_not:n{#1}}
 		\def\__rpg_labelName{#1}
 	}
 	{
-		\tl_set:Ne{\__rpg_mapElementName}{\__rpg_mapEmptyPrefix \__rpg_mapElementID}
-		\tl_set:Ne\__rpg_labelName{\__rpg_mapEmptyPrefix \__rpg_mapElementID}
+		\tl_set:Ne{\__rpg_mapElementName}{\__rpg_mapLabel:Nn \__rpg_mapEmptyPrefix {\__rpg_mapElementID}}
+		\tl_set:Ne\__rpg_labelName{\__rpg_mapElementName}
 	}
 
 	%% Actually write the headings -- getting smaller as the nesting increases

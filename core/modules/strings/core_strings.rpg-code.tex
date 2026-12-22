@@ -1,0 +1,38 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Strings: Core Strings
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% The strings rpgtex itself uses, whatever the theme (such as page-reference). They are declared in
+%% core/english.strings.tex, and translated in core/<language>.strings.tex: loaded once here, and again by
+%% \RpgStringReset, so that they are always declared, and never keep a previous theme's changes to them
+%% To translate the core strings into another language: write core/<language>.strings.tex (one \RpgStringBlock), and
+%% add the language to \__rpg_CoreStringLanguages
+\ExplSyntaxOn
+% \begin{noindent}
+
+%% the languages the core strings are translated into (each must be declared in language_list), in the order they load
+\clist_const:Nn \__rpg_CoreStringLanguages
+{
+	french, german, spanish, italian, portuguese, dutch, polish, czech, swedish, danish, norsk, finnish, hungarian,
+	catalan, turkish, latin
+}
+
+%% Loads the core strings: the English, then each translation
+%% The files are read in normal (not expl3) syntax, wherever this is called from. This is done in a group, so that the
+%% syntax is restored afterwards: the strings themselves are global, so the group does not undo them (and a language in
+%% use is reapplied after the group, see \__rpg_languageUpdate:n)
+\cs_new_protected:Npn \__rpg_stringLoadCore:
+{
+	\group_begin:
+	\ExplSyntaxOff
+	\input{core/modules/strings/core/english.strings.tex}
+	\clist_map_inline:Nn \__rpg_CoreStringLanguages
+	{
+		\input{core/modules/strings/core/##1.strings.tex}
+	}
+	\group_end:
+}
+
+\__rpg_stringLoadCore:
+
+% \end{noindent}
+\ExplSyntaxOff

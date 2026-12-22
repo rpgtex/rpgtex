@@ -1,0 +1,14 @@
+% highlight = otherlanguage, foreignlanguage
+\begin{ExampleBlock}[otherlanguage, foreignlanguage][listing side text]{}
+
+% In preamble: \usepackage[german,english]{babel}
+\RpgPage{S:PackageOptions}
+
+\begin{otherlanguage}{german}
+    \RpgPage{S:PackageOptions}
+\end{otherlanguage}
+
+Inline: \foreignlanguage{german} {\RpgPage{S:PackageOptions}}, on the same line as we go back to English: \RpgPage{S:PackageOptions}
+
+
+\end{ExampleBlock}

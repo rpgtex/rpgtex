@@ -1,0 +1,180 @@
+% !TEX root = ../documentation.tex
+\chapter{Strings \& Translation}\label{C:Strings}
+
+	Many of the environments and commands supplied by this package are not `design only': they also include or insert text which, as native English speakers, we have naturally written in English\footnote{Even then, there is a small tension: the original project (and indeed, D\&D, for which this project originated) is written in American English, whilst I am British! `Colour'/`Color' and `Armour'/`Armor' are more than mere curiosities when they're key-value flags...}. This poses a problem for our non-English users, who might wish to render a document in their native tongue.
+
+	% In several places, the English text is simply a default argument, which can be overridden with a string in any language, but for more involved environments (such as a D\&D statblock), it would be simply impractical to provide access into every single text field in the same way -- not to mention highly impractical to actually use.
+
+	For this reason, the \texttt{RpgString} module provides a broader translation system, allowing auto-generated strings to render cleanly across different languages. This same system allows for theme-variants which simply alter the rendered strings in a single language.
+
+	\begin{RpgSidebar}{Limitations \& English Chauvinism}
+		The translations will extend only so far as the rendered text. We will \textit{not} provide translations of the keys and values used to define an environment: a German user will still need to know enough English to understand that \texttt{skills = \param{athletics}} is required to render ``\textbf{F\"ahigkeiten:} Athletik (+5)''. We justify this limitation by noting that a) it would be really, really difficult to implement and b) it is common across \LaTeX{} packages: tcolorbox equally requires Germans to know that `colback' is the background colour, and doesn't provide `hinterfarbe' as an equivalent interface.
+
+		Any text which has not been translated appears in English. Every string is written in English first (i.e. all themes are written in English). This is enforced so that English is always there to fall back on when a translation is missing. Forgive us.
+	\end{RpgSidebar}
+
+	\section{Changing Languages}
+		The language controls all of the text which \rpgtex{} generates: page references from \cmd{RpgPage}, chapter and part labels, ordinals, the formatting of numbers, and any text the theme provides.
+
+		Most users only need to tell \rpgtex{} which language to use -- and most of those won't even need to do that, since the standard \LaTeX{} tools already do it for them:
+
+		\subsection{Automatic Integration}
+
+			The standard \LaTeX{} tools for changing inbuilt strings and language support are \texttt{babel} and \texttt{polyglossia}. \rpgtex{} integrates with the hooks these packages provide, meaning that, when {\tt \cmd{begin}\param{document}} is called, \rpgtex{} automatically switches to the languages the user has selected, with no further intervention required.
+
+
+
+
+			\RpgGetExample{auto-language}
+
+			\begin{RpgSidebar}{Babel vs. Polyglossia}
+				Babel and Polyglossia do similar things, but slightly differently. They do both set \cmd*{languagename}, which is what we use to set the language at document-start.
+
+				The \texttt{babel} package provides additional hooks which mean that changes in the \textit{middle} of a document (\cmd*{selectlanguage}, \cmd*{foreignlanguage}, and environments such as \texttt{otherlanguage}) are also automatically handled, as in the example above.
+
+				\texttt{polyglossia} provides no such hooks, so only its main language is followed. Changes in the middle of the document (such as \cmd*{textgerman}, or the \texttt{german} environment) are not followed, and nor are variants: \cmd*{setmainlanguage}\texttt{[variant=british]}\param{english} selects \texttt{english}, rather than \texttt{british}. In these cases, use \cmdref{RpgSetLanguage}.
+			\end{RpgSidebar}
+
+
+		\subsection{Manual Selection}
+
+			The automatic selection will probably serve all of the needs of most users. For those edge cases where it is not enough, we also provide a means by which to manually override these hooks:
+
+
+			\RpgFunction{RpgSetLanguage}{\param{language}}
+			{
+				Changes the current language for the purposes of \rpgtex{}'s internal strings and any set by the theme. Disables automatic language selection for the current group.
+
+				\RpgGetExample{change-language}
+			}
+
+			If this command is used in the preamble, `the current group' is the entire document, and so the automatic integration is disabled everywhere.
+
+	\section{Errors \& Warnings}
+
+		When a string is `declared', it is given a mandated English string. We then rely on each theme to provide a translation of that string into different languages. However, by most estimates, there are north of 7,000 languages in the world: \rpgtex{} does not and can not provide translations for every single language.
+
+		There are two classes of errors and warnings that may result from this:
+
+		\begin{description}
+			\item[Invalid Language] If you set \cmd{RpgSetLanguage}\param{klingon}, you will most likely see an error of the form
+			      %\begin{noindent}
+			\begin{BashBlock}
+! Package rpg Error: Cannot switch to language 'klingon': it has not been
+(rpg)                declared (check the spelling, or declare it with
+(rpg)                \RpgStringDeclareLanguage); using English.
+			\end{BashBlock}
+			%\end{noindent}
+			      In interactive mode, if you continue past this message, the document will render with English as the language. \rpgtex{}-core defines a number of languages which are always guaranteed to exist \RpgPage[p]{S:SupportedLanguages}, but some themes may provide more.
+
+			      If \texttt{babel} switches to a language \rpgtex{} does not know (for example, \texttt{icelandic}), you will instead see a warning, once for each such language:
+			      %\begin{noindent}
+			\begin{BashBlock}
+Package rpg Warning: Language 'icelandic' has not been declared, so rpgtex's
+(rpg)                generated text will be in English. Declare it with
+(rpg)                \RpgStringDeclareLanguage to translate it.
+			\end{BashBlock}
+			%\end{noindent}
+			\item[Missing Strings] Just because a language is `valid' does not imply it has a translation for every string. For example, if `hit-points' had yet to be translated into Hungarian, the document would fall back to English and at the end of the compilation it would report the following missing strings:
+			      %\begin{noindent}
+			\begin{BashBlock}
+Package rpg Warning: Strings with no 'hungarian' translation, so shown in
+(rpg)                English (1): hit-points.
+			\end{BashBlock}
+			%\end{noindent}
+			      Everything else would render properly in Hungarian, it is only the missing strings which revert to English. If the language has \textit{no} translations (i.e. it falls back to English for every single string), it gives a different warning:
+			      %\begin{noindent}
+			\begin{BashBlock}
+Package rpg Warning: No strings have been translated into 'swedish', so
+(rpg)                English is used throughout.
+			\end{BashBlock}
+			%\end{noindent}
+
+		\end{description}
+
+		\subsection{Over-Eager Reports}
+
+			The report of missing translations can be a little over-eager. If \cmd{RpgSetLanguage} is used in the document \textit{body}, and the document has a table of contents, you may see a missing-translation warning for a language whose strings were never used (from the second compilation onwards).
+
+			This is because \texttt{babel} records each change of language in the \texttt{.toc} file, and reading the table of contents back in counts as `activating the language' -- the table of contents is usually read before \cmd{RpgSetLanguage} is reached, whilst the automatic integration is still active. Babel does not provide a stable interface to prevent this behaviour, so it remains as a known edge case: the reports it generates remain true (the language \textit{is} missing translations), they're just not relevant to the document, as those strings were never used.
+
+			Calling \cmd{RpgSetLanguage} in the preamble avoids this, since the automatic integration is then disabled for the whole document, table of contents included.
+
+	\section{Supported Languages}\label{S:SupportedLanguages}
+
+		\begin{RpgTable}[breakable]{lccc>{\raggedright\arraybackslash}XX}
+			Language & Core & \texttt{dnd} & \texttt{scifi} & Aliases & Notes
+			\\
+			{\bf\texttt{english}} & \cmark & \cmark & \cmark & \texttt{american}, \texttt{USenglish}, \texttt{english-us} & Default language; all languages fall back to it.
+			\\
+			\quad\texttt{british} & \cmark & $\uparrow$ & $\uparrow$ & \texttt{UKenglish}, \texttt{english-gb}, \texttt{australian}, \texttt{newzealand}, \texttt{canadian} & The core strings need no British variants.
+			\\
+			{\bf\texttt{catalan}} & \cmark* & \xmark & \xmark & &
+			\\
+			{\bf\texttt{czech}} & \cmark* & \xmark & \xmark & &
+			\\
+			{\bf\texttt{danish}} & \cmark* & \xmark & \xmark & &
+			\\
+			{\bf\texttt{dutch}} & \cmark* & \xmark & \xmark & &
+			\\
+			{\bf\texttt{finnish}} & \cmark* & \xmark & \xmark & &
+			\\
+			{\bf\texttt{french}} & \cmark* & \xmark & \xmark & &
+			\\
+			\quad\texttt{acadian} & $\uparrow$ & $\uparrow$ & $\uparrow$ & &
+			\\
+			\quad\texttt{canadien} & $\uparrow$ & $\uparrow$ & $\uparrow$ & &
+			\\
+			{\bf\texttt{german}} & \cmark* & \xmark & \xmark & \texttt{ngerman} &
+			\\
+			\quad\texttt{austrian} & $\uparrow$ & $\uparrow$ & $\uparrow$ & \texttt{naustrian} &
+			\\
+			\quad\texttt{swissgerman} & \cmark* & $\uparrow$ & $\uparrow$ & \texttt{nswissgerman} & Own number separators.
+			\\
+			{\bf\texttt{hungarian}} & \cmark* & \xmark & \xmark & \texttt{magyar} &
+			\\
+			{\bf\texttt{italian}} & \cmark* & \xmark & \xmark & &
+			\\
+			{\bf\texttt{latin}} & \cmark* & \xmark & \xmark & &
+			\\
+			{\bf\texttt{norsk}} & \cmark* & \xmark & \xmark & \texttt{norwegian} &
+			\\
+			\quad\texttt{nynorsk} & $\uparrow$ & $\uparrow$ & $\uparrow$ & &
+			\\
+			{\bf\texttt{polish}} & \cmark* & \xmark & \xmark & &
+			\\
+			{\bf\texttt{portuguese}} & \cmark* & \xmark & \xmark & \texttt{portuges} &
+			\\
+			\quad\texttt{brazilian} & \cmark* & $\uparrow$ & $\uparrow$ & \texttt{brazil} & Own ordinal suffix.
+			\\
+			{\bf\texttt{spanish}} & \cmark* & \xmark & \xmark & &
+			\\
+			{\bf\texttt{swedish}} & \cmark* & \xmark & \xmark & &
+			\\
+			{\bf\texttt{turkish}} & \cmark* & \xmark & \xmark & &
+		\end{RpgTable}
+
+		The \textit{core} strings are the text \rpgtex{} generates itself, whatever the theme (page references, chapter labels, number formats and so on); the other columns are the text each bundled theme provides. In each column:
+		\begin{description}
+			\item[\cmark] A speaker of the language has validated that the strings are correct.
+			\item[\cmark*] An LLM was used to produce translated strings, but no human speaker has validated them. Corrections are very welcome.
+			\item[$\uparrow$] A dialect which uses its parent's text unchanged, and for which a speaker has not validated that the strings are correct.
+			\item[\xmark] Not translated, so the text appears in English.
+		\end{description}
+
+		\begin{RpgSidebar}{Known Limitation}
+			No languages written in a non-Latin alphabet are yet supported, as our bundled fonts are all Latin-only.
+		\end{RpgSidebar}
+
+
+		We discuss our particular definition of a `dialect' on \RpgPage{S:LangVDialect}; for now it suffices to note that dialects change the `fallback' routine: if a string has not been translated into \texttt{brazilian}, it falls back to \texttt{portuguese} first, and then English. Each dialect is listed, indented, beneath its parent language. The names in the `Aliases' column are other names for the same language or dialect (mostly those used by \texttt{babel}). An alias shares its language's strings entirely, so \texttt{UKenglish} and \texttt{british} always give the same text, whichever name a document or a translation uses. For the same reason, \texttt{babel}'s names for the newer German spelling (\texttt{ngerman} and its relatives) are aliases rather than dialects: German is translated once, for both spellings. This is a matter of practicality and coding, not intended to make a political or cultural statement.
+
+
+
+	\section{Advanced Strings}
+
+		We have generally taken the view that -- if we have done our jobs properly -- this is all that a user ever needs to know about the \texttt{RpgString} module. They write their own text in their language, and the auto-generated text magically translates to match.
+
+		The mechanics of \textit{how} strings are defined and translated lives in the `Theme layer', and is therefore beyond the scope of the `\RpgGetName{part}' section.
+
+		That being said, providing missing translations is perhaps one of the least technical aspects of the `For Designers' section, and so a user who wishes to augment their string-set is encouraged to read that section, beginning on \RpgPage{C:DesignerStrings}.

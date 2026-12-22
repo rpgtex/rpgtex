@@ -40,7 +40,7 @@
 	}
 }
 
-%% As with env, but autolabels each env 
+%% As with env, but autolabels each env
 \NewDocumentCommand\declareEnv{s o m}
 {
 	\IfBooleanTF{#1}
@@ -53,7 +53,7 @@
 }
 
 
-%% Try to autoreference 
+%% Try to autoreference
 \NewDocumentCommand{\cmdref}{o m}
 {
 	\cmd[#1]{#2}~\RpgPage[p]{Cmd:#2}
@@ -66,14 +66,17 @@
 
 \NewDocumentCommand{\param}{m}
 {
-	\tl_if_empty:eTF{#1}
-	{
-		\{\}
-	}
-	{
-		\{~ #1~ \}
-	}
+	{\tt
+			\tl_if_empty:eTF{#1}
+			{
+				\{\}
+			}
+			{
+				\{~ #1~ \}
+			}
+		}
 }
+
 
 
 %%% Helper functions

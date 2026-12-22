@@ -154,12 +154,14 @@
 				\\
 				\texttt{color} & The colour of the box's frame. & \texttt{SecretColor}
 				\\
-				\texttt{label-public} & The label above the public text. & `Normal text'
+				\texttt{label-public} & The label above the public text. & `Normal text'$^\dagger$
 				\\
-				\texttt{label-secret} & The label above the secret text. & `Hidden text'
+				\texttt{label-secret} & The label above the secret text. & `Hidden text'$^\dagger$
 				\\
 				\texttt{switch} & The switch which controls this secret. Using a different switch allows separate groups of secrets to be revealed independently. & \texttt{ShowSecrets}
 			\end{RpgTable}
+			$^\dagger$ In the current language: the defaults are the strings \texttt{secret/label-public} and \texttt{secret/label-secret} \RpgPage[p]{C:Strings}.
+
 			The labels are typeset in the \FontRef{SecretTitle} font element.
 		}
 
@@ -179,14 +181,15 @@
 			\begin{RpgTable}{lXl}
 				Option & Effect & Default
 				\\
-				\texttt{empty-prefix} & Text placed before the number of an unnamed area. & `Area~'
+				\texttt{empty-prefix} & Text placed before the number of an unnamed area, in place of its label$^\dagger$. & (empty)
 				\\
 				\texttt{header-offset} & The number of levels by which to shrink the headings. & \texttt{0}
 				\\
-				\texttt{prefix} & Text placed before the number of a named area. & `Area~'
+				\texttt{prefix} & Text placed before the number of a named area, in place of its label$^\dagger$. & (empty)
 				\\
 				\texttt{title} & A title for the map, typeset as a heading one level larger than its areas. It is only used by the outermost map. & (empty)
 			\end{RpgTable}
+			$^\dagger$ By default, each area is labelled with the string \texttt{area-label} (`Area~1B', in English), in the current language \RpgPage[p]{C:Strings}; some languages put the number first. Setting \texttt{prefix} or \texttt{empty-prefix} replaces the label, for that map only, with the given text followed by the number: \texttt{prefix=\{Room~\}} gives `Room~1B'. An empty prefix uses the label.
 		}
 		\RpgFunction{RpgMapRef}[RpgMapRef*]{\param{label}}
 		{

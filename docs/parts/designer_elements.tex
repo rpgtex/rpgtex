@@ -40,7 +40,7 @@
 				\\
 				\texttt{\#3} & The evaluated modifier, including its sign (for example, \texttt{+6} or \texttt{-2}).
 			\end{RpgTable}
-			By default, the expression is typeset as \texttt{\#1d\#2\#3}.
+			By default, the expression is typeset as \texttt{\#1}, then the \texttt{dice-letter} string (`d', in English), then \texttt{\#2\#3}. Formats should use \cmd*{RpgString}\{dice-letter\} rather than a literal `d', so that the letter follows the language \RpgPage[p]{C:Strings}.
 
 			The arguments are passed as variables which contain these values, rather than as the values themselves. They typeset correctly as they are, but must be expanded before being tested or compared: for example, with \cmd*{tl_if_blank:eTF} rather than \cmd*{tl_if_blank:nTF}.
 
@@ -99,11 +99,11 @@
 
 	\section{Table of Contents}\label{S:ThemeToc}
 
-		Themes lay out the table of contents with the \cmd*{titlecontents} command of the \texttt{titletoc} package. Chapters in the appendices are usually listed differently from the others: in the default theme, as `Appendix A: Title', followed by a page number. To allow this, \rpgtex{} provides two values which change when \cmd{appendix} is called, for use in the \texttt{chapter} entry. Since they are changed through the \texttt{.toc} file, they only change within the table of contents itself.
+		Themes lay out the table of contents with the \cmd*{titlecontents} command of the \texttt{titletoc} package. Chapters in the appendices are usually listed differently from the others: in the default theme, as `Appendix A: Title', followed by a page number. To allow this, \rpgtex{} provides two commands which change when \cmd{appendix} is called, for use in the \texttt{chapter} entry. Since they are changed through the \texttt{.toc} file, they only change within the table of contents itself.
 
-		\RpgVariable{RpgTocChapterName}
+		\RpgFunction{RpgTocChapterLabel}{\param{number}}
 		{
-			The word placed before the number of a chapter: empty before \cmd{appendix}, and \texttt{Appendix} after it.
+			The label of a chapter in the contents: the \texttt{number} alone before \cmd{appendix}, and the \texttt{appendix-label} string (`Appendix~A', in English) after it.
 		}
 		\RpgVariable{RpgTocChapterPage}
 		{
@@ -114,8 +114,15 @@
 		\begin{Code}
 			\cmd*{titlecontents}\{chapter\}[0pt]\{\cmd*{RpgFontTocChapter}\}
 
-			\{ \cmd*{RpgTocChapterName}\textbackslash{}~\cmd*{thecontentslabel}:\textasciitilde{}\}\{\}
+			\{ \cmd*{RpgTocChapterLabel}\{\cmd*{thecontentslabel}\}:\textasciitilde{}\}\{\}
 
 			\{\cmd*{RpgTocChapterPage} \}
 		\end{Code}
 		Like any change to the formatting of the contents, this should be wrapped in \cmdref{RpgIfPreamble} \RpgPage[p]{S:ThemeCode}.
+
+		Chapter headings (and running headers) have the same need, but outside the contents, where the appendices are tracked directly:
+
+		\RpgFunction{RpgChapterLabel}{\param{number}}
+		{
+			The label of a chapter: the \texttt{chapter-label} string (`Chapter~1', in English) before \cmd{appendix}, and the \texttt{appendix-label} string (`Appendix~A') after it. The default theme uses it in its chapter headings, as \cmd*{RpgChapterLabel}\{\cmd*{thechapter}\}.
+		}

@@ -1,0 +1,20 @@
+% highlight = RpgSetLanguage
+\begin{ExampleBlock}[RpgSetLanguage][listing side text]{}
+
+\RpgPage{S:PackageOptions}
+
+{ %sets only in a local group
+    \RpgSetLanguage{german}
+    \RpgPage{S:PackageOptions}
+
+    \begin{otherlanguage}{spanish}
+        ?`En español? \RpgPage{S:PackageOptions}
+        % Not in spanish; as auto-hooks disabled
+    \end{otherlanguage}
+}
+
+% back to english after group change
+\RpgPage{S:PackageOptions}
+
+
+\end{ExampleBlock}

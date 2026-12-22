@@ -7,7 +7,11 @@
 		{
 			Loads the theme called \texttt{name}, replacing the appearance of any previously loaded theme. The theme is first searched for at \texttt{<themepath>/<name>/<name>.cfg}; if no such file exists, \texttt{name} is instead treated as a direct path to a theme file. An error is raised if neither file exists.
 
-			The initial theme is set by the \texttt{theme} option \RpgPage[p]{S:PackageOptions}. \cmd{RpgSetTheme} may be called at any point in the document, but since its effects are immediate, it is best called at the start of a new page.
+			The initial theme is set by the \texttt{theme} option \RpgPage[p]{S:PackageOptions}.
+
+			\cmd{RpgSetTheme} may be called anywhere on the page, but this may cause unpredictable effects due to the order in which, for example, headers are rendered. As such, it is best called at the start of a new page.
+
+			This command can \textit{only} be used at `group level 0' -- in the preamble, or directly in the document body. Attempting to modify the theme whilst nested inside a group or environment will cause an error.
 		}
 		\RpgFunction{RpgSetThemeColor}{\param{colour}}
 		{
@@ -173,6 +177,8 @@
 			\end{itemize}
 			Leading and trailing spaces are ignored. If the expression does not match this form, it is printed unchanged.
 
+			The expression must always use \texttt{d} or \texttt{D}, whatever the language, but the output follows it: in German, \texttt{2d6} is typeset as `2W6'.
+
 			\RpgGetExample{cmd-dice}
 		}
 		\RpgFunction{RpgDropCap}{[<options>]\param{letter}\param{text}}
@@ -195,7 +201,7 @@
 
 		\RpgFunction{RpgNumber}{\param{text}}
 		{
-			Formats numbers (using the \texttt{siunitx} package) so that they have (for example), comma-delimiters above a certain size.
+			Formats numbers (using the \texttt{siunitx} package) so that they have (for example), comma-delimiters above a certain size. The separator and decimal marker follow the current language: \texttt{2300.5} is typeset as `2,300.5' in English, and `2.300,5' in German.
 
 			If the value is not a pure number, it is printed without alteration.
 
@@ -203,7 +209,7 @@
 		}
 		\RpgFunction{RpgNumberSetSeparator}{\param{text}}
 		{
-		Sets the separator used by \cmd{RpgNumber}. The default value is ``{,}''.
+		Sets the separator used by \cmd{RpgNumber}. By default, the separator is the current language's (``{,}'', in English); a separator set with this command overrides it, whatever the language.
 		}
 		\RpgFunction{RpgNumberSetDigits}{\param{count}}
 		{
@@ -213,13 +219,13 @@
 
 		\RpgFunction{RpgOrdinal}{[<format>]\param{number}}
 		{
-			Typesets an integer followed by its English ordinal suffix (\texttt{st}, \texttt{nd}, \texttt{rd} or \texttt{th}), correctly handling \texttt{11th}, \texttt{12th} and \texttt{13th}. The optional \texttt{format} is a command applied to the suffix only, such as \cmd*{textbf}.
+			Typesets an integer followed by its ordinal suffix in the current language. In English, this is \texttt{st}, \texttt{nd}, \texttt{rd} or \texttt{th}, correctly handling \texttt{11th}, \texttt{12th} and \texttt{13th}; in German, for example, it is a full stop (`3.'). The optional \texttt{format} is a command applied to the suffix only, such as \cmd*{textbf}.
 
 			\RpgGetExample{cmd-ordinal}
 		}
 		\RpgFunction{RpgPage}{[<style>]\param{label}}
 		{
-			Typesets `page' followed by the page number of \texttt{label}, optionally enclosed in brackets. The \texttt{style} may be one of \texttt{t} (no brackets; the default), \texttt{p} (parentheses), \texttt{b} (square brackets) or \texttt{c} (curly braces). Any other value encloses the reference in question marks, to make the error easy to spot.
+			Typesets `page' (in the current language) followed by the page number of \texttt{label}, optionally enclosed in brackets. The \texttt{style} may be one of \texttt{t} (no brackets; the default), \texttt{p} (parentheses), \texttt{b} (square brackets) or \texttt{c} (curly braces). Any other value encloses the reference in question marks, to make the error easy to spot.
 
 			\RpgGetExample{cmd-page}
 		}

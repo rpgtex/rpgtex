@@ -1,0 +1,52 @@
+% example = change-language
+% highlight = RpgSetLanguage
+
+	\RpgPage{S:PackageOptions}
+
+	{ %sets only in a local group
+		\RpgSetLanguage{german}
+		\RpgPage{S:PackageOptions}
+
+		\begin{otherlanguage}{spanish}
+			?`En español? \RpgPage{S:PackageOptions}
+			% Not in spanish; as auto-hooks disabled
+		\end{otherlanguage}
+	}
+
+	% back to english after group change
+	\RpgPage{S:PackageOptions}
+
+% example = auto-language
+% highlight = otherlanguage, foreignlanguage
+
+	% In preamble: \usepackage[german,english]{babel}
+	\RpgPage{S:PackageOptions}
+
+	\begin{otherlanguage}{german}
+		\RpgPage{S:PackageOptions}
+	\end{otherlanguage}
+
+	Inline: \foreignlanguage{german} {\RpgPage{S:PackageOptions}}, on the same line as we go back to English: \RpgPage{S:PackageOptions}
+
+% example = des-string-declare
+% highlight = RpgStringDeclare, RpgString
+	\RpgStringDeclare{damage}[2]{#1 #2 damage}
+
+	The dragon deals \RpgString{damage}{7 (2d6)}{fire}.
+
+% example = des-string-block
+% highlight = RpgStringBlock, set
+	\RpgStringBlock{german}{
+		\set{damage}{#1 #2schaden}
+	}
+
+	\RpgSetLanguage{german}
+	Der Drache verursacht \RpgString{damage}{7 (2d6)}{Feuer}.
+
+% example = des-string-dialect
+% highlight = RpgStringDeclareDialect
+	\RpgStringDeclareDialect{eberron}{german}
+	\RpgStringSet{eberron}{damage}{#1 #2schaden (Khorvaire)}
+
+	\RpgSetLanguage{eberron}
+	\RpgString{damage}{7 (2d6)}{Feuer}, \RpgString{page-reference}{\pageref{S:PackageOptions}}
