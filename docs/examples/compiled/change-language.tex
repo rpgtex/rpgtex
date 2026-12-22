@@ -1,20 +1,20 @@
 % highlight = RpgSetLanguage
 \begin{ExampleBlock}[RpgSetLanguage][listing side text]{}
 
-\RpgString{page-reference} {\pageref{S:PackageOptions}}
+\RpgPage{S:PackageOptions}
 
 { %sets only in a local group
     \RpgSetLanguage{german}
-    \RpgString{page-reference} {\pageref{S:PackageOptions}}
+    \RpgPage{S:PackageOptions}
 
     \begin{otherlanguage}{spanish}
-        ?`En español? \RpgString{page-reference} {\pageref{S:PackageOptions}}
+        ?`En español? \RpgPage{S:PackageOptions}
         % Not in spanish; as auto-hooks disabled
     \end{otherlanguage}
 }
 
 % back to english after group change
-\RpgString{page-reference} {\pageref{S:PackageOptions}}
+\RpgPage{S:PackageOptions}
 
 
 \end{ExampleBlock}

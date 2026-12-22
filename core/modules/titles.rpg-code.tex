@@ -105,6 +105,8 @@
 
 %% Define registers & set default values
 \bool_new:N \__rpg_UseSimpleTitle
+\bool_new:N \__rpg_InAppendix			%% whether \appendix has been called (for chapter labels)
+\bool_new:N \__rpg_tocInAppendix		%% whether the contents have passed \appendix (set locally, from the .toc)
 \bool_set_true:N\__rpg_UseSimpleTitle
 \cs_new_protected:Nn\__rpg_SimpleTitle:{\__rpg_OriginalMakeTitle}
 \cs_new_protected:Nn\__rpg_CoverPage:{\__rpg_OriginalMakeTitle}
@@ -112,7 +114,6 @@
 \cover{}
 %% The label of a chapter heading, such as "Chapter 3", or "Appendix A" after \appendix
 %% Arguments:	#1 The chapter's number
-\bool_new:N \__rpg_InAppendix
 \NewExpandableDocumentCommand\RpgChapterLabel{m}
 {
 	\bool_if:NTF \__rpg_InAppendix
@@ -129,7 +130,6 @@
 %% the contents (\RpgTocStartAppendix is local, and the contents are read in a group)
 %%	\RpgTocChapterLabel{#1}	The label: the number alone, then "Appendix A" (or its translation)
 %%	\RpgTocChapterPage		The filler and page number: empty, then a dotted leader and the page number
-\bool_new:N \__rpg_tocInAppendix
 \NewExpandableDocumentCommand\RpgTocChapterLabel{m}
 {
 	\bool_if:NTF \__rpg_tocInAppendix

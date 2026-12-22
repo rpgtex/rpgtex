@@ -1,32 +1,32 @@
 % example = change-language
 % highlight = RpgSetLanguage
 
-	\RpgString{page-reference} {\pageref{S:PackageOptions}}
+	\RpgPage{S:PackageOptions}
 
 	{ %sets only in a local group
 		\RpgSetLanguage{german}
-		\RpgString{page-reference} {\pageref{S:PackageOptions}}
+		\RpgPage{S:PackageOptions}
 
 		\begin{otherlanguage}{spanish}
-			?`En español? \RpgString{page-reference} {\pageref{S:PackageOptions}}
+			?`En español? \RpgPage{S:PackageOptions}
 			% Not in spanish; as auto-hooks disabled
 		\end{otherlanguage}
 	}
 
 	% back to english after group change
-	\RpgString{page-reference} {\pageref{S:PackageOptions}}
+	\RpgPage{S:PackageOptions}
 
 % example = auto-language
 % highlight = otherlanguage, foreignlanguage
 
 	% In preamble: \usepackage[german,english]{babel}
-	\RpgString{page-reference} {\pageref{S:PackageOptions}}
+	\RpgPage{S:PackageOptions}
 
 	\begin{otherlanguage}{german}
-		\RpgString{page-reference} {\pageref{S:PackageOptions}}
+		\RpgPage{S:PackageOptions}
 	\end{otherlanguage}
 
-	Inline: \foreignlanguage{german} {\RpgString{page-reference} {\pageref{S:PackageOptions}}}, on the same line as we go back to English: \RpgString{page-reference} {\pageref{S:PackageOptions}}
+	Inline: \foreignlanguage{german} {\RpgPage{S:PackageOptions}}, on the same line as we go back to English: \RpgPage{S:PackageOptions}
 
 % example = des-string-declare
 % highlight = RpgStringDeclare, RpgString

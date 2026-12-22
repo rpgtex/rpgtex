@@ -21,7 +21,7 @@
 		{
 			Declares the string \texttt{key}, taking \texttt{arguments} arguments (a number from 0 to 9; the default is 0), with the English \texttt{text}. Within the text, the arguments are written \texttt{\#1}, \texttt{\#2}, and so on, as in \cmd*{newcommand}. Every translation of the string takes the same number of arguments, but need not use all of them.
 
-			Declaring a key which has already been declared is an error, so that two strings cannot accidentally share a name. A theme which needs to declare its strings again (because it is being reloaded) should first clear them \RpgPage[p]{S:ClearStrings}.
+			Declaring a key which has already been declared is an error, so that two strings cannot accidentally share a name. Reloading a theme is nonetheless safe, since the strings are reset whenever a theme is loaded \RpgPage[p]{S:ClearStrings}.
 
 			\RpgGetExample{des-string-declare}
 		}
@@ -35,7 +35,7 @@
 				\item Use only lowercase letters, digits, hyphens (rather than spaces) and forward slashes. Slashes separate similar names in different categories (such as \texttt{stat/hit-points} and \texttt{character-sheet/hit-points}).
 			\end{itemize}
 
-			We don't generally advocate using categories for each theme: \texttt{dnd/hit-points}, for example. A theme which defines a swathe of language is encouraged to use \cmdref{RpgStringReset}, which removes the previous theme's strings, and makes such disambiguation unnecessary.
+			We don't generally advocate using categories for each theme: \texttt{dnd/hit-points}, for example. Every theme starts from the core strings alone, without the previous theme's \RpgPage[p]{S:ClearStrings}, so such disambiguation is unnecessary.
 
 
 		\subsection{Core Strings}
@@ -48,7 +48,6 @@
 
 			Because a string cannot be declared twice, a theme which is loaded a second time (or replaced by another theme which declares the same keys differently) must start from a blank slate:
 
-			% TODO: once default.cfg calls \RpgStringReset, say so here (every theme built on default then starts afresh)
 			\RpgFunction{RpgStringReset}{\param{}}
 			{
 				Removes every string: its key, its number of arguments, and its text in every language, so that all of them may be declared again. The core strings are then loaded again, with their translations, exactly as they were when \rpgtex{} was loaded. The languages, dialects and aliases themselves stay declared. The reset is global: it is not undone at the end of a group.
@@ -56,7 +55,7 @@
 
 			Resetting removes translations as well as the theme's own text, so any translations (and any changes to the English text, including of the core strings) must be set again after a theme which resets the strings is loaded.
 
-			As such, this command should only be used at the top of themes which define an entirely new rules system, and thus require a complete blank slate. Variant themes (e.g. an \textit{eberron} theme which modifies \texttt{dnd}) should not call it, as they rely on their `parent theme' to provide a baseline of strings.
+			The \texttt{default} theme calls this command at the top of its configuration. Since every theme builds on \texttt{default}, each one starts from the core strings alone, without the previous theme's: themes need not (and should not) call it themselves. In particular, variant themes (e.g. an \textit{eberron} theme which modifies \texttt{dnd}) rely on their `parent theme' to provide a baseline of strings, which they change with \cmdref{RpgStringSet}.
 
 	\section{Using Strings}
 

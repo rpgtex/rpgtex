@@ -14,7 +14,7 @@
 	\end{RpgSidebar}
 
 	\section{Changing Languages}
-		% TODO: once \RpgPage generates its text through the core string page-reference, mention that here
+		The language controls all of the text which \rpgtex{} generates: page references from \cmd{RpgPage}, chapter and part labels, ordinals, the formatting of numbers, and any text the theme provides.
 
 		Most users only need to tell \rpgtex{} which language to use -- and most of those won't even need to do that, since the standard \LaTeX{} tools already do it for them:
 
@@ -102,48 +102,72 @@ Package rpg Warning: No strings have been translated into 'swedish', so
 
 	\section{Supported Languages}\label{S:SupportedLanguages}
 
-		\begin{RpgTable}{llX}
-			Language & Status & Notes
+		\begin{RpgTable}[breakable]{lccc>{\raggedright\arraybackslash}XX}
+			Language & Core & \texttt{dnd} & \texttt{scifi} & Aliases & Notes
 			\\
-			English (\texttt{english}) & Fully Supported & Default language; all languages fall back to it. Dialects: \texttt{british} (also \texttt{UKenglish}, \texttt{english-gb}, \texttt{australian}, \texttt{newzealand}, \texttt{canadian}). Also accepted: \texttt{american}, \texttt{USenglish}, \texttt{english-us}
+			{\bf\texttt{english}} & \cmark & \cmark & \cmark & \texttt{american}, \texttt{USenglish}, \texttt{english-us} & Default language; all languages fall back to it.
 			\\
-			Catalan (\texttt{catalan}) & No translations yet &
+			\quad\texttt{british} & \cmark & $\uparrow$ & $\uparrow$ & \texttt{UKenglish}, \texttt{english-gb}, \texttt{australian}, \texttt{newzealand}, \texttt{canadian} & The core strings need no British variants.
 			\\
-			Czech (\texttt{czech}) & No translations yet &
+			{\bf\texttt{catalan}} & \cmark* & \xmark & \xmark & &
 			\\
-			Danish (\texttt{danish}) & No translations yet &
+			{\bf\texttt{czech}} & \cmark* & \xmark & \xmark & &
 			\\
-			Dutch (\texttt{dutch}) & No translations yet &
+			{\bf\texttt{danish}} & \cmark* & \xmark & \xmark & &
 			\\
-			Finnish (\texttt{finnish}) & No translations yet &
+			{\bf\texttt{dutch}} & \cmark* & \xmark & \xmark & &
 			\\
-			French (\texttt{french}) & No translations yet & Dialects: \texttt{acadian}, \texttt{canadien}
+			{\bf\texttt{finnish}} & \cmark* & \xmark & \xmark & &
 			\\
-			German (\texttt{german}) & No translations yet & Dialects: \texttt{austrian} (also \texttt{naustrian}), \texttt{swissgerman} (also \texttt{nswissgerman}). Also accepted: \texttt{ngerman}
+			{\bf\texttt{french}} & \cmark* & \xmark & \xmark & &
 			\\
-			Hungarian (\texttt{hungarian}) & No translations yet & Also accepted: \texttt{magyar}
+			\quad\texttt{acadian} & $\uparrow$ & $\uparrow$ & $\uparrow$ & &
 			\\
-			Italian (\texttt{italian}) & No translations yet &
+			\quad\texttt{canadien} & $\uparrow$ & $\uparrow$ & $\uparrow$ & &
 			\\
-			Latin (\texttt{latin}) & No translations yet &
+			{\bf\texttt{german}} & \cmark* & \xmark & \xmark & \texttt{ngerman} &
 			\\
-			Norwegian (\texttt{norsk}) & No translations yet & Dialects: \texttt{nynorsk}. Also accepted: \texttt{norwegian}
+			\quad\texttt{austrian} & $\uparrow$ & $\uparrow$ & $\uparrow$ & \texttt{naustrian} &
 			\\
-			Polish (\texttt{polish}) & No translations yet &
+			\quad\texttt{swissgerman} & \cmark* & $\uparrow$ & $\uparrow$ & \texttt{nswissgerman} & Own number separators.
 			\\
-			Portuguese (\texttt{portuguese}) & No translations yet & Dialects: \texttt{brazilian} (also \texttt{brazil}). Also accepted: \texttt{portuges}
+			{\bf\texttt{hungarian}} & \cmark* & \xmark & \xmark & \texttt{magyar} &
 			\\
-			Spanish (\texttt{spanish}) & No translations yet &
+			{\bf\texttt{italian}} & \cmark* & \xmark & \xmark & &
 			\\
-			Swedish (\texttt{swedish}) & No translations yet &
+			{\bf\texttt{latin}} & \cmark* & \xmark & \xmark & &
 			\\
-			Turkish (\texttt{turkish}) & No translations yet &
+			{\bf\texttt{norsk}} & \cmark* & \xmark & \xmark & \texttt{norwegian} &
+			\\
+			\quad\texttt{nynorsk} & $\uparrow$ & $\uparrow$ & $\uparrow$ & &
+			\\
+			{\bf\texttt{polish}} & \cmark* & \xmark & \xmark & &
+			\\
+			{\bf\texttt{portuguese}} & \cmark* & \xmark & \xmark & \texttt{portuges} &
+			\\
+			\quad\texttt{brazilian} & \cmark* & $\uparrow$ & $\uparrow$ & \texttt{brazil} & Own ordinal suffix.
+			\\
+			{\bf\texttt{spanish}} & \cmark* & \xmark & \xmark & &
+			\\
+			{\bf\texttt{swedish}} & \cmark* & \xmark & \xmark & &
+			\\
+			{\bf\texttt{turkish}} & \cmark* & \xmark & \xmark & &
 		\end{RpgTable}
 
-		No languages written in a non-Latin alphabet are yet supported, as our bundled fonts are all Latin-only.
+		The \textit{core} strings are the text \rpgtex{} generates itself, whatever the theme (page references, chapter labels, number formats and so on); the other columns are the text each bundled theme provides. In each column:
+		\begin{description}
+			\item[\cmark] A speaker of the language has validated that the strings are correct.
+			\item[\cmark*] An LLM was used to produce translated strings, but no human speaker has validated them. Corrections are very welcome.
+			\item[$\uparrow$] A dialect which uses its parent's text unchanged, and for which a speaker has not validated that the strings are correct.
+			\item[\xmark] Not translated, so the text appears in English.
+		\end{description}
+
+		\begin{RpgSidebar}{Known Limitation}
+			No languages written in a non-Latin alphabet are yet supported, as our bundled fonts are all Latin-only.
+		\end{RpgSidebar}
 
 
-		We discuss our particular definition of a `dialect' on \RpgPage{S:LangVDialect}; for now it suffices to note that dialects change the `fallback' routine: if a string has not been translated into \texttt{brazilian}, it falls back to \texttt{portuguese} first, and then English. The names marked `also' and `also accepted' are aliases: other names for the same language or dialect (mostly those used by \texttt{babel}). An alias shares its language's strings entirely, so \texttt{UKenglish} and \texttt{british} always give the same text, whichever name a document or a translation uses. For the same reason, \texttt{babel}'s names for the newer German spelling (\texttt{ngerman} and its relatives) are aliases rather than dialects: German is translated once, for both spellings. This is a matter of practicality and coding, not intended to make a political or cultural statement.
+		We discuss our particular definition of a `dialect' on \RpgPage{S:LangVDialect}; for now it suffices to note that dialects change the `fallback' routine: if a string has not been translated into \texttt{brazilian}, it falls back to \texttt{portuguese} first, and then English. Each dialect is listed, indented, beneath its parent language. The names in the `Aliases' column are other names for the same language or dialect (mostly those used by \texttt{babel}). An alias shares its language's strings entirely, so \texttt{UKenglish} and \texttt{british} always give the same text, whichever name a document or a translation uses. For the same reason, \texttt{babel}'s names for the newer German spelling (\texttt{ngerman} and its relatives) are aliases rather than dialects: German is translated once, for both spellings. This is a matter of practicality and coding, not intended to make a political or cultural statement.
 
 
 

@@ -9,7 +9,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Check: dice letter: left as d (unsure whether Turkish players write z)
 %% Check: the number comes first ("3. Bölüm")
-%% Check: area-prefix cannot put the number first
+%% Check: area-label puts the number first, as the other labels do; does "1B-iii. Bölge" read well for nested areas?
 
 \RpgStringBlock{turkish}{
 	\set{part-label}{#1.~Kısım}
@@ -22,5 +22,5 @@
 	\set{number/decimal-marker}{,}
 	\set{secret/label-public}{Normal metin}
 	\set{secret/label-secret}{Gizli metin}
-	\set{area-prefix}{Bölge~}
+	\set{area-label}{#1.~Bölge}
 }
