@@ -125,16 +125,17 @@
 
 %% Formats an input comma-separated lists as a priority list {a,b,c} -> 1st a; 2nd b; 3rd c
 %% A single item is left unformatted {a} -> a
-%% The optional argument applies a format command to the ordinals
-%% The ordinals are not superscripted: in languages whose ordinal suffix is a full stop (German 1.), a superscript full
-%% stop looks wrong
+%% The first optional argument applies a format command to the whole of each ordinal, and the second to its suffix only
+%% (it is passed to \RpgOrdinal)
+%% The ordinals are not superscripted by default: in languages whose ordinal suffix is a full stop (German 1.), a
+%% superscript full stop looks wrong. [][\textsuperscript] superscripts the suffixes
 \seq_if_exist:NF \__rpg_priorityItems { \seq_new:N \__rpg_priorityItems }
 \tl_if_exist:NF \__rpg_prioritySeparator { \tl_new:N \__rpg_prioritySeparator }
 
 %% noindent: latexindent misreads the `{..} = {..}' comparisons below and flattens the indentation
-\DeclareDocumentCommand\RpgPriority{ O{} m }
+\DeclareDocumentCommand\RpgPriority{ O{} O{} m }
 {
-	\seq_set_from_clist:Nn \__rpg_priorityItems {#2}
+	\seq_set_from_clist:Nn \__rpg_priorityItems {#3}
 	\int_compare:nNnTF { \seq_count:N \__rpg_priorityItems } = { 1 }
 	{ \seq_use:Nn \__rpg_priorityItems {} }
 	{
@@ -142,7 +143,7 @@
 		{
 			\int_compare:nNnT {##1} > {1} { \__rpg_prioritySeparator }
 			%% \nobreakspace keeps each ordinal on the same line as its item
-			{#1 { \RpgOrdinal{##1} }} \nobreakspace ##2
+			{#1 { \RpgOrdinal[#2]{##1} }} \nobreakspace ##2
 		}
 	}
 }

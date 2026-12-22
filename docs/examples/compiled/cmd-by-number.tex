@@ -1,0 +1,20 @@
+% highlight = RpgByNumber
+\begin{ExampleBlock}[RpgByNumber][listing side text]{}
+\newcommand\XP[1]{\RpgByNumber{#1}{
+  {}{0}{10 xp}
+  {}{1}{200 xp}
+  {}{2}{450 xp}
+  {10}{3-5}{700 xp} %13,14 or 15
+ }{lots of xp}}
+CR2: \XP{2}; CR9: \XP{9}, CR14: \XP{14}.
+
+\newcommand\generalCount[1]{
+\RpgByNumber{#1}{%
+  {}{1}{One}%
+  {}{2-4}{A few}%
+}{Many}}
+
+How many goblins is 3? \generalCount{3}.
+
+
+\end{ExampleBlock}

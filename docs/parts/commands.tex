@@ -249,9 +249,9 @@
 
 			\RpgGetExample{cmd-plural}
 		}
-		\RpgFunction{RpgPriority}{[<format>]\param{a,b,c}}
+		\RpgFunction{RpgPriority}{[<format>][<suffix format>]\param{a,b,c}}
 		{
-			Typesets a comma-separated list as a `priority-list', ranking the elements using \cmdref{RpgOrdinal}. A single-item list is printed as-is, with no ordinal. The optional argument allows for formatting to be applied to the ordinals (but leaving the text alone).
+			Typesets a comma-separated list as a `priority-list', ranking the elements using \cmdref{RpgOrdinal}. A single-item list is printed as-is, with no ordinal. The first optional argument applies a format to the whole of each ordinal (but leaves the text alone); the second is passed to \cmd{RpgOrdinal}, and so applies to the suffix only. The ordinals are not superscripted by default, as a superscript looks wrong in languages whose suffix is a full stop (such as German `1.'); \cmd{RpgPriority}\texttt{[][\textbackslash{}textsuperscript]}\param{a,b,c} superscripts the suffixes.
 
 			The items in the list are separated by a string which defaults to `; '. This can be changed using \cmdref{RpgPrioritySetSeparator}.
 
