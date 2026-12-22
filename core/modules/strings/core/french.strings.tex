@@ -7,18 +7,24 @@
 %% TRANSLATED WITH AI, AND NOT YET CHECKED BY A HUMAN. If you speak this language, please check these translations
 %% (and the conventions: number separators, ordinals, the dice letter), correct them, and then delete this notice.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Check: plural rule: the singular for 0 and 1
 %% Check: ordinal: 1er, then e (masculine: the feminine 1re is not covered); group separator: a thin space
 
 \RpgStringBlock{french}{
+	%% Labels
 	\set{part-label}{Partie~#1}
 	\set{chapter-label}{Chapitre~#1}
 	\set{appendix-label}{Annexe~#1}
 	\set{page-reference}{page~#1}
+	\set{area-label}{Zone~#1}
+	\set{secret/label-public}{Texte normal}
+	\set{secret/label-secret}{Texte caché}
+	%% Numbers
 	\set{dice-letter}{d}
 	\set{number/ordinal-suffix}{\ifnum#1=1 er\else e\fi}
 	\set{number/group-separator}{\,}
 	\set{number/decimal-marker}{,}
-	\set{secret/label-public}{Texte normal}
-	\set{secret/label-secret}{Texte caché}
-	\set{area-label}{Zone~#1}
+	%% Grammar
+	\set{plural-suffix}{s}
+	\plural{ {}{0,1}{1} }{2}
 }

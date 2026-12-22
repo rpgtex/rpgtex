@@ -274,6 +274,22 @@
 }
 \cs_generate_variant:Nn \__rpg_languageFollow:n {e}
 
+%% Adds code to a language's list, so that it is run whenever the language is applied (after the code of the languages
+%% it falls back to, so that it overrides them). For per-language settings which are not text (such as the plural
+%% rule): unlike a string, the code has no key, and is not reported as missing
+%% The code must make only local assignments, since languages are applied locally. Adding code again (such as setting
+%% the same rule twice) leaves both in the list: the later wins. \RpgStringReset empties the lists
+%% The language is not applied (see \__rpg_languageUpdate:n), as with \__rpg_stringStore:nnn
+%% Deliberately not public: the code runs on every change of language (each of babel's, and after groups), so it is
+%% easy to get wrong. Each use should have its own named command (such as \RpgStringPluralRules), whose input is narrow
+%% enough that the code it adds is known to be safe
+%% Arguments:	#1 The language (or an alias of it), which must be declared
+%%				#2 The code
+\cs_new_protected:Npn \__rpg_languageAddCode:nn #1#2
+{
+	\tl_gput_right:cn {__rpg_Language_\__rpg_languageName:n {#1}} {#2}
+}
+
 %% Reapplies the current language if a language whose strings have changed is part of it (rather than waiting for the
 %% next change of language), so that the change takes effect, and a later language in the chain still overrides it
 %% Inside a group, the language is also reapplied when the group ends: languages are applied locally (so that babel's

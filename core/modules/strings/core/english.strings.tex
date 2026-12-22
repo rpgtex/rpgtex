@@ -4,19 +4,24 @@
 %% The strings rpgtex itself uses, whatever the theme (see core_strings.rpg-code.tex). Read in normal syntax
 
 
-%%% Technically babel already provides definitions of these; we elect to explicitly define them for consistency
+%%% Labels
+%%% (babel already provides the part, chapter and appendix names; we elect to define them explicitly, for consistency)
 \RpgStringDeclare{part-label}[1]{Part~#1}			% #1: part number
 \RpgStringDeclare{chapter-label}[1]{Chapter~#1}		% #1: chapter number
 \RpgStringDeclare{appendix-label}[1]{Appendix~#1}	% #1: appendix letter
-
-%%% Other strings
-
 \RpgStringDeclare{page-reference}[1]{page~#1}	% #1: page number
+\RpgStringDeclare{area-label}[1]{Area~#1}	% #1: the area's number (such as 1B)
+\RpgStringDeclare{secret/label-public}{Normal text}
+\RpgStringDeclare{secret/label-secret}{Hidden text}
+
+%%% Numbers
 \RpgStringDeclare{dice-letter}{d}
 \RpgStringDeclare{number/ordinal-suffix}[1]{\RpgByNumber{#1}{ {100}{11-13}{th} {10}{1}{st} {10}{2}{nd} {10}{3}{rd} }{th}}	% #1: the number; gives only its suffix
 \RpgStringDeclare{number/group-separator}{,}
 \RpgStringDeclare{number/decimal-marker}{.}
 
-\RpgStringDeclare{secret/label-public}{Normal text}
-\RpgStringDeclare{secret/label-secret}{Hidden text}
-\RpgStringDeclare{area-label}[1]{Area~#1}	% #1: the area's number (such as 1B)
+%%% Grammar
+\RpgStringDeclare{plural-suffix}{s}	% added by \RpgPlural to make a plural, when no plural forms are given
+%%% The plural rule: the singular (form 1) for 1, and the plural (form 2) otherwise. A language whose rule is the same
+%%% as English's need not set one
+\RpgStringPluralRules{english}{ {}{1}{1} }{2}

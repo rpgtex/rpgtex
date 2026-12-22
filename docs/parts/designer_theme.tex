@@ -93,8 +93,30 @@
 
 	\section{Conditional Code}\label{S:ThemeConditional}
 
-		Many parts of a theme are only meaningful when the corresponding package option is active, and some commands may only be used in the preamble, although a theme may be loaded in the document body. A design may also depend on the theme's colors, or on whether the document is two-sided. The following commands allow a theme to include code conditionally:
+		Many parts of a theme are only meaningful when the corresponding package option is active, and some commands may only be used in the preamble, although a theme may be loaded in the document body. A design may also depend on the theme's colors, or on whether the document is two-sided, and some text depends on a number (such as a lookup table, or a word which changes with a count). The following commands allow a theme to include code conditionally:
 
+		\RpgFunction{RpgByNumber}{\param{number}\param{rules}\param{default}}
+		{
+			Chooses a result depending on a number: a compact way of writing a lookup table (such as the experience points for each challenge rating), or text which depends on the number (such as an ordinal suffix). The \texttt{number} may be any integer expression, such as \texttt{\textbackslash value\{chapter\}} or \texttt{2+3}, or anything else which an \texttt{=} rule (below) matches first.
+
+			The \texttt{rules} are a list of \param{modulus}\param{values}\param{result} groups, which are tried in order: the \texttt{result} of the first rule which matches is typeset, and the \texttt{default} if none does. The \texttt{values} are a comma-separated list, and the \texttt{modulus} decides how the number is compared with them:
+			\begin{itemize}
+				\item \texttt{\{=\}} is an exact text match: the number \textit{as written} (such as \texttt{1/2} or \texttt{0.5}) must be one of the values, character for character. Hyphens are plain text here, so \texttt{\{=\}\{2-4\}} matches `2-4', not \texttt{3}; and \texttt{2+3} does not match \texttt{\{=\}\{5\}}.
+				\item \texttt{\{\}} (empty) is an exact numeric match: the number is evaluated as an integer, and must be one of the values, or lie within one of their ranges (such as \texttt{1,3,5-9}, or \texttt{-5--1} for negative numbers).
+				\item \texttt{\{n\}} is a numeric match on the remainder of the number divided by \texttt{n}: \texttt{\{10\}\{1\}} matches 1, 11, 21, and so on.
+			\end{itemize}
+			Whatever the modulus, commas separate the values: a value which contains a comma must be wrapped in braces, as in \texttt{\{=\}\{\{1,000\}\}}. Unbraced, \texttt{\{=\}\{1,000\}} is the two values `1' and `000', and so matches the number \texttt{1}.
+
+			The number is only evaluated when a numeric rule is reached, so a number which is not an integer (such as the challenge ratings \texttt{1/8} and \texttt{1/2}) must be matched by an \texttt{=} rule before any numeric rule. Otherwise, \texttt{1/2} is read as a division, and rounded to \texttt{1}, and \texttt{0.5} is an error.
+
+			Since the first matching rule wins, exceptions should be placed before the general rules. The English ordinal suffix, for example, checks the remainder modulo 100 for 11--13 (`11th'), before checking the last digit (`1st', `2nd', `3rd'):
+			\begin{Code}
+				\cmd*{RpgByNumber}\{\#1\}\{ \{100\}\{11-13\}\{th\} \{10\}\{1\}\{st\} \{10\}\{2\}\{nd\} \{10\}\{3\}\{rd\} \}\{th\}
+			\end{Code}
+			\cmd{RpgByNumber} is expandable, so it may be used within strings \RpgPage[p]{C:DesignerStrings}.
+
+			\RpgGetExample{des-by-number}
+		}
 		\RpgFunction{RpgIfColoursEqualTF}[RpgIfColoursEqual]{\param{color 1}\param{color 2}\param{true code}\param{false code}}
 		{
 			Runs \texttt{true code} if the two named colors have the same value, and \texttt{false code} otherwise. The colors are compared by their RGB values, so colors which are defined in different ways (for example, one with \cmd*{definecolor} and the other with \cmd*{colorlet}) are equal if they produce the same color. The alias \cmd{RpgIfColoursEqual}\param{color 1}\param{color 2}\param{code} takes a single code argument, and is equivalent to \cmd{RpgIfColoursEqualTF}\param{color 1}\param{color 2}\param{code}\{\}.

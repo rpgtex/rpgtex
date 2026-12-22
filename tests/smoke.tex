@@ -7,6 +7,21 @@
 \subtitle{Checking a fresh installation}
 \author{rpgtex}
 
+%% Checks for the Numbers & Languages section: each gives an error if its (expanded) result is not the one expected, so
+%% a clean compile means that they all passed
+\ExplSyntaxOn
+\cs_new_protected:Npn \SmokeCheck #1#2
+{
+	\str_if_eq:eeF {#1} {#2}
+	{
+		\msg_error:nnee {smoke} {check} {#1} {#2}
+	}
+}
+\msg_new:nnn {smoke} {check} {Check~failed:~got~'#1',~expected~'#2'.}
+%% the form of a word which follows a number, in the current language (1 for the singular)
+\cs_new:Npn \SmokePluralForm #1 { \__rpg_PluralForm:n {#1} }
+\ExplSyntaxOff
+
 \begin{document}
 \maketitle
 \tableofcontents
@@ -53,6 +68,51 @@
 \begin{RpgStat}{A Creature}
 	The body of the statblock.
 \end{RpgStat}
+
+\section{Numbers \& Languages}
+
+Ordinals: \RpgOrdinal{1}, \RpgOrdinal{12}, \RpgOrdinal{23}. Numbers: \RpgNumber{12345.5}. Plurals: \RpgPlural{1}{hat}, \RpgPlural{3}{hat}, \RpgPlural[geese]{2}{goose}. Priorities: \RpgPriority{a,b,c}.
+
+{
+	\RpgSetLanguage{polish}
+	In Polish: \RpgPlural[lata, lat]{2}{rok}, \RpgPlural[lata, lat]{5}{rok}; \RpgOrdinal{3}; \RpgNumber{12345.5}; \RpgDice{2d6}; \RpgPage{S:Numbers}.
+}
+
+\begin{RpgMap}
+	\area[S:Numbers]{A Labelled Area}
+	\area
+\end{RpgMap}
+
+\begin{RpgMap}[prefix={}]
+	\area{An Area Without a Prefix}
+\end{RpgMap}
+
+%% \RpgByNumber: negative ranges, spaces, expressions, text (=) rules, an empty list of rules, arithmetic on the result,
+%% and a fragile result kept unexpanded
+\SmokeCheck{\RpgByNumber{-3}{ {}{-5--1}{neg} {}{0-9}{low} }{high}}{neg}
+\SmokeCheck{\RpgByNumber{ 112 }{ { 100 }{ 11 - 13 }{teen} }{other}}{teen}
+\SmokeCheck{\RpgByNumber{2+3}{ {}{5}{five} }{other}}{five}
+\SmokeCheck{\RpgByNumber{2+3}{ {=}{5}{five} }{other}}{other}
+\SmokeCheck{\RpgByNumber{1/2}{ {=}{1/8, 1/2}{fraction} {}{1}{one} }{other}}{fraction}
+\SmokeCheck{\RpgByNumber{0.5}{ {=}{0.5}{half} }{other}}{half}
+\SmokeCheck{\RpgByNumber{3}{}{default}}{default}
+\SmokeCheck{\the\numexpr\RpgByNumber{7}{ {}{5-8}{3} }{2}+1\relax}{4}
+\SmokeCheck{\RpgByNumber{1}{ {}{1}{\textbf{bold}} }{other}}{\unexpanded{\textbf{bold}}}
+
+%% Ordinals, and the plural forms of words after numbers, in languages with rules of their own (each in a group, so
+%% that the language reverts afterwards)
+\SmokeCheck{\RpgOrdinal{1} \RpgOrdinal{2} \RpgOrdinal{3} \RpgOrdinal{4} \RpgOrdinal{11} \RpgOrdinal{12} \RpgOrdinal{13} \RpgOrdinal{21} \RpgOrdinal{111}}{1st 2nd 3rd 4th 11th 12th 13th 21st 111th}
+\SmokeCheck{\SmokePluralForm{0}\SmokePluralForm{1}\SmokePluralForm{2}}{212}
+{\RpgSetLanguage{swedish}\SmokeCheck{\RpgOrdinal{1} \RpgOrdinal{2} \RpgOrdinal{3} \RpgOrdinal{11} \RpgOrdinal{21}}{1:a 2:a 3:e 11:e 21:a}}
+{\RpgSetLanguage{french}\SmokeCheck{\RpgOrdinal{1} \RpgOrdinal{2} \SmokePluralForm{0}\SmokePluralForm{1}\SmokePluralForm{2}}{1er 2e 112}}
+{\RpgSetLanguage{canadien}\SmokeCheck{\SmokePluralForm{0}}{1}}
+{\RpgSetLanguage{german}\SmokeCheck{\RpgOrdinal{3} \SmokePluralForm{0}}{3. 2}}
+{\RpgSetLanguage{portuguese}\SmokeCheck{\SmokePluralForm{0}}{2}}
+{\RpgSetLanguage{brazilian}\SmokeCheck{\SmokePluralForm{0}}{1}}
+{\RpgSetLanguage{polish}\SmokeCheck{\SmokePluralForm{1}\SmokePluralForm{2}\SmokePluralForm{5}\SmokePluralForm{12}\SmokePluralForm{22}\SmokePluralForm{112}}{123323}}
+{\RpgSetLanguage{czech}\SmokeCheck{\SmokePluralForm{1}\SmokePluralForm{2}\SmokePluralForm{5}\SmokePluralForm{22}}{1233}}
+{\RpgSetLanguage{hungarian}\SmokeCheck{\SmokePluralForm{5}}{1}}
+\SmokeCheck{\SmokePluralForm{5} \RpgOrdinal{2}}{2 2nd}
 
 \appendix
 \chapter{An Appendix}

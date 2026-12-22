@@ -61,24 +61,6 @@
 
 	\RpgContour[style=\Large\bfseries]{Styled text \\ over two lines}
 
-% example = cmd-by-number
-% highlight = RpgByNumber
-	\newcommand\XP[1]{\RpgByNumber{#1}{
-	  {}{0}{10 xp}
-	  {}{1}{200 xp}
-	  {}{2}{450 xp}
-	  {10}{3-5}{700 xp} %13,14 or 15
-	 }{lots of xp}}
-	CR2: \XP{2}; CR9: \XP{9}, CR14: \XP{14}.
-
-	\newcommand\generalCount[1]{
-	\RpgByNumber{#1}{%
-	  {}{1}{One}%
-	  {}{2-4}{A few}%
-	}{Many}}
-
-	How many goblins is 3? \generalCount{3}.
-
 % example = cmd-dice
 % highlight = RpgDice
 	\RpgDice{1d6-2}
@@ -106,6 +88,11 @@
 	\RpgPlural[octopodes]{1}{octopus}, \RpgPlural[octopodes]{3}{octopus}
 
 	\RpgPlural*{3}{hat}
+
+	{
+		\RpgSetLanguage{polish}
+		\RpgPlural[lata, lat]{2}{rok}, \RpgPlural[lata, lat]{5}{rok}
+	}
 
 % example = cmd-priority
 % highlight = RpgPriority

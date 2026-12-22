@@ -10,20 +10,27 @@
 %% Check: ordinal: European 1.º (Brazilian is set below)
 
 \RpgStringBlock{portuguese}{
+	%% Labels
 	\set{part-label}{Parte~#1}
 	\set{chapter-label}{Capítulo~#1}
 	\set{appendix-label}{Apêndice~#1}
 	\set{page-reference}{página~#1}
+	\set{area-label}{Área~#1}
+	\set{secret/label-public}{Texto normal}
+	\set{secret/label-secret}{Texto oculto}
+	%% Numbers
 	\set{dice-letter}{d}
 	\set{number/ordinal-suffix}{.º}
 	\set{number/group-separator}{.}
 	\set{number/decimal-marker}{,}
-	\set{secret/label-public}{Texto normal}
-	\set{secret/label-secret}{Texto oculto}
-	\set{area-label}{Área~#1}
+	%% Grammar
+	\set{plural-suffix}{s}
 }
 
-%% Brazilian Portuguese writes ordinals without the full stop
+%% Brazilian Portuguese writes ordinals without the full stop, and uses the singular for 0
 \RpgStringBlock{brazilian}{
+	%% Numbers
 	\set{number/ordinal-suffix}{º}
+	%% Grammar
+	\plural{ {}{0,1}{1} }{2}
 }

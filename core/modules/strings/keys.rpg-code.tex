@@ -55,24 +55,45 @@
 }
 
 %% Sets many strings in one language (for a translation, or a theme changing some of its parent's text): within the
-%% block, \set{key}{text} stores a string in this language. The language is applied once, at the end of the block,
-%% rather than once for each string
+%% block, \set{key}{text} stores a string in this language, and \plural{rules}{default} its plural rule (as
+%% \RpgStringPluralRules). The language is applied once, at the end of the block, rather than once for each string
 %% Arguments:	#1 The language
-%%				#2 The block of \set commands
+%%				#2 The block of \set (and \plural) commands
 \NewDocumentCommand\RpgStringBlock{m +m}
 {
 	%% the language is checked once here, so that a misspelt language gives one error rather than one for each string
 	\__rpg_languageIfExist:nTF {#1}
 	{
-		%% a group, so that \set is only defined within the block (blocks can be nested): the strings are stored
-		%% globally, so they outlast it, and the language is applied after it ends
+		%% a group, so that \set and \plural are only defined within the block (blocks can be nested): the strings are
+		%% stored globally, so they outlast it, and the language is applied after it ends
 		\group_begin:
 			\cs_set_protected:Npn \set ##1 ##2
 			{
 				\__rpg_stringStore:nnn {#1} {##1} {##2}
 			}
+			\cs_set_protected:Npn \plural ##1 ##2
+			{
+				\__rpg_pluralStore:nnn {#1} {##1} {##2}
+			}
 			#2
 		\group_end:
+		\__rpg_languageUpdate:n {#1}
+	}
+	{
+		\msg_error:nnn {rpg} {string-language-unknown} {#1}
+	}
+}
+
+%% Sets the plural rule of a language: which form of a word follows a number (1 for the singular, 2 for the first plural
+%% form, and so on), for \RpgPlural. Not a string (it gives a number, not text): it is added to the language's code
+%% Arguments:	#1 The language
+%%				#2 The rules, as for \RpgByNumber (such as {}{1}{1}, for English)
+%%				#3 The default form
+\NewDocumentCommand\RpgStringPluralRules{m +m +m}
+{
+	\__rpg_languageIfExist:nTF {#1}
+	{
+		\__rpg_pluralStore:nnn {#1} {#2} {#3}
 		\__rpg_languageUpdate:n {#1}
 	}
 	{
@@ -98,6 +119,22 @@
 
 \str_new:N \__rpg_stringKey			%% working variable: the key being declared or stored, as plain characters
 \tl_new:N \__rpg_stringLanguage		%% working variable: the language a string is being stored in (never an alias)
+
+%% The form of a word which follows a number (see \RpgStringPluralRules): English's, until a language is first applied
+\cs_new:Npn \__rpg_PluralForm:n #1 { \int_compare:nNnTF {#1} = {1} {1} {2} }
+
+%% Stores the plural rule of a language, as code which sets \__rpg_PluralForm:n when the language is applied. The
+%% language is not applied (see \__rpg_languageUpdate:n)
+%% Arguments:	#1 The language
+%%				#2 The rules, as for \RpgByNumber
+%%				#3 The default form
+\cs_new_protected:Npn \__rpg_pluralStore:nnn #1#2#3
+{
+	\__rpg_languageAddCode:nn {#1}
+	{
+		\cs_set:Npn \__rpg_PluralForm:n ##1 { \RpgByNumber{##1}{#2}{#3} }
+	}
+}
 
 \msg_new:nnn {rpg} {string-exists}		{The~string~'#1'~has~already~been~declared.}
 \msg_new:nnn {rpg} {string-arity}		{Cannot~declare~the~string~'#1':~its~number~of~arguments~must~be~from~0~to~9,~not~'#2'.}
