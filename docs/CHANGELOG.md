@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [unreleased]
 
+### Translations & Strings
+* Added a strings & translation framework ([#16](https://github.com/rpgtex/rpgtex/issues/16)), so that the text rpgtex generates follows the document's language. The language is picked up from babel or polyglossia, or set directly with `\RpgSetLanguage`, and `\RpgStringReport` lists the strings of a language. See the new 'Strings & Translation' chapter of the docs
+* The following text is now generated in the current language: page references from `\RpgPage`; chapter, appendix and part labels (in headings, running headers and the contents); `\RpgOrdinal` suffixes; the decimal marker and group separator of `\RpgNumber`; the dice letter of `\RpgDice`; the labels of `RpgSecret`; and the area labels of `RpgMap`
+* The core strings are available in 16 languages written in the Latin alphabet, as well as English (and their dialects and aliases): see the Supported Languages table in the docs. **All translations other than English were made by an LLM, and have not yet been checked by a speaker of the language**: corrections are very welcome
+* Languages written in other alphabets (such as Cyrillic or Greek) are not yet supported, as the fonts of the bundled themes are Latin-only: [#22](https://github.com/rpgtex/rpgtex/issues/22)
+* Added `\RpgChapterLabel{number}`, which gives the label of a chapter heading ('Chapter 3', or 'Appendix A' after `\appendix`) in the current language
+* Added the designer commands for strings: `\RpgStringDeclare`, `\RpgString`, `\RpgStringSet`, `\RpgStringBlock`, `\RpgStringReset`, and `\RpgStringDeclareLanguage`, `\RpgStringDeclareDialect` and `\RpgStringDeclareAlias`. See the new 'Defining Strings, Languages, & Translations' chapter of the docs
+* The default theme calls `\RpgStringReset`, so each theme starts from the core strings alone, without the strings of the theme before it
+* `\RpgTocChapterName` has been replaced by `\RpgTocChapterLabel{number}`, which gives the whole label of a chapter's contents entry (the number alone, then 'Appendix A' after `\appendix`), so that languages which put the number first can be translated. A theme which used `\RpgTocChapterName\ \thecontentslabel` should use `\RpgTocChapterLabel{\thecontentslabel}`
+* `\RpgSetTheme` gives an error if it is used inside a group or environment: some of a theme (such as its strings) is global, so the end of the group would only partly undo it
+* The `prefix` and `empty-prefix` keys of `RpgMap` are now empty by default, so that the `area-label` string is used. Setting either one replaces the label for that map, as before
+
 ### Bugfixes
 * A statblock skill given more than once (in both `skills` and `skills-expertise`, or twice in one list) is now listed only once, with expertise taking priority. Previously it was listed twice, and a doubled Perception also inflated the passive Perception
 * Spaces around the items of `skills` and `skills-expertise` (such as `skills={stealth , perception}`) no longer stop a skill from being recognised, and a trailing comma no longer adds an empty skill
