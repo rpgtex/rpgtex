@@ -93,6 +93,11 @@
 			\item Strings are stored globally: a string set inside a group or environment keeps its new text after the group ends.
 		\end{itemize}
 
+		Text which depends on a number (such as an ordinal suffix, or the form of a noun after a number, which in some languages takes three or more forms) may be chosen with \cmdref{RpgByNumber}, which can be used within a string. The Swedish ordinal suffix, for example, is `:a' after a last digit of 1 or 2, except after 11 and 12, and `:e' otherwise:
+		\begin{Code}
+			\cmd*{set}\{number/ordinal-suffix\}\{\cmd*{RpgByNumber}\{\#1\}\{ \{100\}\{11,12\}\{:e\} \{10\}\{1,2\}\{:a\} \}\{:e\}\}
+		\end{Code}
+
 	\section{Declaring Languages}\label{S:DeclaringLanguages}
 
 		\rpgtex{} declares the common languages, along with many of their dialects and alternative names \RpgPage[p]{S:SupportedLanguages}. A theme or translation which needs a language that is not in that list (or a dialect of its own) declares it before setting any strings in it.

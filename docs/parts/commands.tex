@@ -142,6 +142,20 @@
 
 		Any fonts or styles they apply are those assigned by the theme \RpgPage[p]{C:Fonts}.
 
+		\RpgFunction{RpgByNumber}{\param{number}\param{rules}\param{default}}
+		{
+			Chooses a result depending on a number: a compact way of writing a lookup table (such as the experience points for each challenge rating), or text which depends on the number (such as an ordinal suffix). The \texttt{number} may be any integer expression, such as \texttt{\textbackslash value\{chapter\}} or \texttt{2+3}.
+
+			The \texttt{rules} are a list of \param{modulus}\param{values}\param{result} groups, which are tried in order: the \texttt{result} of the first rule which matches is typeset, and the \texttt{default} if none does. A rule matches if the number, divided by \texttt{modulus}, leaves a remainder which is one of the \texttt{values}; an empty \texttt{modulus} compares the number itself. The \texttt{values} are a comma-separated list of numbers and ranges (such as \texttt{1,3,5-9}, or \texttt{-5--1} for negative numbers).
+
+			Since the first matching rule wins, exceptions should be placed before the general rules. The English ordinal suffix, for example, checks the remainder modulo 100 for 11--13 (`11th'), before checking the last digit (`1st', `2nd', `3rd'):
+			\begin{Code}
+				\cmd*{RpgByNumber}\{\#1\}\{ \{100\}\{11-13\}\{th\} \{10\}\{1\}\{st\} \{10\}\{2\}\{nd\} \{10\}\{3\}\{rd\} \}\{th\}
+			\end{Code}
+			\cmd{RpgByNumber} is expandable, so it may be used within strings \RpgPage[p]{C:DesignerStrings}.
+
+			\RpgGetExample{cmd-by-number}
+		}
 		\RpgFunction{RpgContour}{[<options>]\param{text}}
 		{
 			Typesets \texttt{text} with a coloured outline (contour), using the \texttt{contour} package. The following options are available:
@@ -213,7 +227,7 @@
 		}
 		\RpgFunction{RpgNumberSetDigits}{\param{count}}
 		{
-			Sets the minimum number of digits required by \cmd{RpgNumber} before the formatting applies. The default value is 3.
+			Sets the minimum number of digits a number must have before \cmd{RpgNumber} groups it. The default is 4, so that 1234 is typeset as `1,234'; with 5, four-digit numbers are left as they are.
 		}
 
 
@@ -237,7 +251,7 @@
 		}
 		\RpgFunction{RpgPriority}{[<format>]\param{a,b,c}}
 		{
-			Typesets a comma-separated list as a `priority-list', ranking the elements using \cmdref{RpgSuperOrdinal}. A single-item list is printed as-is, with no ordinal. The optional argument allows for formatting to be applied to the ordinals (but leaving the text alone).
+			Typesets a comma-separated list as a `priority-list', ranking the elements using \cmdref{RpgOrdinal}. A single-item list is printed as-is, with no ordinal. The optional argument allows for formatting to be applied to the ordinals (but leaving the text alone).
 
 			The items in the list are separated by a string which defaults to `; '. This can be changed using \cmdref{RpgPrioritySetSeparator}.
 

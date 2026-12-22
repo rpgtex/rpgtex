@@ -181,15 +181,15 @@
 			\begin{RpgTable}{lXl}
 				Option & Effect & Default
 				\\
-				\texttt{empty-prefix} & Text placed before the number of an unnamed area, in place of its label$^\dagger$. & (empty)
+				\texttt{empty-prefix} & Text placed before the number of an unnamed area, in place of its label$^\dagger$. & (the label)
 				\\
 				\texttt{header-offset} & The number of levels by which to shrink the headings. & \texttt{0}
 				\\
-				\texttt{prefix} & Text placed before the number of a named area, in place of its label$^\dagger$. & (empty)
+				\texttt{prefix} & Text placed before the number of a named area, in place of its label$^\dagger$. & (the label)
 				\\
 				\texttt{title} & A title for the map, typeset as a heading one level larger than its areas. It is only used by the outermost map. & (empty)
 			\end{RpgTable}
-			$^\dagger$ By default, each area is labelled with the string \texttt{area-label} (`Area~1B', in English), in the current language \RpgPage[p]{C:Strings}; some languages put the number first. Setting \texttt{prefix} or \texttt{empty-prefix} replaces the label, for that map only, with the given text followed by the number: \texttt{prefix=\{Room~\}} gives `Room~1B'. An empty prefix uses the label.
+			$^\dagger$ By default, each area is labelled with the string \texttt{area-label} (`Area~1B', in English), in the current language \RpgPage[p]{C:Strings}; some languages put the number first. Setting \texttt{prefix} or \texttt{empty-prefix} replaces the label, for that map only, with the given text followed by the number: \texttt{prefix=\{Room~\}} gives `Room~1B'. An empty prefix gives the number alone: \texttt{prefix=\{\}} gives `1B'.
 		}
 		\RpgFunction{RpgMapRef}[RpgMapRef*]{\param{label}}
 		{
