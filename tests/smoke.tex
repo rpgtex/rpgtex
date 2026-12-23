@@ -7,8 +7,8 @@
 \subtitle{Checking a fresh installation}
 \author{rpgtex}
 
-%% Checks for the Numbers & Languages section: each gives an error if its (expanded) result is not the one expected, so
-%% a clean compile means that they all passed
+%% Checks for the Numbers & Languages and Boxes & Tables sections: each gives an error if its (expanded) result is not
+%% the one expected, so a clean compile means that they all passed
 \ExplSyntaxOn
 \cs_new_protected:Npn \SmokeCheck #1#2
 {
@@ -21,6 +21,12 @@
 %% the form of a word which follows a number, in the current language (1 for the singular)
 \cs_new:Npn \SmokePluralForm #1 { \__rpg_PluralForm:n {#1} }
 \cs_new:Npn \SmokeGroupDigits { \int_use:N \__rpg_NumberGroupDigits }
+%% the column specification an RpgTable uses for its header row: ` before the first column, and ^ before each other
+\cs_new_protected:Npn \SmokeTableSpec #1#2
+{
+	\__rpg_tablePreambleParse:n {#1}
+	\SmokeCheck { \tl_to_str:N \__rpg_tablePreamble } { \tl_to_str:n {#2} }
+}
 \ExplSyntaxOff
 
 \begin{document}
@@ -54,6 +60,28 @@
 	\RpgDice{1d6} & A table row, with a dice roll.
 	\\
 	\RpgDice{2d6+3} & Another row.
+\end{RpgTable}
+
+%% Column types which take arguments, rules and spacing, repeats, and column types made with \newcolumntype (Y, and
+%% one with an argument)
+\newcolumntype{P}[1]{>{\centering\arraybackslash}p{#1}}
+\SmokeTableSpec{lXl}{`l^X^l}
+\SmokeTableSpec{|l|X|}{|`l|^X|}
+\SmokeTableSpec{@{}p{2cm}X@{}}{@{}`p{2cm}^X@{}}
+\SmokeTableSpec{>{\bfseries}l >{\itshape}X<{.}}{`>{\bfseries}l^>{\itshape}X<{.}}
+\SmokeTableSpec{*{2}{c}!{\vrule}X}{`c^c!{\vrule}^X}
+\SmokeTableSpec{P{2cm}Y}{`>{\centering\arraybackslash}p{2cm}^>{\centering\arraybackslash}X}
+
+\begin{RpgTable}{@{}P{2cm}*{2}{c}>{\itshape}X<{.}@{}}
+	Narrow & A & B & Stretched
+	\\
+	one & two & three & four
+\end{RpgTable}
+
+\begin{RpgTable}{|m{2cm}|w{c}{1cm}|X|}
+	Narrow & Fixed & Stretched
+	\\
+	one & two & three
 \end{RpgTable}
 
 \section{Rule Environments}
