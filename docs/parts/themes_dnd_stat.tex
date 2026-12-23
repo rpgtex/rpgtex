@@ -43,17 +43,18 @@
 
 		The following values may be provided to the RpgStat environment to define the key statistics. These are often not used as-is, and are instead used to derive and compute values which are typeset, see \RpgPage[t]{S:StatDerived}.
 
-		Where a property has several names, they may be used interchangeably. If multiple values are given to the same key (or aliases thereof), the most-recently declared is used.
+		Where a property has several names, they may be used interchangeably. If multiple values are given to the same key (or aliases thereof), the most-recently declared is used. Defaults which are text (such as \texttt{Medium}) are shown here in English, but follow the language of the document \RpgPage[p]{S:DndWording}, as does all of the text the statblock generates.
 
 		\subsubsection{Description}
 			\begin{RpgTable}[breakable]{lXl}
 				Property & Effect & Default
 				\statRow{alignment}{The alignment of the creature, shown after its size and type.}{\texttt{Neutral}}
 				\statRow{armor-class, ac, AC}{The armor class, which may include an explanation, such as \texttt{15 (natural armor)}.}{\texttt{10}}
+				\statRow{article}{The word placed before the creature's name in the generated text (`the goblin'), capitalised at the start of a sentence.}{\textit{(the language's)}}[By default, the language's definite article (\texttt{the} in English). Set it to suit the name: \texttt{la} for a feminine name in French, \texttt{az} before a name beginning with a vowel in Hungarian, or empty (\texttt{article=}) for a creature's own name, such as `Tiamat'.]
 				\statRow{hit-points, hp, HP}{The hit points, usually expressed as a dice expression.}{\texttt{1d8}}[Valid dice expressions are resolved automatically with \cmd{RpgDice}, otherwise printed as-is.]
 				\statRow{initiative}{The initiative bonus, used as it is written.}{\textit{(computed)}}[If it is not given, the Dexterity modifier is used.]
 				\statRow{nickname, name}{A shorter name for the creature, such as `Gorgenhar' for `Gorgenhar, the Devourer'.}{\textit{(the title)}}[Use \cmd{RpgStatName} (or \cmd*{name}) in the abilities to refer to the creature by this name.]
-				\statRow{singular}{A flag, which removes the article `the' from the generated text, for statblocks that are a creature's name (not a species).}{\textit{(off)}}
+				\statRow{singular}{A flag, which leaves out the article, for statblocks that are a creature's name (not a species).}{\textit{(off)}}[A shorthand for \texttt{article=}.]
 				\statRow{size}{The size of the creature, shown beneath its name.}{\texttt{Medium}}
 				\statRow{speed}{The speed of the creature, used as it is written.}{\texttt{30ft}}[Include the units and any other movement, such as \texttt{30ft, fly 60ft}.]
 				\statRow{source}{The origin of the statblock}{\it (empty)}[Use if copying stat blocks from other sources]
@@ -79,7 +80,7 @@
 				\statRow{languages, language}{The languages the creature speaks or understands.}{\textit{(none)}}
 				\statRow{passive-perception}{The passive Perception, used as it is written.}{\textit{(computed)}}[If it is not given, it is 10 plus the Wisdom (Perception) bonus.]
 				\statRow{senses}{Any special senses, shown before the passive Perception.}{\textit{(none)}}
-				\statRow{skills, skill, proficient}{A comma-separated list of the skills in which the creature is proficient.}{\textit{(none)}}[Each of the eighteen D\&D skills is given its bonus automatically; anything else, such as \texttt{Acrobatics (+9)}, is shown as it is written.]
+				\statRow{skills, skill, proficient}{A comma-separated list of the skills in which the creature is proficient.}{\textit{(none)}}[Each of the eighteen D\&D skills is given its bonus automatically, and shown in the language of the document; anything else, such as \texttt{Acrobatics (+9)}, is shown as it is written. The skills may be typed in English or in the language of the document (\texttt{Athlétisme} in French).]
 				\statRow{skills-expertise, expert, expertise}{A comma-separated list of the skills in which the creature has expertise.}{\textit{(none)}}[These skills are listed before the others, with twice the proficiency bonus. A D\&D skill given more than once (in both lists, or twice in one) is listed only once, with expertise taking priority.]
 				\statRow{experience, xp, XP}{The experience points for defeating the creature.}{\textit{(computed)}}[If it is not given, it is computed from the challenge rating.]
 			\end{RpgTable}
@@ -113,7 +114,7 @@
 				\item If no value is provided to the `initiative' field, the Dexterity modifier is used
 				\item Skills (and expertises) can be declared as comma-separated lists:
 				      \begin{enumerate}[leftmargin=1cm]
-					      \item If the name matches (case-insensitive) one of the 18 D\&D skills, the value is typeset with a bonus computed from the associated ability modifier plus the PB (or twice the PB for expertise). The associated ability is hardcoded (so Intimidation always uses the Charisma bonus).
+					      \item If the name matches (case-insensitive, in English or in the language of the document) one of the 18 D\&D skills, the value is typeset with a bonus computed from the associated ability modifier plus the PB (or twice the PB for expertise). The associated ability is hardcoded (so Intimidation always uses the Charisma bonus).
 					      \item If the name does not match, it is typeset exactly. Custom bonuses can be given this way, as ``Athletics (+18)'' would not match ``Athletics''.
 				      \end{enumerate}
 				\item The passive Perception is $10$ plus the Wisdom (Perception) bonus, taking into account the assigned proficiency.
@@ -132,11 +133,9 @@
 			}
 			\RpgVariable{RpgStatName*}[RpgStatName**]
 			{
-				Variants of \cmd{RpgStatName} which include a definitive article, unless the \texttt{singular} option is set.
+				Variants of \cmd{RpgStatName} which include the \texttt{article} (`the' in English): \cmd{RpgStatName*} gives ``the \RpgStatName'', and \cmd{RpgStatName**}, for the start of a sentence, gives ``The \RpgStatName''.
 
-				In \texttt{singular} mode, \cmd{RpgStatName*} and \cmd{RpgStatName**} are equal to the unstarred version.
-
-				If the \texttt{singular} option is not set, \cmd{RpgStatName*} is equal to ``the \RpgStatName'', and \cmd{RpgStatName**} is ``The \RpgStatName''. These commands are used internally in the auto-generated text for spellcasting and legendary actions.
+				If the article is empty (or the \texttt{singular} option is set), both are equal to the unstarred version. These commands are used internally in the auto-generated text for spellcasting and legendary actions.
 			}
 			\RpgFunction{RpgStatSetName}{\param{name}}
 			{
@@ -145,7 +144,7 @@
 
 	\subsection{Abilities}\label{S:DndStatAbilities}
 
-		The abilities of the creature are written in the body of the environment, using the commands below.
+		The abilities of the creature are written in the body of the environment, using the commands below. As with the statistics, defaults which are text are shown here in English, but follow the language of the document.
 
 		\begin{RpgSidebar}{Short Names}
 			Within an \texttt{RpgStat}, each of the following commands has a short name, given as its alias below: \cmd*{action} for \cmd*{RpgStatAction}, for example. The short names are only created if no command of that name already exists, so they never replace a command of the document's own. The one exception is \cmd*{section}, which is always replaced by \cmd*{RpgStatSection} within a statblock.
@@ -184,7 +183,7 @@
 
 			\RpgFunction{RpgStatAttack}[attack]{\param{name}[<options>]}
 			{
-				Typesets an attack called \texttt{name} in the standard form, `\textit{Melee (5ft):} +5 to hit. \textit{On Hit:} \ldots'. The \texttt{options} are:
+				Typesets an attack called \texttt{name} in the standard form, `\textit{Melee (5ft):} +5 to hit. \textit{On Hit:} \ldots', followed by its effects on a miss, if any. The \texttt{options} are:
 				\begin{RpgTable}[breakable,width=0.8\linewidth]{lXl}
 					Option & Effect & Default
 					\statRow{bonus}{An extra bonus to hit.}{\texttt{0}}
@@ -192,16 +191,18 @@
 					\statRow{dmg}{The damage of the attack, as dice, such as \texttt{1d6+3}.}{\texttt{1d4}}[
 						Unlike to-hit, the modifier is not added here, but may be included in the calculation using \cmd{RpgStatMod}, which allows numerical expressions.
 					]
-					\statRow{dmg-type}{The type of the damage.}{\texttt{bludgeoning}}
-					\statRow{extra}{Any further effect of a hit, added after the damage.}{\textit{(none)}}[A full stop is added if missing.]
+					\statRow{dmg-type}{The type of the damage.}{\texttt{bludgeoning}}[In languages which join the type and the word for `damage' into one word, such as German, this is the whole phrase (\texttt{Hiebschaden}) \RpgPage[p]{S:DndWording}. The same applies to \texttt{or-type} and \texttt{plus-type}.]
+					\statRow{extra}{Any further effect of a hit, added after the damage, within the same sentence.}{\textit{(none)}}[Written to follow on from the damage, such as \texttt{and the target is grappled}. A full stop is added after it if missing.]
+					\statRow{hit-or-miss}{The effect of the attack whether it hits or misses, after `\textit{Hit or Miss:}'.}{\textit{(none)}}[Placed after the effect of a miss. A full stop is added if missing.]
+					\statRow{miss}{The effect of a miss, after `\textit{Miss:}', such as \texttt{Half damage}.}{\textit{(none)}}[A full stop is added if missing.]
 					\statRow{modifier}{The ability used by the attack: \texttt{str}, \texttt{dex}, \texttt{con}, \texttt{int}, \texttt{wis} or \texttt{cha}, or the same in capitals.}{\texttt{str}}
 					\statRow{or-dmg}{Alternative damage, such as for a weapon used with two hands.}{\textit{(none)}}
 					\statRow{or-type}{The type of the alternative damage.}{\textit{(none)}}
 					\statRow{or-when}{When the alternative damage applies, such as \texttt{when used with two hands}.}{\textit{(none)}}
 					\statRow{plus-dmg}{Additional damage, added to the main damage.}{\textit{(none)}}
 					\statRow{plus-type}{The type of the additional damage.}{\texttt{slashing}}
-					\statRow{range}{The range of a ranged attack, in feet.}{\texttt{20/60}}[Used when \texttt{distance} is \texttt{ranged} or \texttt{both}. The units are added if missing.]
-					\statRow{reach}{The reach of a melee attack, in feet.}{\texttt{5}}[Used when \texttt{distance} is \texttt{melee} or \texttt{both}. The units are added if missing.]
+					\statRow{range}{The range of a ranged attack.}{\texttt{20/60}}[Used when \texttt{distance} is \texttt{ranged} or \texttt{both}. The language's unit (\texttt{ft} in English, \texttt{m} in French) is added if missing.]
+					\statRow{reach}{The reach of a melee attack.}{\texttt{5}}[Used when \texttt{distance} is \texttt{melee} or \texttt{both}. The language's unit is added if missing.]
 					\statRow{type}{\texttt{weapon} or \texttt{spell}.}{\texttt{weapon}}[A spell attack is shown as `Melee Spell' or `Ranged Spell'.]
 				\end{RpgTable}
 
@@ -233,17 +234,16 @@
 				\begin{RpgTable}{lXl}
 					Option & Effect & Default
 					\statRow{after-text}{Text placed after the effects of the save.}{\textit{(none)}}[A full stop is added if missing.]
-					\statRow{before-text}{Text placed before the description of the save.}{\textit{(none)}}[A full stop is added if missing.]
+					\statRow{before-text}{Text placed before the description of the save.}{\textit{(none)}}[A full stop is added if missing. The deprecated name \texttt{text} still works, with a warning.]
+					\statRow{custom-target}{Who must make the save, as it is written, such as \texttt{All creatures in the entire world}.}{\textit{(none)}}[Replaces the text made from the \texttt{target}, \texttt{shape}, \texttt{size} and \texttt{origin}. It replaces \texttt{custom-origin} and \texttt{custom-shape}, which still work, with a warning.]
 					\statRow{dc}{The difficulty class of the save.}{\texttt{10}}
 					\statRow{failure, fail}{The effect on a failed save.}{\textit{(none)}}[A full stop is added if missing.]
 					\statRow{modifier}{The ability used for the save: \texttt{str}, \texttt{dex}, \texttt{con}, \texttt{int}, \texttt{wis} or \texttt{cha}, or the same in capitals.}{\texttt{dex}}
 					\statRow{origin}{Where an area effect is centred.}{\textit{(none)}}[Shown as `Choose a point \ldots' before the area.]
 					\statRow{shape}{\texttt{single}, \texttt{self}, \texttt{cone}, \texttt{sphere}, \texttt{line} or \texttt{cube}.}{\texttt{single}}[\texttt{single} affects one target within the \texttt{size}; the others affect every target in an area of that shape and \texttt{size}. The \texttt{self} option is used for effects that emanate from a creature (and so don't have a single point source, as they depend on creature size).]
-					\statRow{size}{The range, or the size of the area, in feet.}{\texttt{60}}[The units are added if missing.]
+					\statRow{size}{The range, or the size of the area.}{\texttt{60}}[The language's unit is added if missing.]
 					\statRow{success, succeed}{The effect on a successful save.}{\textit{(none)}}[Left out if it is empty. A full stop is added if missing.]
 					\statRow{target}{\texttt{creature} or \texttt{enemy}.}{\texttt{creature}}
-					\statRow{custom-origin}{If present, this key overrides the \texttt{origin}, \texttt{shape} and \texttt{size} keys with the verbatim text supplied.}{\textit{(empty)}}
-					\statRow{custom-shape}{An alias for \texttt{custom-origin}. The last-used instance takes priority.}{\textit{(empty)}}
 				\end{RpgTable}
 			}
 
@@ -282,11 +282,11 @@
 			{
 				Used for the traditional slot-based spellcasting. The spells are typeset as either:
 				\begin{enumerate}
-					\item `Cantrip' (if no <level> argument given)
-
-					\item `\cmd{RpgOrdinal}\param{ <level> } level Spell (at will)' if a <level> is given, but no <slots>
-					\item `\cmd{RpgOrdinal}\param{ <level> } level Spell (<slots> slots)' if both a <level> and <slots> are given.
+					\item `Cantrips:' (if no <level> argument given)
+					\item `3rd level (at will):' if a <level> is given, but no <slots>
+					\item `3rd level (2 slots):' if both a <level> and <slots> are given.
 				\end{enumerate}
+				Whether the level is shown as an ordinal depends on the language: in French, for example, it is `Niveau~3'.
 			}
 
 			Within \env{RpgStatSpells}, the following short names are also available. Like the other short names \RpgPage[p]{S:DndStatAbilities}, each is only created if no command of that name already exists, and they cannot be used outside the environment:
@@ -337,7 +337,7 @@
 		\subsubsection{Legendary \& Mythic Actions}\label{S:Legendary}
 
 
-			The following commands are used to initiate the Legendary or Mythic actions section of a statblock -- in addition to the usual \cmd*{section} command, these insert the explanatory preambles.
+			The following commands are used to initiate the Legendary or Mythic actions section of a statblock -- in addition to the usual \cmd*{section} command, these insert the explanatory preambles. Their standard text is held in the \texttt{legendary/} and \texttt{mythic/} strings, which may be reworded or translated \RpgPage[p]{S:DndWording}.
 			\RpgFunction{RpgStatLegendarySection}{[<options>]}
 			{
 				Begins the `Legendary Actions' section, with the standard explanation of legendary actions. The actions follow, each begun with \cmd*{action} (with its cost in legendary actions, if more than one). The \texttt{options} are:

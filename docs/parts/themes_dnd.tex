@@ -168,7 +168,7 @@
 
 		\subsection{RpgDice}\index{RpgDice}
 
-			Following the style of D\&D statblocks, \cmdref{RpgDice} shows the average of the roll, followed by the roll itself in brackets. A roll without a number of dice, such as \texttt{d8}, is shown as \texttt{1d8}:
+			Following the style of D\&D statblocks, \cmdref{RpgDice} shows the average of the roll, followed by the roll itself in brackets. A roll without a number of dice, such as \texttt{d8}, is shown as \texttt{1d8}. The letter is the language's own (\texttt{1W8} in German, for example), whichever letter the roll was typed with:
 
 			\RpgGetExample{theme-dice}
 
@@ -190,7 +190,7 @@
 			\texttt{type} & The type of the item, such as \texttt{weapon (sword)} or \texttt{wondrous item}. & \textit{(none)}
 		\end{RpgTable}
 
-		In text mode, the name of the item is typeset as a \cmd{subsubsection}, followed by a line in italics giving its rarity, type and attunement, and then the body:
+		In text mode, the name of the item is typeset as a \cmd{subsubsection}, followed by a line in italics giving its rarity, type and attunement (ending in a full stop), and then the body:
 
 		\RpgGetExample{dnd-item-text}
 
@@ -219,7 +219,7 @@
 
 	\section{RpgSpells}\label{S:DndSpell}
 
-		The \texttt{dnd} theme gives \texttt{RpgSpell} \RpgPage[p]{S:RuleEnvs} the components of a D\&D spell as properties:
+		The \texttt{dnd} theme gives \texttt{RpgSpell} \RpgPage[p]{S:RuleEnvs} the components of a D\&D spell as properties. The defaults are shown here in English, but follow the document's language \RpgPage[p]{S:DndWording}:
 		\begin{RpgTable}{lXl}
 			Property & Effect & Default
 			\\
@@ -253,11 +253,11 @@
 
 		\RpgFunction{RpgCantripScaling}{[<name>]\param{1st}\param{5th}\param{11th}\param{17th}}
 		{
-			Typesets the sentence `This cantrip improves with your character level', followed by a table of the values of the cantrip at levels 1, 5, 11 and 17. The \texttt{name} labels the row of the table, and is \texttt{Damage} by default.
+			Typesets the sentence `This cantrip improves with your character level', followed by a table of the values of the cantrip at levels 1, 5, 11 and 17. The \texttt{name} labels the row of the table, and is `Damage' (in the document's language) by default.
 		}
 		\RpgFunction{RpgSpellUpcast}{[<text>]\param{increase}[<levels>]}
 		{
-			Typesets the `At higher levels' paragraph of a spell: the \texttt{text} (`The damage increases by', by default), followed by the \texttt{increase} for every \texttt{levels} spell levels (\texttt{1}, by default) above the level of the spell. Since it uses the level of the current spell, it should only be used within an \texttt{RpgSpell}:
+			Typesets the `At higher levels' paragraph of a spell: the \texttt{text} (`The damage increases by', in the document's language, by default), followed by the \texttt{increase} for every \texttt{levels} spell levels (\texttt{1}, by default) above the level of the spell. Since it uses the level of the current spell, it should only be used within an \texttt{RpgSpell}:
 
 			\RpgGetExample{dnd-spell-upcast}
 		}
@@ -272,7 +272,7 @@
 
 		\RpgEnvironment{RpgTactics}{\param{name}[<properties>]}
 		{
-			Typesets the tactics of the monster \texttt{name} in a box, titled `The \texttt{name}\ldots'. Beneath the title is a header giving the \texttt{engages}, \texttt{targets} and \texttt{retreats} properties (each left out if it is empty), then a rule, and then the body. The box may break across pages and columns.
+			Typesets the tactics of the monster \texttt{name} in a box, titled `The \texttt{name}\ldots' (with the \texttt{article}, below). Beneath the title is a header giving the \texttt{engages}, \texttt{targets} and \texttt{retreats} properties (each left out if it is empty), then a rule, and then the body. The box may break across pages and columns.
 		}
 		\RpgEnvironment{RpgTactics*}{\param{name}[<properties>]}
 		{
@@ -282,7 +282,7 @@
 		The following properties may be given:
 		\begin{RpgTable}[breakable]{lXl}
 			Property & Effect & Default
-			\statRow{article}{The word placed before the name in the title.}{\texttt{The}}[Set it to \texttt{A} for `A Swarm of Rats', or leave it empty (\texttt{article=}) for a name such as `Tiamat'.]
+			\statRow{article}{The word placed before the name in the title, capitalised.}{\textit{(the language's)}}[By default, the language's definite article (`The' in English). Set it to \texttt{a} for `A Swarm of Rats', or leave it empty (\texttt{article=}) for a name such as `Tiamat'.]
 			\statRow{color}{The color of the spine and the rules.}{\texttt{StatblockRule}}
 			\statRow{engages}{When and how the monster joins a fight.}{\textit{(none)}}
 			\statRow{header-color}{The color of the title, the summary and the labels of the header.}{\textit{(from \texttt{color})}}[By default, a darker shade of \texttt{color}.]
@@ -364,31 +364,42 @@
 				Draws the badge at the top of each part page \RpgPage[p]{S:DndTitles}, which is placed with its top at the top edge of the page, and centred. It may be redefined (for example, with \cmd*{RenewDocumentCommand}) to draw a different badge. \cmdref{RpgThemeSetDMGParts} and \cmdref{RpgThemeSetPHBParts} work by redefining it, and so replace any custom badge.
 			}
 
-		\subsection{Wording}
+		\subsection{Wording \& Translation}\label{S:DndWording}
 
-			The fixed text of the legendary and mythic sections \RpgPage[p]{S:Legendary} is held in the following commands, which may be redefined with \cmd*{renewcommand} (for example, to translate them). Within them, \cmdref{RpgStatName} gives the name of the creature.
+			Every piece of text the \texttt{dnd} theme writes for itself is a string \RpgPage[p]{C:Strings}, and so follows the language of the document. This covers labels (`AC', `Legendary Actions'), default values (a spell's `1 action', a statblock's `Medium Creature'), and the stock sentences around the author's text (`One creature within 60ft must make a DC~12 Wisdom save.'). The text the author types (names, descriptions, damage types, and the values of properties) is never translated or changed.
 
-			\RpgVariable{rpgstringlegendaryDefiance}
-			{
-				The description of the homebrew `Legendary Defiance' action.
-			}
-			\RpgVariable{rpgstringlegendaryResistance}
-			{
-				The description of the `Legendary Resistance' trait.
-			}
-			\RpgVariable{rpgstringlegendarySpiel}
-			{
-				The explanation of legendary actions, which begins the `Legendary Actions' section.
-			}
-			\RpgVariable{rpgstringmythicDefaultBody}
-			{
-				The default description of the mythic trait, used if no \texttt{trait} is given to \cmdref{RpgStatMythicSection}.
-			}
-			\RpgVariable{rpgstringmythicGains}
-			{
-				The sentence which introduces the traits a creature gains when its mythic trait activates.
-			}
-			\RpgVariable{rpgstringmythicNarrationLeadIn}
-			{
-				The sentence which introduces the \texttt{narration} of \cmdref{RpgStatMythicSection}.
-			}
+			The theme is translated into every language of the core \RpgPage[p]{S:SupportedLanguages}. Every one of these translations was made with an AI, and none has yet been checked by a speaker of the language: corrections are very welcome.
+
+			Any string may be reworded with \cmdref{RpgStringSet}, after the theme is loaded. Setting a string in \texttt{english} changes its English text; for example,
+			\begin{Code}
+				\cmd*{RpgStringSet}\{english\}\{challenge\}\{CR\}
+			\end{Code}
+			labels the challenge rating `CR'. The strings are declared, with their English text and a note on each of their arguments, in \texttt{themes/dnd/strings/english.theme.tex}, and translated in a file for each language in the same folder. They are grouped by the category at the start of their keys:
+			\begin{RpgTable}{lX}
+				Category & Text
+				\\ \textit{(none)} & The labels of a statblock's header and details (\texttt{ac-label}, \texttt{skills}, \texttt{challenge}, and so on), the subtitle, the cost of a legendary action, and the trigger of a reaction.
+				\\ \texttt{default/} & The default values of properties and optional arguments, including the article placed before a creature's name.
+				\\ \texttt{ability/} & The names of the abilities, their abbreviations, and their forms within a saving throw (\texttt{ability/of-wisdom}).
+				\\ \texttt{skill/} & The names of the skills. Each key ends with the skill's name as typed in English (\texttt{skill/sleight of hand}).
+				\\ \texttt{attack/} & The parts of an attack: its type, reach, bonus, and damage.
+				\\ \texttt{save/} & The sentences of a saving throw, and its areas. The difficulty class itself is \texttt{dc}.
+				\\ \texttt{spell/} & A statblock's spellcasting, and the headers, labels and standard sentences of spells.
+				\\ \texttt{legendary/}, \texttt{mythic/} & The legendary and mythic sections of a statblock \RpgPage[p]{S:Legendary}.
+				\\ \texttt{item/} & The rarity, type and attunement of an item.
+				\\ \texttt{tactics/} & The labels of \texttt{RpgTactics}.
+			\end{RpgTable}
+			The prerequisite of a feat uses the core string \texttt{prerequisite}, shared with the default theme.
+
+			\subsubsection{Notes for Translators}
+
+				The translations bundled with the theme follow a few patterns, which a new translation will most likely need too:
+				\begin{itemize}
+					\item Arguments arrive already formatted (dice with their averages, distances with their units, a creature's name with its article), so a string only places them. The exception is the level of a spell, which arrives as a plain number, since some languages use an ordinal for it (`3rd level') and some do not (`niveau 3'): the string chooses whether to use \cmdref{RpgOrdinal}.
+					\item Strings are whole phrases, rather than fragments joined by the theme, so that each language controls its own word order. \cmdref{RpgJoin} leaves out an empty part along with its separator \RpgPage[p]{S:OptionalParts}.
+					\item A creature's name arrives with its article (`the goblin'). The article is the string \texttt{default/article}, which an author may change for a single statblock: to `la' for a feminine French name, `az' before a Hungarian vowel, or nothing for a proper name. A string cannot decline the name, so languages with cases word their sentences such that the name is always the subject, in the nominative.
+					\item In the same way, a string cannot add an ending to an argument (Hungarian `18~m-en belül'). The translations follow the argument with a separate word instead (`18~m távolságon belül').
+					\item The form of an ability within a saving throw (`de Sagesse', `na Mądrość') is held in the \texttt{ability/of-} strings. A language which does not set them gets the ability's plain name.
+					\item Counted words use \cmdref{RpgPlural}, with a list of forms for languages with more than one plural, and phrases which change with a number use \cmdref{RpgByNumber}.
+					\item Some languages join the damage type and the word `damage' into a single word (German `Hiebschaden'), which cannot be built from the author's text. In these languages, the \texttt{attack/damage} strings add no word for `damage', and the author writes the whole phrase as the damage type (\texttt{dmg-type=Hiebschaden}).
+				\end{itemize}
+				Each translation file begins with notes on the choices made for its language, and on those which most need checking.

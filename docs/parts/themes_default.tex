@@ -118,11 +118,13 @@
 
 	\section{RpgFeats}\label{S:DefaultFeat}
 
-		The default theme gives \texttt{RpgFeat} \RpgPage[p]{S:RuleEnvs} a single property:
+		The default theme gives \texttt{RpgFeat} \RpgPage[p]{S:RuleEnvs} the following properties:
 		\begin{RpgTable}{lXl}
 			Property & Effect & Default
 			\\
-			\texttt{requires} & The prerequisites for gaining the ability, shown as `Requires: \ldots' in \FontRef{CardHeader}. & \textit{(none)}
+			\texttt{prerequisite} & The prerequisites for gaining the feat, shown as `Prerequisite: \ldots' (in the language of the document) in \FontRef{CardHeader}. & \textit{(none)}
+			\\
+			\texttt{requires} & The same as \texttt{prerequisite}. & \textit{(none)}
 		\end{RpgTable}
 
 		In text mode, the name of the feat is typeset as a \cmd{subsection}, followed by its prerequisites (if any) and the body:
