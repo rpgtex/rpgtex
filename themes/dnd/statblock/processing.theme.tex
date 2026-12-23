@@ -230,12 +230,10 @@
 		}
 	}
 
-	\tl_clear_new:N \__dnd_statSensesVariable
 	%% If no senses provided, just uses passive, otherwise put other senses first
 	\cs_set_protected_nopar:Npn \__dnd_construct_perception:
 	{
-		\__rpg_join:NVnn{\__dnd_statSensesVariable}{\__dnd_statSenses}{\RpgString{passive-perception}{\__dnd_statPP}}{,\ }
-		\tl_use:N \__dnd_statSensesVariable
+		\RpgJoin{,~}{\__dnd_statSenses}{\RpgString{passive-perception}{\__dnd_statPP}}
 	}
 
 	%% Checks if a manual initiative value was passed

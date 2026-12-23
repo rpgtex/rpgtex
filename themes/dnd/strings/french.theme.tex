@@ -1,14 +1,79 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% dnd Strings: French
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% The French text of the dnd strings declared in english.theme.tex. Read in normal syntax
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% TRANSLATED WITH AI, AND NOT YET CHECKED BY A HUMAN. If you speak this language, please check these translations,
+%% correct them, and then delete this notice.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Terms follow the official French translation of the 5th edition (abilities, skills, CA, PV, FP/Puissance, PX)
+%% Check: the size, type and alignment defaults, and the subtitle (`Créature de taille Moyenne, neutre')
+%% Check: the row labels mod and JS; French spacing (non-breaking spaces before colons)
 
 \RpgStringBlock{french}
 {
-	%% Some nonsense strings to test it is working properly
-	\set{ability/str}{TST}
-	\set{ability/strength}{Test\'e}
+	%% Defaults
+	\set{default/size}{Moyenne}
+	\set{default/type}{Créature}
+	\set{default/alignment}{neutre}
+	\set{default/speed}{9~m}
+	\set{default/article}{le}
+
+	%% Top block
 	\set{ac-label}{CA}
+	\set{hp-label}{PV}
+	\set{speed-label}{Vitesse}
+	\set{initiative-label}{Initiative}
 
+	%% Abilities
+	\set{ability/str}{FOR}
+	\set{ability/dex}{DEX}
+	\set{ability/con}{CON}
+	\set{ability/int}{INT}
+	\set{ability/wis}{SAG}
+	\set{ability/cha}{CHA}
+	\set{ability/strength}{Force}
+	\set{ability/dexterity}{Dextérité}
+	\set{ability/constitution}{Constitution}
+	\set{ability/intelligence}{Intelligence}
+	\set{ability/wisdom}{Sagesse}
+	\set{ability/charisma}{Charisme}
 
-	\set{skill/intimidation}{scary}
-	\set{skill/sleight of hand}{tubular}
-	\set{default/speed}{9m}
-	\set{passive-perception}{Kes perception l'assais faire}
+	%% Skills
+	\set{skill/athletics}{Athlétisme}
+	\set{skill/acrobatics}{Acrobaties}
+	\set{skill/sleight of hand}{Escamotage}
+	\set{skill/stealth}{Discrétion}
+	\set{skill/arcana}{Arcanes}
+	\set{skill/history}{Histoire}
+	\set{skill/investigation}{Investigation}
+	\set{skill/nature}{Nature}
+	\set{skill/religion}{Religion}
+	\set{skill/animal handling}{Dressage}
+	\set{skill/insight}{Intuition}
+	\set{skill/medicine}{Médecine}
+	\set{skill/perception}{Perception}
+	\set{skill/survival}{Survie}
+	\set{skill/deception}{Tromperie}
+	\set{skill/intimidation}{Intimidation}
+	\set{skill/performance}{Représentation}
+	\set{skill/persuasion}{Persuasion}
+
+	%% Ability table and details
+	\set{modifier-abbreviated}{mod}
+	\set{save-label}{JS}
+	\set{score-and-modifier}{#1 (#2)}
+	\set{book-origin}{Source~: #1}
+	\set{subtitle}{\RpgJoin{, }{\RpgJoin{ de taille }{#2}{#1}}{#3}}
+	\set{skills}{Compétences}
+	\set{saving-throws}{Jets de sauvegarde}
+	\set{damage-vuln}{Vulnérabilités aux dégâts}
+	\set{damage-resist}{Résistances aux dégâts}
+	\set{damage-immune}{Immunités contre les dégâts}
+	\set{condition-immune}{Immunités contre les états}
+	\set{senses}{Sens}
+	\set{passive-perception}{Perception passive #1}
+	\set{languages}{Langues}
+	\set{challenge}{Puissance}
+	\set{challenge-text}{#1 (#2~PX, bonus de maîtrise #3)}
 }

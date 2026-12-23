@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### New Features
 * Added `\RpgByNumber{number}{rules}{default}`, which chooses a result depending on a number, from a list of `{modulus}{values}{result}` rules (the first which matches wins). It gives compact lookup tables (such as experience points by challenge rating), and the number-dependent text of translations (such as ordinal suffixes, which now use it). A rule with the modulus `=` compares the number as written, so that values which are not integers (such as the challenge rating `1/2`) can be matched
+* Added `\RpgJoin{separator}{first}{second}`, which joins two pieces of text, leaving out the separator when either is blank. It is expandable and can be nested, so a string can drop its empty arguments, and each language can choose the order of the parts and the words between them
 
 ### Bugfixes
 * A statblock skill given more than once (in both `skills` and `skills-expertise`, or twice in one list) is now listed only once, with expertise taking priority. Previously it was listed twice, and a doubled Perception also inflated the passive Perception
