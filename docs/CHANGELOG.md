@@ -9,7 +9,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Translations & Strings
 * The number of digits a number needs before `\RpgNumber` groups it now follows the language: 4 in English (1,500), but 5 in Polish, Spanish and Hungarian, which leave four-digit numbers ungrouped (1500, but 15 000). A count set with `\RpgNumberSetDigits` still overrides it
+* `\RpgDice` accepts the current language's dice letter as well as `d`, in either case: in German, `\RpgDice{1W6}` and `\RpgDice{1w6}` work, as well as `\RpgDice{1d6}`. The accepted letter is the language's `dice-letter` string, so no further setting is needed
 * Added `\RpgStringNumberGrouping{language}{digits}` (and `\grouping{digits}` within `\RpgStringBlock`), which sets a language's number grouping. Like the plural rule, it is not a string, so a language which does not set one quietly uses English's
+
+### Bugfixes
+* `\RpgDice` no longer fails on an expression with a trailing space and no modifier (`\RpgDice{ 3d8 }` gave '0 (3d8+())' and an error). A space may now also separate the count from the dice letter (`2 d6`), but a space inside a number makes the expression invalid, so that it is printed as given (`2d1 0` was read as `2d1` with a modifier of 0)
+* `\RpgDice` is about two and a half times faster: it reads the expression in order, rather than with a regular expression
 
 ## [2.0.0-alpha.1] 2026-12-23
 
