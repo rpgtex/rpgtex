@@ -154,7 +154,7 @@
 
 \DeclareDocumentCommand\RpgStatName{s s}
 {
-	\IfBooleanT{#1}{\IfBooleanTF{#2}{\MakeTitlecase{\__dnd_statArticle}}{\__dnd_statArticle}}
+	\IfBooleanT{#1}{\IfBooleanTF{#2}{\MakeTitlecase{\__dnd_article:n{\__dnd_statArticle}}}{\__dnd_article:n{\__dnd_statArticle}}}
 	\__dnd_statName{}
 }
 \DeclareDocumentCommand{\RpgStatMod}{m}{

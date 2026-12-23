@@ -34,5 +34,23 @@
 	[ \addvspace{-.03in} \titleline{ \color{TitleGold} \titlerule[1pt] } \addvspace{.05in } ] % below-code
 }
 
+%%%%%%%%%%%%%%%%%%%
+% Helper Functions
+%%%%%%%%%%%%%%%%%%%
+\ExplSyntaxOn
+% \begin{noindent}
 
+%% The article before a creature's name (statblocks and tactics): #1, followed by a space, unless it is blank or ends in
+%% an apostrophe (l'aboleth). Expandable, so that it can be capitalised (\MakeTitlecase) at the start of a sentence
+\cs_set:Npn \__dnd_article:n #1 { \exp_args:Ne \__dnd_articleSpace:n {#1} }
+\cs_set:Npn \__dnd_articleSpace:n #1
+{
+	\tl_if_blank:nF {#1}
+	{
+		#1
+		\str_case_e:nnF { \str_range:nnn {#1} {-1} {-1} } { {'}{} {’}{} } { \c_space_tl }
+	}
+}
 
+% \end{noindent}
+\ExplSyntaxOff

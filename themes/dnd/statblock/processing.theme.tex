@@ -91,8 +91,8 @@
 \RpgStatAddProperty {source}				{ \__dnd_statSource}{}
 
 %% Other helpers
-\RpgStatAddBoolean	{singular}				{ \__dnd_statIsSingular}
-\tl_clear_new:N \__dnd_statArticle{}
+\RpgStatAddProperty	{article}				{ \__dnd_statArticle}	{\RpgString{default/article}}
+\RpgStatAddBoolean	{singular}				{ \__dnd_statIsSingular} %% a creature's name, not a species: a shorthand for article={}
 
 %% Attributes
 %%define the hooks for stats and save-bools
@@ -144,14 +144,7 @@
 	\__dnd_checkInitiative:
 	\__dnd_checkPP:
 
-	%% check if singular, else set `the' as article
-	\bool_if:NTF{\__dnd_statIsSingular}
-	{
-		\tl_set:Nn\__dnd_statArticle{}
-	}
-	{
-		\tl_set:Nn\__dnd_statArticle{the\ }
-	}
+	\bool_if:NT \__dnd_statIsSingular { \tl_clear:N \__dnd_statArticle }
 }
 
 % Defines a bunch of commands; or redefines existing ones; within the statblock scope

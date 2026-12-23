@@ -9,7 +9,7 @@
 
 \RpgThemeNewRuleEnv{Tactics}
 \RpgTacticsAddProperty	{summary}		{\__dnd_tactics_summary}{}
-\RpgTacticsAddProperty	{article}		{\__dnd_tactics_article}{The} %% placed before the name: `A' for A Swarm of Rats, empty for Tiamat
+\RpgTacticsAddProperty	{article}		{\__dnd_tactics_article}{\RpgString{default/article}} %% placed before the name, capitalised: `a' for A Swarm of Rats, empty for Tiamat
 \RpgTacticsAddProperty	{engages}		{\__dnd_tactics_engages}{}
 \RpgTacticsAddProperty	{targets}		{\__dnd_tactics_targets}{}
 \RpgTacticsAddProperty	{retreats}		{\__dnd_tactics_retreats}{}
@@ -92,7 +92,7 @@
 		\skip_zero:N \parskip
 
 		%% Main title
-		\noindent { \RpgFontStatBlockSection \color{\__dnd_tactics_headerColor} \tl_if_blank:VF \__dnd_tactics_article { \__dnd_tactics_article \c_space_tl } #1 \ldots }
+		\noindent { \RpgFontStatBlockSection \color{\__dnd_tactics_headerColor} \MakeTitlecase{ \__dnd_article:n { \__dnd_tactics_article } } #1 \ldots }
 
 		%% Quick summary
 		\tl_if_blank:VF \__dnd_tactics_summary
