@@ -43,11 +43,11 @@ fontlower        = \RpgFontStatBlockBody,
 			\color{StatblockHeading}
 			\noindent
 			\begin{tabularx}{\linewidth}{lX}
-				\textbf{AC}    & \__dnd_statAC
+				\textbf{\RpgString{ac-label}}    & \__dnd_statAC
 				\\
-				\textbf{HP}    & \__dnd_statHP
+				\textbf{\RpgString{hp-label}}    & \__dnd_statHP
 				\\
-				\textbf{Speed} & \__dnd_statSpeed
+				\textbf{\RpgString{speed-label}} & \__dnd_statSpeed
 				% &
 				% \textbf{Initiative} &\__dnd_statInitiativeBonus
 			\end{tabularx}
@@ -68,12 +68,12 @@ fontlower        = \RpgFontStatBlockBody,
 			\begin{tabularx}{\linewidth}{YYYYYYc}
 				\seq_map_inline:Nn\__dnd_Stats
 				{
-				\bf \text_uppercase:n{##1}                                                     &
+				\bf \RpgString{ability/##1}                                                     &
 				}
 				\\
 				\seq_map_inline:Nn\__dnd_Stats
 				{
-				\use:c{__dnd_##1Score}~( \__dnd_format_signed_integer:N{\use:c{__dnd_##1Mod}}) &
+				\RpgString{score-and-modifier}{\use:c{__dnd_##1Score}}{\__dnd_format_signed_integer:N{\use:c{__dnd_##1Mod}}} &
 				}
 			\end{tabularx}
 		}
@@ -89,7 +89,7 @@ fontlower        = \RpgFontStatBlockBody,
 		\tl_set_eq:Nc\l_tmpa_tl{__##1Save}
 		\tl_if_blank:eF{\l_tmpa_tl}
 		{
-			\seq_put_right:Ne\l_tmpa_seq{ \prop_item:Ne{\__dnd_StatNames}{##1}~\l_tmpa_tl}
+			\seq_put_right:Ne\l_tmpa_seq{ \exp_not:N \RpgString{ability/\prop_item:Nn \__dnd_StatNames {##1}}~\l_tmpa_tl}
 		}
 	}
 	\tl_set:Ne{#1}{\seq_use:Nn{\l_tmpa_seq}{,~}}
@@ -99,7 +99,7 @@ fontlower        = \RpgFontStatBlockBody,
 {
 	\tl_clear:N\__dnd_legacySaves
 	\LEGACY__dnd_format_saves:n{\__dnd_legacySaves}
-	%% Each item is wrapped in command that ensures it only appears 
+	%% Each item is wrapped in command that ensures it only appears
 	%% if the value is non-empty
 	\begin {description}[
 		before   = \color {StatblockHeading},
@@ -107,15 +107,15 @@ fontlower        = \RpgFontStatBlockBody,
 		labelsep = \__rpg_SpaceDim,
 		nosep]
 
-	\__maybe_item:nn {Saving~Throws}			{\__dnd_legacySaves}
-	\__maybe_item:ne {Skills}					{\__dnd_statProcessedSkills}
-	\__maybe_item:nn {Damage~Vulnerabilities}	{\__dnd_statDamageWeak}
-	\__maybe_item:nn {Damage~Resistances}		{\__dnd_statDamageResist}
-	\__maybe_item:nn {Damage~Immunities}		{\__dnd_statDamageImmune}
-	\__maybe_item:nn {Condition~Immunities}		{\__dnd_statConditionImmune}
-	\__maybe_item:nn {Senses}					{\__dnd_construct_perception:}
-	\__maybe_item:nn {Languages}				{\__dnd_statLanguages}
-	\__maybe_item:nn {Challenge}				{\__dnd_statCR{}~(\RpgNumber{\__dnd_statXP}xp,~ proficiency:~\__dnd_format_signed_integer:N {\__dnd_statPB})}
+	\__maybe_item:nn {saving-throws}			{\__dnd_legacySaves}
+	\__maybe_item:ne {skills}					{\__dnd_statProcessedSkills}
+	\__maybe_item:nn {damage-vuln}				{\__dnd_statDamageWeak}
+	\__maybe_item:nn {damage-resist}			{\__dnd_statDamageResist}
+	\__maybe_item:nn {damage-immune}			{\__dnd_statDamageImmune}
+	\__maybe_item:nn {condition-immune}		{\__dnd_statConditionImmune}
+	\__maybe_item:nn {senses}					{\__dnd_construct_perception:}
+	\__maybe_item:nn {languages}				{\__dnd_statLanguages}
+	\__maybe_item:nn {challenge}				{\RpgString{challenge-text}{\__dnd_statCR}{\RpgNumber{\__dnd_statXP}}{\__dnd_format_signed_integer:N{\__dnd_statPB}}}
 	\end {description}
 }
 

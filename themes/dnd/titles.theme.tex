@@ -1,13 +1,15 @@
 \ExplSyntaxOff
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Section formatting
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \RpgIfSections{
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	% Section formatting
-	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-	% Part
 	%% set explicitly, so that switching back from a theme which changes it (such as scifi) restores Roman numerals
 	\renewcommand{\thepart}{\Roman{part}}
 }
+
+% Part
 \DeclareDocumentCommand\RpgThemeSetPHBParts{}
 {
 	\DeclareDocumentCommand\RpgThemePartPageTikz{}
@@ -48,7 +50,7 @@
 	}
 
 	\RpgPut[0.4\paperwidth](t){0.5 \paperwidth}{\paperheight - 0.3cm}{
-		\RpgFontPart{} \MakeUppercase{Part \Roman{part}}
+		\RpgFontPart{} \MakeUppercase{\RpgString{part-label}{\Roman{part}}}
 	}
 	\RpgPut[0.4\paperwidth](t){0.5 \paperwidth}{\paperheight - 2.2cm}{
 		\RpgFontPartSubtitle{} #1

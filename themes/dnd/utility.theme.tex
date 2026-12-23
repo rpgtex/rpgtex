@@ -14,7 +14,7 @@
 	\tl_set:Nn \__dnd_diceMean { \fp_eval:n {
 			floor (\tl_use:N{\__dnd_diceCount} * ( #2 + 1 ) / 2 ) + (#3)
 		}}
-	\__dnd_diceMean{}~(\__dnd_diceCount d#2
+	\__dnd_diceMean{}~(\__dnd_diceCount \RpgString{dice-letter}#2
 	\fp_compare:nNnTF { #3 } { = } { 0 }{}{#3})
 }
 % \end{noindent}
@@ -28,7 +28,7 @@
 	\titlecontents{part}
 	[0pt] % left
 	{ \addvspace{.06in} \RpgFontTocPart } % above-code
-	{Part\ \thecontentslabel :~ } % numbered-entry-format
+	{\RpgString{part-label}{\thecontentslabel}:~ } % numbered-entry-format
 	{\RpgFontTocPart} % numberless-entry-format
 	{} % filler-page-format
 	[ \addvspace{-.03in} \titleline{ \color{TitleGold} \titlerule[1pt] } \addvspace{.05in } ] % below-code

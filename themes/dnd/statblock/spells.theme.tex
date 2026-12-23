@@ -26,7 +26,7 @@
 		%% compute modifiers & sace DCs
 		\__dnd_make_modifier:nnn{\__dnd_statSpellTotal}{\__dnd_statSpellMod}{\__dnd_statSpellBonus}
 		\tl_set:Ne \__dnd_statSpellSave{\int_eval:n{8 + \__dnd_statSpellTotal}}
-		\tl_set:Ne \__dnd_statNiceStat{\prop_item:Ne{\__dnd_StatNames}{\__dnd_statSpellMod}}
+		\tl_set:Ne \__dnd_statNiceStat{ \exp_not:N \RpgString{ability/\prop_item:Ne{\__dnd_StatNames}{\__dnd_statSpellMod}} }
 
 		\RpgStatAction{\__dnd_statSpellTitle} \ \RpgStatName**{}\ may\ cast\ the\ following\ spells
 		\tl_if_empty:eF{\__dnd_statSpellLevelForce}
