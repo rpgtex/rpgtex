@@ -35,8 +35,14 @@
 			\begin{itemize}
 				\item Activates the \texttt{font}, \texttt{background} and \texttt{sections} modules \RpgPage[p]{S:PackageOptions}. Every class except \texttt{rpgcard} also activates the \texttt{title} module.
 				\item Sets the page size (A4, except in the screen mode of \texttt{rpgcard}) and margins, and passes the \texttt{size}, \texttt{columns}, \texttt{openright} and \texttt{oneside} options to the underlying class.
-				\item Applies \rpgtex{}'s overall text layout: hyphenation is restricted, text is left-aligned unless the \texttt{justified} option is given, lists are spaced more compactly, and the table of contents is set in two columns unless the \texttt{nomultitoc} option is given.
+				\item Applies \rpgtex{}'s overall text layout: hyphenation is restricted \RpgPage[p]{S:LineBreaking}, text is left-aligned unless the \texttt{justified} option is given, lists are spaced more compactly, and the table of contents is set in two columns unless the \texttt{nomultitoc} option is given.
 			\end{itemize}
+
+		\subsection{Line Breaking}\label{S:LineBreaking}
+
+			The classes forbid automatic hyphenation. A paragraph which cannot be broken well without it has its spaces stretched instead, so lines may be loosely spaced, but never run into the margin. The same applies inside \texttt{multicols}, whose own settings are replaced to match.
+
+			Hyphenation may be turned back on by setting \cmd*{hyphenpenalty} anywhere after \cmd*{documentclass}, such as \cmd*{hyphenpenalty}\texttt{=50}. This is recommended for languages with long compound words, such as German, Hungarian or Finnish, which otherwise leave narrow columns (such as those of a statblock) badly stretched.
 
 		\subsection{Font Sizes}\label{S:ClassSizes}
 
