@@ -5,7 +5,9 @@
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
-## [unreleased]
+## [2.0.0-alpha.1] 2026-12-23
+
+A pre-release of 2.0.0. The final 2.0.0 will also restyle the dnd statblocks to match the 2024 layout, which is a further breaking change ([#21](https://github.com/rpgtex/rpgtex/issues/21)).
 
 ### Breaking Changes
 * The dnd theme's `\rpgstringlegendarySpiel`, `\rpgstringlegendaryDefiance`, `\rpgstringlegendaryResistance`, `\rpgstringmythicDefaultBody`, `\rpgstringmythicNarrationLeadIn` and `\rpgstringmythicGains` have been removed. The legendary and mythic text is now made of strings (such as `legendary/intro`), which follow the document's language: change them with `\RpgStringSet` rather than `\renewcommand`
@@ -39,6 +41,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 * Added `\RpgJoin{separator}{first}{second}`, which joins two pieces of text, leaving out the separator when either is blank. It is expandable and can be nested, so a string can drop its empty arguments, and each language can choose the order of the parts and the words between them
 
 ### Bugfixes
+* Text inside `multicols` (full-width `RpgStat*` statblocks, two-column `RpgTactics`, and a document's own `multicols`) now breaks lines in the same way as the rest of the document. Previously multicol's own settings applied there, so a long word which could not be hyphenated (common in German or Hungarian) ran into the margin, rather than the line being stretched
 * The hit points of the legacy (2014) dnd statblock are now shown as dice (average and roll), as in the modern statblock, rather than as they were typed
 * A statblock skill given more than once (in both `skills` and `skills-expertise`, or twice in one list) is now listed only once, with expertise taking priority. Previously it was listed twice, and a doubled Perception also inflated the passive Perception
 * Spaces around the items of `skills` and `skills-expertise` (such as `skills={stealth , perception}`) no longer stop a skill from being recognised, and a trailing comma no longer adds an empty skill

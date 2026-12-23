@@ -7,7 +7,7 @@
 % Helps prevent option clash with other packages that include xcolor
 \PassOptionsToPackage {table} {xcolor}
 
-\RequirePackage {array}						% Array operations 
+\RequirePackage {array}						% Array operations
 \RequirePackage {enumitem}					% Manipulate lists
 \RequirePackage {hang}						% hanging paragraphs
 \RequirePackage {tabularx}					% variable-width table columns
@@ -65,6 +65,10 @@
 	\emergencystretch = \maxdimen
 	\hyphenpenalty    = 10000
 	\hbadness         = 10000
+	% Multicols defines its own tolerances; we patch them here to copy the global ones
+	\multicoltolerance    = \tolerance
+	\multicolpretolerance = \pretolerance
+	\cs_set:Npn \setemergencystretch #1#2 { \emergencystretch = \maxdimen }
 
 	% Set left justification if not justified
 	\bool_if:NF \__rpg_IsJustified
