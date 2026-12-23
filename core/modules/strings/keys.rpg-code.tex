@@ -55,16 +55,16 @@
 }
 
 %% Sets many strings in one language (for a translation, or a theme changing some of its parent's text): within the
-%% block, \set{key}{text} stores a string in this language, and \plural{rules}{default} its plural rule (as
-%% \RpgStringPluralRules). The language is applied once, at the end of the block, rather than once for each string
+%% block, \set{key}{text} stores a string in this language, \plural{rules}{default} its plural rule (as
+%% \RpgStringPluralRules), and \grouping{digits} its number grouping (as \RpgStringNumberGrouping). The language is applied once, at the end of the block, rather than once for each string
 %% Arguments:	#1 The language
-%%				#2 The block of \set (and \plural) commands
+%%				#2 The block of \set (and \plural and \grouping) commands
 \NewDocumentCommand\RpgStringBlock{m +m}
 {
 	%% the language is checked once here, so that a misspelt language gives one error rather than one for each string
 	\__rpg_languageIfExist:nTF {#1}
 	{
-		%% a group, so that \set and \plural are only defined within the block (blocks can be nested): the strings are
+		%% a group, so that \set, \plural and \grouping are only defined within the block (blocks can be nested): the strings are
 		%% stored globally, so they outlast it, and the language is applied after it ends
 		\group_begin:
 			\cs_set_protected:Npn \set ##1 ##2
@@ -74,6 +74,10 @@
 			\cs_set_protected:Npn \plural ##1 ##2
 			{
 				\__rpg_pluralStore:nnn {#1} {##1} {##2}
+			}
+			\cs_set_protected:Npn \grouping ##1
+			{
+				\__rpg_groupingStore:nn {#1} {##1}
 			}
 			#2
 		\group_end:
@@ -94,6 +98,23 @@
 	\__rpg_languageIfExist:nTF {#1}
 	{
 		\__rpg_pluralStore:nnn {#1} {#2} {#3}
+		\__rpg_languageUpdate:n {#1}
+	}
+	{
+		\msg_error:nnn {rpg} {string-language-unknown} {#1}
+	}
+}
+
+%% Sets the number grouping of a language: the fewest digits a number needs before \RpgNumber groups it (4 gives
+%% 1,500; 5 leaves 1500 ungrouped, but gives 15 000). Not a string (it gives a number, not text): it is added to the
+%% language's code
+%% Arguments:	#1 The language
+%%				#2 The number of digits
+\NewDocumentCommand\RpgStringNumberGrouping{m m}
+{
+	\__rpg_languageIfExist:nTF {#1}
+	{
+		\__rpg_groupingStore:nn {#1} {#2}
 		\__rpg_languageUpdate:n {#1}
 	}
 	{
@@ -133,6 +154,24 @@
 	\__rpg_languageAddCode:nn {#1}
 	{
 		\cs_set:Npn \__rpg_PluralForm:n ##1 { \RpgByNumber{##1}{#2}{#3} }
+	}
+}
+
+%% The number grouping of the current language (see \RpgStringNumberGrouping): English's, until a language is first
+%% applied
+\int_new:N \__rpg_NumberGroupDigits
+\int_set:Nn \__rpg_NumberGroupDigits {4}
+
+%% Stores the number grouping of a language, as code which sets \__rpg_NumberGroupDigits when the language is applied.
+%% The count is evaluated here, so the stored code is a plain assignment. The language is not applied (see
+%% \__rpg_languageUpdate:n)
+%% Arguments:	#1 The language
+%%				#2 The number of digits
+\cs_new_protected:Npn \__rpg_groupingStore:nn #1#2
+{
+	\__rpg_languageAddCode:ne {#1}
+	{
+		\int_set:Nn \exp_not:N \__rpg_NumberGroupDigits { \int_eval:n {#2} }
 	}
 }
 

@@ -20,6 +20,7 @@
 \msg_new:nnn {smoke} {check} {Check~failed:~got~'#1',~expected~'#2'.}
 %% the form of a word which follows a number, in the current language (1 for the singular)
 \cs_new:Npn \SmokePluralForm #1 { \__rpg_PluralForm:n {#1} }
+\cs_new:Npn \SmokeGroupDigits { \int_use:N \__rpg_NumberGroupDigits }
 \ExplSyntaxOff
 
 \begin{document}
@@ -112,6 +113,9 @@ Ordinals: \RpgOrdinal{1}, \RpgOrdinal{12}, \RpgOrdinal{23}. Numbers: \RpgNumber{
 {\RpgSetLanguage{polish}\SmokeCheck{\SmokePluralForm{1}\SmokePluralForm{2}\SmokePluralForm{5}\SmokePluralForm{12}\SmokePluralForm{22}\SmokePluralForm{112}}{123323}}
 {\RpgSetLanguage{czech}\SmokeCheck{\SmokePluralForm{1}\SmokePluralForm{2}\SmokePluralForm{5}\SmokePluralForm{22}}{1233}}
 {\RpgSetLanguage{hungarian}\SmokeCheck{\SmokePluralForm{5}}{1}}
+%% number grouping: a language with its own (Spanish), and one which falls back to English's (Czech), after Spanish
+{\RpgSetLanguage{spanish}\SmokeCheck{\SmokeGroupDigits}{5}\RpgSetLanguage{czech}\SmokeCheck{\SmokeGroupDigits}{4}}
+\SmokeCheck{\SmokeGroupDigits}{4}
 \SmokeCheck{\SmokePluralForm{5} \RpgOrdinal{2}}{2 2nd}
 
 \appendix

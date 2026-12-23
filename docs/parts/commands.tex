@@ -219,7 +219,7 @@
 		}
 		\RpgFunction{RpgNumberSetDigits}{\param{count}}
 		{
-			Sets the minimum number of digits a number must have before \cmd{RpgNumber} groups it. The default is 4, so that 1234 is typeset as `1,234'; with 5, four-digit numbers are left as they are.
+			Sets the minimum number of digits a number must have before \cmd{RpgNumber} groups it. By default, the count is the current language's \RpgPage[p]{S:SupportedLanguages}: 4 in English, so that 1234 is typeset as `1,234', but 5 in languages which leave four-digit numbers as they are (such as Polish, Spanish and Hungarian). A count set with this command overrides it, whatever the language.
 		}
 
 

@@ -5,6 +5,12 @@
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## [unreleased]
+
+### Translations & Strings
+* The number of digits a number needs before `\RpgNumber` groups it now follows the language: 4 in English (1,500), but 5 in Polish, Spanish and Hungarian, which leave four-digit numbers ungrouped (1500, but 15 000). A count set with `\RpgNumberSetDigits` still overrides it
+* Added `\RpgStringNumberGrouping{language}{digits}` (and `\grouping{digits}` within `\RpgStringBlock`), which sets a language's number grouping. Like the plural rule, it is not a string, so a language which does not set one quietly uses English's
+
 ## [2.0.0-alpha.1] 2026-12-23
 
 A pre-release of 2.0.0. The final 2.0.0 will also restyle the dnd statblocks to match the 2024 layout, which is a further breaking change ([#21](https://github.com/rpgtex/rpgtex/issues/21)).

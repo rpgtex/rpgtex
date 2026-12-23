@@ -289,6 +289,7 @@
 {
 	\tl_gput_right:cn {__rpg_Language_\__rpg_languageName:n {#1}} {#2}
 }
+\cs_generate_variant:Nn \__rpg_languageAddCode:nn {ne}
 
 %% Reapplies the current language if a language whose strings have changed is part of it (rather than waiting for the
 %% next change of language), so that the change takes effect, and a later language in the chain still overrides it

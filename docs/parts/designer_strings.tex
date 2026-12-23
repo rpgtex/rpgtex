@@ -74,7 +74,7 @@
 
 		\RpgFunction{RpgStringBlock}{\param{language}\param{definitions}}
 		{
-			Sets many strings in one \texttt{language}. Within the \texttt{definitions}, \cmd{set}\param{key}\param{text} sets the text of the string \texttt{key}, and \cmd{plural}\param{rules}\param{default} sets the language's plural rule (as \cmdref{RpgStringPluralRules}). Both are only defined within the block, and any existing meanings of \cmd{set} and \cmd{plural} are restored afterwards. The block is a group, so any other definitions made within it (such as a helper macro) are also lost at its end. The language is applied once, at the end of the block, so a block is quicker than setting each string separately with \cmdref{RpgStringSet}.
+			Sets many strings in one \texttt{language}. Within the \texttt{definitions}, \cmd{set}\param{key}\param{text} sets the text of the string \texttt{key}, \cmd{plural}\param{rules}\param{default} sets the language's plural rule (as \cmdref{RpgStringPluralRules}), and \cmd{grouping}\param{digits} its number grouping (as \cmdref{RpgStringNumberGrouping}). These are only defined within the block, and any existing meanings of \cmd{set}, \cmd{plural} and \cmd{grouping} are restored afterwards. The block is a group, so any other definitions made within it (such as a helper macro) are also lost at its end. The language is applied once, at the end of the block, so a block is quicker than setting each string separately with \cmdref{RpgStringSet}.
 
 			\RpgGetExample{des-string-block}
 		}
@@ -93,6 +93,17 @@
 				\cmd*{RpgStringPluralRules}\{polish\}\{ \{\}\{1\}\{1\} \{100\}\{12-14\}\{3\} \{10\}\{2-4\}\{2\} \}\{3\}
 			\end{Code}
 			Within an \cmdref{RpgStringBlock}, \cmd{plural}\param{rules}\param{default} does the same for the block's language. A language which does not set a rule uses the rule of its parent, or of English. As with a string (see the rules below), the language must be declared, the rule is stored globally, and it takes effect straight away if the language is in use. It is not a string, though, so it is not listed by \cmdref{RpgStringReport}. The plural suffix, used when no plural forms are given, is the string \texttt{plural-suffix}.
+		}
+
+		\RpgFunction{RpgStringNumberGrouping}{\param{language}\param{digits}}
+		{
+			Sets the number grouping of \texttt{language}: the fewest \texttt{digits} a number must have before \cmdref{RpgNumber} groups it. English groups numbers of four digits or more (`1,500'); Polish leaves four-digit numbers as they are, and groups only from five (`1500', but `15~000'):
+			\begin{Code}
+				\cmd*{RpgStringNumberGrouping}\{english\}\{4\}
+
+				\cmd*{RpgStringNumberGrouping}\{polish\}\{5\}
+			\end{Code}
+			Within an \cmdref{RpgStringBlock}, \cmd{grouping}\param{digits} does the same for the block's language. Otherwise, it behaves as \cmdref{RpgStringPluralRules}: a language which does not set a grouping uses that of its parent, or of English, and it is not a string, so is not listed by \cmdref{RpgStringReport}. A count set with \cmdref{RpgNumberSetDigits} overrides it, whatever the language. The group separator and decimal marker, by contrast, are the strings \texttt{number/group-separator} and \texttt{number/decimal-marker}.
 		}
 
 		Strings are translated in the same way, whoever provides the translation: a theme may include its own translations, or a translation may be provided separately and loaded after the theme. The following rules apply to both commands:
