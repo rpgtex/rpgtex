@@ -1,0 +1,193 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% dnd Strings: Turkish
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% The Turkish text of the dnd strings declared in english.theme.tex. Read in normal syntax
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% TRANSLATED WITH AI, AND NOT YET CHECKED BY A HUMAN. If you speak this language, please check these translations,
+%% correct them, and then delete this notice.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% There is no official Turkish translation of the 5th edition: the terms are common Turkish ones (ZS for zırh
+%% sınıfı, CP for can puanı, ZD for zorluk derecesi, TP for tecrübe puanı, kurtarma zarı, hüner, büyü yuvası)
+%% Turkish has no articles, so the creature's name stands alone (default/article is empty). Turkish marks case with
+%% endings, which cannot be added to the author's text or to a distance (18 m'lik): the name is always the subject,
+%% and distances are followed by a word (içindeki, uzunluğunda) rather than an ending. A noun after a number stays
+%% singular (3 eylem), as the core plural rule sets
+%% Check: the area of a save comes before who is in it (`4,5 m uzunluğunda bir koni içindeki tüm yaratıklar'), so
+%% save/area swaps its arguments, and save/all-creatures and save/all-enemies are lower case
+%% Check: the components abbreviations, left as V, S, M
+
+\RpgStringBlock{turkish}
+{
+	%% Defaults
+	\set{default/size}{Orta}
+	\set{default/type}{yaratık}
+	\set{default/alignment}{tarafsız}
+	\set{default/speed}{9~m}
+	\set{default/article}{}
+	\set{default/multiattack}{Çoklu saldırı}
+	\set{default/reach}{1,5}
+	\set{default/range}{6/18}
+	\set{default/damage-type}{ezme}
+	\set{default/plus-type}{kesme}
+	\set{default/save-size}{18}
+	\set{default/spellcasting}{Büyü yapma}
+	\set{default/recharge-time}{gün}
+	\set{default/mythic-trait-name}{İkinci evre}
+	\set{default/upcast-lead}{Ek hasar:}
+	\set{default/scaling-header}{Hasar}
+	\set{default/casting-time}{1 eylem}
+	\set{default/spell-range}{kendisi}
+	\set{default/components}{V, S, M}
+	\set{default/duration}{Anlık}
+	\set{default/mythic-trait}{#1 0~CP'ye düştüğünde tüm can puanlarını geri kazanır ve tüm olumsuz etkilerden kurtulur.}
+
+	%% Top block
+	\set{ac-label}{ZS}
+	\set{hp-label}{CP}
+	\set{speed-label}{Hız}
+	\set{initiative-label}{İnisiyatif}
+
+	%% Abilities
+	\set{ability/str}{GÜÇ}
+	\set{ability/dex}{ÇEV}
+	\set{ability/con}{DAY}
+	\set{ability/int}{ZEK}
+	\set{ability/wis}{BİL}
+	\set{ability/cha}{KAR}
+	\set{ability/strength}{Güç}
+	\set{ability/dexterity}{Çeviklik}
+	\set{ability/constitution}{Dayanıklılık}
+	\set{ability/intelligence}{Zekâ}
+	\set{ability/wisdom}{Bilgelik}
+	\set{ability/charisma}{Karizma}
+	\set{ability/of-strength}{Güç}
+	\set{ability/of-dexterity}{Çeviklik}
+	\set{ability/of-constitution}{Dayanıklılık}
+	\set{ability/of-intelligence}{Zekâ}
+	\set{ability/of-wisdom}{Bilgelik}
+	\set{ability/of-charisma}{Karizma}
+
+	%% Skills
+	\set{skill/athletics}{Atletizm}
+	\set{skill/acrobatics}{Akrobasi}
+	\set{skill/sleight of hand}{El çabukluğu}
+	\set{skill/stealth}{Gizlilik}
+	\set{skill/arcana}{Gizem bilgisi}
+	\set{skill/history}{Tarih}
+	\set{skill/investigation}{Araştırma}
+	\set{skill/nature}{Doğa}
+	\set{skill/religion}{Din}
+	\set{skill/animal handling}{Hayvan terbiyesi}
+	\set{skill/insight}{Sezgi}
+	\set{skill/medicine}{Tıp}
+	\set{skill/perception}{Algı}
+	\set{skill/survival}{Hayatta kalma}
+	\set{skill/deception}{Aldatma}
+	\set{skill/intimidation}{Gözdağı}
+	\set{skill/performance}{Performans}
+	\set{skill/persuasion}{İkna}
+
+	%% Ability table and details
+	\set{modifier-abbreviated}{değ.}
+	\set{save-label}{KZ}
+	\set{score-and-modifier}{#1 (#2)}
+	\set{book-origin}{Kaynak: #1}
+	\set{subtitle}{\RpgJoin{, }{\RpgJoin{ }{#1}{#2}}{#3}}
+	\set{skills}{Beceriler}
+	\set{saving-throws}{Kurtarma zarları}
+	\set{damage-vuln}{Hasar zayıflıkları}
+	\set{damage-resist}{Hasar dirençleri}
+	\set{damage-immune}{Hasar bağışıklıkları}
+	\set{condition-immune}{Durum bağışıklıkları}
+	\set{senses}{Duyular}
+	\set{passive-perception}{pasif Algı #1}
+	\set{languages}{Diller}
+	\set{challenge}{Zorluk}
+	\set{challenge-text}{#1 (#2~TP, yeterlilik bonusu #3)}
+
+	%% Actions
+	\set{action-cost}{(\RpgPlural{#1}{eylem})}
+	\set{reaction-trigger}{(Tetikleyici: #1)}
+
+	%% Attacks
+	\set{distance-unit}{~m}
+	\set{attack/type-weapon}{silah}
+	\set{attack/type-spell}{büyü}
+	\set{attack/melee}{\RpgJoin{\ }{Yakın dövüş}{#1} saldırısı (#2):}
+	\set{attack/ranged}{\RpgJoin{\ }{Uzak mesafe}{#1} saldırısı (#2):}
+	\set{attack/both}{\RpgJoin{\ }{Yakın dövüş (#2) veya uzak mesafe (#3)}{#1} saldırısı:}
+	\set{attack/to-hit}{isabet için #1.}
+	\set{attack/on-hit}{İsabet:}
+	\set{attack/on-miss}{Iska:}
+	\set{attack/hit-or-miss}{İsabet veya ıska:}
+	\set{attack/damage}{#1 #2 hasarı}
+	\set{attack/damage-or}{\ veya \RpgJoin{\ }{#1 #2 hasarı}{#3}}
+	\set{attack/damage-plus}{\ artı #1 #2 hasarı}
+
+	%% Saving throws
+	\set{dc}{ZD~#1}
+	\set{save/one-creature}{#1 içindeki bir yaratık}
+	\set{save/one-enemy}{#1 içindeki bir düşman}
+	\set{save/all-creatures}{tüm yaratıklar}
+	\set{save/all-enemies}{tüm düşmanlar}
+	\set{save/area}{#2 #1} %% the shape first, then who is in it
+	\set{save/cone}{#1 uzunluğunda bir koni içindeki}
+	\set{save/sphere}{#1 yarıçaplı bir küre içindeki}
+	\set{save/line}{#1 uzunluğunda bir çizgi üzerindeki}
+	\set{save/cube}{#1 boyutunda bir küp içindeki}
+	\set{save/self}{#1 içindeki} %% not #2: `around' would need the name in the genitive (goblinin)
+	\set{save/choose}{Seç: #1.}
+	\set{save/must-make}{#1 bir #3 kurtarma zarı atmalıdır (#2).}
+	\set{save/must-make-plural}{#1 bir #3 kurtarma zarı atmalıdır (#2).}
+	\set{save/on-failure}{Başarısız:}
+	\set{save/on-success}{Başarılı:}
+
+	%% Spellcasting
+	\set{spell/intro}{#1 \RpgJoin{\ }{\RpgJoin{\ }{#2}{#3}}{aşağıdaki büyüleri yapabilir}.}
+	\set{spell/at-level}{\RpgOrdinal{#1}~seviyede}
+	\set{spell/innate}{bileşen gerektirmeden}
+	\set{spell/bonus}{Büyü saldırısı #1, kurtarma zarı ZD~#2.}
+	\set{spell/cantrips}{Hünerler:}
+	\set{spell/slots}{\RpgOrdinal{#1}~seviye (\RpgPlural{#2}{yuva}):}
+	\set{spell/level-at-will}{\RpgOrdinal{#1}~seviye (istendiğinde):}
+	\set{spell/at-will}{İstendiğinde:}
+	\set{spell/per-time}{#1/#2:}
+	\set{spell/per-time-each}{Her biri #1/#2:}
+
+	%% Legendary and mythic
+	\set{legendary/title}{Efsanevi eylemler (\RpgPlural{#1}{kullanım})}
+	\set{legendary/intro}{Başka bir yaratığın turunun hemen ardından #1 bir efsanevi eylem harcayarak aşağıdaki eylemlerden birini gerçekleştirebilir. Harcanan eylemler her kendi turunun başında geri kazanılır.}
+	\set{legendary/defiance-name}{Efsanevi inat}
+	\set{legendary/defiance}{#1 son bir saat içinde başarısız olduğu ve etkisi hâlâ süren bir kurtarma zarını tekrarlar. Bu etkiyle ilgili cezalar yeni zarda göz ardı edilir. Başarılı olursa etki sona erer.}
+	\set{legendary/resistance-name}{Efsanevi direniş (#1/gün)}
+	\set{legendary/resistance}{#1 bir kurtarma zarında başarısız olursa, bunun yerine başarılı olmayı seçebilir.}
+	\set{mythic/title}{Mitik canavar}
+	\set{mythic/narration-intro}{Mitik özellik etkinleştiğinde aşağıdakini yüksek sesle oku:}
+	\set{mythic/gains}{Mitik özellik etkinleştiğinde #1 aşağıdaki özellikleri kazanır.}
+	\set{mythic/gains-actions}{Mitik özellik etkinleştiğinde #1 aşağıdaki özellikleri ve efsanevi eylemleri kazanır.}
+
+	%% Spells
+	\set{spell/cantrip-header}{\RpgJoin{,\ }{Hüner}{#1}}
+	\set{spell/level-header}{\RpgJoin{,\ }{\RpgOrdinal{#1}~seviye}{#2}}
+	\set{spell/casting-time}{Yapılış süresi}
+	\set{spell/range}{Menzil}
+	\set{spell/area}{Etki alanı}
+	\set{spell/components}{Bileşenler}
+	\set{spell/duration}{Süre}
+	\set{spell/source}{Kaynak}
+	\set{spell/higher-levels}{Daha yüksek seviyelerde}
+	\set{spell/upcast}{#1 #2 \RpgByNumber{#3}{ {=}{1}{her yuva seviyesi için} }{her #3 yuva seviyesi için}, \RpgOrdinal{#4}~seviyenin üzerinde.}
+	\set{spell/cantrip-scaling}{Bu hüner karakter seviyenle güçlenir:}
+	\set{spell/scaling-level}{Seviye}
+	\set{spell/scaling-column}{\RpgOrdinal{#1}}
+
+	%% Items
+	\set{item/rarity-type}{\RpgJoin{,\ }{#2}{#1}}
+	\set{item/attunement}{\RpgJoin{\ }{Uyumlanma gerektirir}{#1}}
+
+	%% Tactics
+	\set{tactics/spine}{Canavar taktikleri}
+	\set{tactics/engages}{Saldırı}
+	\set{tactics/targets}{Hedefler}
+	\set{tactics/retreats}{Geri çekilme}
+}

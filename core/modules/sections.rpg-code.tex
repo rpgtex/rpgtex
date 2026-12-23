@@ -51,8 +51,8 @@
 
 %% Overload '[x]mark' commands to store the names in the names as well 
 
-%% The chapter's mark (\leftmark, used in running headers and footers), made as the book class makes it ("CHAPTER 3.
-%% NAME"), but labelled with \RpgChapterLabel (rather than LaTeX's \chaptername), so that it is translated
+%% The chapter's mark (\leftmark, used in running headers and footers): "CHAPTER 3: NAME", labelled with \RpgChapterLabel
+%% (rather than LaTeX's \chaptername) and the label-separator string, so that it is translated
 \cs_new:Npn \__rpg_chaptermark #1
 {
 	\markboth
@@ -61,7 +61,7 @@
 		{
 			\int_compare:nNnT { \c@secnumdepth } > { -1 }
 			{
-				\legacy_if:nT { @mainmatter } { \RpgChapterLabel{\thechapter}.~\ }
+				\legacy_if:nT { @mainmatter } { \RpgChapterLabel{\thechapter}\RpgString{label-separator}\ }
 			}
 			#1
 		}

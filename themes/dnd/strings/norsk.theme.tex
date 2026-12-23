@@ -1,0 +1,191 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% dnd Strings: Norwegian
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% The Norwegian text of the dnd strings declared in english.theme.tex. Read in normal syntax
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% TRANSLATED WITH AI, AND NOT YET CHECKED BY A HUMAN. If you speak this language, please check these translations,
+%% correct them, and then delete this notice.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% There is no official Norwegian translation of the 5th edition: the terms are common Norwegian (bokmål) ones (RK
+%% for rustningsklasse, LP for livspoeng, VG for vanskelighetsgrad, EP, redningskast, triks, trylleformelplass)
+%% Norwegian marks definiteness with an ending, not an article, so the creature's name stands alone (default/article
+%% is empty)
+%% Check: the attack line is built as a compound (Våpenangrep), so the types run straight into `angrep'
+%% The damage line: the language joins the damage type and `damage' into one word, so the author writes the whole
+%% phrase as the type (`dmg-type=huggskade', or `dmg-type={nekrotisk skade}'), and the strings add no word of their own
+
+\RpgStringBlock{norsk}
+{
+	%% Defaults
+	\set{default/size}{Middels stor}
+	\set{default/type}{skapning}
+	\set{default/alignment}{nøytral}
+	\set{default/speed}{9~m}
+	\set{default/article}{}
+	\set{default/multiattack}{Flere angrep}
+	\set{default/reach}{1,5}
+	\set{default/range}{6/18}
+	\set{default/damage-type}{slagskade}
+	\set{default/plus-type}{huggskade}
+	\set{default/save-size}{18}
+	\set{default/spellcasting}{Trylleformler}
+	\set{default/recharge-time}{dag}
+	\set{default/mythic-trait-name}{Andre fase}
+	\set{default/upcast-lead}{Skaden øker med}
+	\set{default/scaling-header}{Skade}
+	\set{default/casting-time}{1 handling}
+	\set{default/spell-range}{selv}
+	\set{default/components}{V, S, M}
+	\set{default/duration}{Øyeblikkelig}
+	\set{default/mythic-trait}{Når #1 når 0~LP, gjenvinnes alle livspoeng, og alle negative effekter opphører.}
+
+	%% Top block
+	\set{ac-label}{RK}
+	\set{hp-label}{LP}
+	\set{speed-label}{Fart}
+	\set{initiative-label}{Initiativ}
+
+	%% Abilities
+	\set{ability/str}{STY}
+	\set{ability/dex}{SMI}
+	\set{ability/con}{UTH}
+	\set{ability/int}{INT}
+	\set{ability/wis}{VIS}
+	\set{ability/cha}{KAR}
+	\set{ability/strength}{Styrke}
+	\set{ability/dexterity}{Smidighet}
+	\set{ability/constitution}{Utholdenhet}
+	\set{ability/intelligence}{Intelligens}
+	\set{ability/wisdom}{Visdom}
+	\set{ability/charisma}{Karisma}
+	\set{ability/of-strength}{Styrke}
+	\set{ability/of-dexterity}{Smidighet}
+	\set{ability/of-constitution}{Utholdenhet}
+	\set{ability/of-intelligence}{Intelligens}
+	\set{ability/of-wisdom}{Visdom}
+	\set{ability/of-charisma}{Karisma}
+
+	%% Skills
+	\set{skill/athletics}{Atletikk}
+	\set{skill/acrobatics}{Akrobatikk}
+	\set{skill/sleight of hand}{Fingerferdighet}
+	\set{skill/stealth}{Snikning}
+	\set{skill/arcana}{Magisk kunnskap}
+	\set{skill/history}{Historie}
+	\set{skill/investigation}{Undersøkelse}
+	\set{skill/nature}{Natur}
+	\set{skill/religion}{Religion}
+	\set{skill/animal handling}{Dyrehåndtering}
+	\set{skill/insight}{Innsikt}
+	\set{skill/medicine}{Medisin}
+	\set{skill/perception}{Oppmerksomhet}
+	\set{skill/survival}{Overlevelse}
+	\set{skill/deception}{Bedrag}
+	\set{skill/intimidation}{Skremsel}
+	\set{skill/performance}{Opptreden}
+	\set{skill/persuasion}{Overtalelse}
+
+	%% Ability table and details
+	\set{modifier-abbreviated}{mod}
+	\set{save-label}{redn.}
+	\set{score-and-modifier}{#1 (#2)}
+	\set{book-origin}{Kilde: #1}
+	\set{subtitle}{\RpgJoin{, }{\RpgJoin{ }{#1}{#2}}{#3}}
+	\set{skills}{Ferdigheter}
+	\set{saving-throws}{Redningskast}
+	\set{damage-vuln}{Skadesårbarheter}
+	\set{damage-resist}{Skademotstand}
+	\set{damage-immune}{Skadeimmuniteter}
+	\set{condition-immune}{Tilstandsimmuniteter}
+	\set{senses}{Sanser}
+	\set{passive-perception}{passiv Oppmerksomhet #1}
+	\set{languages}{Språk}
+	\set{challenge}{Utfordring}
+	\set{challenge-text}{#1 (#2~EP, kyndighetsbonus #3)}
+
+	%% Actions
+	\set{action-cost}{(\RpgPlural[handlinger]{#1}{handling})}
+	\set{reaction-trigger}{(Utløser: #1)}
+
+	%% Attacks
+	\set{distance-unit}{~m}
+	\set{attack/type-weapon}{Våpen}
+	\set{attack/type-spell}{Trylleformel}
+	\set{attack/melee}{#1angrep i nærkamp (#2):}
+	\set{attack/ranged}{#1angrep på avstand (#2):}
+	\set{attack/both}{#1angrep i nærkamp (#2) eller på avstand (#3):}
+	\set{attack/to-hit}{#1 for å treffe.}
+	\set{attack/on-hit}{Treff:}
+	\set{attack/on-miss}{Bom:}
+	\set{attack/hit-or-miss}{Treff eller bom:}
+	\set{attack/damage}{#1 #2}
+	\set{attack/damage-or}{, eller \RpgJoin{\ }{#1 #2}{#3}}
+	\set{attack/damage-plus}{\ pluss #1 #2}
+
+	%% Saving throws
+	\set{dc}{VG~#1}
+	\set{save/one-creature}{Én skapning innenfor #1}
+	\set{save/one-enemy}{Én fiende innenfor #1}
+	\set{save/all-creatures}{Alle skapninger}
+	\set{save/all-enemies}{Alle fiender}
+	\set{save/area}{#1 #2}
+	\set{save/cone}{i en kjegle på #1}
+	\set{save/sphere}{i en kule med en radius på #1}
+	\set{save/line}{i en linje på #1}
+	\set{save/cube}{i en kube på #1}
+	\set{save/self}{innenfor #1 fra #2}
+	\set{save/choose}{Velg #1.}
+	\set{save/must-make}{#1 må slå et redningskast med #3 (#2).}
+	\set{save/must-make-plural}{#1 må slå et redningskast med #3 (#2).}
+	\set{save/on-failure}{Mislykket:}
+	\set{save/on-success}{Suksess:}
+
+	%% Spellcasting
+	\set{spell/intro}{\RpgJoin{\ }{\RpgJoin{\ }{#1 kan kaste følgende trylleformler}{#2}}{#3}.}
+	\set{spell/at-level}{på nivå~#1}
+	\set{spell/innate}{uten komponenter}
+	\set{spell/bonus}{Trylleformelangrep #1, redningskast VG~#2.}
+	\set{spell/cantrips}{Triks:}
+	\set{spell/slots}{Nivå~#1 (\RpgPlural[plasser]{#2}{plass}):}
+	\set{spell/level-at-will}{Nivå~#1 (etter ønske):}
+	\set{spell/at-will}{Etter ønske:}
+	\set{spell/per-time}{#1/#2:}
+	\set{spell/per-time-each}{#1/#2 hver:}
+
+	%% Legendary and mythic
+	\set{legendary/title}{Legendariske handlinger (\RpgPlural{#1}{bruk})}
+	\set{legendary/intro}{Umiddelbart etter en annen skapnings tur kan #1 bruke en legendarisk handling til å utføre en av følgende handlinger. Brukte handlinger gjenvinnes ved starten av hver egen tur.}
+	\set{legendary/defiance-name}{Legendarisk trass}
+	\set{legendary/defiance}{#1 gjentar et redningskast som mislyktes i løpet av den siste timen, og der virkningen fortsatt varer. Ulemper knyttet til virkningen ignoreres ved det nye redningskastet. Ved suksess opphører virkningen.}
+	\set{legendary/resistance-name}{Legendarisk motstand (#1/dag)}
+	\set{legendary/resistance}{Hvis #1 mislykkes med et redningskast, kan kastet i stedet regnes som en suksess.}
+	\set{mythic/title}{Mytisk monster}
+	\set{mythic/narration-intro}{Når den mytiske egenskapen aktiveres, les følgende høyt:}
+	\set{mythic/gains}{Når den mytiske egenskapen aktiveres, får #1 følgende egenskaper.}
+	\set{mythic/gains-actions}{Når den mytiske egenskapen aktiveres, får #1 følgende egenskaper og legendariske handlinger.}
+
+	%% Spells
+	\set{spell/cantrip-header}{\RpgJoin{,\ }{Triks}{#1}}
+	\set{spell/level-header}{\RpgJoin{,\ }{Nivå~#1}{#2}}
+	\set{spell/casting-time}{Kastetid}
+	\set{spell/range}{Rekkevidde}
+	\set{spell/area}{Virkningsområde}
+	\set{spell/components}{Komponenter}
+	\set{spell/duration}{Varighet}
+	\set{spell/source}{Kilde}
+	\set{spell/higher-levels}{På høyere nivåer}
+	\set{spell/upcast}{#1 #2 \RpgByNumber{#3}{ {=}{1}{per plassnivå} }{per #3 plassnivåer} over nivå~#4.}
+	\set{spell/cantrip-scaling}{Dette trikset blir sterkere med rollefigurens nivå:}
+	\set{spell/scaling-level}{Nivå}
+	\set{spell/scaling-column}{\RpgOrdinal{#1}}
+
+	%% Items
+	\set{item/rarity-type}{\RpgJoin{,\ }{#2}{#1}}
+	\set{item/attunement}{\RpgJoin{\ }{Krever tilknytning}{#1}}
+
+	%% Tactics
+	\set{tactics/spine}{Monstertaktikk}
+	\set{tactics/engages}{Kamp}
+	\set{tactics/targets}{Mål}
+	\set{tactics/retreats}{Tilbaketrekning}
+}

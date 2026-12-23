@@ -3,7 +3,7 @@
 % Tcolorbox wrapper & modification
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-%% The appearance of the box which wraps each statblock 
+%% The appearance of the box which wraps each statblock
 %% \RpgStatLegacyMode replaces it with the legacy appearance
 \tcbset{rpgstatbox/.style={
 		enhanced jigsaw,
@@ -98,30 +98,39 @@
 %%Core stat environments
 
 % Title and Italicized text appearing immediately afterwards
+\dim_if_exist:NF \__dnd_statSourceWidth { \dim_new:N \__dnd_statSourceWidth }
 \DeclareDocumentCommand {\RpgStatTitle} {m}
 {
 	\vspace{3pt}
 	\ignorespaces\noindent	{\RpgFontStatBlockTitle #1}
 
-	\__rpg_join:NVVn{\__dnd_statSubtitle}{\__dnd_statSize}{\__dnd_statType}{\ }
-	\__rpg_join:NVVn{\__dnd_statSubtitle}{\__dnd_statSubtitle}{\__dnd_statAlignment}{,\ }
+	%% not e-expanded: the parts are typed by the author, and fragile commands break when stored expanded
+	\tl_set:Nn \__dnd_statSubtitle { \RpgString{subtitle}{\__dnd_statSize}{\__dnd_statType}{\__dnd_statAlignment} }
 
 
 	\tl_if_empty:eF{\__dnd_statSource}
 	{
-		\par \noindent\begin{minipage}[t]{0.5\linewidth}
+		%% the source takes its natural width (at most half the line), and the subtitle the rest, less a gap between them
+		\hbox_set:Nn \l_tmpa_box { \textit{\RpgString{book-origin}{\__dnd_statSource}} }
+		\dim_set:Nn \__dnd_statSourceWidth { \dim_min:nn { \box_wd:N \l_tmpa_box } { 0.5\linewidth } }
+		\par \noindent\begin{minipage}[t]{ \dim_eval:n { \linewidth - \__dnd_statSourceWidth - 1em } }
 			}
-			\tl_if_empty:eF{\__dnd_statSubtitle}
+			%% purified: the string holds \RpgJoin, which is only blank once evaluated
+			\tl_if_blank:eF { \text_purify:n { \__dnd_statSubtitle } }
 			{
 				\begin {hangingpar}
-				\textit {\__dnd_statSubtitle}
+				%% \strut: the rule below is pulled up into the depth of the last line, so that depth must not depend on the
+				%% letters (a last line without descenders, such as `neutre', ran into the rule). After \textit, so that it is on the
+				%% last line, and keeps the italic correction
+				\RaggedRight \textit {\__dnd_statSubtitle} \strut
 				\end {hangingpar}
 			}
 			\tl_if_empty:eF{\__dnd_statSource}
 			{
 		\end{minipage}
-		\begin{minipage}[t]{0.5\linewidth}
-			\raggedleft \textit{Source:~\__dnd_statSource}
+		\hfill
+		\begin{minipage}[t]{\__dnd_statSourceWidth}
+			\raggedleft \textit{\RpgString{book-origin}{\__dnd_statSource}} \strut %% \strut: as for the subtitle
 		\end{minipage}
 	}
 }
@@ -150,13 +159,13 @@
 			\color{StatblockHeading}
 			\noindent
 			\begin{tabularx}{\linewidth}{lXlX}
-				\textbf{AC}         & \RaggedRight\noindent \__dnd_statAC
-				                    &
-				\textbf{Speed}      & \RaggedRight\noindent \__dnd_statSpeed
+				\textbf{\RpgString{ac-label}}       & \RaggedRight\noindent \__dnd_statAC
+													&
+				\textbf{\RpgString{speed-label}}	& \RaggedRight\noindent \__dnd_statSpeed
 				\\
-				\textbf{HP}         & \RaggedRight\noindent \exp_args:Ne\RpgDice{\__dnd_statHP}
-				                    &
-				\textbf{Initiative} & \RaggedRight\noindent \__dnd_statInitiativeBonus
+				\textbf{\RpgString{hp-label}}		& \RaggedRight\noindent \exp_args:Ne\RpgDice{\__dnd_statHP}
+													&
+				\textbf{\RpgString{initiative-label}}	& \RaggedRight\noindent \__dnd_statInitiativeBonus
 			\end{tabularx}
 		}
 }
@@ -171,7 +180,7 @@
 	%% \leavevmode starts the paragraph before the font's \color: otherwise the colour lands in vertical mode at the top
 	%% of the (p-type) cell, and the cell drops a line below the row.
 	%% In a Y cell, \linewidth is the width of the column: a title too wide for its column is shrunk to fit, rather than wrapping
-	&\leavevmode\RpgFontStatBlockTitle \normalsize\maxsizebox{\linewidth}{!}{#1\ (#2)}
+	&\leavevmode\RpgFontStatBlockTitle \normalsize\maxsizebox{\linewidth}{!}{\RpgString{score-and-modifier}{#1}{#2}}
 }
 
 
@@ -186,10 +195,10 @@
 			~
 			\seq_map_inline:Nn\__dnd_Stats
 			{
-				\__dnd_format_stat_titles:nn{\text_uppercase:n{##1}}{\use:c{__dnd_##1Score}}
+				\__dnd_format_stat_titles:nn{\RpgString{ability/##1}}{\use:c{__dnd_##1Score}}
 			}
 			\\
-			\__dnd_format_mod_labels:n{mod}
+			\__dnd_format_mod_labels:n{\RpgString{modifier-abbreviated}}
 			\seq_map_inline:Nn\__dnd_Stats
 			{
 				& \__dnd_format_signed_integer:N{\use:c{__dnd_##1Mod}}
@@ -199,7 +208,7 @@
 			\__dnd_if_any_saves:T
 			{
 				\\
-				\__dnd_format_mod_labels:n{save}
+				\__dnd_format_mod_labels:n{\RpgString{save-label}}
 				\seq_map_inline:Nn{\__dnd_Stats}
 				{
 					& \tl_use:c{__##1Save}
@@ -213,7 +222,7 @@
 %% DETAILS BLOCK -- languages/skilsl etc
 \cs_set_protected_nopar:Npn \__dnd_stat_details:
 {
-	%% Each item is wrapped in command that ensures it only appears 
+	%% Each item is wrapped in command that ensures it only appears
 	%% if the value is non-empty
 	\begin {description}[
 		before   = \color {StatblockHeading},
@@ -221,14 +230,14 @@
 		labelsep = \__rpg_SpaceDim,
 		nosep]
 
-	\__maybe_item:ne {Skills}					{\__dnd_statProcessedSkills} %% use e variant to force expansion if empty
-	\__maybe_item:nn {Damage~Vulnerabilities}	{\__dnd_statDamageWeak}
-	\__maybe_item:nn {Damage~Resistances}		{\__dnd_statDamageResist}
-	\__maybe_item:nn {Damage~Immunities}		{\__dnd_statDamageImmune}
-	\__maybe_item:nn {Condition~Immunities}		{\__dnd_statConditionImmune}
-	\__maybe_item:nn {Senses}					{\__dnd_construct_perception:}
-	\__maybe_item:nn {Languages}				{\__dnd_statLanguages}
-	\__maybe_item:nn {Challenge}				{\__dnd_statCR{}~(\RpgNumber{\__dnd_statXP}xp,~ proficiency:~\__dnd_format_signed_integer:N {\__dnd_statPB})}
+	\__maybe_item:ne {skills}					{\__dnd_statProcessedSkills} %% use e variant to force expansion if empty
+	\__maybe_item:nn {damage-vuln}				{\__dnd_statDamageWeak}
+	\__maybe_item:nn {damage-resist}			{\__dnd_statDamageResist}
+	\__maybe_item:nn {damage-immune}			{\__dnd_statDamageImmune}
+	\__maybe_item:nn {condition-immune}		{\__dnd_statConditionImmune}
+	\__maybe_item:nn {senses}					{\__dnd_construct_perception:}
+	\__maybe_item:nn {languages}				{\__dnd_statLanguages}
+	\__maybe_item:nn {challenge}				{\RpgString{challenge-text}{\__dnd_statCR}{\RpgNumber{\__dnd_statXP}}{\__dnd_format_signed_integer:N{\__dnd_statPB}}}
 	\end {description}
 }
 

@@ -1,0 +1,197 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% dnd Strings: Hungarian
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% The Hungarian text of the dnd strings declared in english.theme.tex. Read in normal syntax
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% TRANSLATED WITH AI, AND NOT YET CHECKED BY A HUMAN. If you speak this language, please check these translations,
+%% correct them, and then delete this notice.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% There is no official Hungarian translation of the 5th edition that these follow: the terms are those in common use
+%% (VO, ÉP, ERŐ/ÜGY/ÁLL/INT/BÖL/KAR, mentődobás, NF, TP), and should be checked by a player
+%% Hungarian marks case with suffixes, which cannot be added to the author's text (the creature's name, its damage
+%% type) or to dice (1k8-cal). So the sentences are written with the name as their subject, in the nominative, and no
+%% suffix ever falls on an argument: distances are followed by a word (18 m távolságon belül, 4,5 m hosszú kúpban), and
+%% the upcast line is written as a label (Többletsebzés: 1k8)
+%% The article: `a' before a consonant, but `az' before a vowel. The default is `a': a creature whose name begins
+%% with a vowel needs article=az
+%% A noun after a number stays singular (3 használat), which the core plural rule already gives
+
+\RpgStringBlock{hungarian}
+{
+	%% Defaults
+	\set{default/size}{Közepes}
+	\set{default/type}{lény}
+	\set{default/alignment}{semleges}
+	\set{default/speed}{9~m}
+	\set{default/article}{a}
+	\set{default/multiattack}{Többszörös támadás}
+	\set{default/reach}{1,5}
+	\set{default/range}{6/18}
+	\set{default/damage-type}{zúzó}
+	\set{default/plus-type}{vágó}
+	\set{default/save-size}{18}
+	\set{default/spellcasting}{Varázslás}
+	\set{default/recharge-time}{nap}
+	\set{default/mythic-trait-name}{Második szakasz}
+	\set{default/upcast-lead}{Többletsebzés:}
+	\set{default/scaling-header}{Sebzés}
+	\set{default/casting-time}{1 akció}
+	\set{default/spell-range}{önmaga}
+	\set{default/components}{V, Sz, A}
+	\set{default/duration}{azonnali}
+	\set{default/mythic-trait}{Amikor 0~ÉP-re csökken, #1 visszanyeri összes életerőpontját, és megszabadul minden negatív hatástól.}
+
+	%% Top block
+	\set{ac-label}{VO}
+	\set{hp-label}{ÉP}
+	\set{speed-label}{Sebesség}
+	\set{initiative-label}{Kezdeményezés}
+
+	%% Abilities
+	\set{ability/str}{ERŐ}
+	\set{ability/dex}{ÜGY}
+	\set{ability/con}{ÁLL}
+	\set{ability/int}{INT}
+	\set{ability/wis}{BÖL}
+	\set{ability/cha}{KAR}
+	\set{ability/strength}{Erő}
+	\set{ability/dexterity}{Ügyesség}
+	\set{ability/constitution}{Állóképesség}
+	\set{ability/intelligence}{Intelligencia}
+	\set{ability/wisdom}{Bölcsesség}
+	\set{ability/charisma}{Karizma}
+	%% the ability's form in front of `mentődobás': the plain name (set, so that they are not reported as missing)
+	\set{ability/of-strength}{Erő}
+	\set{ability/of-dexterity}{Ügyesség}
+	\set{ability/of-constitution}{Állóképesség}
+	\set{ability/of-intelligence}{Intelligencia}
+	\set{ability/of-wisdom}{Bölcsesség}
+	\set{ability/of-charisma}{Karizma}
+
+	%% Skills
+	\set{skill/athletics}{Atlétika}
+	\set{skill/acrobatics}{Akrobatika}
+	\set{skill/sleight of hand}{Kézügyesség}
+	\set{skill/stealth}{Lopakodás}
+	\set{skill/arcana}{Mágiaismeret}
+	\set{skill/history}{Történelem}
+	\set{skill/investigation}{Nyomozás}
+	\set{skill/nature}{Természetismeret}
+	\set{skill/religion}{Vallás}
+	\set{skill/animal handling}{Állatidomítás}
+	\set{skill/insight}{Belátás}
+	\set{skill/medicine}{Gyógyítás}
+	\set{skill/perception}{Észlelés}
+	\set{skill/survival}{Túlélés}
+	\set{skill/deception}{Megtévesztés}
+	\set{skill/intimidation}{Megfélemlítés}
+	\set{skill/performance}{Előadás}
+	\set{skill/persuasion}{Meggyőzés}
+
+	%% Ability table and details
+	\set{modifier-abbreviated}{mód}
+	\set{save-label}{MD}
+	\set{score-and-modifier}{#1 (#2)}
+	\set{book-origin}{Forrás: #1}
+	\set{subtitle}{\RpgJoin{, }{\RpgJoin{ }{#1}{#2}}{#3}}
+	\set{skills}{Képzettségek}
+	\set{saving-throws}{Mentődobások}
+	\set{damage-vuln}{Sebezhetőség}
+	\set{damage-resist}{Sebzésellenállás}
+	\set{damage-immune}{Sebzés elleni immunitás}
+	\set{condition-immune}{Állapot elleni immunitás}
+	\set{senses}{Érzékek}
+	\set{passive-perception}{passzív Észlelés #1}
+	\set{languages}{Nyelvek}
+	\set{challenge}{Kihívás}
+	\set{challenge-text}{#1 (#2~TP, jártassági bónusz #3)}
+
+	%% Actions
+	\set{action-cost}{(\RpgPlural{#1}{akció})}
+	\set{reaction-trigger}{(Kiváltó ok: #1)}
+
+	%% Attacks
+	\set{distance-unit}{~m}
+	\set{attack/type-weapon}{fegyveres}
+	\set{attack/type-spell}{mágikus}
+	\set{attack/melee}{\RpgJoin{\ }{Közelharci}{#1} támadás (#2):}
+	\set{attack/ranged}{\RpgJoin{\ }{Távolsági}{#1} támadás (#2):}
+	\set{attack/both}{\RpgJoin{\ }{Közelharci (#2) vagy távolsági (#3)}{#1} támadás:}
+	\set{attack/to-hit}{#1 a találatra.}
+	\set{attack/on-hit}{Találat:}
+	\set{attack/on-miss}{Mellé:}
+	\set{attack/hit-or-miss}{Találat vagy mellé:}
+	\set{attack/damage}{#1 #2 sebzés}
+	\set{attack/damage-or}{\ vagy \RpgJoin{\ }{#1 #2 sebzés}{#3}}
+	\set{attack/damage-plus}{\ plusz #1 #2 sebzés}
+
+	%% Saving throws
+	\set{dc}{NF~#1}
+	\set{save/one-creature}{Egy lény #1 távolságon belül}
+	\set{save/one-enemy}{Egy ellenség #1 távolságon belül}
+	\set{save/all-creatures}{Minden lény}
+	\set{save/all-enemies}{Minden ellenség}
+	\set{save/area}{#1 #2}
+	\set{save/cone}{egy #1 hosszú kúpban}
+	\set{save/sphere}{egy #1 sugarú gömbben}
+	\set{save/line}{egy #1 hosszú vonalban}
+	\set{save/cube}{egy #1 élű kockában}
+	\set{save/self}{#1 sugarú körben} %% not #2: the name would need a suffix
+	\set{save/choose}{Válassz ki #1.}
+	%% `minden' takes a singular verb, so the plural is the same
+	\set{save/must-make}{#1 #3-mentődobást dob (#2).}
+	\set{save/must-make-plural}{#1 #3-mentődobást dob (#2).}
+	\set{save/on-failure}{Sikertelen:}
+	\set{save/on-success}{Sikeres:}
+
+	%% Spellcasting
+	\set{spell/intro}{\RpgJoin{\ }{\RpgJoin{\ }{#1 a következő varázslatokat képes elmondani}{#2}}{#3}.}
+	\set{spell/at-level}{\RpgOrdinal{#1} szinten}
+	\set{spell/innate}{komponensek nélkül}
+	\set{spell/bonus}{Varázslattámadás: #1, mentődobás: NF~#2.}
+	\set{spell/cantrips}{Trükkök:}
+	\set{spell/slots}{\RpgOrdinal{#1} szint (\RpgPlural{#2}{hely}):}
+	\set{spell/level-at-will}{\RpgOrdinal{#1} szint (tetszés szerint):}
+	\set{spell/at-will}{Tetszés szerint:}
+	\set{spell/per-time}{#1/#2:}
+	\set{spell/per-time-each}{#1/#2 mindegyik:}
+
+	%% Legendary and mythic
+	\set{legendary/title}{Legendás akciók (\RpgPlural{#1}{használat})}
+	\set{legendary/intro}{Közvetlenül egy másik lény köre után #1 elkölthet egy legendás akciót, hogy végrehajtsa az alábbiak egyikét. Az elköltött akciókat minden saját köre elején visszanyeri.}
+	\set{legendary/defiance-name}{Legendás dac}
+	\set{legendary/defiance}{#1 megismétel egy, az elmúlt órában elrontott mentődobást, amelynek hatása még tart. Ennél a dobásnál figyelmen kívül hagyja a hatással járó büntetéseket. Siker esetén a hatás véget ér.}
+	\set{legendary/resistance-name}{Legendás ellenállás (#1/nap)}
+	\set{legendary/resistance}{Ha #1 elront egy mentődobást, dönthet úgy, hogy mégis sikerül.}
+	\set{mythic/title}{Mitikus szörny}
+	\set{mythic/narration-intro}{Amikor a mitikus képesség aktiválódik, olvasd fel hangosan:}
+	\set{mythic/gains}{Amikor a mitikus képesség aktiválódik, #1 megkapja az alábbi képességeket.}
+	\set{mythic/gains-actions}{Amikor a mitikus képesség aktiválódik, #1 megkapja az alábbi képességeket és legendás akciókat.}
+
+	%% Spells
+	\set{spell/cantrip-header}{\RpgJoin{,\ }{Trükk}{#1}}
+	\set{spell/level-header}{\RpgJoin{,\ }{\RpgOrdinal{#1} szint}{#2}}
+	\set{spell/casting-time}{Varázslási idő}
+	\set{spell/range}{Hatótáv}
+	\set{spell/area}{Hatásterület}
+	\set{spell/components}{Komponensek}
+	\set{spell/duration}{Időtartam}
+	\set{spell/source}{Forrás}
+	\set{spell/higher-levels}{Magasabb szinten}
+	%% written as `lead: amount', since a suffix cannot follow the dice; #4 is the spell's level. No article before the
+	%% level: it would be `az' or `a' depending on how the number is said (az 1., a 3.)
+	\set{spell/upcast}{#1 #2 \RpgByNumber{#3}{ {=}{1}{varázslathely-szintenként} }{#3 varázslathely-szintenként}, \RpgOrdinal{#4} szint felett.}
+	\set{spell/cantrip-scaling}{Ez a trükk a karakter szintjével erősödik:}
+	\set{spell/scaling-level}{Szint}
+	\set{spell/scaling-column}{\RpgOrdinal{#1}}
+
+	%% Items
+	\set{item/rarity-type}{\RpgJoin{,\ }{#2}{#1}}
+	\set{item/attunement}{\RpgJoin{\ }{Hangolódást igényel}{#1}}
+
+	%% Tactics
+	\set{tactics/spine}{Szörnytaktika}
+	\set{tactics/engages}{Támad}
+	\set{tactics/targets}{Célpontok}
+	\set{tactics/retreats}{Visszavonul}
+}

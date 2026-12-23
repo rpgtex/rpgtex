@@ -190,6 +190,12 @@
 
 			\RpgGetExample{cmd-drop-cap}
 		}
+		\RpgFunction{RpgJoin}{\param{separator}\param{first}\param{second}}
+		{
+			Typesets \texttt{first} and \texttt{second}, with the \texttt{separator} between them, unless either is blank: then only the other is typeset, without the separator. \cmd{RpgJoin}\texttt{\{, \}\{Large\}\{neutral\}} gives `Large, neutral', but \cmd{RpgJoin}\texttt{\{, \}\{Large\}\{\}} gives `Large'. A piece is blank if it contains no text once any commands are removed, so \texttt{\textbackslash{}textit\{\}} counts as blank.
+
+			Calls may be nested, to join three or more pieces: \cmd{RpgJoin}\texttt{\{, \}\{}\cmd{RpgJoin}\texttt{\{ \}\{\#1\}\{\#2\}\}\{\#3\}} gives `Medium Creature, Neutral', and leaves out any missing piece along with its separator. \cmd{RpgJoin} is expandable, and is mainly intended for strings whose arguments may be empty \RpgPage[p]{S:OptionalParts}.
+		}
 		\RpgFunction{RpgKey}[emph]{\param{text}}
 		{
 			Typesets \texttt{text} in the \FontRef{Emphasis} font element, giving a consistent appearance to keywords (such as conditions or game terms).

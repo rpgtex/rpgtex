@@ -4,7 +4,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Define D&D Variables
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%
- 
+
 	%%we do some looping over the 6 stats; so define them in a list here
 	%% constants can only be created once, so are skipped if the theme is loaded again
 	\seq_if_exist:NF \__dnd_Stats
@@ -37,23 +37,24 @@
 		}
 	}
 
+	%% the key of each ability's full name, as a string: \RpgString{ability/strength}
 	\prop_if_exist:NF \__dnd_StatNames
 	{
 		\prop_const_from_keyval:Nn\__dnd_StatNames
 		{
-			str={Strength},
-			dex={Dexterity},
-			con={Constitution},
-			int={Intelligence},
-			wis={Wisdom},
-			cha={Charisma},
+			str={strength},
+			dex={dexterity},
+			con={constitution},
+			int={intelligence},
+			wis={wisdom},
+			cha={charisma},
 		}
 	}
 
 	%now programatically generate some variables...
 	\seq_map_inline:Nn{\__dnd_Stats}{
 		\int_zero_new:c{__dnd_#1Mod} %%defines \__[stat]Mod for each stat
-		\tl_clear_new:c{__#1Save} %%defines \__[stat]Save for each stat 
+		\tl_clear_new:c{__#1Save} %%defines \__[stat]Save for each stat
 	}
 
 	% Some helper variables....
@@ -74,28 +75,28 @@
 \RpgStatAddBoolean	{filigree}				{ \__dnd_statFiligree	}
 \RpgStatAddBoolean	{filigree-match}		{ \__dnd_statFiligreeOutline}
 \RpgStatAddBoolean	{twocolumn}				{ \__dnd_statTwocol}
- 
+
 \RpgStatAddProperty	{float}					{ \__dnd_statFloat}			{}
 \RpgStatAddProperty	{float-type}			{ \__dnd_statFloatType}		{figure}
 
 %% Top block
 \RpgStatAddProperty	{nickname}[name]		{ \__dnd_statName}		{}
-\RpgStatAddProperty	{size}					{ \__dnd_statSize}		{Medium}
-\RpgStatAddProperty	{type}					{ \__dnd_statType}		{Creature}
-\RpgStatAddProperty	{alignment}				{ \__dnd_statAlignment}	{Neutral}
+\RpgStatAddProperty	{size}					{ \__dnd_statSize}		{\RpgString{default/size}}
+\RpgStatAddProperty	{type}					{ \__dnd_statType}		{\RpgString{default/type}}
+\RpgStatAddProperty	{alignment}				{ \__dnd_statAlignment}	{\RpgString{default/alignment}}
 \RpgStatAddProperty	{armor-class}[ac,AC]	{ \__dnd_statAC}		{10}
 \RpgStatAddProperty	{hit-points}[HP,hp]		{ \__dnd_statHP}		{\RpgDice{1d8}}
-\RpgStatAddProperty {speed}					{ \__dnd_statSpeed}		{30ft}
+\RpgStatAddProperty {speed}					{ \__dnd_statSpeed}		{\RpgString{default/speed}}
 \RpgStatAddProperty {initiative}			{ \__dnd_statInitiativeBonus}{}
 \RpgStatAddProperty {source}				{ \__dnd_statSource}{}
 
 %% Other helpers
-\RpgStatAddBoolean	{singular}				{ \__dnd_statIsSingular}
-\tl_clear_new:N \__dnd_statArticle{}
+\RpgStatAddProperty	{article}				{ \__dnd_statArticle}	{\RpgString{default/article}}
+\RpgStatAddBoolean	{singular}				{ \__dnd_statIsSingular} %% a creature's name, not a species: a shorthand for article={}
 
 %% Attributes
 %%define the hooks for stats and save-bools
-%% do so by looping over the names and constructing them fancily 
+%% do so by looping over the names and constructing them fancily
 \seq_map_inline:Nn{\__dnd_Stats}{
       \use:e
       {
@@ -103,7 +104,7 @@
               \exp_not:N \RpgStatAddBoolean {#1-save} [\text_uppercase:n{#1}-save] {\exp_not:c{__dnd_Is#1SaveProficient}}
       }
 }
- 
+
 %% Bottom block
 \RpgStatAddProperty	{skills}[proficient,skill]				{\__dnd_statRawSkills}		{}
 \RpgStatAddProperty	{skills-expertise}[expert,expertise]	{\__dnd_statRawExpertise}	{}
@@ -120,11 +121,11 @@
 
 
 \tl_clear_new:N \__dnd_statProcessedSkills %%storage for skills (& expertise) after processing
- 
+
 %%%%%%%%%%%%%%%%%%%%%%%
 %% Preprocessing
 %%%%%%%%%%%%%%%%%%%%%%%
-% computes ability scores, save mods, skil bonuses etc. 
+% computes ability scores, save mods, skil bonuses etc.
 \cs_set_protected_nopar:Npn \__dnd_statPreprocessing:
 {
 	% see if cr/prof provided, otherwise generate them
@@ -143,14 +144,7 @@
 	\__dnd_checkInitiative:
 	\__dnd_checkPP:
 
-	%% check if singular, else set `the' as article
-	\bool_if:NTF{\__dnd_statIsSingular}
-	{
-		\tl_set:Nn\__dnd_statArticle{}
-	}
-	{
-		\tl_set:Nn\__dnd_statArticle{the\ }
-	}
+	\bool_if:NT \__dnd_statIsSingular { \tl_clear:N \__dnd_statArticle }
 }
 
 % Defines a bunch of commands; or redefines existing ones; within the statblock scope
@@ -160,8 +154,8 @@
 %alias a command that definitely exists
 \RenewDocumentCommand{		\section}{m}		{\RpgStatSection{##1}}
 
-	%provide short names that are likely to collide. 
-	%'Provide' ensures that if a command with that name exists, the local version is used 
+	%provide short names that are likely to collide.
+	%'Provide' ensures that if a command with that name exists, the local version is used
 	\ProvideDocumentCommand		{\action}	{O{1} m}		{\RpgStatAction[##1]{##2}}
 	\ProvideDocumentCommand		{\trait}	{ m}		{\RpgStatAction[]{##1}}
 	\ProvideDocumentCommand		{\reaction}{m m}		{\RpgStatReaction{##1}{##2}}
@@ -173,7 +167,7 @@
 	\ProvideDocumentEnvironment	{subactions}{m m}				{\begin{RpgStatSubActions}{##1}{##2}}{\end{RpgStatSubActions}}
 	\ProvideDocumentEnvironment	{subactions*}{}					{\begin{RpgStatSubActions*}}{\end{RpgStatSubActions*}}
 	\ProvideDocumentEnvironment	{choices}{}						{\begin{RpgStatSubActions*}}{\end{RpgStatSubActions*}}
-	\ProvideDocumentEnvironment	{multiattack}{O{Multiattack} m}	{\begin{RpgStatSubActions}{##1}{##2}}{\end{RpgStatSubActions}}
+	\ProvideDocumentEnvironment	{multiattack}{O{\RpgString{default/multiattack}} m}	{\begin{RpgStatSubActions}{##1}{##2}}{\end{RpgStatSubActions}}
 	\ProvideDocumentCommand		{\melee}{m O{}}		{\RpgStatAttack{##1}[##2,distance=melee]}
 	\ProvideDocumentCommand		{\ranged}{m O{}}	{\RpgStatAttack{##1}[##2,distance=ranged]}
 	%spellss
@@ -194,10 +188,10 @@
 
 
 
-	% A toggle-item for descriptions; if the body is empty, the item is not added 
+	% A toggle-item for descriptions; if the body is empty, the item is not added
 	\cs_set_protected_nopar:Npn \__maybe_item:nn #1#2
 	{
-		\tl_if_empty:oF {#2}{ \item [#1] #2 }
+		\tl_if_empty:oF {#2}{ \item [\RpgString{#1}] #2 }
 	}
 	\cs_generate_variant:Nn \__maybe_item:nn{ne}
 
@@ -226,6 +220,18 @@
                 { \str_range:Nnn \__dnd_appendTail { - \str_count:n {#2} } { -1 } }
                 { \tl_to_str:n {#2} }
                 { \tl_put_right:Nn #1 {#2} }
+}
+
+%% Appends the distance unit (the distance-unit string) to the distance in #1, unless it already ends with it. Spaces
+%% (including non-breaking and thin ones) are ignored when comparing, so that 1,5 m and 1,5~m both end with the French ~m
+\cs_set_protected:Npn \__dnd_append_unit:N #1
+{
+	\str_set:Ne \__dnd_appendTail { \text_purify:n {#1} }
+	\str_set:Ne \l_tmpa_str { \text_purify:n { \RpgString{distance-unit} } }
+	\regex_replace_all:nnN { [\s\x{A0}\x{2009}\x{202F}] } { } \__dnd_appendTail
+	\regex_replace_all:nnN { [\s\x{A0}\x{2009}\x{202F}] } { } \l_tmpa_str
+	\str_if_eq:eeF { \str_range:Nnn \__dnd_appendTail { - \str_count:N \l_tmpa_str } { -1 } } { \l_tmpa_str }
+	{ \tl_put_right:Nn #1 { \RpgString{distance-unit} } }
 }	%% If no nickname set, use the 'main name'
 	\cs_set_protected_nopar:Npn\__dnd_checkNickname:n#1
 	{
@@ -236,12 +242,10 @@
 		}
 	}
 
-	\tl_clear_new:N \__dnd_statSensesVariable
 	%% If no senses provided, just uses passive, otherwise put other senses first
 	\cs_set_protected_nopar:Npn \__dnd_construct_perception:
 	{
-		\__rpg_join:NVnn{\__dnd_statSensesVariable}{\__dnd_statSenses}{passive~Perception~\__dnd_statPP}{,\ }
-		\tl_use:N \__dnd_statSensesVariable
+		\RpgJoin{,~}{\__dnd_statSenses}{\RpgString{passive-perception}{\__dnd_statPP}}
 	}
 
 	%% Checks if a manual initiative value was passed
@@ -371,7 +375,7 @@
 	{
 		\tl_set:Ne \l_tmpa_tl {\prop_item:Nn \__dnd_Skills {#1}}
 		\tl_set:Ne\l_tmpa_tl{\__dnd_format_signed_integer:N{\fp_eval:n{\l_tmpa_tl + +#2*\__dnd_statPB}}}
-		\text_titlecase_all:n {#1}~(\l_tmpa_tl)
+		\RpgString{skill/#1}~(\l_tmpa_tl)
 
 		\bool_if:NT{\__dnd_searchPerception}
 		{
@@ -387,7 +391,7 @@
 	%% list appears once); anything else (such as a manual override) is always listed, as written.
 	\cs_set_protected:Npn \__dnd_statAddSkill:nn #1 #2
 	{
-		\str_set:Ne \__dnd_statSkillKey { \str_lowercase:f {#1} }
+		\__dnd_statParseSkill:n {#1}
 		\prop_if_in:NVTF \__dnd_Skills \__dnd_statSkillKey
 		{
 			\seq_if_in:NVF \__dnd_statSkillsSeen \__dnd_statSkillKey
@@ -399,6 +403,25 @@
 		}
 		{
 			\seq_put_right:Nn \__dnd_statSkillHolder { \text_titlecase_all:n {#1} }
+		}
+	}
+
+	%% Sets \__dnd_statSkillKey to the D&D skill named by #1: its English key, or its name in the current language (so
+	%% escamotage gives sleight of hand). Both sides are purified and lowercased, so case, formatting and how accents are
+	%% written (na\"ive or naïve) do not matter. Anything else is kept, purified and lowercased, and matches no skill
+	\cs_set_protected:Npn \__dnd_statParseSkill:n #1
+	{
+		\str_set:Ne \__dnd_statSkillKey { \text_lowercase:n { \text_purify:n {#1} } }
+		\prop_if_in:NVF \__dnd_Skills \__dnd_statSkillKey
+		{
+			\prop_map_inline:Nn \__dnd_Skills
+			{
+				\str_if_eq:eeT { \text_lowercase:n { \text_purify:n { \RpgString{skill/##1} } } } { \__dnd_statSkillKey }
+				{
+					\str_set:Nn \__dnd_statSkillKey {##1}
+					\prop_map_break:
+				}
+			}
 		}
 	}
 

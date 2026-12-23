@@ -3,8 +3,7 @@
 
 \RpgIfSections{
 
-	 
-	%% Adds the gold underline for subsections 
+	%% Adds the gold underline for subsections
 	\titleformat {\subsection}
 		{ \RpgFontSubsection } % format
 		{ \thesubsection } % label
@@ -15,10 +14,9 @@
 	%% Adds a contour (of the default ContourColor) around the chapter
 	\titleformat {\chapter}
 		{ \RpgFontChapter } % format
-		{ \RpgContour{\chaptertitlename\ \thechapter :} } % label
+		{ \RpgContour{\RpgChapterLabel{\thechapter}\RpgString{label-separator}} } % label
 		{ \wordsep } % sep
 		{ \RpgContour} % before-code
-		 
 }
 
 % \end{noindent}

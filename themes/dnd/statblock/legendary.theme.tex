@@ -10,7 +10,6 @@
 }
 
 
-\tl_set:Nn\dndStatArticle{the}
 \DeclareDocumentCommand{\RpgStatLegendarySection}{O{}}
 {
 	\keys_set:nn{rpg/stat/legendary}{#1}
@@ -18,9 +17,9 @@
 	\bool_gset_true:N \__dnd_inLegendary
 
 
-	\RpgStatSection{Legendary~Actions\ (\__dnd_statLegendaryUses\ uses)}
+	\RpgStatSection{\RpgString{legendary/title}{\__dnd_statLegendaryUses}}
 	{\noindent\RpgFontStatBlockLegendary
-		\rpgstringlegendarySpiel\par}
+		\RpgString{legendary/intro}{\RpgStatName*{}}\par}
 	\bool_if:NT{\__dnd_statLegendaryDefiance}
 	{
 		\RpgStatLegendaryDefiance{}
@@ -31,11 +30,11 @@
 
 \DeclareDocumentCommand\RpgStatLegendaryDefiance{}
 {
-\action{Legendary~Defiance}~{\rpgstringlegendaryDefiance}
+\action{\RpgString{legendary/defiance-name}}~{\RpgString{legendary/defiance}{\RpgStatName**{}}}
 }
 \DeclareDocumentCommand\RpgStatLegendaryResistance{m}
 {
-	\action{Legendary~Resistance~(#1/day)}\ \rpgstringlegendaryResistance
+	\action{\RpgString{legendary/resistance-name}{#1}}\ \RpgString{legendary/resistance}{\RpgStatName*{}}
 }
 
 
@@ -46,8 +45,8 @@
 
 \RpgThemeKeys{rpg/stat/mythic}
 {
-	\RpgThemeTLKey{trait}{\__dnd_statMythicTrait}{\rpgstringmythicDefaultBody}
-	\RpgThemeTLKey{trait-name}{\__dnd_statMythicTraitName}{Second\ Phase}
+	\RpgThemeTLKey{trait}{\__dnd_statMythicTrait}{\RpgString{default/mythic-trait}{\RpgStatName*{}}}
+	\RpgThemeTLKey{trait-name}{\__dnd_statMythicTraitName}{\RpgString{default/mythic-trait-name}}
 	\RpgThemeTLKey{narration}{\__dnd_statMythicNarration}{}
 	\RpgThemeBoolKey{passive}{\__dnd_statMythicIsPassive}
 
@@ -56,21 +55,25 @@
 
 
 \DeclareDocumentCommand{\RpgStatMythicSection}{+O{}}{
-\RpgStatSection{Mythic~Monster}
+\RpgStatSection{\RpgString{mythic/title}}
 
 \keys_set:nn{rpg/stat/mythic}{#1}
 
 \trait{\__dnd_statMythicTraitName}\ \__dnd_statMythicTrait \par
 \tl_if_empty:oF{\__dnd_statMythicNarration}
 {
-	{\noindent\RpgFontStatBlockLegendary \rpgstringmythicNarrationLeadIn\par}
+	{\noindent\RpgFontStatBlockLegendary \RpgString{mythic/narration-intro}\par}
 
 	\begin{RpgNarration}[before~skip=3pt,after~skip=3pt]
 		\__dnd_statMythicNarration
 	\end{RpgNarration}
 }
 {\noindent\RpgFontStatBlockLegendary
-	\rpgstringmythicGains\bool_if:nF{\__dnd_statMythicIsPassive}{\ and\ Legendary\ Actions}.  \par
+	%% a passive mythic trait gains no legendary actions
+	\bool_if:NTF \__dnd_statMythicIsPassive
+	{ \RpgString{mythic/gains}{\RpgStatName*{}} }
+	{ \RpgString{mythic/gains-actions}{\RpgStatName*{}} }
+	\par
 }
 
 }
@@ -78,15 +81,3 @@
 
 % \end{noindent}
 \ExplSyntaxOff
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Strings
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%Long blocks of text and Expl3 don't play well together; so define the strings in 'standard' mode!
-\ExplSyntaxOff
-\def\rpgstringlegendarySpiel{Immediately after another creature's turn, \RpgStatName*{} can expend a Legendary Action to take one of the following actions. Expended actions are regained at the start of each of its turns.}
-\def\rpgstringlegendaryDefiance{\RpgStatName**{} repeats a saving throw that they failed in the past hour which imposed an ongoing effect. Any penalties associated with the chosen effect are ignored whilst making this new saving throw. On a success the effect is ended. }
-\def\rpgstringlegendaryResistance{When \RpgStatName*{} fails a saving throw, it can choose to succeed instead.}
-\def\rpgstringmythicDefaultBody{When reduced to 0HP, \RpgStatName*{} recovers all hit points and removes all negative status effects.}
-\def\rpgstringmythicNarrationLeadIn{When the mythic trait activates, read the following aloud:}
-\def\rpgstringmythicGains{When\ the\ mythic\ trait\ is\ activated,\ \RpgStatName*{}\ gains\ the\ following\ traits}
-

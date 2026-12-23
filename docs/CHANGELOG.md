@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [unreleased]
 
+### Breaking Changes
+* The dnd theme's `\rpgstringlegendarySpiel`, `\rpgstringlegendaryDefiance`, `\rpgstringlegendaryResistance`, `\rpgstringmythicDefaultBody`, `\rpgstringmythicNarrationLeadIn` and `\rpgstringmythicGains` have been removed. The legendary and mythic text is now made of strings (such as `legendary/intro`), which follow the document's language: change them with `\RpgStringSet` rather than `\renewcommand`
+
 ### Translations & Strings
 * Added a strings & translation framework ([#16](https://github.com/rpgtex/rpgtex/issues/16)), so that the text rpgtex generates follows the document's language. The language is picked up from babel or polyglossia, or set directly with `\RpgSetLanguage`, and `\RpgStringReport` lists the strings of a language. See the new 'Strings & Translation' chapter of the docs
 * The following text is now generated in the current language: page references from `\RpgPage`; chapter, appendix and part labels (in headings, running headers and the contents); `\RpgOrdinal` suffixes; the decimal marker and group separator of `\RpgNumber`; the dice letter of `\RpgDice`; the labels of `RpgSecret`; and the area labels of `RpgMap`
@@ -20,17 +23,36 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 * `\RpgTocChapterName` has been replaced by `\RpgTocChapterLabel{number}`, which gives the whole label of a chapter's contents entry (the number alone, then 'Appendix A' after `\appendix`), so that languages which put the number first can be translated. A theme which used `\RpgTocChapterName\ \thecontentslabel` should use `\RpgTocChapterLabel{\thecontentslabel}`
 * `\RpgSetTheme` gives an error if it is used inside a group or environment: some of a theme (such as its strings) is global, so the end of the group would only partly undo it
 * The `prefix` and `empty-prefix` keys of `RpgMap` are now unset by default, so that the `area-label` string is used. Setting either one replaces the label for that map, and an empty one gives the number alone, as before
+* The text the dnd theme generates is now made of strings, and follows the document's language: the labels and stock sentences of statblocks (attacks, saving throws, spellcasting, legendary and mythic sections), spell pages and cards, items, feats and `RpgTactics`, along with the defaults of their properties. The strings are listed by category in the 'Wording & Translation' section of the dnd chapter, which also has notes for translators. Author text (names, descriptions, damage types and other property values) is never translated
+* The scifi theme's part pages and contents entries now use the `part-label` string ('Teil 1' in German), so the scifi theme has no hard-coded text left
+* The dnd strings are available in all 16 languages of the core. **As with the core strings, these translations were made by an LLM, and have not yet been checked by a speaker of the language**
+* The skills of a dnd statblock may be typed in the document's language (`skills={Athlétisme}` in French), as well as in English, and are shown in the document's language
+* Added the `article` property to dnd statblocks: the word placed before the creature's name in the generated text ('the goblin'), which defaults to the language's article and may be set to suit the name (`la` for a feminine French name, or empty for a proper name). The `singular` flag is now a shorthand for `article=`. The `article` of `RpgTactics` now defaults to the language's article too
+* In languages which join the damage type and the word for 'damage' into one word (German, Dutch, Swedish, Danish, Norwegian and Finnish), the author writes the whole phrase as the damage type (`dmg-type=Hiebschaden`), and the theme adds no word for 'damage'
+* Added the core strings `prerequisite` ('Prerequisite: #1'), used by the feats of the default and dnd themes, and `label-separator` (':', or '~:' in French), placed between a label and what it introduces
 
 ### New Features
+* Added the `miss` and `hit-or-miss` options to `\RpgStatAttack` (`\attack`), for the effect of an attack on a miss ('*Miss:* Half damage.') and whether it hits or misses ('*Hit or Miss:* …'), as in the 2024 statblocks
+* Added the `custom-target` option to `\RpgStatSaveEffect` (`\save`), which gives who must make the save as it is written, in place of the text made from the target, shape and size
+* The default theme's `RpgFeat` accepts `prerequisite` as well as `requires`, as the dnd theme does
 * Added `\RpgByNumber{number}{rules}{default}`, which chooses a result depending on a number, from a list of `{modulus}{values}{result}` rules (the first which matches wins). It gives compact lookup tables (such as experience points by challenge rating), and the number-dependent text of translations (such as ordinal suffixes, which now use it). A rule with the modulus `=` compares the number as written, so that values which are not integers (such as the challenge rating `1/2`) can be matched
+* Added `\RpgJoin{separator}{first}{second}`, which joins two pieces of text, leaving out the separator when either is blank. It is expandable and can be nested, so a string can drop its empty arguments, and each language can choose the order of the parts and the words between them
 
 ### Bugfixes
+* The hit points of the legacy (2014) dnd statblock are now shown as dice (average and roll), as in the modern statblock, rather than as they were typed
 * A statblock skill given more than once (in both `skills` and `skills-expertise`, or twice in one list) is now listed only once, with expertise taking priority. Previously it was listed twice, and a doubled Perception also inflated the passive Perception
 * Spaces around the items of `skills` and `skills-expertise` (such as `skills={stealth , perception}`) no longer stop a skill from being recognised, and a trailing comma no longer adds an empty skill
 * The docs gave the default of `\RpgNumberSetDigits` as 3: it is 4, so that 1234 is typeset as 1,234. Its example now uses 5, so that the setting has a visible effect
 * Content added to a single page's background with eso-pic's `\AddToShipoutPictureBG*` is now visible above a paper image (`\RpgThemePaperImage`, such as the dnd theme's paper). Previously the paper image pushed it a page-width to the right, off the page
 
+### Deprecated
+* The `custom-origin` and `custom-shape` options of `\RpgStatSaveEffect` (`\save`) are deprecated in favour of `custom-target`. They still work, but give a warning, and will be removed at the next major release
+
 ### Style Changes
+* Chapter headings (in the default and dnd themes) and the running header put a colon between the label and the name ('Chapter 3: Name', and 'CHAPTER 3: NAME' rather than 'CHAPTER 3. NAME'), using the new `label-separator` string
+* The feats of the default theme are labelled 'Prerequisite:' rather than 'Requires:', using the core `prerequisite` string
+* The `extra` text of a dnd attack now continues the damage sentence, and is followed by its full stop ('… slashing damage and the target is grappled.')
+* The line of a dnd item giving its rarity, type and attunement now ends with a full stop
 * The D&D skills of a statblock are shown in the same case however they are typed (`skills={PERCEPTION}` gives `Perception`)
 * `RpgTactics` leaves out the rule beneath its header when the body is empty (or holds only spaces and blank lines)
 * `RpgTactics` boxes are now at least as tall as the 'Monster Tactics' label on their spine, so that the label no longer overhangs short boxes

@@ -109,7 +109,7 @@
 
 			\begin{multiattack}[Spinning Swords]{The \name{} makes three attacks with any combination of its Scimitar or Flame Blade}
 			\melee{Scimitar}[modifier=dex, dmg=1d6+\RpgStatMod{dex}, dmg-type=slashing]
-			\melee{Flame Blade}[type=spell, modifier=cha, dmg=3d6, dmg-type=fire]
+			\melee{Flame Blade}[type=spell, modifier=cha, dmg=3d6, dmg-type=fire, extra={and the target catches fire}, miss={Half damage}]
 			\end{multiattack}
 	\end{RpgStat}
 
@@ -173,7 +173,7 @@
 			\save{Venom Spray}[modifier=dex, dc=12, shape=cone, size=15,
 				failure={\RpgDice{3d6} poison damage}, success={Half damage}]
 
-			\save{Destroy the World}[custom-origin={All creatures in the entire world}, failure={\RpgDice{100d100} force damage}]
+			\save{Destroy the World}[custom-target={All creatures in the entire world}, failure={\RpgDice{100d100} force damage}]
 	\end{RpgStat}
 
 % example = dnd-stat-spells

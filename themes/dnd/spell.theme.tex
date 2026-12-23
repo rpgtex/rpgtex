@@ -5,13 +5,13 @@
 %% Helpful user macros
 %%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\DeclareDocumentCommand\RpgSpellUpcast{O{The~damage~increases~by} m  O{1}}
+\DeclareDocumentCommand\RpgSpellUpcast{O{\RpgString{default/upcast-lead}} m  O{1}}
 {
-	\subparagraph{At~higher~levels} #1~#2~for~every~\str_compare:eNeF{#3}{=}{1}{#3~}\RpgPlural*{#3}{spell~level}~above~\RpgOrdinal{\__rpg_dndSpellLevel}~used~to~cast~this~spell.
+	\subparagraph{\RpgString{spell/higher-levels}} \RpgString{spell/upcast}{#1}{#2}{#3}{\__rpg_dndSpellLevel}
 }
-\DeclareDocumentCommand\RpgCantripScaling{O{Damage} m m m m}
+\DeclareDocumentCommand\RpgCantripScaling{O{\RpgString{default/scaling-header}} m m m m}
 {
-This~cantrip~improves~with~your~character~level:
+\RpgString{spell/cantrip-scaling}
 
 \RpgIfSwitch{UseSpellCard}
 {
@@ -19,7 +19,8 @@ This~cantrip~improves~with~your~character~level:
 }{
 	\begin{RpgTable}{X Y Y Y Y }
 		}
-		{ Level} & 1st & 5th & 11th & 17th
+		{ \RpgString{spell/scaling-level} } & \RpgString{spell/scaling-column}{1} & \RpgString{spell/scaling-column}{5}
+		& \RpgString{spell/scaling-column}{11} & \RpgString{spell/scaling-column}{17}
 		\\
 		{\RpgFontTableHeader  #1} & #2 & #3 & #4 & #5
 	\end{RpgTable}
@@ -32,10 +33,10 @@ This~cantrip~improves~with~your~character~level:
 
 \RpgSpellAddProperty	{school}		{\__rpg_dndSpellSchool} 	{}
 \RpgSpellAddProperty	{level}			{\__rpg_dndSpellLevel}		{0}
-\RpgSpellAddProperty	{casting-time}	{\__rpg_dndSpellCastingTime}{1~action}
-\RpgSpellAddProperty	{range}			{\__rpg_dndSpellRange } 	{self}
-\RpgSpellAddProperty	{components}	{\__rpg_dndSpellComponents} {VSM}
-\RpgSpellAddProperty	{duration}		{\__rpg_dndSpellDuration}	{Instantaneous}
+\RpgSpellAddProperty	{casting-time}	{\__rpg_dndSpellCastingTime}{\RpgString{default/casting-time}}
+\RpgSpellAddProperty	{range}			{\__rpg_dndSpellRange } 	{\RpgString{default/spell-range}}
+\RpgSpellAddProperty	{components}	{\__rpg_dndSpellComponents} {\RpgString{default/components}}
+\RpgSpellAddProperty	{duration}		{\__rpg_dndSpellDuration}	{\RpgString{default/duration}}
 \RpgSpellAddProperty	{source}		{\__rpg_dndSpellSource} 	{}
 \RpgSpellAddProperty	{area}			{\__rpg_dndSpellArea}	 	{}
 
@@ -59,13 +60,13 @@ This~cantrip~improves~with~your~character~level:
 			labelsep = \__rpg_SpaceDim,
 			after    = { \vspace{4pt plus 1pt minus 1pt} },
 		]
-		\item [ Casting~time : ] \RpgGetKey{casting-time}
-		\item [ \__rpg_dndSpellTmpTitle       : ] \__rpg_dndSpellTmp
-		\item [ Components  : ] \RpgGetKey{components}
-		\item [ Duration    : ] \RpgGetKey{duration}
-			 
+		\item [ \RpgString{spell/casting-time}\RpgString{label-separator} ] \RpgGetKey{casting-time}
+		\item [ \__rpg_dndSpellTmpTitle\RpgString{label-separator} ] \__rpg_dndSpellTmp
+		\item [ \RpgString{spell/components}\RpgString{label-separator} ] \RpgGetKey{components}
+		\item [ \RpgString{spell/duration}\RpgString{label-separator} ] \RpgGetKey{duration}
+
 		%% add the source element if present
-		\tl_if_blank:eF {\__rpg_dndSpellSource}{\item [ Source      : ] \textit{\RpgGetKey{source}} }
+		\tl_if_blank:eF {\__rpg_dndSpellSource}{\item [ \RpgString{spell/source}\RpgString{label-separator} ] \textit{\RpgGetKey{source}} }
 	\end{description}
 
 	%% spell body
@@ -78,15 +79,8 @@ This~cantrip~improves~with~your~character~level:
 	%% GetKey doesn't expand very nicely, so call the macros by name 
 	\ignorespaces
 	\str_compare:eNeTF{\__rpg_dndSpellLevel}{=}{0}
-	{
-		\__rpg_join:NVnn{\l_tmpa_tl}{\__rpg_dndSpellSchool}{Cantrip}{\ }
-		\tl_use:N\l_tmpa_tl
-	}
-	{
-		\__rpg_join:NnVn{\l_tmpa_tl}{\RpgOrdinal{\__rpg_dndSpellLevel}\ level}{\__rpg_dndSpellSchool}{\ }
-		\tl_use:N\l_tmpa_tl
-		% \RpgOrdinal{\__rpg_dndSpellLevel}~level\str_if_empty:nF{\__rpg_dndSpellSchool}{~\__rpg_dndSpellSchool}
-	}
+	{ \RpgString{spell/cantrip-header}{\__rpg_dndSpellSchool} }
+	{ \RpgString{spell/level-header}{\__rpg_dndSpellLevel}{\__rpg_dndSpellSchool} }
 }
 
 \cs_set_protected:Npn \__rpg_dnd_makeRangeOrArea:n#1
@@ -94,11 +88,11 @@ This~cantrip~improves~with~your~character~level:
 
 	\tl_if_empty:eTF{\__rpg_dndSpellArea}
 	{
-		\tl_set:Nn \__rpg_dndSpellTmpTitle{Range}
+		\tl_set:Nn \__rpg_dndSpellTmpTitle{\RpgString{spell/range}}
 		\tl_set:Nn \__rpg_dndSpellTmp{\__rpg_dndSpellRange}
 	}
 	{
-		\tl_set:Nn \__rpg_dndSpellTmpTitle{Area~of~Effect}
+		\tl_set:Nn \__rpg_dndSpellTmpTitle{\RpgString{spell/area}}
 		\tl_set:Nn \__rpg_dndSpellTmp{\__rpg_dndSpellArea#1(\__rpg_dndSpellRange)}
 	}
 }
@@ -150,11 +144,11 @@ This~cantrip~improves~with~your~character~level:
 			\__rpg_dnd_makeRangeOrArea:n{\par}
 			{\RpgFontCardHeader
 				\begin{tabularx}{\linewidth}{YY}
-					\color{TitleRed}Casting~time & \color{TitleRed}\__rpg_dndSpellTmpTitle
+					\color{TitleRed}\RpgString{spell/casting-time} & \color{TitleRed}\__rpg_dndSpellTmpTitle
 					\\
 					\__rpg_dndSpellCastingTime   & \__rpg_dndSpellTmp
 					\\
-					\color{TitleRed}Components   & \color{TitleRed} Duration
+					\color{TitleRed}\RpgString{spell/components} & \color{TitleRed}\RpgString{spell/duration}
 					\\
 					\__rpg_dndSpellComponents    & \__rpg_dndSpellDuration
 				\end{tabularx}
@@ -165,7 +159,7 @@ This~cantrip~improves~with~your~character~level:
 \DeclareDocumentCommand{\AddSpellSource}{}{
 	\tl_if_blank:eF {\__rpg_dndSpellSource}{
 		\vfill
-		\hfil{\it  Source:~\__rpg_dndSpellSource} \hfil
+		\hfil{\it \RpgString{spell/source}\RpgString{label-separator}~\__rpg_dndSpellSource} \hfil
 		%%For some reason \centering has no effect, so manually force centering via hfil
 	}
 }
