@@ -1,0 +1,188 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% dnd Strings: Italian
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% The Italian text of the dnd strings declared in english.theme.tex. Read in normal syntax
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% TRANSLATED WITH AI, AND NOT YET CHECKED BY A HUMAN. If you speak this language, please check these translations,
+%% correct them, and then delete this notice.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Terms follow the Italian translation of the 5th edition (CA, PF, CD, GS, PE, tiro salvezza, trucchetto, slot)
+%% Check: the subtitle puts the type before the size (`Creatura Media, neutrale')
+%% Check: the article (il, lo, la, l': set by the author) is never contracted, so `di' and `a' never stand before the
+%% name
+
+\RpgStringBlock{italian}
+{
+	%% Defaults
+	\set{default/size}{Media}
+	\set{default/type}{Creatura}
+	\set{default/alignment}{neutrale}
+	\set{default/speed}{9~m}
+	\set{default/article}{il}
+	\set{default/multiattack}{Multiattacco}
+	\set{default/reach}{1,5}
+	\set{default/range}{6/18}
+	\set{default/damage-type}{contundenti}
+	\set{default/plus-type}{taglienti}
+	\set{default/save-size}{18}
+	\set{default/spellcasting}{Incantesimi}
+	\set{default/recharge-time}{giorno}
+	\set{default/mythic-trait-name}{Seconda fase}
+	\set{default/upcast-lead}{I danni aumentano di}
+	\set{default/scaling-header}{Danni}
+	\set{default/casting-time}{1 azione}
+	\set{default/spell-range}{incantatore}
+	\set{default/components}{V, S, M}
+	\set{default/duration}{istantanea}
+	\set{default/mythic-trait}{Quando scende a 0~PF, #1 recupera tutti i punti ferita e si libera di tutti gli effetti negativi.}
+
+	%% Top block
+	\set{ac-label}{CA}
+	\set{hp-label}{PF}
+	\set{speed-label}{Velocità}
+	\set{initiative-label}{Iniziativa}
+
+	%% Abilities
+	\set{ability/str}{FOR}
+	\set{ability/dex}{DES}
+	\set{ability/con}{COS}
+	\set{ability/int}{INT}
+	\set{ability/wis}{SAG}
+	\set{ability/cha}{CAR}
+	\set{ability/strength}{Forza}
+	\set{ability/dexterity}{Destrezza}
+	\set{ability/constitution}{Costituzione}
+	\set{ability/intelligence}{Intelligenza}
+	\set{ability/wisdom}{Saggezza}
+	\set{ability/charisma}{Carisma}
+	\set{ability/of-strength}{su Forza}
+	\set{ability/of-dexterity}{su Destrezza}
+	\set{ability/of-constitution}{su Costituzione}
+	\set{ability/of-intelligence}{su Intelligenza}
+	\set{ability/of-wisdom}{su Saggezza}
+	\set{ability/of-charisma}{su Carisma}
+
+	%% Skills
+	\set{skill/athletics}{Atletica}
+	\set{skill/acrobatics}{Acrobazia}
+	\set{skill/sleight of hand}{Rapidità di mano}
+	\set{skill/stealth}{Furtività}
+	\set{skill/arcana}{Arcano}
+	\set{skill/history}{Storia}
+	\set{skill/investigation}{Indagare}
+	\set{skill/nature}{Natura}
+	\set{skill/religion}{Religione}
+	\set{skill/animal handling}{Addestrare animali}
+	\set{skill/insight}{Intuizione}
+	\set{skill/medicine}{Medicina}
+	\set{skill/perception}{Percezione}
+	\set{skill/survival}{Sopravvivenza}
+	\set{skill/deception}{Inganno}
+	\set{skill/intimidation}{Intimidire}
+	\set{skill/performance}{Intrattenere}
+	\set{skill/persuasion}{Persuasione}
+
+	%% Ability table and details
+	\set{modifier-abbreviated}{mod}
+	\set{save-label}{TS}
+	\set{score-and-modifier}{#1 (#2)}
+	\set{book-origin}{Fonte: #1}
+	\set{subtitle}{\RpgJoin{, }{\RpgJoin{ }{#2}{#1}}{#3}}
+	\set{skills}{Abilità}
+	\set{saving-throws}{Tiri salvezza}
+	\set{damage-vuln}{Vulnerabilità ai danni}
+	\set{damage-resist}{Resistenze ai danni}
+	\set{damage-immune}{Immunità ai danni}
+	\set{condition-immune}{Immunità alle condizioni}
+	\set{senses}{Sensi}
+	\set{passive-perception}{Percezione passiva #1}
+	\set{languages}{Linguaggi}
+	\set{challenge}{Grado di sfida}
+	\set{challenge-text}{#1 (#2~PE, bonus di competenza #3)}
+
+	%% Actions
+	\set{action-cost}{(\RpgPlural[azioni]{#1}{azione})}
+	\set{reaction-trigger}{(Innesco: #1)}
+
+	%% Attacks
+	\set{distance-unit}{~m}
+	\set{attack/type-weapon}{con arma}
+	\set{attack/type-spell}{con incantesimo}
+	\set{attack/melee}{Attacco \RpgJoin{\ }{#1}{da mischia} (#2):}
+	\set{attack/ranged}{Attacco \RpgJoin{\ }{#1}{a distanza} (#2):}
+	\set{attack/both}{Attacco \RpgJoin{\ }{#1}{da mischia (#2) o a distanza (#3)}:}
+	\set{attack/to-hit}{#1 al tiro per colpire.}
+	\set{attack/on-hit}{Colpito:}
+	\set{attack/on-miss}{Mancato:}
+	\set{attack/hit-or-miss}{Colpito o mancato:}
+	\set{attack/damage}{#1 danni #2}
+	\set{attack/damage-or}{, o \RpgJoin{\ }{#1 danni #2}{#3}}
+	\set{attack/damage-plus}{\ più #1 danni #2}
+
+	%% Saving throws
+	\set{dc}{CD~#1}
+	\set{save/one-creature}{Una creatura entro #1}
+	\set{save/one-enemy}{Un nemico entro #1}
+	\set{save/all-creatures}{Tutte le creature}
+	\set{save/all-enemies}{Tutti i nemici}
+	\set{save/area}{#1 #2}
+	\set{save/cone}{in un cono di #1}
+	\set{save/sphere}{in una sfera di #1 di raggio}
+	\set{save/line}{in una linea di #1}
+	\set{save/cube}{in un cubo di #1}
+	\set{save/self}{in un raggio di #1} %% not #2: `da' + `il goblin' would need contracting to `dal'
+	\set{save/choose}{Scegli #1.}
+	\set{save/must-make}{#1 deve effettuare un tiro salvezza #3 con #2.}
+	\set{save/must-make-plural}{#1 devono effettuare un tiro salvezza #3 con #2.}
+	\set{save/on-failure}{Fallimento:}
+	\set{save/on-success}{Successo:}
+
+	%% Spellcasting
+	\set{spell/intro}{\RpgJoin{\ }{\RpgJoin{\ }{#1 può lanciare i seguenti incantesimi}{#2}}{#3}.}
+	\set{spell/at-level}{al \RpgOrdinal{#1}~livello}
+	\set{spell/innate}{senza componenti}
+	\set{spell/bonus}{I suoi incantesimi hanno #1 al tiro per colpire e CD del tiro salvezza~#2.}
+	\set{spell/cantrips}{Trucchetti:}
+	\set{spell/slots}{\RpgOrdinal{#1}~livello (\RpgPlural{#2}{slot}):}
+	\set{spell/level-at-will}{\RpgOrdinal{#1}~livello (a volontà):}
+	\set{spell/at-will}{A volontà:}
+	\set{spell/per-time}{#1/#2:}
+	\set{spell/per-time-each}{#1/#2 ciascuno:}
+
+	%% Legendary and mythic
+	\set{legendary/title}{Azioni leggendarie (\RpgPlural[utilizzi]{#1}{utilizzo})}
+	\set{legendary/intro}{Immediatamente dopo il turno di un'altra creatura, #1 può spendere un'azione leggendaria per effettuare una delle azioni seguenti. Recupera le azioni spese all'inizio di ogni suo turno.}
+	\set{legendary/defiance-name}{Sfida leggendaria}
+	\set{legendary/defiance}{#1 ripete un tiro salvezza fallito nell'ultima ora il cui effetto è ancora in corso. Le penalità associate a quell'effetto vengono ignorate per questo nuovo tiro salvezza. In caso di successo, l'effetto termina.}
+	\set{legendary/resistance-name}{Resistenza leggendaria (#1/giorno)}
+	\set{legendary/resistance}{Se #1 fallisce un tiro salvezza, può scegliere di superarlo.}
+	\set{mythic/title}{Mostro mitico}
+	\set{mythic/narration-intro}{Quando il tratto mitico si attiva, leggi ad alta voce quanto segue:}
+	\set{mythic/gains}{Quando il tratto mitico si attiva, #1 ottiene i tratti seguenti.}
+	\set{mythic/gains-actions}{Quando il tratto mitico si attiva, #1 ottiene i tratti e le azioni leggendarie seguenti.}
+
+	%% Spells
+	\set{spell/cantrip-header}{\RpgJoin{,\ }{Trucchetto}{#1}}
+	\set{spell/level-header}{\RpgJoin{,\ }{\RpgOrdinal{#1}~livello}{#2}}
+	\set{spell/casting-time}{Tempo di lancio}
+	\set{spell/range}{Gittata}
+	\set{spell/area}{Area d'effetto}
+	\set{spell/components}{Componenti}
+	\set{spell/duration}{Durata}
+	\set{spell/source}{Fonte}
+	\set{spell/higher-levels}{A livelli superiori}
+	\set{spell/upcast}{#1 #2 \RpgByNumber{#3}{ {=}{1}{per ogni livello dello slot} }{ogni #3 livelli dello slot} superiore al \RpgOrdinal{#4}.}
+	\set{spell/cantrip-scaling}{Questo trucchetto migliora con il livello del personaggio:}
+	\set{spell/scaling-level}{Livello}
+	\set{spell/scaling-column}{\RpgOrdinal{#1}}
+
+	%% Items
+	\set{item/rarity-type}{\RpgJoin{,\ }{#2}{#1}}
+	\set{item/attunement}{\RpgJoin{\ }{Richiede sintonia}{#1}}
+
+	%% Tactics
+	\set{tactics/spine}{Tattiche del mostro}
+	\set{tactics/engages}{Ingaggio}
+	\set{tactics/targets}{Bersagli}
+	\set{tactics/retreats}{Ritirata}
+}

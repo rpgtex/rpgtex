@@ -14,7 +14,7 @@
 	%% Adds a contour (of the default ContourColor) around the chapter
 	\titleformat {\chapter}
 		{ \RpgFontChapter } % format
-		{ \RpgContour{\RpgChapterLabel{\thechapter}:} } % label
+		{ \RpgContour{\RpgChapterLabel{\thechapter}\RpgString{label-separator}} } % label
 		{ \wordsep } % sep
 		{ \RpgContour} % before-code
 }

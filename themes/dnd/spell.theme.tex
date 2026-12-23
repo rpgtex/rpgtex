@@ -60,13 +60,13 @@
 			labelsep = \__rpg_SpaceDim,
 			after    = { \vspace{4pt plus 1pt minus 1pt} },
 		]
-		\item [ \RpgString{label-colon}{\RpgString{spell/casting-time}} ] \RpgGetKey{casting-time}
-		\item [ \RpgString{label-colon}{\__rpg_dndSpellTmpTitle} ] \__rpg_dndSpellTmp
-		\item [ \RpgString{label-colon}{\RpgString{spell/components}} ] \RpgGetKey{components}
-		\item [ \RpgString{label-colon}{\RpgString{spell/duration}} ] \RpgGetKey{duration}
+		\item [ \RpgString{spell/casting-time}\RpgString{label-separator} ] \RpgGetKey{casting-time}
+		\item [ \__rpg_dndSpellTmpTitle\RpgString{label-separator} ] \__rpg_dndSpellTmp
+		\item [ \RpgString{spell/components}\RpgString{label-separator} ] \RpgGetKey{components}
+		\item [ \RpgString{spell/duration}\RpgString{label-separator} ] \RpgGetKey{duration}
 
 		%% add the source element if present
-		\tl_if_blank:eF {\__rpg_dndSpellSource}{\item [ \RpgString{label-colon}{\RpgString{spell/source}} ] \textit{\RpgGetKey{source}} }
+		\tl_if_blank:eF {\__rpg_dndSpellSource}{\item [ \RpgString{spell/source}\RpgString{label-separator} ] \textit{\RpgGetKey{source}} }
 	\end{description}
 
 	%% spell body
@@ -159,7 +159,7 @@
 \DeclareDocumentCommand{\AddSpellSource}{}{
 	\tl_if_blank:eF {\__rpg_dndSpellSource}{
 		\vfill
-		\hfil{\it \RpgString{label-colon}{\RpgString{spell/source}}~\__rpg_dndSpellSource} \hfil
+		\hfil{\it \RpgString{spell/source}\RpgString{label-separator}~\__rpg_dndSpellSource} \hfil
 		%%For some reason \centering has no effect, so manually force centering via hfil
 	}
 }

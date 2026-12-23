@@ -1,0 +1,190 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% dnd Strings: Dutch
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% The Dutch text of the dnd strings declared in english.theme.tex. Read in normal syntax
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% TRANSLATED WITH AI, AND NOT YET CHECKED BY A HUMAN. If you speak this language, please check these translations,
+%% correct them, and then delete this notice.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% There is no official Dutch translation of the 5th edition: the terms are common Dutch ones (PK for pantserklasse,
+%% LP for levenspunten, MG for moeilijkheidsgraad, EP, reddingsworp, kunstje, spreukplaats)
+%% Check: the attack line is built as a compound (Wapenaanval), so the types run straight into `aanval'
+%% The damage line: the language joins the damage type and `damage' into one word, so the author writes the whole
+%% phrase as the type (`dmg-type=snijschade', or `dmg-type={necrotische schade}'), and the strings add no word of their
+%% own
+
+\RpgStringBlock{dutch}
+{
+	%% Defaults
+	\set{default/size}{Middelgroot}
+	\set{default/type}{wezen}
+	\set{default/alignment}{neutraal}
+	\set{default/speed}{9~m}
+	\set{default/article}{de}
+	\set{default/multiattack}{Meervoudige aanval}
+	\set{default/reach}{1,5}
+	\set{default/range}{6/18}
+	\set{default/damage-type}{slagschade}
+	\set{default/plus-type}{snijschade}
+	\set{default/save-size}{18}
+	\set{default/spellcasting}{Spreuken}
+	\set{default/recharge-time}{dag}
+	\set{default/mythic-trait-name}{Tweede fase}
+	\set{default/upcast-lead}{De schade neemt toe met}
+	\set{default/scaling-header}{Schade}
+	\set{default/casting-time}{1 actie}
+	\set{default/spell-range}{zelf}
+	\set{default/components}{V, S, M}
+	\set{default/duration}{Onmiddellijk}
+	\set{default/mythic-trait}{Wanneer #1 tot 0~LP daalt, worden alle levenspunten hersteld en alle negatieve effecten beëindigd.}
+
+	%% Top block
+	\set{ac-label}{PK}
+	\set{hp-label}{LP}
+	\set{speed-label}{Snelheid}
+	\set{initiative-label}{Initiatief}
+
+	%% Abilities
+	\set{ability/str}{KRA}
+	\set{ability/dex}{BEH}
+	\set{ability/con}{CON}
+	\set{ability/int}{INT}
+	\set{ability/wis}{WIJ}
+	\set{ability/cha}{CHA}
+	\set{ability/strength}{Kracht}
+	\set{ability/dexterity}{Behendigheid}
+	\set{ability/constitution}{Constitutie}
+	\set{ability/intelligence}{Intelligentie}
+	\set{ability/wisdom}{Wijsheid}
+	\set{ability/charisma}{Charisma}
+	\set{ability/of-strength}{Kracht}
+	\set{ability/of-dexterity}{Behendigheid}
+	\set{ability/of-constitution}{Constitutie}
+	\set{ability/of-intelligence}{Intelligentie}
+	\set{ability/of-wisdom}{Wijsheid}
+	\set{ability/of-charisma}{Charisma}
+
+	%% Skills
+	\set{skill/athletics}{Atletiek}
+	\set{skill/acrobatics}{Acrobatiek}
+	\set{skill/sleight of hand}{Vingervlugheid}
+	\set{skill/stealth}{Sluipen}
+	\set{skill/arcana}{Arcana}
+	\set{skill/history}{Geschiedenis}
+	\set{skill/investigation}{Onderzoek}
+	\set{skill/nature}{Natuur}
+	\set{skill/religion}{Religie}
+	\set{skill/animal handling}{Dierenomgang}
+	\set{skill/insight}{Inzicht}
+	\set{skill/medicine}{Geneeskunde}
+	\set{skill/perception}{Waarneming}
+	\set{skill/survival}{Overleven}
+	\set{skill/deception}{Misleiding}
+	\set{skill/intimidation}{Intimidatie}
+	\set{skill/performance}{Optreden}
+	\set{skill/persuasion}{Overtuigen}
+
+	%% Ability table and details
+	\set{modifier-abbreviated}{mod}
+	\set{save-label}{RW}
+	\set{score-and-modifier}{#1 (#2)}
+	\set{book-origin}{Bron: #1}
+	\set{subtitle}{\RpgJoin{, }{\RpgJoin{ }{#1}{#2}}{#3}}
+	\set{skills}{Vaardigheden}
+	\set{saving-throws}{Reddingsworpen}
+	\set{damage-vuln}{Schadekwetsbaarheden}
+	\set{damage-resist}{Schadeweerstanden}
+	\set{damage-immune}{Schade-immuniteiten}
+	\set{condition-immune}{Toestandsimmuniteiten}
+	\set{senses}{Zintuigen}
+	\set{passive-perception}{passieve Waarneming #1}
+	\set{languages}{Talen}
+	\set{challenge}{Uitdaging}
+	\set{challenge-text}{#1 (#2~EP, bekwaamheidsbonus #3)}
+
+	%% Actions
+	\set{action-cost}{(\RpgPlural[acties]{#1}{actie})}
+	\set{reaction-trigger}{(Aanleiding: #1)}
+
+	%% Attacks
+	\set{distance-unit}{~m}
+	\set{attack/type-weapon}{Wapen}
+	\set{attack/type-spell}{Spreuk}
+	\set{attack/melee}{#1aanval van dichtbij (#2):}
+	\set{attack/ranged}{#1aanval op afstand (#2):}
+	\set{attack/both}{#1aanval van dichtbij (#2) of op afstand (#3):}
+	\set{attack/to-hit}{#1 om te raken.}
+	\set{attack/on-hit}{Raak:}
+	\set{attack/on-miss}{Mis:}
+	\set{attack/hit-or-miss}{Raak of mis:}
+	\set{attack/damage}{#1 #2}
+	\set{attack/damage-or}{, of \RpgJoin{\ }{#1 #2}{#3}}
+	\set{attack/damage-plus}{\ plus #1 #2}
+
+	%% Saving throws
+	\set{dc}{MG~#1}
+	\set{save/one-creature}{Eén wezen binnen #1}
+	\set{save/one-enemy}{Eén vijand binnen #1}
+	\set{save/all-creatures}{Alle wezens}
+	\set{save/all-enemies}{Alle vijanden}
+	\set{save/area}{#1 #2}
+	\set{save/cone}{in een kegel van #1}
+	\set{save/sphere}{in een bol met een straal van #1}
+	\set{save/line}{in een lijn van #1}
+	\set{save/cube}{in een kubus van #1}
+	\set{save/self}{binnen #1 van #2}
+	\set{save/choose}{Kies #1.}
+	\set{save/must-make}{#1 moet een reddingsworp op #3 (#2) doen.}
+	\set{save/must-make-plural}{#1 moeten een reddingsworp op #3 (#2) doen.}
+	\set{save/on-failure}{Mislukt:}
+	\set{save/on-success}{Geslaagd:}
+
+	%% Spellcasting
+	\set{spell/intro}{#1 kan de volgende spreuken \RpgJoin{\ }{\RpgJoin{\ }{#2}{#3}}{uitspreken}.}
+	\set{spell/at-level}{op niveau~#1}
+	\set{spell/innate}{zonder componenten}
+	\set{spell/bonus}{Spreukaanval #1, reddingsworp-MG~#2.}
+	\set{spell/cantrips}{Kunstjes:}
+	\set{spell/slots}{Niveau~#1 (\RpgPlural[plaatsen]{#2}{plaats}):}
+	\set{spell/level-at-will}{Niveau~#1 (naar believen):}
+	\set{spell/at-will}{Naar believen:}
+	\set{spell/per-time}{#1/#2:}
+	\set{spell/per-time-each}{#1/#2 elk:}
+
+	%% Legendary and mythic
+	\set{legendary/title}{Legendarische acties (\RpgPlural{#1}{keer})}
+	\set{legendary/intro}{Direct na de beurt van een ander wezen kan #1 een legendarische actie besteden om een van de volgende acties uit te voeren. Bestede acties worden aan het begin van elke eigen beurt herwonnen.}
+	\set{legendary/defiance-name}{Legendarisch verzet}
+	\set{legendary/defiance}{#1 herhaalt een reddingsworp die in het afgelopen uur is mislukt en waarvan het effect nog voortduurt. Nadelen die bij dat effect horen, worden bij deze nieuwe reddingsworp genegeerd. Bij succes eindigt het effect.}
+	\set{legendary/resistance-name}{Legendarische weerstand (#1/dag)}
+	\set{legendary/resistance}{Als #1 een reddingsworp niet haalt, mag in plaats daarvan voor een succes worden gekozen.}
+	\set{mythic/title}{Mythisch monster}
+	\set{mythic/narration-intro}{Wanneer de mythische eigenschap wordt geactiveerd, lees dan het volgende voor:}
+	\set{mythic/gains}{Wanneer de mythische eigenschap wordt geactiveerd, krijgt #1 de volgende eigenschappen.}
+	\set{mythic/gains-actions}{Wanneer de mythische eigenschap wordt geactiveerd, krijgt #1 de volgende eigenschappen en legendarische acties.}
+
+	%% Spells
+	\set{spell/cantrip-header}{\RpgJoin{,\ }{Kunstje}{#1}}
+	\set{spell/level-header}{\RpgJoin{,\ }{Niveau~#1}{#2}}
+	\set{spell/casting-time}{Uitspreektijd}
+	\set{spell/range}{Bereik}
+	\set{spell/area}{Invloedsgebied}
+	\set{spell/components}{Componenten}
+	\set{spell/duration}{Duur}
+	\set{spell/source}{Bron}
+	\set{spell/higher-levels}{Op hogere niveaus}
+	\set{spell/upcast}{#1 #2 \RpgByNumber{#3}{ {=}{1}{per spreukplaatsniveau} }{per #3 spreukplaatsniveaus} boven niveau~#4.}
+	\set{spell/cantrip-scaling}{Dit kunstje wordt sterker met je personageniveau:}
+	\set{spell/scaling-level}{Niveau}
+	\set{spell/scaling-column}{\RpgOrdinal{#1}}
+
+	%% Items
+	\set{item/rarity-type}{\RpgJoin{,\ }{#2}{#1}}
+	\set{item/attunement}{\RpgJoin{\ }{Vereist afstemming}{#1}}
+
+	%% Tactics
+	\set{tactics/spine}{Monstertactieken}
+	\set{tactics/engages}{Gevecht}
+	\set{tactics/targets}{Doelwitten}
+	\set{tactics/retreats}{Terugtrekking}
+}

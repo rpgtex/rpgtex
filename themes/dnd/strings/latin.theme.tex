@@ -1,0 +1,190 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% dnd Strings: Latin
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% The Latin text of the dnd strings declared in english.theme.tex. Read in normal syntax
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% TRANSLATED WITH AI, AND NOT YET CHECKED BY A HUMAN. If you speak this language, please check these translations,
+%% correct them, and then delete this notice.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% There is no Latin translation of the game: the terms are coined here (CA for classis armaturae, PV for puncta
+%% vitae, GD for gradus difficultatis, PE for puncta experientiae, iactus salutis, incantatiuncula)
+%% Latin has no articles, so the creature's name stands alone (default/article is empty), and the sentences are
+%% written with the name as their subject, in the nominative, since a name cannot be declined. The damage type and
+%% the ability follow in the genitive (damni contundentis, iactum salutis Sapientiae)
+%% Check: the subtitle puts the type before the size (`Creatura media, neutralis')
+
+\RpgStringBlock{latin}
+{
+	%% Defaults
+	\set{default/size}{media}
+	\set{default/type}{Creatura}
+	\set{default/alignment}{neutralis}
+	\set{default/speed}{9~m}
+	\set{default/article}{}
+	\set{default/multiattack}{Impetus multiplex}
+	\set{default/reach}{1,5}
+	\set{default/range}{6/18}
+	\set{default/damage-type}{contundentis}
+	\set{default/plus-type}{secantis}
+	\set{default/save-size}{18}
+	\set{default/spellcasting}{Incantatio}
+	\set{default/recharge-time}{die}
+	\set{default/mythic-trait-name}{Phasis secunda}
+	\set{default/upcast-lead}{Damnum augetur}
+	\set{default/scaling-header}{Damnum}
+	\set{default/casting-time}{1 actio}
+	\set{default/spell-range}{ipse}
+	\set{default/components}{V, S, M}
+	\set{default/duration}{momentanea}
+	\set{default/mythic-trait}{Si ad 0~PV cadit, #1 omnia puncta vitae recuperat et omnes effectus adversos removet.}
+
+	%% Top block
+	\set{ac-label}{CA}
+	\set{hp-label}{PV}
+	\set{speed-label}{Celeritas}
+	\set{initiative-label}{Initium}
+
+	%% Abilities
+	\set{ability/str}{ROB}
+	\set{ability/dex}{AGI}
+	\set{ability/con}{FIR}
+	\set{ability/int}{INT}
+	\set{ability/wis}{SAP}
+	\set{ability/cha}{AUC}
+	\set{ability/strength}{Robur}
+	\set{ability/dexterity}{Agilitas}
+	\set{ability/constitution}{Firmitas}
+	\set{ability/intelligence}{Intellegentia}
+	\set{ability/wisdom}{Sapientia}
+	\set{ability/charisma}{Auctoritas}
+	\set{ability/of-strength}{Roboris}
+	\set{ability/of-dexterity}{Agilitatis}
+	\set{ability/of-constitution}{Firmitatis}
+	\set{ability/of-intelligence}{Intellegentiae}
+	\set{ability/of-wisdom}{Sapientiae}
+	\set{ability/of-charisma}{Auctoritatis}
+
+	%% Skills
+	\set{skill/athletics}{Athletica}
+	\set{skill/acrobatics}{Acrobatica}
+	\set{skill/sleight of hand}{Praestigiae}
+	\set{skill/stealth}{Furtivitas}
+	\set{skill/arcana}{Arcana}
+	\set{skill/history}{Historia}
+	\set{skill/investigation}{Investigatio}
+	\set{skill/nature}{Natura}
+	\set{skill/religion}{Religio}
+	\set{skill/animal handling}{Cura animalium}
+	\set{skill/insight}{Perspicacia}
+	\set{skill/medicine}{Medicina}
+	\set{skill/perception}{Perceptio}
+	\set{skill/survival}{Ars vivendi in agris}
+	\set{skill/deception}{Fallacia}
+	\set{skill/intimidation}{Minae}
+	\set{skill/performance}{Ars scaenica}
+	\set{skill/persuasion}{Persuasio}
+
+	%% Ability table and details
+	\set{modifier-abbreviated}{mod.}
+	\set{save-label}{sal.}
+	\set{score-and-modifier}{#1 (#2)}
+	\set{book-origin}{Fons: #1}
+	\set{subtitle}{\RpgJoin{, }{\RpgJoin{ }{#2}{#1}}{#3}}
+	\set{skills}{Peritiae}
+	\set{saving-throws}{Iactus salutis}
+	\set{damage-vuln}{Vulnerabilitates damni}
+	\set{damage-resist}{Resistentiae damni}
+	\set{damage-immune}{Immunitates damni}
+	\set{condition-immune}{Immunitates condicionum}
+	\set{senses}{Sensus}
+	\set{passive-perception}{Perceptio passiva #1}
+	\set{languages}{Linguae}
+	\set{challenge}{Periculum}
+	\set{challenge-text}{#1 (#2~PE, peritiae bonus #3)}
+
+	%% Actions
+	\set{action-cost}{(\RpgPlural[actiones]{#1}{actio})}
+	\set{reaction-trigger}{(Causa: #1)}
+
+	%% Attacks
+	\set{distance-unit}{~m}
+	\set{attack/type-weapon}{armis}
+	\set{attack/type-spell}{magia}
+	\set{attack/melee}{\RpgJoin{\ }{Impetus comminus}{#1} (#2):}
+	\set{attack/ranged}{\RpgJoin{\ }{Impetus eminus}{#1} (#2):}
+	\set{attack/both}{\RpgJoin{\ }{Impetus comminus (#2) vel eminus (#3)}{#1}:}
+	\set{attack/to-hit}{#1 ad feriendum.}
+	\set{attack/on-hit}{Ictus:}
+	\set{attack/on-miss}{Frustra:}
+	\set{attack/hit-or-miss}{Ictus vel frustra:}
+	\set{attack/damage}{#1 damni #2}
+	\set{attack/damage-or}{, vel \RpgJoin{\ }{#1 damni #2}{#3}}
+	\set{attack/damage-plus}{\ et #1 damni #2}
+
+	%% Saving throws
+	\set{dc}{GD~#1}
+	\set{save/one-creature}{Una creatura intra #1}
+	\set{save/one-enemy}{Unus hostis intra #1}
+	\set{save/all-creatures}{Omnes creaturae}
+	\set{save/all-enemies}{Omnes hostes}
+	\set{save/area}{#1 #2}
+	\set{save/cone}{in cono #1}
+	\set{save/sphere}{in sphaera radii #1}
+	\set{save/line}{in linea #1}
+	\set{save/cube}{in cubo #1}
+	\set{save/self}{intra #1}
+	\set{save/choose}{Elige #1.}
+	\set{save/must-make}{#1 iactum salutis #3 (#2) facere debet.}
+	\set{save/must-make-plural}{#1 iactum salutis #3 (#2) facere debent.}
+	\set{save/on-failure}{Si deficit:}
+	\set{save/on-success}{Si succedit:}
+
+	%% Spellcasting
+	\set{spell/intro}{#1 incantamenta sequentia \RpgJoin{\ }{\RpgJoin{\ }{#2}{#3}}{facere potest}.}
+	\set{spell/at-level}{gradu~#1}
+	\set{spell/innate}{sine componentibus}
+	\set{spell/bonus}{Incantamenta eius #1 ad feriendum habent, GD salutis~#2.}
+	\set{spell/cantrips}{Incantatiunculae:}
+	\set{spell/slots}{Gradus~#1 (\RpgPlural[loci]{#2}{locus}):}
+	\set{spell/level-at-will}{Gradus~#1 (ad libitum):}
+	\set{spell/at-will}{Ad libitum:}
+	\set{spell/per-time}{#1/#2:}
+	\set{spell/per-time-each}{#1/#2 singula:}
+
+	%% Legendary and mythic
+	\set{legendary/title}{Actiones legendariae (\RpgPlural{#1}{usus})}
+	\set{legendary/intro}{Statim post vicem alterius creaturae, #1 actionem legendariam impendere potest ut unam ex actionibus sequentibus agat. Actiones impensae initio cuiusque vicis suae recuperantur.}
+	\set{legendary/defiance-name}{Contumacia legendaria}
+	\set{legendary/defiance}{#1 iactum salutis repetit qui hora proxima defecit et cuius effectus adhuc manet. Poenae huius effectus in novo iactu neglegentur. Si succedit, effectus finitur.}
+	\set{legendary/resistance-name}{Resistentia legendaria (#1/die)}
+	\set{legendary/resistance}{Si #1 in iactu salutis deficit, pro eo succedere eligere potest.}
+	\set{mythic/title}{Monstrum mythicum}
+	\set{mythic/narration-intro}{Cum proprietas mythica excitatur, haec clara voce lege:}
+	\set{mythic/gains}{Cum proprietas mythica excitatur, #1 proprietates sequentes accipit.}
+	\set{mythic/gains-actions}{Cum proprietas mythica excitatur, #1 proprietates et actiones legendarias sequentes accipit.}
+
+	%% Spells
+	\set{spell/cantrip-header}{\RpgJoin{,\ }{Incantatiuncula}{#1}}
+	\set{spell/level-header}{\RpgJoin{,\ }{Gradus~#1}{#2}}
+	\set{spell/casting-time}{Tempus incantandi}
+	\set{spell/range}{Spatium}
+	\set{spell/area}{Area effectus}
+	\set{spell/components}{Componentes}
+	\set{spell/duration}{Duratio}
+	\set{spell/source}{Fons}
+	\set{spell/higher-levels}{Gradibus altioribus}
+	\set{spell/upcast}{#1 #2 \RpgByNumber{#3}{ {=}{1}{pro quoque gradu loci} }{pro quibusque #3 gradibus loci} supra gradum~#4.}
+	\set{spell/cantrip-scaling}{Haec incantatiuncula cum gradu personae tuae crescit:}
+	\set{spell/scaling-level}{Gradus}
+	\set{spell/scaling-column}{\RpgOrdinal{#1}}
+
+	%% Items
+	\set{item/rarity-type}{\RpgJoin{,\ }{#2}{#1}}
+	\set{item/attunement}{\RpgJoin{\ }{Coniunctionem requirit}{#1}}
+
+	%% Tactics
+	\set{tactics/spine}{Ratio pugnandi}
+	\set{tactics/engages}{Aggreditur}
+	\set{tactics/targets}{Petit}
+	\set{tactics/retreats}{Recedit}
+}

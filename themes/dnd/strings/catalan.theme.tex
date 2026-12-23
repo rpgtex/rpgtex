@@ -1,0 +1,188 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% dnd Strings: Catalan
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% The Catalan text of the dnd strings declared in english.theme.tex. Read in normal syntax
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% TRANSLATED WITH AI, AND NOT YET CHECKED BY A HUMAN. If you speak this language, please check these translations,
+%% correct them, and then delete this notice.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% There is no official Catalan translation of the 5th edition: the terms follow the Spanish one where Catalan allows
+%% (CA, PC for punts de cop, CD, PX, tirada de salvació, truc)
+%% Check: the subtitle puts the type before the size (`Criatura mitjana, neutral'), with the size agreeing with criatura
+%% Check: the article (el, la, l': set by the author) is never contracted, so `de' and `a' never stand before the name
+
+\RpgStringBlock{catalan}
+{
+	%% Defaults
+	\set{default/size}{mitjana}
+	\set{default/type}{Criatura}
+	\set{default/alignment}{neutral}
+	\set{default/speed}{9~m}
+	\set{default/article}{el}
+	\set{default/multiattack}{Atac múltiple}
+	\set{default/reach}{1,5}
+	\set{default/range}{6/18}
+	\set{default/damage-type}{contundent}
+	\set{default/plus-type}{tallant}
+	\set{default/save-size}{18}
+	\set{default/spellcasting}{Llançament de conjurs}
+	\set{default/recharge-time}{dia}
+	\set{default/mythic-trait-name}{Segona fase}
+	\set{default/upcast-lead}{El dany augmenta en}
+	\set{default/scaling-header}{Dany}
+	\set{default/casting-time}{1 acció}
+	\set{default/spell-range}{personal}
+	\set{default/components}{V, S, M}
+	\set{default/duration}{instantània}
+	\set{default/mythic-trait}{Quan queda a 0~PC, #1 recupera tots els punts de cop i s'allibera de tots els efectes negatius.}
+
+	%% Top block
+	\set{ac-label}{CA}
+	\set{hp-label}{PC}
+	\set{speed-label}{Velocitat}
+	\set{initiative-label}{Iniciativa}
+
+	%% Abilities
+	\set{ability/str}{FOR}
+	\set{ability/dex}{DES}
+	\set{ability/con}{CON}
+	\set{ability/int}{INT}
+	\set{ability/wis}{SAV}
+	\set{ability/cha}{CAR}
+	\set{ability/strength}{Força}
+	\set{ability/dexterity}{Destresa}
+	\set{ability/constitution}{Constitució}
+	\set{ability/intelligence}{Intel·ligència}
+	\set{ability/wisdom}{Saviesa}
+	\set{ability/charisma}{Carisma}
+	\set{ability/of-strength}{de Força}
+	\set{ability/of-dexterity}{de Destresa}
+	\set{ability/of-constitution}{de Constitució}
+	\set{ability/of-intelligence}{d'Intel·ligència}
+	\set{ability/of-wisdom}{de Saviesa}
+	\set{ability/of-charisma}{de Carisma}
+
+	%% Skills
+	\set{skill/athletics}{Atletisme}
+	\set{skill/acrobatics}{Acrobàcies}
+	\set{skill/sleight of hand}{Joc de mans}
+	\set{skill/stealth}{Sigil}
+	\set{skill/arcana}{Coneixement arcà}
+	\set{skill/history}{Història}
+	\set{skill/investigation}{Investigació}
+	\set{skill/nature}{Natura}
+	\set{skill/religion}{Religió}
+	\set{skill/animal handling}{Tracte amb animals}
+	\set{skill/insight}{Perspicàcia}
+	\set{skill/medicine}{Medicina}
+	\set{skill/perception}{Percepció}
+	\set{skill/survival}{Supervivència}
+	\set{skill/deception}{Engany}
+	\set{skill/intimidation}{Intimidació}
+	\set{skill/performance}{Interpretació}
+	\set{skill/persuasion}{Persuasió}
+
+	%% Ability table and details
+	\set{modifier-abbreviated}{mod}
+	\set{save-label}{salv}
+	\set{score-and-modifier}{#1 (#2)}
+	\set{book-origin}{Font: #1}
+	\set{subtitle}{\RpgJoin{, }{\RpgJoin{ }{#2}{#1}}{#3}}
+	\set{skills}{Habilitats}
+	\set{saving-throws}{Tirades de salvació}
+	\set{damage-vuln}{Vulnerabilitats al dany}
+	\set{damage-resist}{Resistències al dany}
+	\set{damage-immune}{Immunitats al dany}
+	\set{condition-immune}{Immunitats a estats}
+	\set{senses}{Sentits}
+	\set{passive-perception}{Percepció passiva #1}
+	\set{languages}{Idiomes}
+	\set{challenge}{Desafiament}
+	\set{challenge-text}{#1 (#2~PX, bonificador de competència #3)}
+
+	%% Actions
+	\set{action-cost}{(\RpgPlural[accions]{#1}{acció})}
+	\set{reaction-trigger}{(Desencadenant: #1)}
+
+	%% Attacks
+	\set{distance-unit}{~m}
+	\set{attack/type-weapon}{amb arma}
+	\set{attack/type-spell}{de conjur}
+	\set{attack/melee}{Atac \RpgJoin{\ }{#1}{cos a cos} (#2):}
+	\set{attack/ranged}{Atac \RpgJoin{\ }{#1}{a distància} (#2):}
+	\set{attack/both}{Atac \RpgJoin{\ }{#1}{cos a cos (#2) o a distància (#3)}:}
+	\set{attack/to-hit}{#1 per encertar.}
+	\set{attack/on-hit}{Impacte:}
+	\set{attack/on-miss}{Fallada:}
+	\set{attack/hit-or-miss}{Impacte o fallada:}
+	\set{attack/damage}{#1 de dany #2}
+	\set{attack/damage-or}{, o \RpgJoin{\ }{#1 de dany #2}{#3}}
+	\set{attack/damage-plus}{\ més #1 de dany #2}
+
+	%% Saving throws
+	\set{dc}{CD~#1}
+	\set{save/one-creature}{Una criatura a #1 o menys}
+	\set{save/one-enemy}{Un enemic a #1 o menys}
+	\set{save/all-creatures}{Totes les criatures}
+	\set{save/all-enemies}{Tots els enemics}
+	\set{save/area}{#1 #2}
+	\set{save/cone}{en un con de #1}
+	\set{save/sphere}{en una esfera de #1 de radi}
+	\set{save/line}{en una línia de #1}
+	\set{save/cube}{en un cub de #1}
+	\set{save/self}{en un radi de #1} %% not #2: `de' + `el goblin' would need contracting to `del'
+	\set{save/choose}{Tria #1.}
+	\set{save/must-make}{#1 ha de superar una tirada de salvació #3 #2.}
+	\set{save/must-make-plural}{#1 han de superar una tirada de salvació #3 #2.}
+	\set{save/on-failure}{Fallada:}
+	\set{save/on-success}{Èxit:}
+
+	%% Spellcasting
+	\set{spell/intro}{\RpgJoin{\ }{\RpgJoin{\ }{#1 pot llançar els conjurs següents}{#2}}{#3}.}
+	\set{spell/at-level}{a nivell~#1}
+	\set{spell/innate}{sense components}
+	\set{spell/bonus}{Els seus conjurs tenen #1 per encertar i CD de salvació~#2.}
+	\set{spell/cantrips}{Trucs:}
+	\set{spell/slots}{Nivell~#1 (\RpgPlural{#2}{espai}):}
+	\set{spell/level-at-will}{Nivell~#1 (a voluntat):}
+	\set{spell/at-will}{A voluntat:}
+	\set{spell/per-time}{#1/#2:}
+	\set{spell/per-time-each}{#1/#2 cadascun:}
+
+	%% Legendary and mythic
+	\set{legendary/title}{Accions llegendàries (\RpgPlural[usos]{#1}{ús})}
+	\set{legendary/intro}{Immediatament després del torn d'una altra criatura, #1 pot gastar una acció llegendària per fer una de les accions següents. Recupera les accions gastades al començament de cadascun dels seus torns.}
+	\set{legendary/defiance-name}{Desafiament llegendari}
+	\set{legendary/defiance}{#1 repeteix una tirada de salvació que ha fallat durant l'última hora i l'efecte de la qual encara dura. Les penalitzacions associades a aquest efecte s'ignoren en aquesta nova tirada. Si la supera, l'efecte s'acaba.}
+	\set{legendary/resistance-name}{Resistència llegendària (#1/dia)}
+	\set{legendary/resistance}{Si #1 falla una tirada de salvació, pot triar superar-la.}
+	\set{mythic/title}{Monstre mític}
+	\set{mythic/narration-intro}{Quan s'activa el tret mític, llegeix el següent en veu alta:}
+	\set{mythic/gains}{Quan s'activa el tret mític, #1 obté els trets següents.}
+	\set{mythic/gains-actions}{Quan s'activa el tret mític, #1 obté els trets i les accions llegendàries següents.}
+
+	%% Spells
+	\set{spell/cantrip-header}{\RpgJoin{,\ }{Truc}{#1}}
+	\set{spell/level-header}{\RpgJoin{,\ }{Nivell~#1}{#2}}
+	\set{spell/casting-time}{Temps de llançament}
+	\set{spell/range}{Abast}
+	\set{spell/area}{Àrea d'efecte}
+	\set{spell/components}{Components}
+	\set{spell/duration}{Durada}
+	\set{spell/source}{Font}
+	\set{spell/higher-levels}{A nivells superiors}
+	\set{spell/upcast}{#1 #2 \RpgByNumber{#3}{ {=}{1}{per cada nivell d'espai} }{per cada #3 nivells d'espai} per sobre del nivell~#4.}
+	\set{spell/cantrip-scaling}{Aquest truc millora amb el nivell del teu personatge:}
+	\set{spell/scaling-level}{Nivell}
+	\set{spell/scaling-column}{\RpgOrdinal{#1}}
+
+	%% Items
+	\set{item/rarity-type}{\RpgJoin{,\ }{#2}{#1}}
+	\set{item/attunement}{\RpgJoin{\ }{Requereix vinculació}{#1}}
+
+	%% Tactics
+	\set{tactics/spine}{Tàctiques del monstre}
+	\set{tactics/engages}{Combat}
+	\set{tactics/targets}{Objectius}
+	\set{tactics/retreats}{Retirada}
+}

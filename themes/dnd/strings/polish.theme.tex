@@ -1,0 +1,191 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% dnd Strings: Polish
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% The Polish text of the dnd strings declared in english.theme.tex. Read in normal syntax
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% TRANSLATED WITH AI, AND NOT YET CHECKED BY A HUMAN. If you speak this language, please check these translations,
+%% correct them, and then delete this notice.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Terms follow the Polish translation of the 5th edition (KP, PW, SIŁ/ZRC/KON/INT/MDR/CHA, ST, PD, komórki czarów)
+%% Polish has no articles, so the creature's name stands alone (default/article is empty), and the sentences are
+%% written with the name as their subject, in the nominative, since a name cannot be declined. Counted nouns take the
+%% three Polish plural forms (1 akcja, 2 akcje, 5 akcji) through \RpgPlural's list of forms
+%% Check: the damage line. The damage arrives as dice text (2 (1k4)), not a number, so `obrażeń' cannot agree with it
+%% (2 obrażenia, 5 obrażeń): the genitive is used throughout, with the damage types to match (obuchowych)
+
+\RpgStringBlock{polish}
+{
+	%% Defaults
+	\set{default/size}{Średni}
+	\set{default/type}{stwór}
+	\set{default/alignment}{neutralny}
+	\set{default/speed}{9~m}
+	\set{default/article}{}
+	\set{default/multiattack}{Wielokrotny atak}
+	\set{default/reach}{1,5}
+	\set{default/range}{6/18}
+	\set{default/damage-type}{obuchowych}
+	\set{default/plus-type}{ciętych}
+	\set{default/save-size}{18}
+	\set{default/spellcasting}{Rzucanie czarów}
+	\set{default/recharge-time}{dzień}
+	\set{default/mythic-trait-name}{Druga faza}
+	\set{default/upcast-lead}{Obrażenia zwiększają się o}
+	\set{default/scaling-header}{Obrażenia}
+	\set{default/casting-time}{1 akcja}
+	\set{default/spell-range}{na siebie}
+	\set{default/components}{W, S, M}
+	\set{default/duration}{natychmiastowy}
+	\set{default/mythic-trait}{Gdy #1 spadnie do 0~PW, odzyskuje wszystkie punkty wytrzymałości i pozbywa się wszystkich negatywnych efektów.}
+
+	%% Top block
+	\set{ac-label}{KP}
+	\set{hp-label}{PW}
+	\set{speed-label}{Szybkość}
+	\set{initiative-label}{Inicjatywa}
+
+	%% Abilities
+	\set{ability/str}{SIŁ}
+	\set{ability/dex}{ZRC}
+	\set{ability/con}{KON}
+	\set{ability/int}{INT}
+	\set{ability/wis}{MDR}
+	\set{ability/cha}{CHA}
+	\set{ability/strength}{Siła}
+	\set{ability/dexterity}{Zręczność}
+	\set{ability/constitution}{Kondycja}
+	\set{ability/intelligence}{Inteligencja}
+	\set{ability/wisdom}{Mądrość}
+	\set{ability/charisma}{Charyzma}
+	%% the save is `rzut obronny na' + the accusative
+	\set{ability/of-strength}{na Siłę}
+	\set{ability/of-dexterity}{na Zręczność}
+	\set{ability/of-constitution}{na Kondycję}
+	\set{ability/of-intelligence}{na Inteligencję}
+	\set{ability/of-wisdom}{na Mądrość}
+	\set{ability/of-charisma}{na Charyzmę}
+
+	%% Skills
+	\set{skill/athletics}{Atletyka}
+	\set{skill/acrobatics}{Akrobatyka}
+	\set{skill/sleight of hand}{Zwinne dłonie}
+	\set{skill/stealth}{Skradanie się}
+	\set{skill/arcana}{Wiedza tajemna}
+	\set{skill/history}{Historia}
+	\set{skill/investigation}{Śledztwo}
+	\set{skill/nature}{Przyroda}
+	\set{skill/religion}{Religia}
+	\set{skill/animal handling}{Opieka nad zwierzętami}
+	\set{skill/insight}{Intuicja}
+	\set{skill/medicine}{Medycyna}
+	\set{skill/perception}{Percepcja}
+	\set{skill/survival}{Sztuka przetrwania}
+	\set{skill/deception}{Oszustwo}
+	\set{skill/intimidation}{Zastraszanie}
+	\set{skill/performance}{Występy}
+	\set{skill/persuasion}{Perswazja}
+
+	%% Ability table and details
+	\set{modifier-abbreviated}{mod}
+	\set{save-label}{RO}
+	\set{score-and-modifier}{#1 (#2)}
+	\set{book-origin}{Źródło: #1}
+	\set{subtitle}{\RpgJoin{, }{\RpgJoin{ }{#1}{#2}}{#3}}
+	\set{skills}{Umiejętności}
+	\set{saving-throws}{Rzuty obronne}
+	\set{damage-vuln}{Podatność na obrażenia}
+	\set{damage-resist}{Odporność na obrażenia}
+	\set{damage-immune}{Niewrażliwość na obrażenia}
+	\set{condition-immune}{Niewrażliwość na stany}
+	\set{senses}{Zmysły}
+	\set{passive-perception}{pasywna Percepcja #1}
+	\set{languages}{Języki}
+	\set{challenge}{Wyzwanie}
+	\set{challenge-text}{#1 (#2~PD, premia z biegłości #3)}
+
+	%% Actions
+	\set{action-cost}{(\RpgPlural[akcje, akcji]{#1}{akcja})}
+	\set{reaction-trigger}{(Wyzwalacz: #1)}
+
+	%% Attacks
+	\set{distance-unit}{~m}
+	\set{attack/type-weapon}{bronią}
+	\set{attack/type-spell}{czarem}
+	\set{attack/melee}{Atak \RpgJoin{\ }{#1}{wręcz} (#2):}
+	\set{attack/ranged}{\RpgJoin{\ }{Dystansowy atak}{#1} (#2):}
+	\set{attack/both}{Atak \RpgJoin{\ }{#1}{wręcz (#2) lub dystansowy (#3)}:}
+	\set{attack/to-hit}{#1 do trafienia.}
+	\set{attack/on-hit}{Trafienie:}
+	\set{attack/on-miss}{Chybienie:}
+	\set{attack/hit-or-miss}{Trafienie lub chybienie:}
+	\set{attack/damage}{#1 obrażeń #2}
+	\set{attack/damage-or}{\ lub \RpgJoin{\ }{#1 obrażeń #2}{#3}}
+	\set{attack/damage-plus}{\ plus #1 obrażeń #2}
+
+	%% Saving throws
+	\set{dc}{ST~#1}
+	\set{save/one-creature}{Jedna istota w promieniu #1}
+	\set{save/one-enemy}{Jeden wróg w promieniu #1}
+	\set{save/all-creatures}{Wszystkie istoty}
+	\set{save/all-enemies}{Wszyscy wrogowie}
+	\set{save/area}{#1 #2}
+	\set{save/cone}{w stożku o długości #1}
+	\set{save/sphere}{w kuli o promieniu #1}
+	\set{save/line}{na linii o długości #1}
+	\set{save/cube}{w sześcianie o boku #1}
+	\set{save/self}{w promieniu #1} %% not #2: the name would need the genitive, and a name cannot be declined; the centre is clear from context
+	\set{save/choose}{Wybierz #1.}
+	\set{save/must-make}{#1 musi wykonać rzut obronny #3 o #2.}
+	\set{save/must-make-plural}{#1 muszą wykonać rzut obronny #3 o #2.}
+	\set{save/on-failure}{Porażka:}
+	\set{save/on-success}{Sukces:}
+
+	%% Spellcasting
+	\set{spell/intro}{\RpgJoin{\ }{\RpgJoin{\ }{#1 może rzucać następujące czary}{#2}}{#3}.}
+	\set{spell/at-level}{na \RpgOrdinal{#1} poziomie}
+	\set{spell/innate}{bez komponentów}
+	\set{spell/bonus}{Premia do trafienia czarami: #1, ST rzutu obronnego: #2.} %% no pronoun, which would need a gender
+	\set{spell/cantrips}{Sztuczki:}
+	\set{spell/slots}{\RpgOrdinal{#1} poziom (\RpgPlural[komórki, komórek]{#2}{komórka}):}
+	\set{spell/level-at-will}{\RpgOrdinal{#1} poziom (do woli):}
+	\set{spell/at-will}{Do woli:}
+	\set{spell/per-time}{#1/#2:}
+	\set{spell/per-time-each}{#1/#2 każdy:}
+
+	%% Legendary and mythic
+	\set{legendary/title}{Akcje legendarne (\RpgPlural[użycia, użyć]{#1}{użycie})}
+	\set{legendary/intro}{Bezpośrednio po turze innej istoty #1 może wydać akcję legendarną, aby wykonać jedną z poniższych akcji. Wydane akcje odzyskuje na początku każdej swojej tury.}
+	\set{legendary/defiance-name}{Legendarny upór}
+	\set{legendary/defiance}{#1 powtarza nieudany w ciągu ostatniej godziny rzut obronny, którego efekt wciąż trwa. Podczas tego rzutu ignoruje wszelkie kary związane z tym efektem. W razie sukcesu efekt się kończy.}
+	\set{legendary/resistance-name}{Legendarna odporność (#1/dzień)}
+	\set{legendary/resistance}{Jeśli #1 nie zda rzutu obronnego, może zamiast tego uznać go za udany.}
+	\set{mythic/title}{Potwór mityczny}
+	\set{mythic/narration-intro}{Gdy cecha mityczna się aktywuje, przeczytaj na głos:}
+	\set{mythic/gains}{Gdy cecha mityczna się aktywuje, #1 zyskuje następujące cechy.}
+	\set{mythic/gains-actions}{Gdy cecha mityczna się aktywuje, #1 zyskuje następujące cechy i akcje legendarne.}
+
+	%% Spells
+	\set{spell/cantrip-header}{\RpgJoin{,\ }{Sztuczka}{#1}}
+	\set{spell/level-header}{\RpgJoin{,\ }{\RpgOrdinal{#1} poziom}{#2}}
+	\set{spell/casting-time}{Czas rzucania}
+	\set{spell/range}{Zasięg}
+	\set{spell/area}{Obszar działania}
+	\set{spell/components}{Komponenty}
+	\set{spell/duration}{Czas trwania}
+	\set{spell/source}{Źródło}
+	\set{spell/higher-levels}{Na wyższych poziomach}
+	\set{spell/upcast}{#1 #2 za \RpgByNumber{#3}{ {=}{1}{każdy poziom komórki} }{każde \RpgPlural[poziomy, poziomów]{#3}{poziom} komórki} powyżej \RpgOrdinal{#4}~poziomu.}
+	\set{spell/cantrip-scaling}{Ta sztuczka staje się silniejsza wraz z poziomem postaci:}
+	\set{spell/scaling-level}{Poziom}
+	\set{spell/scaling-column}{\RpgOrdinal{#1}}
+
+	%% Items
+	\set{item/rarity-type}{\RpgJoin{,\ }{#2}{#1}}
+	\set{item/attunement}{\RpgJoin{\ }{Wymaga dostrojenia}{#1}}
+
+	%% Tactics
+	\set{tactics/spine}{Taktyka potwora}
+	\set{tactics/engages}{Atakuje}
+	\set{tactics/targets}{Cele}
+	\set{tactics/retreats}{Wycofuje się}
+}

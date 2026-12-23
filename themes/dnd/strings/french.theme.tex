@@ -33,7 +33,7 @@
 	\set{default/spell-range}{personnelle}
 	\set{default/components}{V, S, M}
 	\set{default/duration}{instantanée}
-	\set{default/mythic-trait}{Lorsqu'il tombe à 0~PV, #1 récupère tous ses points de vie et se débarrasse de tous les effets négatifs qui l'affectent.}
+	\set{default/mythic-trait}{Lorsqu'il tombe à 0~PV, #1 récupère tous ses points de vie et met fin à tous les effets négatifs qui l'affectent.}
 
 	%% Top block
 	\set{ac-label}{CA}
@@ -41,7 +41,6 @@
 	\set{speed-label}{Vitesse}
 	\set{initiative-label}{Initiative}
 
-	\set{label-colon}{#1~:}
 
 	%% Abilities
 	\set{ability/str}{FOR}
@@ -122,8 +121,8 @@
 
 	%% Saving throws
 	\set{dc}{DD~#1}
-	\set{save/one-creature}{Une créature située à #1 ou moins}
-	\set{save/one-enemy}{Un ennemi situé à #1 ou moins}
+	\set{save/one-creature}{Une créature située à #1 ou moins de lui}
+	\set{save/one-enemy}{Un ennemi situé à #1 ou moins de lui}
 	\set{save/all-creatures}{Toutes les créatures}
 	\set{save/all-enemies}{Tous les ennemis}
 	\set{save/area}{#1 #2}
@@ -131,7 +130,7 @@
 	\set{save/sphere}{dans une sphère de #1 de rayon}
 	\set{save/line}{sur une ligne de #1}
 	\set{save/cube}{dans un cube de #1}
-	\set{save/self}{dans un rayon de #1 centré sur #2} %% `sur', since `de le' would need contracting to `du'
+	\set{save/self}{dans un rayon de #1 autour de lui} %% not #2: `de' + `le Goblin Boss' would need contracting to `du'
 	\set{save/choose}{Choisissez #1.}
 	\set{save/must-make}{#1 doit réussir un jet de sauvegarde #3 #2.}
 	\set{save/must-make-plural}{#1 doivent réussir un jet de sauvegarde #3 #2.}
@@ -152,15 +151,15 @@
 
 	%% Legendary and mythic
 	\set{legendary/title}{Actions légendaires (\RpgPlural{#1}{utilisation})}
-	\set{legendary/intro}{Immédiatement après le tour d'une autre créature, #1 peut dépenser une action légendaire pour effectuer l'une des actions suivantes. Les actions dépensées sont récupérées au début de chacun de ses tours.}
+	\set{legendary/intro}{Immédiatement après le tour d'une autre créature, #1 peut dépenser une action légendaire pour effectuer l'une des actions suivantes. Il récupère les actions dépensées au début de chacun de ses tours.}
 	\set{legendary/defiance-name}{Défi légendaire}
-	\set{legendary/defiance}{#1 refait un jet de sauvegarde raté au cours de l'heure écoulée qui lui a imposé un effet persistant. Les pénalités liées à cet effet sont ignorées pour ce nouveau jet. En cas de réussite, l'effet prend fin.}
+	\set{legendary/defiance}{#1 refait un jet de sauvegarde qu'il a raté au cours de la dernière heure et dont l'effet persiste encore. Les pénalités liées à cet effet sont ignorées pour ce nouveau jet. En cas de réussite, l'effet prend fin.}
 	\set{legendary/resistance-name}{Résistance légendaire (#1/jour)}
 	\set{legendary/resistance}{Si #1 rate un jet de sauvegarde, il peut choisir de le réussir à la place.}
 	\set{mythic/title}{Monstre mythique}
 	\set{mythic/narration-intro}{Lorsque le trait mythique s'active, lisez ce qui suit à voix haute~:}
 	\set{mythic/gains}{Lorsque le trait mythique s'active, #1 obtient les traits suivants.}
-	\set{mythic/gains-actions}{Lorsque le trait mythique s'active, #1 obtient les traits et actions légendaires suivants.}
+	\set{mythic/gains-actions}{Lorsque le trait mythique s'active, #1 obtient les traits et les actions légendaires suivants.}
 
 	%% Spells
 	\set{spell/cantrip-header}{\RpgJoin{,\ }{Sort mineur}{#1}}
@@ -172,7 +171,7 @@
 	\set{spell/duration}{Durée}
 	\set{spell/source}{Source}
 	\set{spell/higher-levels}{Aux niveaux supérieurs}
-	\set{spell/upcast}{#1 #2 pour chaque \RpgByNumber{#3}{ {=}{1}{niveau d'emplacement} }{tranche de #3 niveaux d'emplacement} au-delà du niveau~#4.}
+	\set{spell/upcast}{#1 #2 \RpgByNumber{#3}{ {=}{1}{par niveau d'emplacement} }{pour chaque tranche de #3 niveaux d'emplacement} au-delà du niveau~#4.}
 	\set{spell/cantrip-scaling}{Ce sort mineur gagne en puissance avec le niveau du personnage~:}
 	\set{spell/scaling-level}{Niveau}
 	\set{spell/scaling-column}{\RpgOrdinal{#1}}

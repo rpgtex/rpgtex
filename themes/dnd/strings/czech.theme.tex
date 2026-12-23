@@ -1,0 +1,191 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% dnd Strings: Czech
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% The Czech text of the dnd strings declared in english.theme.tex. Read in normal syntax
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% TRANSLATED WITH AI, AND NOT YET CHECKED BY A HUMAN. If you speak this language, please check these translations,
+%% correct them, and then delete this notice.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Terms follow the Czech translation of the 5th edition (OČ, životy, SO, ZK, záchranný hod, trik, pozice)
+%% Czech has no articles, so the creature's name stands alone (default/article is empty), and the sentences are written
+%% with the name as their subject, in the nominative, since a name cannot be declined. Counted nouns take the three
+%% Czech plural forms (1 akce, 2 akce, 5 akcí) through \RpgPlural's list of forms
+%% Check: the damage line. The damage arrives as dice text (2 (1k4)), not a number, so the genitive is used throughout
+%% (drtivého zranění), with the damage types to match
+%% Check: the components (Složky) and their abbreviations, left as V, S, M
+
+\RpgStringBlock{czech}
+{
+	%% Defaults
+	\set{default/size}{Střední}
+	\set{default/type}{tvor}
+	\set{default/alignment}{neutrální}
+	\set{default/speed}{9~m}
+	\set{default/article}{}
+	\set{default/multiattack}{Vícenásobný útok}
+	\set{default/reach}{1,5}
+	\set{default/range}{6/18}
+	\set{default/damage-type}{drtivého}
+	\set{default/plus-type}{sečného}
+	\set{default/save-size}{18}
+	\set{default/spellcasting}{Sesílání kouzel}
+	\set{default/recharge-time}{den}
+	\set{default/mythic-trait-name}{Druhá fáze}
+	\set{default/upcast-lead}{Zranění se zvýší o}
+	\set{default/scaling-header}{Zranění}
+	\set{default/casting-time}{1 akce}
+	\set{default/spell-range}{sebe}
+	\set{default/components}{V, S, M}
+	\set{default/duration}{okamžité}
+	\set{default/mythic-trait}{Když #1 klesne na 0~životů, obnoví si všechny životy a zbaví se všech negativních účinků.}
+
+	%% Top block
+	\set{ac-label}{OČ}
+	\set{hp-label}{Životy}
+	\set{speed-label}{Rychlost}
+	\set{initiative-label}{Iniciativa}
+
+	%% Abilities
+	\set{ability/str}{SÍL}
+	\set{ability/dex}{OBR}
+	\set{ability/con}{ODL}
+	\set{ability/int}{INT}
+	\set{ability/wis}{MDR}
+	\set{ability/cha}{CHA}
+	\set{ability/strength}{Síla}
+	\set{ability/dexterity}{Obratnost}
+	\set{ability/constitution}{Odolnost}
+	\set{ability/intelligence}{Inteligence}
+	\set{ability/wisdom}{Moudrost}
+	\set{ability/charisma}{Charisma}
+	\set{ability/of-strength}{na Sílu}
+	\set{ability/of-dexterity}{na Obratnost}
+	\set{ability/of-constitution}{na Odolnost}
+	\set{ability/of-intelligence}{na Inteligenci}
+	\set{ability/of-wisdom}{na Moudrost}
+	\set{ability/of-charisma}{na Charisma}
+
+	%% Skills
+	\set{skill/athletics}{Atletika}
+	\set{skill/acrobatics}{Akrobacie}
+	\set{skill/sleight of hand}{Čachry}
+	\set{skill/stealth}{Nenápadnost}
+	\set{skill/arcana}{Mystika}
+	\set{skill/history}{Historie}
+	\set{skill/investigation}{Pátrání}
+	\set{skill/nature}{Příroda}
+	\set{skill/religion}{Náboženství}
+	\set{skill/animal handling}{Zacházení se zvířaty}
+	\set{skill/insight}{Vhled}
+	\set{skill/medicine}{Lékařství}
+	\set{skill/perception}{Vnímání}
+	\set{skill/survival}{Přežití}
+	\set{skill/deception}{Klamání}
+	\set{skill/intimidation}{Zastrašování}
+	\set{skill/performance}{Vystupování}
+	\set{skill/persuasion}{Přesvědčování}
+
+	%% Ability table and details
+	\set{modifier-abbreviated}{opr.}
+	\set{save-label}{ZH}
+	\set{score-and-modifier}{#1 (#2)}
+	\set{book-origin}{Zdroj: #1}
+	\set{subtitle}{\RpgJoin{, }{\RpgJoin{ }{#1}{#2}}{#3}}
+	\set{skills}{Dovednosti}
+	\set{saving-throws}{Záchranné hody}
+	\set{damage-vuln}{Zranitelnost}
+	\set{damage-resist}{Odolnost vůči zranění}
+	\set{damage-immune}{Imunita vůči zranění}
+	\set{condition-immune}{Imunita vůči stavům}
+	\set{senses}{Smysly}
+	\set{passive-perception}{pasivní Vnímání #1}
+	\set{languages}{Jazyky}
+	\set{challenge}{Nebezpečnost}
+	\set{challenge-text}{#1 (#2~ZK, zdatnostní bonus #3)}
+
+	%% Actions
+	\set{action-cost}{(\RpgPlural[akce, akcí]{#1}{akce})}
+	\set{reaction-trigger}{(Spouštěč: #1)}
+
+	%% Attacks
+	\set{distance-unit}{~m}
+	\set{attack/type-weapon}{zbraní}
+	\set{attack/type-spell}{kouzlem}
+	\set{attack/melee}{\RpgJoin{\ }{Útok}{#1} na blízko (#2):}
+	\set{attack/ranged}{\RpgJoin{\ }{Útok}{#1} na dálku (#2):}
+	\set{attack/both}{\RpgJoin{\ }{Útok}{#1} na blízko (#2) nebo na dálku (#3):}
+	\set{attack/to-hit}{#1 k zásahu.}
+	\set{attack/on-hit}{Zásah:}
+	\set{attack/on-miss}{Minutí:}
+	\set{attack/hit-or-miss}{Zásah nebo minutí:}
+	\set{attack/damage}{#1 #2 zranění}
+	\set{attack/damage-or}{\ nebo \RpgJoin{\ }{#1 #2 zranění}{#3}}
+	\set{attack/damage-plus}{\ plus #1 #2 zranění}
+
+	%% Saving throws
+	\set{dc}{SO~#1}
+	\set{save/one-creature}{Jeden tvor do #1}
+	\set{save/one-enemy}{Jeden nepřítel do #1}
+	\set{save/all-creatures}{Všichni tvorové}
+	\set{save/all-enemies}{Všichni nepřátelé}
+	\set{save/area}{#1 #2}
+	\set{save/cone}{v kuželu o délce #1}
+	\set{save/sphere}{v kouli o poloměru #1}
+	\set{save/line}{v čáře o délce #1}
+	\set{save/cube}{v krychli o hraně #1}
+	\set{save/self}{v okruhu #1} %% not #2: `around' would need the name in another case
+	\set{save/choose}{Zvol #1.}
+	\set{save/must-make}{#1 musí uspět v záchranném hodu #3 (#2).}
+	\set{save/must-make-plural}{#1 musí uspět v záchranném hodu #3 (#2).}
+	\set{save/on-failure}{Neúspěch:}
+	\set{save/on-success}{Úspěch:}
+
+	%% Spellcasting
+	\set{spell/intro}{\RpgJoin{\ }{\RpgJoin{\ }{#1 může sesílat následující kouzla}{#2}}{#3}.}
+	\set{spell/at-level}{na \RpgOrdinal{#1}~úrovni}
+	\set{spell/innate}{bez složek}
+	\set{spell/bonus}{Útok kouzlem #1, SO záchranného hodu~#2.}
+	\set{spell/cantrips}{Triky:}
+	\set{spell/slots}{\RpgOrdinal{#1}~úroveň (\RpgPlural[pozice, pozic]{#2}{pozice}):}
+	\set{spell/level-at-will}{\RpgOrdinal{#1}~úroveň (libovolně):}
+	\set{spell/at-will}{Libovolně:}
+	\set{spell/per-time}{#1/#2:}
+	\set{spell/per-time-each}{#1/#2 každé:}
+
+	%% Legendary and mythic
+	\set{legendary/title}{Legendární akce (\RpgPlural{#1}{použití})}
+	\set{legendary/intro}{Bezprostředně po tahu jiného tvora může #1 utratit legendární akci a provést jednu z následujících akcí. Utracené akce se obnovují na začátku každého vlastního tahu.}
+	\set{legendary/defiance-name}{Legendární vzdor}
+	\set{legendary/defiance}{#1 zopakuje neúspěšný záchranný hod z uplynulé hodiny, jehož účinek stále trvá. Postihy spojené s tímto účinkem se při novém hodu ignorují. Při úspěchu účinek skončí.}
+	\set{legendary/resistance-name}{Legendární odolání (#1/den)}
+	\set{legendary/resistance}{Pokud #1 neuspěje v záchranném hodu, může se rozhodnout, že místo toho uspěje.}
+	\set{mythic/title}{Mýtická nestvůra}
+	\set{mythic/narration-intro}{Když se aktivuje mýtická vlastnost, přečti nahlas následující:}
+	\set{mythic/gains}{Když se aktivuje mýtická vlastnost, #1 získá následující vlastnosti.}
+	\set{mythic/gains-actions}{Když se aktivuje mýtická vlastnost, #1 získá následující vlastnosti a legendární akce.}
+
+	%% Spells
+	\set{spell/cantrip-header}{\RpgJoin{,\ }{Trik}{#1}}
+	\set{spell/level-header}{\RpgJoin{,\ }{\RpgOrdinal{#1}~úroveň}{#2}}
+	\set{spell/casting-time}{Doba sesílání}
+	\set{spell/range}{Dosah}
+	\set{spell/area}{Oblast účinku}
+	\set{spell/components}{Složky}
+	\set{spell/duration}{Trvání}
+	\set{spell/source}{Zdroj}
+	\set{spell/higher-levels}{Na vyšších úrovních}
+	\set{spell/upcast}{#1 #2 \RpgByNumber{#3}{ {=}{1}{za každou úroveň pozice} {}{2-4}{za každé #3 úrovně pozice} }{za každých #3 úrovní pozice} nad \RpgOrdinal{#4}~úrovní.}
+	\set{spell/cantrip-scaling}{Tento trik zesiluje s úrovní tvé postavy:}
+	\set{spell/scaling-level}{Úroveň}
+	\set{spell/scaling-column}{\RpgOrdinal{#1}}
+
+	%% Items
+	\set{item/rarity-type}{\RpgJoin{,\ }{#2}{#1}}
+	\set{item/attunement}{\RpgJoin{\ }{Vyžaduje sladění}{#1}}
+
+	%% Tactics
+	\set{tactics/spine}{Taktika nestvůry}
+	\set{tactics/engages}{Útok}
+	\set{tactics/targets}{Cíle}
+	\set{tactics/retreats}{Ústup}
+}

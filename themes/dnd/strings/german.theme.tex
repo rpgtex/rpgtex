@@ -1,0 +1,190 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% dnd Strings: German
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% The German text of the dnd strings declared in english.theme.tex. Read in normal syntax
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% TRANSLATED WITH AI, AND NOT YET CHECKED BY A HUMAN. If you speak this language, please check these translations,
+%% correct them, and then delete this notice.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Terms follow the German translation of the 5th edition (RK, TP, SG, HG, EP, Rettungswurf, Zaubertrick, Grad)
+%% The creature's name only ever appears in the nominative, since its article (der, die, das: set by the author) cannot
+%% be declined; sentences are worded around it, without pronouns, which would need the name's gender
+%% The damage line: German joins the damage type and `Schaden' into one word, so the author writes the whole phrase as
+%% the type (`dmg-type=Hiebschaden', or `dmg-type={nekrotischer Schaden}'), and the strings add no word of their own
+%% Check: the attack line is built as a compound (Nahkampfwaffenangriff), so the types are lower case
+
+\RpgStringBlock{german}
+{
+	%% Defaults
+	\set{default/size}{Mittelgroße}
+	\set{default/type}{Kreatur}
+	\set{default/alignment}{neutral}
+	\set{default/speed}{9~m}
+	\set{default/article}{der}
+	\set{default/multiattack}{Mehrfachangriff}
+	\set{default/reach}{1,5}
+	\set{default/range}{6/18}
+	\set{default/damage-type}{Wuchtschaden}
+	\set{default/plus-type}{Hiebschaden}
+	\set{default/save-size}{18}
+	\set{default/spellcasting}{Zauberwirken}
+	\set{default/recharge-time}{Tag}
+	\set{default/mythic-trait-name}{Zweite Phase}
+	\set{default/upcast-lead}{Der Schaden erhöht sich um}
+	\set{default/scaling-header}{Schaden}
+	\set{default/casting-time}{1 Aktion}
+	\set{default/spell-range}{Selbst}
+	\set{default/components}{V, G, M}
+	\set{default/duration}{Unmittelbar}
+	\set{default/mythic-trait}{Sinkt #1 auf 0~TP, werden alle Trefferpunkte wiederhergestellt und alle negativen Effekte beendet.}
+
+	%% Top block
+	\set{ac-label}{RK}
+	\set{hp-label}{TP}
+	\set{speed-label}{Bewegungsrate}
+	\set{initiative-label}{Initiative}
+
+	%% Abilities
+	\set{ability/str}{STÄ}
+	\set{ability/dex}{GES}
+	\set{ability/con}{KON}
+	\set{ability/int}{INT}
+	\set{ability/wis}{WEI}
+	\set{ability/cha}{CHA}
+	\set{ability/strength}{Stärke}
+	\set{ability/dexterity}{Geschicklichkeit}
+	\set{ability/constitution}{Konstitution}
+	\set{ability/intelligence}{Intelligenz}
+	\set{ability/wisdom}{Weisheit}
+	\set{ability/charisma}{Charisma}
+	\set{ability/of-strength}{Stärke}
+	\set{ability/of-dexterity}{Geschicklichkeit}
+	\set{ability/of-constitution}{Konstitution}
+	\set{ability/of-intelligence}{Intelligenz}
+	\set{ability/of-wisdom}{Weisheit}
+	\set{ability/of-charisma}{Charisma}
+
+	%% Skills
+	\set{skill/athletics}{Athletik}
+	\set{skill/acrobatics}{Akrobatik}
+	\set{skill/sleight of hand}{Fingerfertigkeit}
+	\set{skill/stealth}{Heimlichkeit}
+	\set{skill/arcana}{Arkane Kunde}
+	\set{skill/history}{Geschichte}
+	\set{skill/investigation}{Nachforschungen}
+	\set{skill/nature}{Naturkunde}
+	\set{skill/religion}{Religion}
+	\set{skill/animal handling}{Mit Tieren umgehen}
+	\set{skill/insight}{Motiv erkennen}
+	\set{skill/medicine}{Heilkunde}
+	\set{skill/perception}{Wahrnehmung}
+	\set{skill/survival}{Überlebenskunst}
+	\set{skill/deception}{Täuschen}
+	\set{skill/intimidation}{Einschüchtern}
+	\set{skill/performance}{Auftreten}
+	\set{skill/persuasion}{Überzeugen}
+
+	%% Ability table and details
+	\set{modifier-abbreviated}{Mod}
+	\set{save-label}{RW}
+	\set{score-and-modifier}{#1 (#2)}
+	\set{book-origin}{Quelle: #1}
+	\set{subtitle}{\RpgJoin{, }{\RpgJoin{ }{#1}{#2}}{#3}}
+	\set{skills}{Fertigkeiten}
+	\set{saving-throws}{Rettungswürfe}
+	\set{damage-vuln}{Schadensanfälligkeiten}
+	\set{damage-resist}{Schadensresistenzen}
+	\set{damage-immune}{Schadensimmunitäten}
+	\set{condition-immune}{Zustandsimmunitäten}
+	\set{senses}{Sinne}
+	\set{passive-perception}{passive Wahrnehmung #1}
+	\set{languages}{Sprachen}
+	\set{challenge}{Herausforderungsgrad}
+	\set{challenge-text}{#1 (#2~EP, Übungsbonus #3)}
+
+	%% Actions
+	\set{action-cost}{(\RpgPlural[Aktionen]{#1}{Aktion})}
+	\set{reaction-trigger}{(Auslöser: #1)}
+
+	%% Attacks
+	\set{distance-unit}{~m}
+	\set{attack/type-weapon}{waffen}
+	\set{attack/type-spell}{zauber}
+	\set{attack/melee}{Nahkampf#1angriff (#2):}
+	\set{attack/ranged}{Fernkampf#1angriff (#2):}
+	\set{attack/both}{Nahkampf- (#2) oder Fernkampf#1angriff (#3):}
+	\set{attack/to-hit}{#1 auf Treffer.}
+	\set{attack/on-hit}{Treffer:}
+	\set{attack/on-miss}{Fehlschlag:}
+	\set{attack/hit-or-miss}{Treffer oder Fehlschlag:}
+	\set{attack/damage}{#1 #2}
+	\set{attack/damage-or}{, oder \RpgJoin{\ }{#1 #2}{#3}}
+	\set{attack/damage-plus}{\ plus #1 #2}
+
+	%% Saving throws
+	\set{dc}{SG~#1}
+	\set{save/one-creature}{Eine Kreatur im Umkreis von #1}
+	\set{save/one-enemy}{Ein Feind im Umkreis von #1}
+	\set{save/all-creatures}{Alle Kreaturen}
+	\set{save/all-enemies}{Alle Feinde}
+	\set{save/area}{#1 #2}
+	\set{save/cone}{in einem Kegel von #1}
+	\set{save/sphere}{in einer Kugel mit #1 Radius}
+	\set{save/line}{in einer Linie von #1}
+	\set{save/cube}{in einem Würfel von #1}
+	\set{save/self}{im Umkreis von #1} %% not #2: `um' would need the name in the accusative (den Goblin)
+	\set{save/choose}{Wähle #1.}
+	\set{save/must-make}{#1 muss einen Rettungswurf auf #3 (#2) ablegen.}
+	\set{save/must-make-plural}{#1 müssen einen Rettungswurf auf #3 (#2) ablegen.}
+	\set{save/on-failure}{Misserfolg:}
+	\set{save/on-success}{Erfolg:}
+
+	%% Spellcasting
+	\set{spell/intro}{#1 kann \RpgJoin{\ }{\RpgJoin{\ }{#2}{#3}}{die folgenden Zauber wirken}.}
+	\set{spell/at-level}{auf dem \RpgOrdinal{#1}~Grad}
+	\set{spell/innate}{ohne Komponenten}
+	\set{spell/bonus}{Zauberangriff #1, Rettungswurf-SG~#2.}
+	\set{spell/cantrips}{Zaubertricks:}
+	\set{spell/slots}{\RpgOrdinal{#1}~Grad (\RpgPlural[Plätze]{#2}{Platz}):}
+	\set{spell/level-at-will}{\RpgOrdinal{#1}~Grad (beliebig oft):}
+	\set{spell/at-will}{Beliebig oft:}
+	\set{spell/per-time}{#1/#2:}
+	\set{spell/per-time-each}{Je #1/#2:}
+
+	%% Legendary and mythic
+	\set{legendary/title}{Legendäre Aktionen (\RpgPlural[Anwendungen]{#1}{Anwendung})}
+	\set{legendary/intro}{Unmittelbar nach dem Zug einer anderen Kreatur kann #1 eine legendäre Aktion aufwenden, um eine der folgenden Aktionen auszuführen. Aufgewendete Aktionen werden zu Beginn jedes eigenen Zuges zurückerlangt.}
+	\set{legendary/defiance-name}{Legendärer Trotz}
+	\set{legendary/defiance}{#1 wiederholt einen in der letzten Stunde misslungenen Rettungswurf, dessen Effekt noch andauert. Mit diesem Effekt verbundene Nachteile werden bei dem neuen Rettungswurf ignoriert. Bei einem Erfolg endet der Effekt.}
+	\set{legendary/resistance-name}{Legendäre Resistenz (#1/Tag)}
+	\set{legendary/resistance}{Besteht #1 einen Rettungswurf nicht, kann stattdessen ein Erfolg gewählt werden.}
+	\set{mythic/title}{Mythisches Monster}
+	\set{mythic/narration-intro}{Wenn das mythische Merkmal aktiviert wird, lies Folgendes vor:}
+	\set{mythic/gains}{Wenn das mythische Merkmal aktiviert wird, erhält #1 die folgenden Merkmale.}
+	\set{mythic/gains-actions}{Wenn das mythische Merkmal aktiviert wird, erhält #1 die folgenden Merkmale und legendären Aktionen.}
+
+	%% Spells
+	\set{spell/cantrip-header}{\RpgJoin{,\ }{Zaubertrick}{#1}}
+	\set{spell/level-header}{\RpgJoin{,\ }{\RpgOrdinal{#1}~Grad}{#2}}
+	\set{spell/casting-time}{Zeitaufwand}
+	\set{spell/range}{Reichweite}
+	\set{spell/area}{Wirkungsbereich}
+	\set{spell/components}{Komponenten}
+	\set{spell/duration}{Wirkungsdauer}
+	\set{spell/source}{Quelle}
+	\set{spell/higher-levels}{Auf höheren Graden}
+	\set{spell/upcast}{#1 #2 \RpgByNumber{#3}{ {=}{1}{für jeden Grad} }{für je #3 Grade} über dem \RpgOrdinal{#4}~Grad.}
+	\set{spell/cantrip-scaling}{Dieser Zaubertrick wird mit deiner Charakterstufe stärker:}
+	\set{spell/scaling-level}{Stufe}
+	\set{spell/scaling-column}{\RpgOrdinal{#1}}
+
+	%% Items
+	\set{item/rarity-type}{\RpgJoin{,\ }{#2}{#1}}
+	\set{item/attunement}{\RpgJoin{\ }{Erfordert Einstimmung}{#1}}
+
+	%% Tactics
+	\set{tactics/spine}{Monstertaktiken}
+	\set{tactics/engages}{Kampfbeginn}
+	\set{tactics/targets}{Ziele}
+	\set{tactics/retreats}{Rückzug}
+}

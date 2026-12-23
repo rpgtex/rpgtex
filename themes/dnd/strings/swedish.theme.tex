@@ -1,0 +1,191 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% dnd Strings: Swedish
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% The Swedish text of the dnd strings declared in english.theme.tex. Read in normal syntax
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% TRANSLATED WITH AI, AND NOT YET CHECKED BY A HUMAN. If you speak this language, please check these translations,
+%% correct them, and then delete this notice.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% There is no official Swedish translation of the 5th edition: the terms are common Swedish ones (RK for
+%% rustningsklass, TP for träffpoäng, SG for svårighetsgrad, EP, räddningsslag, trick, besvärjelseplats)
+%% Swedish marks definiteness with an ending, not an article, so the creature's name stands alone (default/article is
+%% empty)
+%% Check: the attack line is built as a compound (Vapenattack), so the types run straight into `attack'
+%% The damage line: the language joins the damage type and `damage' into one word, so the author writes the whole
+%% phrase as the type (`dmg-type=huggskada', or `dmg-type={nekrotisk skada}'), and the strings add no word of their own
+
+\RpgStringBlock{swedish}
+{
+	%% Defaults
+	\set{default/size}{Medelstor}
+	\set{default/type}{varelse}
+	\set{default/alignment}{neutral}
+	\set{default/speed}{9~m}
+	\set{default/article}{}
+	\set{default/multiattack}{Flera attacker}
+	\set{default/reach}{1,5}
+	\set{default/range}{6/18}
+	\set{default/damage-type}{krosskada}
+	\set{default/plus-type}{huggskada}
+	\set{default/save-size}{18}
+	\set{default/spellcasting}{Besvärjelser}
+	\set{default/recharge-time}{dag}
+	\set{default/mythic-trait-name}{Andra fasen}
+	\set{default/upcast-lead}{Skadan ökar med}
+	\set{default/scaling-header}{Skada}
+	\set{default/casting-time}{1 handling}
+	\set{default/spell-range}{själv}
+	\set{default/components}{V, S, M}
+	\set{default/duration}{Omedelbar}
+	\set{default/mythic-trait}{När #1 når 0~TP återställs alla träffpoäng och alla negativa effekter upphör.}
+
+	%% Top block
+	\set{ac-label}{RK}
+	\set{hp-label}{TP}
+	\set{speed-label}{Förflyttning}
+	\set{initiative-label}{Initiativ}
+
+	%% Abilities
+	\set{ability/str}{STY}
+	\set{ability/dex}{SMI}
+	\set{ability/con}{TÅL}
+	\set{ability/int}{INT}
+	\set{ability/wis}{VIS}
+	\set{ability/cha}{KAR}
+	\set{ability/strength}{Styrka}
+	\set{ability/dexterity}{Smidighet}
+	\set{ability/constitution}{Tålighet}
+	\set{ability/intelligence}{Intelligens}
+	\set{ability/wisdom}{Visdom}
+	\set{ability/charisma}{Karisma}
+	\set{ability/of-strength}{Styrka}
+	\set{ability/of-dexterity}{Smidighet}
+	\set{ability/of-constitution}{Tålighet}
+	\set{ability/of-intelligence}{Intelligens}
+	\set{ability/of-wisdom}{Visdom}
+	\set{ability/of-charisma}{Karisma}
+
+	%% Skills
+	\set{skill/athletics}{Atletik}
+	\set{skill/acrobatics}{Akrobatik}
+	\set{skill/sleight of hand}{Fingerfärdighet}
+	\set{skill/stealth}{Smyga}
+	\set{skill/arcana}{Arkan kunskap}
+	\set{skill/history}{Historia}
+	\set{skill/investigation}{Undersöka}
+	\set{skill/nature}{Natur}
+	\set{skill/religion}{Religion}
+	\set{skill/animal handling}{Djurhantering}
+	\set{skill/insight}{Insikt}
+	\set{skill/medicine}{Medicin}
+	\set{skill/perception}{Uppmärksamhet}
+	\set{skill/survival}{Överlevnad}
+	\set{skill/deception}{Bedrägeri}
+	\set{skill/intimidation}{Skrämsel}
+	\set{skill/performance}{Uppträdande}
+	\set{skill/persuasion}{Övertalning}
+
+	%% Ability table and details
+	\set{modifier-abbreviated}{mod}
+	\set{save-label}{RS}
+	\set{score-and-modifier}{#1 (#2)}
+	\set{book-origin}{Källa: #1}
+	\set{subtitle}{\RpgJoin{, }{\RpgJoin{ }{#1}{#2}}{#3}}
+	\set{skills}{Färdigheter}
+	\set{saving-throws}{Räddningsslag}
+	\set{damage-vuln}{Skadesårbarheter}
+	\set{damage-resist}{Skademotstånd}
+	\set{damage-immune}{Skadeimmuniteter}
+	\set{condition-immune}{Tillståndsimmuniteter}
+	\set{senses}{Sinnen}
+	\set{passive-perception}{passiv Uppmärksamhet #1}
+	\set{languages}{Språk}
+	\set{challenge}{Utmaning}
+	\set{challenge-text}{#1 (#2~EP, skicklighetsbonus #3)}
+
+	%% Actions
+	\set{action-cost}{(\RpgPlural[handlingar]{#1}{handling})}
+	\set{reaction-trigger}{(Utlösare: #1)}
+
+	%% Attacks
+	\set{distance-unit}{~m}
+	\set{attack/type-weapon}{Vapen}
+	\set{attack/type-spell}{Besvärjelse}
+	\set{attack/melee}{#1attack i närstrid (#2):}
+	\set{attack/ranged}{#1attack på avstånd (#2):}
+	\set{attack/both}{#1attack i närstrid (#2) eller på avstånd (#3):}
+	\set{attack/to-hit}{#1 för att träffa.}
+	\set{attack/on-hit}{Träff:}
+	\set{attack/on-miss}{Miss:}
+	\set{attack/hit-or-miss}{Träff eller miss:}
+	\set{attack/damage}{#1 #2}
+	\set{attack/damage-or}{, eller \RpgJoin{\ }{#1 #2}{#3}}
+	\set{attack/damage-plus}{\ plus #1 #2}
+
+	%% Saving throws
+	\set{dc}{SG~#1}
+	\set{save/one-creature}{En varelse inom #1}
+	\set{save/one-enemy}{En fiende inom #1}
+	\set{save/all-creatures}{Alla varelser}
+	\set{save/all-enemies}{Alla fiender}
+	\set{save/area}{#1 #2}
+	\set{save/cone}{i en kon på #1}
+	\set{save/sphere}{i en sfär med #1 radie}
+	\set{save/line}{i en linje på #1}
+	\set{save/cube}{i en kub på #1}
+	\set{save/self}{inom #1 från #2}
+	\set{save/choose}{Välj #1.}
+	\set{save/must-make}{#1 måste slå ett räddningsslag för #3 (#2).}
+	\set{save/must-make-plural}{#1 måste slå ett räddningsslag för #3 (#2).}
+	\set{save/on-failure}{Misslyckande:}
+	\set{save/on-success}{Framgång:}
+
+	%% Spellcasting
+	\set{spell/intro}{\RpgJoin{\ }{\RpgJoin{\ }{#1 kan kasta följande besvärjelser}{#2}}{#3}.}
+	\set{spell/at-level}{på nivå~#1}
+	\set{spell/innate}{utan komponenter}
+	\set{spell/bonus}{Besvärjelseattack #1, räddningsslag SG~#2.}
+	\set{spell/cantrips}{Trick:}
+	\set{spell/slots}{Nivå~#1 (\RpgPlural[platser]{#2}{plats}):}
+	\set{spell/level-at-will}{Nivå~#1 (obegränsat):}
+	\set{spell/at-will}{Obegränsat:}
+	\set{spell/per-time}{#1/#2:}
+	\set{spell/per-time-each}{#1/#2 vardera:}
+
+	%% Legendary and mythic
+	\set{legendary/title}{Legendariska handlingar (\RpgPlural[användningar]{#1}{användning})}
+	\set{legendary/intro}{Omedelbart efter en annan varelses tur kan #1 spendera en legendarisk handling för att utföra en av följande handlingar. Spenderade handlingar återfås i början av varje egen tur.}
+	\set{legendary/defiance-name}{Legendariskt trots}
+	\set{legendary/defiance}{#1 upprepar ett räddningsslag som misslyckades under den senaste timmen och vars effekt fortfarande pågår. Nackdelar som hör till den effekten ignoreras vid det nya räddningsslaget. Vid framgång upphör effekten.}
+	\set{legendary/resistance-name}{Legendariskt motstånd (#1/dag)}
+	\set{legendary/resistance}{Om #1 misslyckas med ett räddningsslag kan slaget i stället räknas som lyckat.}
+	\set{mythic/title}{Mytiskt monster}
+	\set{mythic/narration-intro}{När den mytiska egenskapen aktiveras, läs upp följande:}
+	\set{mythic/gains}{När den mytiska egenskapen aktiveras får #1 följande egenskaper.}
+	\set{mythic/gains-actions}{När den mytiska egenskapen aktiveras får #1 följande egenskaper och legendariska handlingar.}
+
+	%% Spells
+	\set{spell/cantrip-header}{\RpgJoin{,\ }{Trick}{#1}}
+	\set{spell/level-header}{\RpgJoin{,\ }{Nivå~#1}{#2}}
+	\set{spell/casting-time}{Tidsåtgång}
+	\set{spell/range}{Räckvidd}
+	\set{spell/area}{Verkansområde}
+	\set{spell/components}{Komponenter}
+	\set{spell/duration}{Varaktighet}
+	\set{spell/source}{Källa}
+	\set{spell/higher-levels}{På högre nivåer}
+	\set{spell/upcast}{#1 #2 \RpgByNumber{#3}{ {=}{1}{per platsnivå} }{per #3 platsnivåer} över nivå~#4.}
+	\set{spell/cantrip-scaling}{Detta trick blir starkare med din rollpersons nivå:}
+	\set{spell/scaling-level}{Nivå}
+	\set{spell/scaling-column}{\RpgOrdinal{#1}}
+
+	%% Items
+	\set{item/rarity-type}{\RpgJoin{,\ }{#2}{#1}}
+	\set{item/attunement}{\RpgJoin{\ }{Kräver anknytning}{#1}}
+
+	%% Tactics
+	\set{tactics/spine}{Monstertaktik}
+	\set{tactics/engages}{Strid}
+	\set{tactics/targets}{Mål}
+	\set{tactics/retreats}{Reträtt}
+}
