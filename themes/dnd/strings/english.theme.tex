@@ -11,7 +11,26 @@
 \RpgStringDeclare{default/alignment}{Neutral}
 \RpgStringDeclare{default/speed}{30ft}
 \RpgStringDeclare{default/article}{the}
+\RpgStringDeclare{default/multiattack}{Multiattack}
+\RpgStringDeclare{default/reach}{5}
+\RpgStringDeclare{default/range}{20/60}
+\RpgStringDeclare{default/damage-type}{bludgeoning}
+\RpgStringDeclare{default/plus-type}{slashing}
+\RpgStringDeclare{default/save-size}{60}
+\RpgStringDeclare{default/spellcasting}{Spellcasting}
+\RpgStringDeclare{default/recharge-time}{day}
+\RpgStringDeclare{default/mythic-trait-name}{Second Phase}
+\RpgStringDeclare{default/upcast-lead}{The damage increases by}
+\RpgStringDeclare{default/scaling-header}{Damage}
+\RpgStringDeclare{default/casting-time}{1 action}
+\RpgStringDeclare{default/spell-range}{self}
+\RpgStringDeclare{default/components}{VSM}
+\RpgStringDeclare{default/duration}{Instantaneous}
+\RpgStringDeclare{default/mythic-trait}[1]{When reduced to 0HP, #1 recovers all hit points and removes all negative status effects.} % #1: the creature's name
 
+
+%% A label followed by a colon (French puts a non-breaking space before the colon)
+\RpgStringDeclare{label-colon}[1]{#1:}
 
 %% Stat names
 \RpgStringDeclare{ability/str}{STR}
@@ -26,6 +45,14 @@
 \RpgStringDeclare{ability/intelligence}{Intelligence}
 \RpgStringDeclare{ability/wisdom}{Wisdom}
 \RpgStringDeclare{ability/charisma}{Charisma}
+%% the ability's name as it follows `of' (French: d'Intelligence, de Sagesse), for saves and checks. Each is the
+%% ability's name in the current language unless a translation sets it
+\RpgStringDeclare{ability/of-strength}{\RpgString{ability/strength}}
+\RpgStringDeclare{ability/of-dexterity}{\RpgString{ability/dexterity}}
+\RpgStringDeclare{ability/of-constitution}{\RpgString{ability/constitution}}
+\RpgStringDeclare{ability/of-intelligence}{\RpgString{ability/intelligence}}
+\RpgStringDeclare{ability/of-wisdom}{\RpgString{ability/wisdom}}
+\RpgStringDeclare{ability/of-charisma}{\RpgString{ability/charisma}}
 
 %% Skill names
 \RpgStringDeclare{skill/athletics}{Athletics}
@@ -64,3 +91,94 @@
 \RpgStringDeclare{languages}{Languages}
 \RpgStringDeclare{challenge}{Challenge}
 \RpgStringDeclare{challenge-text}[3]{#1 (#2xp, proficiency: #3)}
+
+%% Actions
+\RpgStringDeclare{action-cost}[1]{(\RpgPlural{#1}{action})} % the cost of a legendary action
+\RpgStringDeclare{reaction-trigger}[1]{(Trigger: #1)}
+
+%% Attacks
+\RpgStringDeclare{distance-unit}{ft} % appended to reach and range, unless they already end with it
+\RpgStringDeclare{attack/type-weapon}{}
+\RpgStringDeclare{attack/type-spell}{Spell}
+\RpgStringDeclare{attack/melee}[2]{\RpgJoin{\ }{Melee}{#1} (#2):} % #1: the type, #2: the reach
+\RpgStringDeclare{attack/ranged}[2]{\RpgJoin{\ }{Ranged}{#1} (#2):} % #1: the type, #2: the range
+\RpgStringDeclare{attack/both}[3]{Melee (#2) or \RpgJoin{\ }{Ranged (#3)}{#1}:}
+\RpgStringDeclare{attack/to-hit}[1]{#1 to hit.}
+\RpgStringDeclare{attack/on-hit}{On Hit:}
+\RpgStringDeclare{attack/on-miss}{Miss:}
+\RpgStringDeclare{attack/hit-or-miss}{Hit or Miss:}
+\RpgStringDeclare{attack/damage}[2]{#1 #2 damage} % #1: the damage, #2: its type
+\RpgStringDeclare{attack/damage-or}[3]{, or \RpgJoin{\ }{#1 #2 damage}{#3}} % #3: when (such as `if used with two hands')
+\RpgStringDeclare{attack/damage-plus}[2]{\ plus #1 #2 damage}
+
+%% Saving throws
+\RpgStringDeclare{dc}[1]{DC #1} % a difficulty class
+\RpgStringDeclare{save/one-creature}[1]{One creature within #1} % #1: the distance
+\RpgStringDeclare{save/one-enemy}[1]{One enemy within #1}
+\RpgStringDeclare{save/all-creatures}{All creatures}
+\RpgStringDeclare{save/all-enemies}{All enemies}
+\RpgStringDeclare{save/area}[2]{#1 #2} % #1: who (All creatures), #2: the shape (within a 30ft cone)
+\RpgStringDeclare{save/cone}[1]{within a #1 cone}
+\RpgStringDeclare{save/sphere}[1]{within a #1 sphere}
+\RpgStringDeclare{save/line}[1]{in a #1 line}
+\RpgStringDeclare{save/cube}[1]{in a #1 cube}
+\RpgStringDeclare{save/self}[2]{within #1 of #2} % #2: the creature's name (the goblin)
+\RpgStringDeclare{save/choose}[1]{Choose #1.} % #1: the origin of the area
+%% #1: who must make the save, #2: the DC (from dc), #3: the ability (from ability/of-...). The plural is used when #1
+%% is plural
+\RpgStringDeclare{save/must-make}[3]{#1 must make a #2 #3 save.}
+\RpgStringDeclare{save/must-make-plural}[3]{#1 must make a #2 #3 save.}
+\RpgStringDeclare{save/on-failure}{On Failure:}
+\RpgStringDeclare{save/on-success}{On Success:}
+
+%% Spellcasting. Spell levels are given as plain numbers, since some languages use ordinals for them (3rd level) and
+%% some do not (French: niveau 3)
+%% #1: the creature's name, #2: the level clause (spell/at-level, or empty), #3: the innate clause (or empty)
+\RpgStringDeclare{spell/intro}[3]{\RpgJoin{\ }{\RpgJoin{\ }{#1 may cast the following spells}{#2}}{#3}.}
+\RpgStringDeclare{spell/at-level}[1]{at \RpgOrdinal{#1} level}
+\RpgStringDeclare{spell/innate}{without requiring components}
+\RpgStringDeclare{spell/bonus}[2]{They have #1 to hit, save DC #2.} % #1: the attack bonus, #2: the save DC
+\RpgStringDeclare{spell/cantrips}{Cantrips:}
+\RpgStringDeclare{spell/slots}[2]{\RpgOrdinal{#1} level (\RpgPlural{#2}{slot}):} % #1: the level, #2: the slots
+\RpgStringDeclare{spell/level-at-will}[1]{\RpgOrdinal{#1} level (at will):}
+\RpgStringDeclare{spell/at-will}{At will:}
+\RpgStringDeclare{spell/per-time}[2]{#1/#2:} % #1: the uses, #2: the recharge time (day)
+\RpgStringDeclare{spell/per-time-each}[2]{#1/#2 each:}
+
+%% Legendary and mythic. #1 is the creature's name (the goblin; capitalised at the start of a sentence)
+\RpgStringDeclare{legendary/title}[1]{Legendary Actions (\RpgPlural{#1}{use})}
+\RpgStringDeclare{legendary/intro}[1]{Immediately after another creature's turn, #1 can expend a Legendary Action to take one of the following actions. Expended actions are regained at the start of each of its turns.}
+\RpgStringDeclare{legendary/defiance-name}{Legendary Defiance}
+\RpgStringDeclare{legendary/defiance}[1]{#1 repeats a saving throw that it failed in the past hour which imposed an ongoing effect. Any penalties associated with the chosen effect are ignored whilst making this new saving throw. On a success the effect is ended.}
+\RpgStringDeclare{legendary/resistance-name}[1]{Legendary Resistance (#1/day)} % #1: the uses per day
+\RpgStringDeclare{legendary/resistance}[1]{When #1 fails a saving throw, it can choose to succeed instead.}
+\RpgStringDeclare{mythic/title}{Mythic Monster}
+\RpgStringDeclare{mythic/narration-intro}{When the mythic trait activates, read the following aloud:}
+\RpgStringDeclare{mythic/gains}[1]{When the mythic trait is activated, #1 gains the following traits.} % a passive trait
+\RpgStringDeclare{mythic/gains-actions}[1]{When the mythic trait is activated, #1 gains the following traits and Legendary Actions.}
+
+%% Spells (pages and cards). Levels are plain numbers, as in spellcasting
+\RpgStringDeclare{spell/cantrip-header}[1]{\RpgJoin{\ }{#1}{Cantrip}} % #1: the school (or empty)
+\RpgStringDeclare{spell/level-header}[2]{\RpgJoin{\ }{\RpgOrdinal{#1} level}{#2}} % #1: the level, #2: the school
+\RpgStringDeclare{spell/casting-time}{Casting time}
+\RpgStringDeclare{spell/range}{Range}
+\RpgStringDeclare{spell/area}{Area of Effect}
+\RpgStringDeclare{spell/components}{Components}
+\RpgStringDeclare{spell/duration}{Duration}
+\RpgStringDeclare{spell/source}{Source}
+\RpgStringDeclare{spell/higher-levels}{At higher levels}
+%% #1: the lead-in (default/upcast-lead), #2: the increase (1d6), #3: per how many levels, #4: the spell's level
+\RpgStringDeclare{spell/upcast}[4]{#1 #2 for every \RpgByNumber{#3}{ {=}{1}{spell level} }{\RpgPlural{#3}{spell level}} above \RpgOrdinal{#4} used to cast this spell.}
+\RpgStringDeclare{spell/cantrip-scaling}{This cantrip improves with your character level:}
+\RpgStringDeclare{spell/scaling-level}{Level}
+\RpgStringDeclare{spell/scaling-column}[1]{\RpgOrdinal{#1}} % #1: the character level
+
+%% Items. The rarity, type and attunement are the author's text
+\RpgStringDeclare{item/rarity-type}[2]{\RpgJoin{\ }{#1}{#2}} % #1: the rarity, #2: the type (used when there is no description)
+\RpgStringDeclare{item/attunement}[1]{\RpgJoin{\ }{Requires attunement}{#1}} % #1: by whom (such as `by a cleric'), or empty
+
+%% Tactics
+\RpgStringDeclare{tactics/spine}{Monster Tactics}
+\RpgStringDeclare{tactics/engages}{Engages}
+\RpgStringDeclare{tactics/targets}{Targets}
+\RpgStringDeclare{tactics/retreats}{Retreats}

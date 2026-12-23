@@ -14,10 +14,10 @@
 	\RpgThemeTLMapKey{modifier}		{\__dnd_statSaveMod}	{STR,DEX,CON,INT,WIS,CHA}{str,dex,con,int,wis,cha} {DEX}
 	\RpgThemeTLChoiceKey{shape}		{\__dnd_statSaveShape}	{single,self,cone,sphere,line,cube} {single}
 	\RpgThemeTLChoiceKey{target}	{\__dnd_statSaveTarget}	{creature,enemy} {creature}
-	\RpgThemeTLKey{size}			{\__dnd_statSaveSize}	{60}
+	\RpgThemeTLKey{size}			{\__dnd_statSaveSize}	{\RpgString{default/save-size}}
 	\RpgThemeTLKey{origin}			{\__dnd_statSaveOrigin}	{}
-	\RpgThemeTLKey{custom-origin}			{\__dnd_statSaveCustomOrigin}	{}
-	\RpgThemeTLKey{custom-shape}			{\__dnd_statSaveCustomOrigin}	{}
+	%% who must make the save, replacing the text made from the target, shape and size
+	\RpgThemeTLKey{custom-target}	{\__dnd_statSaveCustomTarget}	{}
 
 	\RpgThemeTLKey{failure}			{\__dnd_statSaveFail}	{}
 	\RpgThemeTLKey{fail}			{\__dnd_statSaveFail}	{}
@@ -29,25 +29,37 @@
 
 }
 
-%% DEPRECATED: `text' is the original name for before-text. It is kept so that existing documents still compile, but
-%% warns when used. Remove it at the next major release.
-\msg_set:nnn {rpg} {deprecated-save-text}
-{The~'text'~option~of~\token_to_str:N \RpgStatSaveEffect \c_space_tl is~deprecated:~use~'before-text'~instead.}
+%% DEPRECATED: `text' is the original name for before-text, and `custom-origin' and `custom-shape' for custom-target.
+%% They are kept so that existing documents still compile, but warn when used. Remove them at the next major release.
+\msg_set:nnn {rpg} {deprecated-save-key}
+{The~'#1'~option~of~\token_to_str:N \RpgStatSaveEffect \c_space_tl is~deprecated:~use~'#2'~instead.}
 \keys_define:nn {rpg/stat/save}
 {
 	text .code:n = {
-			\msg_warning:nn {rpg} {deprecated-save-text}
+			\msg_warning:nnnn {rpg} {deprecated-save-key} {text} {before-text}
 			\tl_set:Nn \__dnd_statSaveText {#1}
 		},
 	text .value_required:n = true,
+	custom-origin .code:n = {
+			\msg_warning:nnnn {rpg} {deprecated-save-key} {custom-origin} {custom-target}
+			\tl_set:Nn \__dnd_statSaveCustomTarget {#1}
+		},
+	custom-origin .value_required:n = true,
+	custom-shape .code:n = {
+			\msg_warning:nnnn {rpg} {deprecated-save-key} {custom-shape} {custom-target}
+			\tl_set:Nn \__dnd_statSaveCustomTarget {#1}
+		},
+	custom-shape .value_required:n = true,
 }
 
 \DeclareDocumentCommand{\RpgStatSaveEffect}{O{} m O{}}
 {
 	\group_begin:
 	\keys_set:nn { rpg/stat/save}{#3}
-	\tl_set:Ne \__dnd_statSaveNiceName{ \exp_not:N \RpgString{ability/\prop_item:Ne{\__dnd_StatNames}{\__dnd_statSaveMod}} }
-	% \RpgStatAction{#1}\ Make\ a\ \__dnd_statSaveNiceName\ save.
+	%% the ability as it follows `of' (French: d'Intelligence)
+	\tl_set:Ne \__dnd_statSaveNiceName{ \exp_not:N \RpgString{ability/of-\prop_item:Ne{\__dnd_StatNames}{\__dnd_statSaveMod}} }
+	%% the DC, as text (DC 12)
+	\tl_set:Ne \__dnd_statSaveDC { \exp_not:N \RpgString{dc}{ \exp_not:V \__dnd_statSaveDC } }
 
 	\RpgStatAction[#1]{#2}\
 
@@ -59,10 +71,10 @@
 	% 	      \tl_if_empty:eF{\__dnd_statSaveSuccess}{\item[On~Success:]\ \__dnd_statSaveSuccess}
 	% \end{description}
 	\__dnd_append_if_missing:nn{\__dnd_statSaveFail}{.}
-	\ \textit{On~Failure: }\ \__dnd_statSaveFail
+	\ \textit{\RpgString{save/on-failure}}\ \__dnd_statSaveFail
 	\tl_if_empty:NF{\__dnd_statSaveSuccess}{
 		\__dnd_append_if_missing:nn{\__dnd_statSaveSuccess}{.}
-		\textit{~On~Success:}\ \__dnd_statSaveSuccess}
+		\ \textit{\RpgString{save/on-success}}\ \__dnd_statSaveSuccess}
 
 	\tl_if_empty:NF{\__dnd_statSaveAfterText}{
 		\__dnd_append_if_missing:nn{\__dnd_statSaveAfterText}{.}
@@ -71,6 +83,8 @@
 }
 
 
+%% The sentence saying who must make the save: the target, shape and size (or the custom target), then the DC and the
+%% ability
 \cs_set_protected:Npn \__dnd_statSaveMakeText:
 {
 	\tl_if_empty:NF\__dnd_statSaveText
@@ -78,52 +92,54 @@
 		\__dnd_append_if_missing:nn{\__dnd_statSaveText}{.}
 		\__dnd_statSaveText\
 	}
-	\__dnd_append_if_missing:nn{\__dnd_statSaveSize}{ft}
+	\__dnd_append_unit:N \__dnd_statSaveSize
 
-	\tl_if_empty:VTF{\__dnd_statSaveCustomOrigin}
+	\tl_if_empty:NTF \__dnd_statSaveCustomTarget
 	{
 		\str_if_eq:eeTF{\__dnd_statSaveShape}{single}
 		{
-			One\ \__dnd_statSaveTarget\ within\ \__dnd_statSaveSize	}
+			\RpgString{save/must-make}
+			{
+				\str_if_eq:eeTF{\__dnd_statSaveTarget}{enemy}
+				{ \RpgString{save/one-enemy}{\__dnd_statSaveSize} }
+				{ \RpgString{save/one-creature}{\__dnd_statSaveSize} }
+			}
+			{\__dnd_statSaveDC}{\__dnd_statSaveNiceName}
+		}
 		{
-			\__dnd_statShapeText:
+			\tl_if_empty:NF \__dnd_statSaveOrigin
+			{
+				\RpgString{save/choose}{\__dnd_statSaveOrigin}\
+			}
+			\RpgString{save/must-make-plural}{\__dnd_statShapeText:}{\__dnd_statSaveDC}{\__dnd_statSaveNiceName}
 		}
 	}
 	{
-		\__dnd_statSaveCustomOrigin
+		%% the custom target cannot be checked for a plural, so is taken to be singular (Each creature in the area)
+		\RpgString{save/must-make}{\__dnd_statSaveCustomTarget}{\__dnd_statSaveDC}{\__dnd_statSaveNiceName}
 	}
-	\dndSaveStringMustMake\ DC\ \__dnd_statSaveDC\ \__dnd_statSaveNiceName\ save.
-
 }
 
+%% The creatures within the area of the save (All enemies within a 30ft cone)
 \cs_set_protected:Npn \__dnd_statShapeText:
 {
-
-	\tl_if_empty:eF{\__dnd_statSaveOrigin}
+	\RpgString{save/area}
 	{
-		Choose\ \__dnd_statSaveOrigin.\
+		\str_if_eq:eeTF{\__dnd_statSaveTarget}{enemy}
+		{ \RpgString{save/all-enemies} }
+		{ \RpgString{save/all-creatures} }
 	}
-	All~
-	\str_case:en{\__dnd_statSaveTarget}
 	{
-		{creature}{creatures}
-			{enemy}{enemies}
-	}
-	\str_case:en{\__dnd_statSaveShape}
-	{
-		{cone}{\ within\ a\ \__dnd_statSaveSize\ cone}
-			{sphere}{\ within\ a\ \__dnd_statSaveSize\ sphere}
-			{line}{\ in\ a\ \__dnd_statSaveSize\ line}
-			{cube}{\ in\ a\ \__dnd_statSaveSize\ cube}
-			{self}{\ within\ \__dnd_statSaveSize\ of\ \RpgStatName*{}}
+		\str_case:en{\__dnd_statSaveShape}
+		{
+			{cone}{\RpgString{save/cone}{\__dnd_statSaveSize}}
+			{sphere}{\RpgString{save/sphere}{\__dnd_statSaveSize}}
+			{line}{\RpgString{save/line}{\__dnd_statSaveSize}}
+			{cube}{\RpgString{save/cube}{\__dnd_statSaveSize}}
+			{self}{\RpgString{save/self}{\__dnd_statSaveSize}{\RpgStatName*{}}}
+		}
 	}
 }
-
-%%%%%%%%%%%%%%%%
-% String defs
-%%%%%%%%%%%%%%%%
 
 % \end{noindent}
 \ExplSyntaxOff
-\def\dndSaveStringMustMake{\ must make a}
-\def\dndSaveStringWithin{ within a}

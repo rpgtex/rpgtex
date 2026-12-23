@@ -19,21 +19,21 @@
 
 	
 
-	\tl_if_blank:eT{\RpgItemDescription}
-	{
-		\__rpg_join:NVVn{\RpgItemDescription}{\RpgItemRarity}{\RpgItemType}{\ }
-	}
+	\__dnd_item_description:
 
 	\str_compare:eNeF{\RpgAttunement}{=}{none}
 	{
-		\tl_if_blank:eF{\RpgItemDescription}
+		\tl_if_blank:eF { \text_purify:n { \RpgItemDescription } }
 		{
-			\tl_concat:NNN\RpgItemDescription{\RpgItemDescription}{.~}
+			\__dnd_append_if_missing:nn {\RpgItemDescription} {.}
+			\tl_put_right:Nn \RpgItemDescription {~}
 		}
-		\tl_concat:NNN\RpgItemDescription{\RpgItemDescription}{Requires~attunement~\RpgAttunement{}}
+		\tl_put_right:Nn \RpgItemDescription { \RpgString{item/attunement}{\RpgAttunement} }
 	}
-	\tl_if_blank:eF{\RpgItemDescription}
+	\tl_if_blank:eF { \text_purify:n { \RpgItemDescription } }
 	{
+		%% the line ends with a full stop (unless the author's description already has one)
+		\__dnd_append_if_missing:nn {\RpgItemDescription} {.}
 		{{\small \it \RpgItemDescription}}
 
 		\newline
@@ -46,13 +46,10 @@
 	 
 	{\setlength\parindent{0pt} }
 	 
-	\tl_if_blank:eT{\RpgItemDescription}
-	{
-		\__rpg_join:NVVn{\RpgItemDescription}{\RpgItemRarity}{\RpgItemType}{\ }
-	}
+	\__dnd_item_description:
 
 	%% check if its still blank....
-	\tl_if_blank:eF{\RpgItemDescription}
+	\tl_if_blank:eF { \text_purify:n { \RpgItemDescription } }
 	{
 		{\hfil{} {\small\scshape \RpgItemDescription} \hfil{}}
 
@@ -107,7 +104,7 @@
 	\RpgFontCardBody
 	\str_compare:eNeF{\RpgAttunement}{=}{none}
 	{
-		\textit{Requires~attunement~\RpgAttunement} \par \vspace{0.1cm}
+		\textit{\RpgString{item/attunement}{\RpgAttunement}} \par \vspace{0.1cm}
 	}
 
 	% \vfill{} 
@@ -115,5 +112,18 @@
 	#2
 	%    \vfill
 	}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Helper Functions
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%% Without a description, the item's rarity and type are used instead (Wondrous item, rare)
+\cs_set_protected:Npn \__dnd_item_description:
+{
+	\tl_if_blank:eT { \text_purify:n { \RpgItemDescription } }
+	{
+		\tl_set:Nn \RpgItemDescription { \RpgString{item/rarity-type}{\RpgItemRarity}{\RpgItemType} }
+	}
+}
 % \end{noindent}
 \ExplSyntaxOff

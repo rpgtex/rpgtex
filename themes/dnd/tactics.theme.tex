@@ -57,7 +57,7 @@
 %% the label on the spine, which is also measured to set the least height of the box
 \cs_set_protected:Npn \__dnd_tactics_spine_label:
 {
-	{ \kepler \scshape \footnotesize Monster~Tactics }
+	{ \kepler \scshape \footnotesize \RpgString{tactics/spine} }
 }
 
 \tcbset{rpgtacticsbox/.style={
@@ -155,9 +155,9 @@
 \cs_set_protected:Npn \__dnd_tactics_line:nn #1 #2
 {
 	\dim_zero:N \__dnd_tactics_labelWidth
-	\clist_map_inline:nn { Engages, Targets, Retreats }
+	\clist_map_inline:nn { engages, targets, retreats }
 	{
-		\settowidth \l_tmpa_dim { \__dnd_tactics_label:n {##1} \enspace }
+		\settowidth \l_tmpa_dim { \__dnd_tactics_label:n { \RpgString{tactics/##1} } \enspace }
 		\dim_set:Nn \__dnd_tactics_labelWidth { \dim_max:nn { \__dnd_tactics_labelWidth } { \l_tmpa_dim } }
 	}
 	\par \group_begin: \noindent
@@ -169,13 +169,13 @@
 \cs_set_protected:Npn \__dnd_tactics_header:
 {
 	\par\nopagebreak\addvspace{3pt}
-	\tl_if_blank:VF \__dnd_tactics_engages { \__dnd_tactics_line:nn {Engages} { \__dnd_tactics_engages } }
+	\tl_if_blank:VF \__dnd_tactics_engages { \__dnd_tactics_line:nn { \RpgString{tactics/engages} } { \__dnd_tactics_engages } }
 	\tl_if_blank:VF \__dnd_tactics_targets
 	{
-		\__dnd_tactics_line:nn {Targets}
+		\__dnd_tactics_line:nn { \RpgString{tactics/targets} }
 		{ \use:e { \exp_not:N \RpgPriority [ \exp_not:N \itshape ] { \exp_not:V \__dnd_tactics_targets } } }
 	}
-	\tl_if_blank:VF \__dnd_tactics_retreats { \__dnd_tactics_line:nn {Retreats} { \__dnd_tactics_retreats } }
+	\tl_if_blank:VF \__dnd_tactics_retreats { \__dnd_tactics_line:nn { \RpgString{tactics/retreats} } { \__dnd_tactics_retreats } }
 }
 
 

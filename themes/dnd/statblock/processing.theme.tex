@@ -167,7 +167,7 @@
 	\ProvideDocumentEnvironment	{subactions}{m m}				{\begin{RpgStatSubActions}{##1}{##2}}{\end{RpgStatSubActions}}
 	\ProvideDocumentEnvironment	{subactions*}{}					{\begin{RpgStatSubActions*}}{\end{RpgStatSubActions*}}
 	\ProvideDocumentEnvironment	{choices}{}						{\begin{RpgStatSubActions*}}{\end{RpgStatSubActions*}}
-	\ProvideDocumentEnvironment	{multiattack}{O{Multiattack} m}	{\begin{RpgStatSubActions}{##1}{##2}}{\end{RpgStatSubActions}}
+	\ProvideDocumentEnvironment	{multiattack}{O{\RpgString{default/multiattack}} m}	{\begin{RpgStatSubActions}{##1}{##2}}{\end{RpgStatSubActions}}
 	\ProvideDocumentCommand		{\melee}{m O{}}		{\RpgStatAttack{##1}[##2,distance=melee]}
 	\ProvideDocumentCommand		{\ranged}{m O{}}	{\RpgStatAttack{##1}[##2,distance=ranged]}
 	%spellss
@@ -220,6 +220,18 @@
                 { \str_range:Nnn \__dnd_appendTail { - \str_count:n {#2} } { -1 } }
                 { \tl_to_str:n {#2} }
                 { \tl_put_right:Nn #1 {#2} }
+}
+
+%% Appends the distance unit (the distance-unit string) to the distance in #1, unless it already ends with it. Spaces
+%% (including non-breaking and thin ones) are ignored when comparing, so that 1,5 m and 1,5~m both end with the French ~m
+\cs_set_protected:Npn \__dnd_append_unit:N #1
+{
+	\str_set:Ne \__dnd_appendTail { \text_purify:n {#1} }
+	\str_set:Ne \l_tmpa_str { \text_purify:n { \RpgString{distance-unit} } }
+	\regex_replace_all:nnN { [\s\x{A0}\x{2009}\x{202F}] } { } \__dnd_appendTail
+	\regex_replace_all:nnN { [\s\x{A0}\x{2009}\x{202F}] } { } \l_tmpa_str
+	\str_if_eq:eeF { \str_range:Nnn \__dnd_appendTail { - \str_count:N \l_tmpa_str } { -1 } } { \l_tmpa_str }
+	{ \tl_put_right:Nn #1 { \RpgString{distance-unit} } }
 }	%% If no nickname set, use the 'main name'
 	\cs_set_protected_nopar:Npn\__dnd_checkNickname:n#1
 	{

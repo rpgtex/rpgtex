@@ -6,14 +6,14 @@
 
 \RpgThemeKeys{rpg/stat/spell}
 {
-	\RpgThemeTLKey{title}{\__dnd_statSpellTitle}{Spellcasting}
+	\RpgThemeTLKey{title}{\__dnd_statSpellTitle}{\RpgString{default/spellcasting}}
 	\RpgThemeTLKey{bonus}{\__dnd_statSpellBonus}{0}
 	\RpgThemeTLChoiceKey{modifier}{\__dnd_statSpellMod}{str,dex,con,int,wis,cha}{int}
 	\RpgThemeTLMapKey{modifier}{\__dnd_statSpellMod}{STR,DEX,CON,INT,WIS,CHA}{str,dex,con,int,wis,cha}{INT}
 
 	\RpgThemeBoolKey{innate}{\__dnd_statSpellInnate}
 	\RpgThemeBoolKey*{no-intro}{\__dnd_statSpellUseHeader}
-	\RpgThemeTLKey{recharge-time}{\__dnd_statSpellRecharge}{day}
+	\RpgThemeTLKey{recharge-time}{\__dnd_statSpellRecharge}{\RpgString{default/recharge-time}}
 	\RpgThemeTLKey{fix-level}{\__dnd_statSpellLevelForce}{}
 }
 
@@ -26,19 +26,13 @@
 		%% compute modifiers & sace DCs
 		\__dnd_make_modifier:nnn{\__dnd_statSpellTotal}{\__dnd_statSpellMod}{\__dnd_statSpellBonus}
 		\tl_set:Ne \__dnd_statSpellSave{\int_eval:n{8 + \__dnd_statSpellTotal}}
-		\tl_set:Ne \__dnd_statNiceStat{ \exp_not:N \RpgString{ability/\prop_item:Ne{\__dnd_StatNames}{\__dnd_statSpellMod}} }
 
-		\RpgStatAction{\__dnd_statSpellTitle} \ \RpgStatName**{}\ may\ cast\ the\ following\ spells
-		\tl_if_empty:eF{\__dnd_statSpellLevelForce}
-		{
-			\ at\ \RpgOrdinal{\__dnd_statSpellLevelForce}\ level
-		}
-
-		\bool_if:NT{\__dnd_statSpellInnate}
-		{
-			\ without\ requiring\ components
-		}
-		.\ They\ have\ \__dnd_statSpellTotal{}\ to\ hit,\ save\ DC\ \__dnd_statSpellSave.
+		\RpgStatAction{\__dnd_statSpellTitle} \
+		\RpgString{spell/intro}
+		{ \RpgStatName**{} }
+		{ \tl_if_empty:NF \__dnd_statSpellLevelForce { \RpgString{spell/at-level}{\__dnd_statSpellLevelForce} } }
+		{ \bool_if:NT \__dnd_statSpellInnate { \RpgString{spell/innate} } }
+		\ \RpgString{spell/bonus}{\__dnd_statSpellTotal}{\__dnd_statSpellSave}
 
 	}
 	\providecommand{\perDay[2]}{\RpgStatSpellList[##1]{##2}}
@@ -67,11 +61,9 @@
 \DeclareDocumentCommand{\RpgStatSpellSlots}{o o m}
 {
 	\item[
-	            \IfNoValueTF{#1}{Cantrips}{\RpgOrdinal{#1}\ level
-		            \
-		            (\IfNoValueTF{#2}{at\ will}{\RpgPlural{#2}{slot}})
-	            }
-	            :
+	            \IfNoValueTF{#1}
+	            { \RpgString{spell/cantrips} }
+	            { \IfNoValueTF{#2} { \RpgString{spell/level-at-will}{#1} } { \RpgString{spell/slots}{#1}{#2} } }
 	      ]
 	\RpgEmphSpellString{#3}
 }
@@ -79,16 +71,14 @@
 \DeclareDocumentCommand{\RpgStatSpellList}{ o m}
 {
 	\item[
-	            \IfValueTF{#1}{
-		            \str_if_in:NnTF{#2}{,}
-		            { #1/\__dnd_statSpellRecharge\ each }
-		            { #1/\__dnd_statSpellRecharge }
-
-
-	            }{
-		            At\ will
+	            \IfValueTF{#1}
+	            {
+		            %% `each' when there is more than one spell in the list
+		            \str_if_in:nnTF{#2}{,}
+		            { \RpgString{spell/per-time-each}{#1}{\__dnd_statSpellRecharge} }
+		            { \RpgString{spell/per-time}{#1}{\__dnd_statSpellRecharge} }
 	            }
-	            :
+	            { \RpgString{spell/at-will} }
 	      ]
 	\RpgEmphSpellString{#2}
 }

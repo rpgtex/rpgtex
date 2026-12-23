@@ -1,6 +1,7 @@
 \ExplSyntaxOn
 % \begin{noindent}
  
+\RpgFeatAddProperty{prerequisite}{\__rpg_featPrereq}{}
 \RpgFeatAddProperty{requires}{\__rpg_featPrereq}{}
  
 \RpgThemeFeatFormat{
@@ -9,7 +10,7 @@
 	\tl_if_blank:eF{\__rpg_featPrereq}
 	{
 		% \vspace{-0.6em}
-		{\RpgFontCardHeader Requires:~\__rpg_featPrereq} \par\vspace{0.5em} \noindent
+		{\RpgFontCardHeader \RpgString{prerequisite}{\__rpg_featPrereq}} \par\vspace{0.5em} \noindent
 	}
 
 	#2
@@ -26,7 +27,7 @@
 
 		\vfill
 
-		{\RpgFontCardHeader Requires:~\__rpg_featPrereq}
+		{\RpgFontCardHeader \RpgString{prerequisite}{\__rpg_featPrereq}}
 	}
 }
 % \end{noindent}

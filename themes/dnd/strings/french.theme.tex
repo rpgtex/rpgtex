@@ -18,12 +18,30 @@
 	\set{default/alignment}{neutre}
 	\set{default/speed}{9~m}
 	\set{default/article}{le}
+	\set{default/multiattack}{Attaques multiples}
+	\set{default/reach}{1,5}
+	\set{default/range}{6/18}
+	\set{default/damage-type}{contondants}
+	\set{default/plus-type}{tranchants}
+	\set{default/save-size}{18}
+	\set{default/spellcasting}{Incantation}
+	\set{default/recharge-time}{jour}
+	\set{default/mythic-trait-name}{Seconde phase}
+	\set{default/upcast-lead}{Les dégâts augmentent de}
+	\set{default/scaling-header}{Dégâts}
+	\set{default/casting-time}{1 action}
+	\set{default/spell-range}{personnelle}
+	\set{default/components}{V, S, M}
+	\set{default/duration}{instantanée}
+	\set{default/mythic-trait}{Lorsqu'il tombe à 0~PV, #1 récupère tous ses points de vie et se débarrasse de tous les effets négatifs qui l'affectent.}
 
 	%% Top block
 	\set{ac-label}{CA}
 	\set{hp-label}{PV}
 	\set{speed-label}{Vitesse}
 	\set{initiative-label}{Initiative}
+
+	\set{label-colon}{#1~:}
 
 	%% Abilities
 	\set{ability/str}{FOR}
@@ -38,6 +56,12 @@
 	\set{ability/intelligence}{Intelligence}
 	\set{ability/wisdom}{Sagesse}
 	\set{ability/charisma}{Charisme}
+	\set{ability/of-strength}{de Force}
+	\set{ability/of-dexterity}{de Dextérité}
+	\set{ability/of-constitution}{de Constitution}
+	\set{ability/of-intelligence}{d'Intelligence}
+	\set{ability/of-wisdom}{de Sagesse}
+	\set{ability/of-charisma}{de Charisme}
 
 	%% Skills
 	\set{skill/athletics}{Athlétisme}
@@ -76,4 +100,90 @@
 	\set{languages}{Langues}
 	\set{challenge}{Puissance}
 	\set{challenge-text}{#1 (#2~PX, bonus de maîtrise #3)}
+
+	%% Actions
+	\set{action-cost}{(\RpgPlural{#1}{action})}
+	\set{reaction-trigger}{(Déclencheur~: #1)}
+
+	%% Attacks
+	\set{distance-unit}{~m}
+	\set{attack/type-weapon}{d'arme}
+	\set{attack/type-spell}{de sort}
+	\set{attack/melee}{Attaque \RpgJoin{\ }{#1}{au corps à corps} (#2)~:}
+	\set{attack/ranged}{Attaque \RpgJoin{\ }{#1}{à distance} (#2)~:}
+	\set{attack/both}{Attaque \RpgJoin{\ }{#1}{au corps à corps (#2) ou à distance (#3)}~:}
+	\set{attack/to-hit}{#1 au toucher.}
+	\set{attack/on-hit}{Touché~:}
+	\set{attack/on-miss}{Raté~:}
+	\set{attack/hit-or-miss}{Touché ou raté~:}
+	\set{attack/damage}{#1 dégâts #2}
+	\set{attack/damage-or}{, ou \RpgJoin{\ }{#1 dégâts #2}{#3}}
+	\set{attack/damage-plus}{\ plus #1 dégâts #2}
+
+	%% Saving throws
+	\set{dc}{DD~#1}
+	\set{save/one-creature}{Une créature située à #1 ou moins}
+	\set{save/one-enemy}{Un ennemi situé à #1 ou moins}
+	\set{save/all-creatures}{Toutes les créatures}
+	\set{save/all-enemies}{Tous les ennemis}
+	\set{save/area}{#1 #2}
+	\set{save/cone}{dans un cône de #1}
+	\set{save/sphere}{dans une sphère de #1 de rayon}
+	\set{save/line}{sur une ligne de #1}
+	\set{save/cube}{dans un cube de #1}
+	\set{save/self}{dans un rayon de #1 centré sur #2} %% `sur', since `de le' would need contracting to `du'
+	\set{save/choose}{Choisissez #1.}
+	\set{save/must-make}{#1 doit réussir un jet de sauvegarde #3 #2.}
+	\set{save/must-make-plural}{#1 doivent réussir un jet de sauvegarde #3 #2.}
+	\set{save/on-failure}{Échec~:}
+	\set{save/on-success}{Réussite~:}
+
+	%% Spellcasting
+	\set{spell/intro}{\RpgJoin{\ }{\RpgJoin{\ }{#1 peut lancer les sorts suivants}{#2}}{#3}.}
+	\set{spell/at-level}{au niveau~#1}
+	\set{spell/innate}{sans composantes}
+	\set{spell/bonus}{Ses sorts ont un bonus de #1 au toucher et un DD de sauvegarde de~#2.}
+	\set{spell/cantrips}{Sorts mineurs~:}
+	\set{spell/slots}{Niveau~#1 (\RpgPlural{#2}{emplacement})~:}
+	\set{spell/level-at-will}{Niveau~#1 (à volonté)~:}
+	\set{spell/at-will}{À volonté~:}
+	\set{spell/per-time}{#1/#2~:}
+	\set{spell/per-time-each}{#1/#2 chacun~:}
+
+	%% Legendary and mythic
+	\set{legendary/title}{Actions légendaires (\RpgPlural{#1}{utilisation})}
+	\set{legendary/intro}{Immédiatement après le tour d'une autre créature, #1 peut dépenser une action légendaire pour effectuer l'une des actions suivantes. Les actions dépensées sont récupérées au début de chacun de ses tours.}
+	\set{legendary/defiance-name}{Défi légendaire}
+	\set{legendary/defiance}{#1 refait un jet de sauvegarde raté au cours de l'heure écoulée qui lui a imposé un effet persistant. Les pénalités liées à cet effet sont ignorées pour ce nouveau jet. En cas de réussite, l'effet prend fin.}
+	\set{legendary/resistance-name}{Résistance légendaire (#1/jour)}
+	\set{legendary/resistance}{Si #1 rate un jet de sauvegarde, il peut choisir de le réussir à la place.}
+	\set{mythic/title}{Monstre mythique}
+	\set{mythic/narration-intro}{Lorsque le trait mythique s'active, lisez ce qui suit à voix haute~:}
+	\set{mythic/gains}{Lorsque le trait mythique s'active, #1 obtient les traits suivants.}
+	\set{mythic/gains-actions}{Lorsque le trait mythique s'active, #1 obtient les traits et actions légendaires suivants.}
+
+	%% Spells
+	\set{spell/cantrip-header}{\RpgJoin{,\ }{Sort mineur}{#1}}
+	\set{spell/level-header}{\RpgJoin{,\ }{Niveau~#1}{#2}}
+	\set{spell/casting-time}{Temps d'incantation}
+	\set{spell/range}{Portée}
+	\set{spell/area}{Zone d'effet}
+	\set{spell/components}{Composantes}
+	\set{spell/duration}{Durée}
+	\set{spell/source}{Source}
+	\set{spell/higher-levels}{Aux niveaux supérieurs}
+	\set{spell/upcast}{#1 #2 pour chaque \RpgByNumber{#3}{ {=}{1}{niveau d'emplacement} }{tranche de #3 niveaux d'emplacement} au-delà du niveau~#4.}
+	\set{spell/cantrip-scaling}{Ce sort mineur gagne en puissance avec le niveau du personnage~:}
+	\set{spell/scaling-level}{Niveau}
+	\set{spell/scaling-column}{\RpgOrdinal{#1}}
+
+	%% Items
+	\set{item/rarity-type}{\RpgJoin{,\ }{#2}{#1}}
+	\set{item/attunement}{\RpgJoin{\ }{Nécessite un lien}{#1}}
+
+	%% Tactics
+	\set{tactics/spine}{Tactiques du monstre}
+	\set{tactics/engages}{Engage}
+	\set{tactics/targets}{Cible}
+	\set{tactics/retreats}{Se replie}
 }

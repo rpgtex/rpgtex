@@ -40,7 +40,7 @@
 
 		\bool_if:NT\__dnd_inLegendary
 		{
-			{\tl_if_blank:nF{#1}{~({\RpgPlural{#1}{action}})}}
+			{\tl_if_blank:nF{#1}{~\RpgString{action-cost}{#1}}}
 		}
 		.
 	}
@@ -140,7 +140,7 @@
 \DeclareDocumentCommand\RpgStatReaction{m m}
 {
 	\RpgStatAction{#1}
-	\tl_if_blank:nF{#2}{~\textit{(Trigger:\ #2)\ }}
+	\tl_if_blank:nF{#2}{~\textit{\RpgString{reaction-trigger}{#2}}\ }
 }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

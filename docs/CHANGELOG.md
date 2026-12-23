@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [unreleased]
 
+### Breaking Changes
+* The dnd theme's `\rpgstringlegendarySpiel`, `\rpgstringlegendaryDefiance`, `\rpgstringlegendaryResistance`, `\rpgstringmythicDefaultBody`, `\rpgstringmythicNarrationLeadIn` and `\rpgstringmythicGains` have been removed. The legendary and mythic text is now made of strings (such as `legendary/intro`), which follow the document's language: change them with `\RpgStringSet` rather than `\renewcommand`
+
 ### Translations & Strings
 * Added a strings & translation framework ([#16](https://github.com/rpgtex/rpgtex/issues/16)), so that the text rpgtex generates follows the document's language. The language is picked up from babel or polyglossia, or set directly with `\RpgSetLanguage`, and `\RpgStringReport` lists the strings of a language. See the new 'Strings & Translation' chapter of the docs
 * The following text is now generated in the current language: page references from `\RpgPage`; chapter, appendix and part labels (in headings, running headers and the contents); `\RpgOrdinal` suffixes; the decimal marker and group separator of `\RpgNumber`; the dice letter of `\RpgDice`; the labels of `RpgSecret`; and the area labels of `RpgMap`

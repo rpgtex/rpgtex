@@ -1,6 +1,5 @@
 \ExplSyntaxOn
 % \begin{noindent}
-%%Prerequisite already added by default version
 
 \RpgFeatAddProperty{prerequisite}{\__dnd_rpgfeat_prereq}{}
 \RpgFeatAddProperty{requires}{\__dnd_rpgfeat_prereq}{}
@@ -11,7 +10,7 @@
 	\subsection{#1}
 	\tl_if_blank:eF{\__dnd_rpgfeat_prereq}
 	{
-		\textit{Prerequisite:~\__dnd_rpgfeat_prereq} \par
+		\textit{\RpgString{prerequisite}{\__dnd_rpgfeat_prereq}} \par
 	}
 	\noindent #2
 }
@@ -28,7 +27,7 @@
 
 		\vfill
 
-		{\begin{center} \RpgFontCardHeader Prerequisite:~\__dnd_rpgfeat_prereq \end{center}}
+		{\begin{center} \RpgFontCardHeader \RpgString{prerequisite}{\__dnd_rpgfeat_prereq} \end{center}}
 	}
 }
 
