@@ -203,11 +203,11 @@
 	}
 	\cs_generate_variant:Nn \__maybe_item:nn{ne}
 
-	% Format signed integers for display
+	% Format signed integers for display, with a true minus sign (not a hyphen) for negative numbers
 	\cs_set_protected_nopar:Npn \__dnd_format_signed_integer:N #1
 	{
 		\int_compare:nNnTF {#1} < {0}
-			{ - }
+			{ \textminus }
 			{+}
 		\int_abs:n {#1}
 	}

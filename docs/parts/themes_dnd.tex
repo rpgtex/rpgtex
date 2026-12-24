@@ -62,6 +62,15 @@
 			\Swatch[statblock frame]{StatblockFrame}
 			\Swatch[statblock background]{StatblockBackground}
 			\Swatch[legacy statblock borders]{StatblockRibbon}
+			\Swatch[ability table (Str, Dex, Con)]{StatblockAbilityPhysical}
+			\Swatch[ability table (Str, Dex, Con modifiers)]{StatblockAbilityPhysicalMod}
+			\Swatch[ability table (Int, Wis, Cha)]{StatblockAbilityMental}
+			\Swatch[ability table (Int, Wis, Cha modifiers)]{StatblockAbilityMentalMod}
+			\Swatch[ability table, print (Str, Dex, Con)]{StatblockAbilityPhysicalPrint}
+			\Swatch[ability table, print (Str, Dex, Con modifiers)]{StatblockAbilityPhysicalModPrint}
+			\Swatch[ability table, print (Int, Wis, Cha)]{StatblockAbilityMentalPrint}
+			\Swatch[ability table, print (Int, Wis, Cha modifiers)]{StatblockAbilityMentalModPrint}
+			\Swatch[ability table labels]{StatblockAbilityLabel}
 			\Swatch[statblock spell symbol]{StatblockSpellSymbol}
 			\Swatch[statblock spell symbol text]{StatblockSpellSymbolText}
 			\Swatch[Basic Rules]{BrGreen}
@@ -327,11 +336,17 @@
 				Every statblock is drawn in the following colors \RpgPage[p]{S:DndColor}, which may be redefined to change the appearance of all statblocks:
 				\begin{RpgTable}{lX}
 					Color & Used for
-					\\ \texttt{StatblockRule} & The tapered rules. A pale shade of it is also used as the \texttt{ThemeColor} within the statblock, and so for its tables.
+					\\ \texttt{StatblockRule} & The rule beneath the name. A pale shade of it is also used as the \texttt{ThemeColor} within the statblock, and so for its tables.
 					\\ \texttt{StatblockHeading} & The title, the section headings, and the text of the header block (from the armor class to the challenge rating).
 					\\ \texttt{StatblockFrame} & The frame, and the filigree of \texttt{filigree-match}.
-					\\ \texttt{StatblockBackground} & The background, unless the \texttt{background} option is off, when it is white.
+					\\ \texttt{StatblockBackground} & The background, unless the \texttt{bg} option is \texttt{print} or \texttt{none}, when it is white.
 					\\ \texttt{StatblockRibbon} & The borders at the top and bottom, in the legacy appearance \RpgPage[p]{S:DndStatLegacy}.
+					\\ \texttt{StatblockAbilityPhysical} & The cells of the ability table holding the name and score of Strength, Dexterity and Constitution.
+					\\ \texttt{StatblockAbilityPhysicalMod} & The cells holding their modifiers and saves.
+					\\ \texttt{StatblockAbilityMental} & The cells holding the name and score of Intelligence, Wisdom and Charisma.
+					\\ \texttt{StatblockAbilityMentalMod} & The cells holding their modifiers and saves.
+					\\ \texttt{StatblockAbility...Print} & The same four, used in their place with \texttt{bg=print} or \texttt{bg=none}, when the background is white (they are paler and cooler): \texttt{StatblockAbilityPhysicalPrint}, \texttt{StatblockAbilityPhysicalModPrint}, \texttt{StatblockAbilityMentalPrint} and \texttt{StatblockAbilityMentalModPrint}. The lines between the rows of the table are in \texttt{StatblockBackground}.
+					\\ \texttt{StatblockAbilityLabel} & The `MOD' and `SAVE' labels above the ability table.
 					\\ \texttt{StatblockSpellSymbol} & The star in front of a spell action, which shows the level of the spell. It is black, to match the text.
 					\\ \texttt{StatblockSpellSymbolText} & The spell level in the star (white).
 				\end{RpgTable}
