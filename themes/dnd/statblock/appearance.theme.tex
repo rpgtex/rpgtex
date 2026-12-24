@@ -97,43 +97,41 @@
 
 %%Core stat environments
 
-% Title and Italicized text appearing immediately afterwards
-\dim_if_exist:NF \__dnd_statSourceWidth { \dim_new:N \__dnd_statSourceWidth }
+% Title (with the source, if any, at the right of its line), the rule, and the italic subtitle
 \DeclareDocumentCommand {\RpgStatTitle} {m}
 {
 	\vspace{3pt}
-	\ignorespaces\noindent	{\RpgFontStatBlockTitle #1}
+	\group_begin:
+	%% the title font holds to the end of the paragraph, so that a name too long for one line is spaced for its size
+	\RpgFontStatBlockTitle
+	%% a name too long for one line is ragged, not justified
+	\skip_set:Nn \rightskip { 0pt plus 1fil }
+	\ignorespaces\noindent #1
+	\tl_if_empty:eF{\__dnd_statSource}
+	{
+		%% the source sits at the right of the name's line if it fits there (at least 1em from the name), and otherwise at
+		%% the right of a line of its own below (the TeXbook's trick for a signature at the end of a paragraph). The \hfill
+		%% glue outstretches the ragged \rightskip, so the source is flush right; it is boxed, so it is never split
+		\unskip \nobreak \hfill \penalty 50 \hskip 1em \hbox{} \nobreak \hfill
+		\hbox:n { \normalfont \RpgFontStatBlockBody \textit{\RpgString{book-origin}{\__dnd_statSource}} }
+		\skip_zero:N \parfillskip
+		\int_zero:N \finalhyphendemerits
+	}
 	\par
+	\group_end:
 	\RpgStatLine
 
 	%% not e-expanded: the parts are typed by the author, and fragile commands break when stored expanded
 	\tl_set:Nn \__dnd_statSubtitle { \RpgString{subtitle}{\__dnd_statSize}{\__dnd_statType}{\__dnd_statAlignment} }
 
-
-	\tl_if_empty:eF{\__dnd_statSource}
+	%% purified: the string holds \RpgJoin, which is only blank once evaluated
+	\tl_if_blank:eF { \text_purify:n { \__dnd_statSubtitle } }
 	{
-		%% the source takes its natural width (at most half the line), and the subtitle the rest, less a gap between them
-		\hbox_set:Nn \l_tmpa_box { \textit{\RpgString{book-origin}{\__dnd_statSource}} }
-		\dim_set:Nn \__dnd_statSourceWidth { \dim_min:nn { \box_wd:N \l_tmpa_box } { 0.5\linewidth } }
-		\par \noindent\begin{minipage}[t]{ \dim_eval:n { \linewidth - \__dnd_statSourceWidth - 1em } }
-			}
-			%% purified: the string holds \RpgJoin, which is only blank once evaluated
-			\tl_if_blank:eF { \text_purify:n { \__dnd_statSubtitle } }
-			{
-				\begin {hangingpar}
-				%% \strut: the rule below is pulled up into the depth of the last line, so that depth must not depend on the
-				%% letters (a last line without descenders, such as `neutre', ran into the rule). After \textit, so that it is on the
-				%% last line, and keeps the italic correction
-				\RaggedRight \textit {\__dnd_statSubtitle} \strut
-				\end {hangingpar}
-			}
-			\tl_if_empty:eF{\__dnd_statSource}
-			{
-		\end{minipage}
-		\hfill
-		\begin{minipage}[t]{\__dnd_statSourceWidth}
-			\raggedleft \textit{\RpgString{book-origin}{\__dnd_statSource}} \strut %% \strut: as for the subtitle
-		\end{minipage}
+		\begin {hangingpar}
+		%% \strut: so that the space below the subtitle does not depend on the letters of its last line (one without
+		%% descenders, such as `neutre', sat closer to what follows). After the subtitle, so that it is on the last line
+		\RaggedRight \RpgFontStatBlockNote {\__dnd_statSubtitle} \strut
+		\end {hangingpar}
 	}
 }
 
@@ -144,9 +142,9 @@
 	\skip_zero:N \parskip
 	\RpgStatTitle{#1}
 	\par
+	\vspace{4pt}
 	%% a twocolumn statblock splits into columns here, below the title, the rule and the subtitle
 	\__dnd_statColumnsBegin:
-	\vspace{4pt}
 	\__dnd_stat_basics:
 	\vspace{4pt}
 	\__dnd_stat_ability_scores:
@@ -284,6 +282,7 @@
 	{
 		\bool_set_true:N \__dnd_statColumnsOpen
 		\dim_set:Nn \columnsep { 0.8 \columnsep } %% narrower than the page's columns
+		\skip_zero:N \multicolsep %% no space above (or below) the columns: the header sets its own
 		\begin{multicols}{2}
 	}
 }

@@ -128,7 +128,7 @@ pics/spell~star/.style={code={
 {
 	\group_begin:
 	\seq_set_from_clist:Nn \l_tmpa_seq {#1}
-	\seq_set_map:NNn \l_tmpb_seq \l_tmpa_seq { \exp_not:n { \it {##1} } }
+	\seq_set_map:NNn \l_tmpb_seq \l_tmpa_seq { \exp_not:n { { \itshape ##1 } } }
 	\seq_use:Nn \l_tmpb_seq { ,~ }
 	\group_end:
 }

@@ -22,17 +22,20 @@
 		BoldItalicFont=*-BoldItalic,
 	]
 
+	%% Gillius's own bold is too light to stand out from its regular text, so the bold is Lato's Heavy weight, scaled so
+	%% that its capitals match Gillius's (its lowercase letters are taller, so it cannot match both)
 	\providefontfamily{\gillius}{GilliusADFNo2}
 	[
 		Extension = .otf,
 		UprightFont = *-Regular,
-		BoldFont= *-Bold,
+		BoldFont= Lato-Heavy.ttf,
 		ItalicFont=*-Italic,
-		BoldItalicFont=*-BoldItalic,
+		BoldItalicFont= Lato-HeavyItalic.ttf,
+		BoldFeatures = {Scale = 0.95},
+		BoldItalicFeatures = {Scale = 0.95},
 		SmallCapsFont=EBGaramond-Regular.otf,
 		SmallCapsFeatures = {Letters =SmallCaps},
 	]
-
 
 	\providefontfamily{\gyreBonum}{texgyrebonum}
 	[
@@ -55,7 +58,8 @@
 %The white color of the cover page in rpgbook mode is not set here, but in the \RpgDrawCoverPage command
 %This is to prevent white text being used everywhere else!
 
-\RpgThemeCreateFont{\RpgFontStatBlockLegendary}{stat-block-legendary}
+\RpgThemeCreateFont{\RpgFontStatBlockNote}{stat-block-note}
+\RpgThemeCreateFont{\RpgFontAction}{action}
 \RpgThemeCreateFont{\RpgFontPartSubtitle}{part-subtitle}
 
 \RpgThemeFont{
@@ -100,10 +104,14 @@
 	%stat block
 	stat-block-title-family={\scshape\kepler},
 	stat-block-title-style= {\bfseries \LARGE \color{StatblockHeading}},
-	stat-block-body-family={\gyreBonum},
+	stat-block-body-family={\gillius},
 	stat-block-body-style={\small\color{black}},
+	action-family={\gillius},
+	action-style={\bfseries \itshape},
 	stat-block-section-family={\kepler},
 	stat-block-section-style={\color{StatblockHeading} \scshape \large},
+	stat-block-note-family={\kepler},
+	stat-block-note-style={\slshape\footnotesize \color{gray!70!black}},
 	%%misc
 	footer-style		= {\color{FooterGold}\scriptsize},
 	page-number-style	= {\color{FooterGold}\scriptsize},
@@ -117,8 +125,6 @@
 	card-body-style = {\small},
 	emph-family = {\keplerserif},
 	emph-style = {\bfseries\scshape\larger[1]},
-	stat-block-legendary-family={\normalfont},
-	stat-block-legendary-style={\it \scriptsize \color{gray!90}},
 
 }
 

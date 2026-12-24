@@ -13,28 +13,29 @@
 
 			\RpgFunction{gillius}{\param{}}
 			{
-				{\gillius Gillius ADF No2}, a light sans-serif font, used for subtitles and for the body text of tables, tips, sidebars and narration.
+				{\gillius Gillius ADF No2}, a light sans-serif font, used for statblocks, subtitles, and the body text of tables, tips, sidebars and narration. Its own bold is too light to stand out, so its bold is the Heavy weight of Lato, scaled to match.
 			}
 			\RpgFunction{gyreBonum}{\param{}}
 			{
-				{\gyreBonum TeX Gyre Bonum}, a Bookman-style serif font, used for the main body text and statblocks.
+				{\gyreBonum TeX Gyre Bonum}, a Bookman-style serif font, used for the main body text.
 			}
 			\RpgFunction{kepler}{\param{}}
 			{
-				{\kepler Kp Sans}, used for the titles of tables, tips and sidebars, statblock sections and part subtitles.
+				{\kepler Kp Sans}, used for the titles of tables, tips and sidebars, the names and sections of statblocks, and part subtitles.
 			}
 			\RpgFunction{keplerserif}{\param{}}
 			{
 				{\keplerserif Kp Roman}, used in small capitals for headings, emphasis, card titles and the table of contents.
 			}
 
-			Drop capitals use the decorative {\Royal ROYAL} initials, from the \texttt{cfr-initials} package. The theme also creates two font elements of its own: \texttt{part-subtitle} (\cmd*{RpgFontPartSubtitle}), for the name of a part on its part page, and \texttt{stat-block-legendary} (\cmd*{RpgFontStatBlockLegendary}), for the explanatory text of a statblock's legendary actions.
+			Drop capitals use the decorative {\Royal ROYAL} initials, from the \texttt{cfr-initials} package. The theme also creates three font elements of its own: \texttt{part-subtitle} (\cmd*{RpgFontPartSubtitle}), for the name of a part on its part page; \texttt{stat-block-note} (\cmd*{RpgFontStatBlockNote}), for a statblock's subtitle and the explanatory text of its legendary actions; and \texttt{action} (\cmd*{RpgFontAction}), for the names of a statblock's traits and actions (upright for the attacks of a multiattack).
 
 			The values assigned to the font elements are as follows (note that \cmd{normalfont} is aliased to the value of \FontRef{Body}):
 
 			\begingroup
 			\FontTableElement{\RpgFontPartSubtitle}{part-subtitle}
-			\FontTableElement{\RpgFontStatBlockLegendary}{stat-block-legendary}
+			\FontTableElement{\RpgFontStatBlockNote}{stat-block-note}
+			\FontTableElement{\RpgFontAction}{action}
 			\InsertFontTable{}
 			\endgroup
 

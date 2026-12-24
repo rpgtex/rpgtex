@@ -36,7 +36,8 @@
 	{ \int_compare_p:nNn { \lastpenalty } = { 10000 } }
 	{ \skip_vertical:N \__dnd_statActionSkip }
 	\noindent {
-		\bool_if:NTF{\__dnd_statInSubActions}{\gillius\bfseries}{\RpgFontParagraph }#2
+		%% a sub-action's name is upright, in the same family
+		\RpgFontAction \bool_if:NT{\__dnd_statInSubActions}{\upshape}#2
 
 		\bool_if:NT\__dnd_inLegendary
 		{

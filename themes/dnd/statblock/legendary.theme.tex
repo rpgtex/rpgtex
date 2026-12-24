@@ -18,7 +18,7 @@
 
 
 	\RpgStatSection{\RpgString{legendary/title}{\__dnd_statLegendaryUses}}
-	{\noindent\RpgFontStatBlockLegendary
+	{\noindent\RpgFontStatBlockNote
 		\RpgString{legendary/intro}{\RpgStatName*{}}\par}
 	\bool_if:NT{\__dnd_statLegendaryDefiance}
 	{
@@ -62,13 +62,13 @@
 \trait{\__dnd_statMythicTraitName}\ \__dnd_statMythicTrait \par
 \tl_if_empty:oF{\__dnd_statMythicNarration}
 {
-	{\noindent\RpgFontStatBlockLegendary \RpgString{mythic/narration-intro}\par}
+	{\noindent\RpgFontStatBlockNote \RpgString{mythic/narration-intro}\par}
 
 	\begin{RpgNarration}[before~skip=3pt,after~skip=3pt]
 		\__dnd_statMythicNarration
 	\end{RpgNarration}
 }
-{\noindent\RpgFontStatBlockLegendary
+{\noindent\RpgFontStatBlockNote
 	%% a passive mythic trait gains no legendary actions
 	\bool_if:NTF \__dnd_statMythicIsPassive
 	{ \RpgString{mythic/gains}{\RpgStatName*{}} }

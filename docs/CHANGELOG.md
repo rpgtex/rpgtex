@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Breaking Changes
 * The `dnd` statblocks follow the 2024 appearance (#21). Documents still compile unchanged, but look different:
   * The name is followed by a plain rule across the text, then the size, type and alignment, and the tapered rules between the parts of the header are gone. `\RpgStatLine` now draws this plain rule, rather than the tapered one. In a `twocolumn` statblock, these sit above the columns, across the whole box
+  * Statblocks are set in a sans-serif (Gillius), as the 2024 books' statblocks are. Gillius's bold, here and in tables, tips, sidebars and narration, is now Lato's Heavy weight, as its own bold was too light to stand out; and trait and action names have a font element of their own, `action` (`\RpgFontAction`)
   * The header shows AC and initiative on one line, then HP, then speed, and the initiative score is shown after the bonus (`+7 (17)`)
   * `initiative` takes a list of `proficient` or `expert` (or `proficiency`, `expertise`; adding the proficiency bonus, or twice it), `advantage` or `disadvantage` (+/- 5 to the score), and a whole-number bonus, such as `initiative={expert, advantage}` or `initiative=+7`. Anything else is printed as written, with no score
 
