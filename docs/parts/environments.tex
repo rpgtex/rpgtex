@@ -59,7 +59,7 @@
 
 		\RpgFunction{RpgRowStyle}{\param{format}}
 		{
-			Applies \texttt{format} to every cell of the current row of an \texttt{RpgTable}. It must be placed at the start of the row. This is the mechanism used to style the header row, and may be used to highlight any other row in the same way.
+			Applies \texttt{format} to every cell of the current row of an \texttt{RpgTable}, until the end of the row, and may be used to highlight any row. It must be placed at the start of the row, so a row which begins with \cmd*{multicolumn} cannot be styled this way (though a \cmd*{multicolumn} later in the row is styled with the rest of it). It only applies to the cell it is placed in if the table is \texttt{simple}.
 		}
 		\RpgEnvironment{RpgTable}{[<options>]\param{columns}}
 		{

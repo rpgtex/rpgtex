@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 * The default theme's sans-serif text (the titles and headers of tables, the titles of tips and sidebars, and statblock sections) uses its own family, `\lrsans` (Latin Modern Sans, as before), rather than `\sffamily`, so that it follows the script
 
 ### Bugfixes
+* An `RpgTable` whose header row begins with `\multicolumn` no longer fails ('Misplaced \omit'), and a `\multicolumn` in the header row is styled as the header. The header style is now set at the row boundaries, rather than placed in the first cell, which a `\multicolumn` must begin
+* `\RpgRowStyle` styles the whole of its row in a `noheader` table too, rather than only the cell it is placed in; and a `\multicolumn` later in a styled row is styled with the rest of it
 * A dnd statblock with sub-actions, and `RpgTactics`, no longer fail when the `font` option is not active (such as when loading the package directly): they used the theme's family commands, which were then undefined
 * `\RpgDice` no longer fails on an expression with a trailing space and no modifier (`\RpgDice{ 3d8 }` gave '0 (3d8+())' and an error). A space may now also separate the count from the dice letter (`2 d6`), but a space inside a number makes the expression invalid, so that it is printed as given (`2d1 0` was read as `2d1` with a modifier of 0)
 * `\RpgDice` is about two and a half times faster: it reads the expression in order, rather than with a regular expression
