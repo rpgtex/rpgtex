@@ -27,6 +27,8 @@
 	\set{default/damage-type}{Wuchtschaden}
 	\set{default/plus-type}{Hiebschaden}
 	\set{default/save-size}{18}
+	\set{default/line-width}{1,5}
+	\set{default/cylinder-height}{12}
 	\set{default/spellcasting}{Zauberwirken}
 	\set{default/recharge-time}{Tag}
 	\set{default/mythic-trait-name}{Zweite Phase}
@@ -108,7 +110,6 @@
 
 	%% Actions
 	\set{action-cost}{(\RpgPlural[Aktionen]{#1}{Aktion})}
-	\set{reaction-trigger}{(Auslöser: #1)}
 
 	%% Attacks
 	\set{distance-unit}{~m}
@@ -123,19 +124,6 @@
 
 	%% Saving throws
 	\set{dc}{SG~#1}
-	\set{save/one-creature}{Eine Kreatur im Umkreis von #1}
-	\set{save/one-enemy}{Ein Feind im Umkreis von #1}
-	\set{save/all-creatures}{Alle Kreaturen}
-	\set{save/all-enemies}{Alle Feinde}
-	\set{save/area}{#1 #2}
-	\set{save/cone}{in einem Kegel von #1}
-	\set{save/sphere}{in einer Kugel mit #1 Radius}
-	\set{save/line}{in einer Linie von #1}
-	\set{save/cube}{in einem Würfel von #1}
-	\set{save/self}{im Umkreis von #1} %% not #2: `um' would need the name in the accusative (den Goblin)
-	\set{save/choose}{Wähle #1.}
-	\set{save/must-make}{#1 muss einen Rettungswurf auf #3 (#2) ablegen.}
-	\set{save/must-make-plural}{#1 müssen einen Rettungswurf auf #3 (#2) ablegen.}
 	\set{save/on-failure}{Misserfolg:}
 	\set{save/on-success}{Erfolg:}
 
@@ -152,10 +140,6 @@
 	\set{spell/per-time-each}{Je #1/#2:}
 
 	%% Legendary and mythic
-	\set{legendary/title}{Legendäre Aktionen (\RpgPlural[Anwendungen]{#1}{Anwendung})}
-	\set{legendary/intro}{Unmittelbar nach dem Zug einer anderen Kreatur kann #1 eine legendäre Aktion aufwenden, um eine der folgenden Aktionen auszuführen. Aufgewendete Aktionen werden zu Beginn jedes eigenen Zuges zurückerlangt.}
-	\set{legendary/defiance-name}{Legendärer Trotz}
-	\set{legendary/defiance}{#1 wiederholt einen in der letzten Stunde misslungenen Rettungswurf, dessen Effekt noch andauert. Mit diesem Effekt verbundene Nachteile werden bei dem neuen Rettungswurf ignoriert. Bei einem Erfolg endet der Effekt.}
 	\set{legendary/resistance-name}{Legendäre Resistenz (#1/Tag)}
 	\set{legendary/resistance}{Besteht #1 einen Rettungswurf nicht, kann stattdessen ein Erfolg gewählt werden.}
 	\set{mythic/title}{Mythisches Monster}

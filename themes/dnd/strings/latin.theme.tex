@@ -27,6 +27,8 @@
 	\set{default/damage-type}{contundentis}
 	\set{default/plus-type}{secantis}
 	\set{default/save-size}{18}
+	\set{default/line-width}{1,5}
+	\set{default/cylinder-height}{12}
 	\set{default/spellcasting}{Incantatio}
 	\set{default/recharge-time}{die}
 	\set{default/mythic-trait-name}{Phasis secunda}
@@ -108,7 +110,6 @@
 
 	%% Actions
 	\set{action-cost}{(\RpgPlural[actiones]{#1}{actio})}
-	\set{reaction-trigger}{(Causa: #1)}
 
 	%% Attacks
 	\set{distance-unit}{~m}
@@ -123,19 +124,6 @@
 
 	%% Saving throws
 	\set{dc}{GD~#1}
-	\set{save/one-creature}{Una creatura intra #1}
-	\set{save/one-enemy}{Unus hostis intra #1}
-	\set{save/all-creatures}{Omnes creaturae}
-	\set{save/all-enemies}{Omnes hostes}
-	\set{save/area}{#1 #2}
-	\set{save/cone}{in cono #1}
-	\set{save/sphere}{in sphaera radii #1}
-	\set{save/line}{in linea #1}
-	\set{save/cube}{in cubo #1}
-	\set{save/self}{intra #1}
-	\set{save/choose}{Elige #1.}
-	\set{save/must-make}{#1 iactum salutis #3 (#2) facere debet.}
-	\set{save/must-make-plural}{#1 iactum salutis #3 (#2) facere debent.}
 	\set{save/on-failure}{Si deficit:}
 	\set{save/on-success}{Si succedit:}
 
@@ -152,10 +140,6 @@
 	\set{spell/per-time-each}{#1/#2 singula:}
 
 	%% Legendary and mythic
-	\set{legendary/title}{Actiones legendariae (\RpgPlural{#1}{usus})}
-	\set{legendary/intro}{Statim post vicem alterius creaturae, #1 actionem legendariam impendere potest ut unam ex actionibus sequentibus agat. Actiones impensae initio cuiusque vicis suae recuperantur.}
-	\set{legendary/defiance-name}{Contumacia legendaria}
-	\set{legendary/defiance}{#1 iactum salutis repetit qui hora proxima defecit et cuius effectus adhuc manet. Poenae huius effectus in novo iactu neglegentur. Si succedit, effectus finitur.}
 	\set{legendary/resistance-name}{Resistentia legendaria (#1/die)}
 	\set{legendary/resistance}{Si #1 in iactu salutis deficit, pro eo succedere eligere potest.}
 	\set{mythic/title}{Monstrum mythicum}

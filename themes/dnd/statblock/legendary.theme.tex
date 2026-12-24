@@ -5,36 +5,46 @@
 % \begin{noindent}
 \RpgThemeKeys{rpg/stat/legendary}
 {
-	\RpgThemeBoolKey	{defiance}	{\__dnd_statLegendaryDefiance}
 	\RpgThemeTLKey		{uses}		{\__dnd_statLegendaryUses}		{3}
 }
 
-
+%% The heading, then the uses (with those in the lair, one more, if the statblock has lair set) and the rules for them,
+%% in the note font: Legendary Action Uses: 3 (4 in Lair). Immediately after another creature's turn, ...
 \DeclareDocumentCommand{\RpgStatLegendarySection}{O{}}
 {
 	\keys_set:nn{rpg/stat/legendary}{#1}
-
 	\bool_gset_true:N \__dnd_inLegendary
-
-
-	\RpgStatSection{\RpgString{legendary/title}{\__dnd_statLegendaryUses}}
-	{\noindent\RpgFontStatBlockNote
-		\RpgString{legendary/intro}{\RpgStatName*{}}\par}
-	\bool_if:NT{\__dnd_statLegendaryDefiance}
+	\RpgStatSection{\RpgString{legendary/title}}
+	\noindent
+	\group_begin:
+	\RpgFontStatBlockNote
+	%% the label and the count stand out, in bold italics
+	\textbf{\textit{\RpgString{legendary/uses-label}}}~
+	\RpgString{legendary/intro}
 	{
-		\RpgStatLegendaryDefiance{}
+		\textbf
+		{
+			\bool_if:NTF \__dnd_statLair
+			{ \RpgString{legendary/uses-lair}{\__dnd_statLegendaryUses}{\int_eval:n{\__dnd_statLegendaryUses+1}} }
+			{ \__dnd_statLegendaryUses }
+		}
 	}
-
-
+	{\RpgStatName*{}}{\RpgStatName**{}}
+	\par
+	\group_end:
 }
 
-\DeclareDocumentCommand\RpgStatLegendaryDefiance{}
-{
-\action{\RpgString{legendary/defiance-name}}~{\RpgString{legendary/defiance}{\RpgStatName**{}}}
-}
+%% Legendary Resistance (3/Day, or 4/Day in Lair). If the dragon fails a saving throw, it can choose to succeed instead.
 \DeclareDocumentCommand\RpgStatLegendaryResistance{m}
 {
-	\action{\RpgString{legendary/resistance-name}{#1}}\ \RpgString{legendary/resistance}{\RpgStatName*{}}
+	\RpgStatAction[]
+	{
+		\bool_if:NTF \__dnd_statLair
+		{ \RpgString{legendary/resistance-name-lair}{#1}{\int_eval:n{#1+1}} }
+		{ \RpgString{legendary/resistance-name}{#1} }
+	}
+	%% a ~ at the start of a line would be skipped
+	\c_space_tl \RpgString{legendary/resistance}{\RpgStatName*{}}
 }
 
 
@@ -59,7 +69,7 @@
 
 \keys_set:nn{rpg/stat/mythic}{#1}
 
-\trait{\__dnd_statMythicTraitName}\ \__dnd_statMythicTrait \par
+\RpgStatAction[]{\__dnd_statMythicTraitName}~\__dnd_statMythicTrait \par
 \tl_if_empty:oF{\__dnd_statMythicNarration}
 {
 	{\noindent\RpgFontStatBlockNote \RpgString{mythic/narration-intro}\par}
@@ -68,12 +78,16 @@
 		\__dnd_statMythicNarration
 	\end{RpgNarration}
 }
-{\noindent\RpgFontStatBlockNote
-	%% a passive mythic trait gains no legendary actions
+{
+	%% in the note font, as the legendary actions' rules are. A passive mythic trait gains no legendary actions
+	\noindent
+	\group_begin:
+	\RpgFontStatBlockNote
 	\bool_if:NTF \__dnd_statMythicIsPassive
 	{ \RpgString{mythic/gains}{\RpgStatName*{}} }
 	{ \RpgString{mythic/gains-actions}{\RpgStatName*{}} }
 	\par
+	\group_end:
 }
 
 }

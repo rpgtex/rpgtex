@@ -24,6 +24,8 @@
 	\set{default/damage-type}{contundente}
 	\set{default/plus-type}{cortante}
 	\set{default/save-size}{18}
+	\set{default/line-width}{1,5}
+	\set{default/cylinder-height}{12}
 	\set{default/spellcasting}{Lanzamiento de conjuros}
 	\set{default/recharge-time}{día}
 	\set{default/mythic-trait-name}{Segunda fase}
@@ -105,7 +107,6 @@
 
 	%% Actions
 	\set{action-cost}{(\RpgPlural[acciones]{#1}{acción})}
-	\set{reaction-trigger}{(Desencadenante: #1)}
 
 	%% Attacks
 	\set{distance-unit}{~m}
@@ -120,19 +121,6 @@
 
 	%% Saving throws
 	\set{dc}{CD~#1}
-	\set{save/one-creature}{Una criatura a #1 o menos}
-	\set{save/one-enemy}{Un enemigo a #1 o menos}
-	\set{save/all-creatures}{Todas las criaturas}
-	\set{save/all-enemies}{Todos los enemigos}
-	\set{save/area}{#1 #2}
-	\set{save/cone}{en un cono de #1}
-	\set{save/sphere}{en una esfera de #1 de radio}
-	\set{save/line}{en una línea de #1}
-	\set{save/cube}{en un cubo de #1}
-	\set{save/self}{en un radio de #1} %% not #2: `de' + `el goblin' would need contracting to `del'
-	\set{save/choose}{Elige #1.}
-	\set{save/must-make}{#1 debe superar una tirada de salvación #3 #2.}
-	\set{save/must-make-plural}{#1 deben superar una tirada de salvación #3 #2.}
 	\set{save/on-failure}{Fallo:}
 	\set{save/on-success}{Éxito:}
 
@@ -149,10 +137,6 @@
 	\set{spell/per-time-each}{#1/#2 cada uno:}
 
 	%% Legendary and mythic
-	\set{legendary/title}{Acciones legendarias (\RpgPlural{#1}{uso})}
-	\set{legendary/intro}{Inmediatamente después del turno de otra criatura, #1 puede gastar una acción legendaria para realizar una de las siguientes acciones. Recupera las acciones gastadas al comienzo de cada uno de sus turnos.}
-	\set{legendary/defiance-name}{Desafío legendario}
-	\set{legendary/defiance}{#1 repite una tirada de salvación que haya fallado en la última hora y cuyo efecto aún persista. Las penalizaciones asociadas a ese efecto se ignoran al hacer esta nueva tirada. Si la supera, el efecto termina.}
 	\set{legendary/resistance-name}{Resistencia legendaria (#1/día)}
 	\set{legendary/resistance}{Si #1 falla una tirada de salvación, puede elegir superarla en su lugar.}
 	\set{mythic/title}{Monstruo mítico}

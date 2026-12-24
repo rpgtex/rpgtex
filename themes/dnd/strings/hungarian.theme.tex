@@ -30,6 +30,8 @@
 	\set{default/damage-type}{zúzó}
 	\set{default/plus-type}{vágó}
 	\set{default/save-size}{18}
+	\set{default/line-width}{1,5}
+	\set{default/cylinder-height}{12}
 	\set{default/spellcasting}{Varázslás}
 	\set{default/recharge-time}{nap}
 	\set{default/mythic-trait-name}{Második szakasz}
@@ -112,7 +114,6 @@
 
 	%% Actions
 	\set{action-cost}{(\RpgPlural{#1}{akció})}
-	\set{reaction-trigger}{(Kiváltó ok: #1)}
 
 	%% Attacks
 	\set{distance-unit}{~m}
@@ -127,20 +128,7 @@
 
 	%% Saving throws
 	\set{dc}{NF~#1}
-	\set{save/one-creature}{Egy lény #1 távolságon belül}
-	\set{save/one-enemy}{Egy ellenség #1 távolságon belül}
-	\set{save/all-creatures}{Minden lény}
-	\set{save/all-enemies}{Minden ellenség}
-	\set{save/area}{#1 #2}
-	\set{save/cone}{egy #1 hosszú kúpban}
-	\set{save/sphere}{egy #1 sugarú gömbben}
-	\set{save/line}{egy #1 hosszú vonalban}
-	\set{save/cube}{egy #1 élű kockában}
-	\set{save/self}{#1 sugarú körben} %% not #2: the name would need a suffix
-	\set{save/choose}{Válassz ki #1.}
 	%% `minden' takes a singular verb, so the plural is the same
-	\set{save/must-make}{#1 #3-mentődobást dob (#2).}
-	\set{save/must-make-plural}{#1 #3-mentődobást dob (#2).}
 	\set{save/on-failure}{Sikertelen:}
 	\set{save/on-success}{Sikeres:}
 
@@ -157,10 +145,6 @@
 	\set{spell/per-time-each}{#1/#2 mindegyik:}
 
 	%% Legendary and mythic
-	\set{legendary/title}{Legendás akciók (\RpgPlural{#1}{használat})}
-	\set{legendary/intro}{Közvetlenül egy másik lény köre után #1 elkölthet egy legendás akciót, hogy végrehajtsa az alábbiak egyikét. Az elköltött akciókat minden saját köre elején visszanyeri.}
-	\set{legendary/defiance-name}{Legendás dac}
-	\set{legendary/defiance}{#1 megismétel egy, az elmúlt órában elrontott mentődobást, amelynek hatása még tart. Ennél a dobásnál figyelmen kívül hagyja a hatással járó büntetéseket. Siker esetén a hatás véget ér.}
 	\set{legendary/resistance-name}{Legendás ellenállás (#1/nap)}
 	\set{legendary/resistance}{Ha #1 elront egy mentődobást, dönthet úgy, hogy mégis sikerül.}
 	\set{mythic/title}{Mitikus szörny}

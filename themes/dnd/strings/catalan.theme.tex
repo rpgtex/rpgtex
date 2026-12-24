@@ -25,6 +25,8 @@
 	\set{default/damage-type}{contundent}
 	\set{default/plus-type}{tallant}
 	\set{default/save-size}{18}
+	\set{default/line-width}{1,5}
+	\set{default/cylinder-height}{12}
 	\set{default/spellcasting}{Llançament de conjurs}
 	\set{default/recharge-time}{dia}
 	\set{default/mythic-trait-name}{Segona fase}
@@ -106,7 +108,6 @@
 
 	%% Actions
 	\set{action-cost}{(\RpgPlural[accions]{#1}{acció})}
-	\set{reaction-trigger}{(Desencadenant: #1)}
 
 	%% Attacks
 	\set{distance-unit}{~m}
@@ -121,19 +122,6 @@
 
 	%% Saving throws
 	\set{dc}{CD~#1}
-	\set{save/one-creature}{Una criatura a #1 o menys}
-	\set{save/one-enemy}{Un enemic a #1 o menys}
-	\set{save/all-creatures}{Totes les criatures}
-	\set{save/all-enemies}{Tots els enemics}
-	\set{save/area}{#1 #2}
-	\set{save/cone}{en un con de #1}
-	\set{save/sphere}{en una esfera de #1 de radi}
-	\set{save/line}{en una línia de #1}
-	\set{save/cube}{en un cub de #1}
-	\set{save/self}{en un radi de #1} %% not #2: `de' + `el goblin' would need contracting to `del'
-	\set{save/choose}{Tria #1.}
-	\set{save/must-make}{#1 ha de superar una tirada de salvació #3 #2.}
-	\set{save/must-make-plural}{#1 han de superar una tirada de salvació #3 #2.}
 	\set{save/on-failure}{Fallada:}
 	\set{save/on-success}{Èxit:}
 
@@ -150,10 +138,6 @@
 	\set{spell/per-time-each}{#1/#2 cadascun:}
 
 	%% Legendary and mythic
-	\set{legendary/title}{Accions llegendàries (\RpgPlural[usos]{#1}{ús})}
-	\set{legendary/intro}{Immediatament després del torn d'una altra criatura, #1 pot gastar una acció llegendària per fer una de les accions següents. Recupera les accions gastades al començament de cadascun dels seus torns.}
-	\set{legendary/defiance-name}{Desafiament llegendari}
-	\set{legendary/defiance}{#1 repeteix una tirada de salvació que ha fallat durant l'última hora i l'efecte de la qual encara dura. Les penalitzacions associades a aquest efecte s'ignoren en aquesta nova tirada. Si la supera, l'efecte s'acaba.}
 	\set{legendary/resistance-name}{Resistència llegendària (#1/dia)}
 	\set{legendary/resistance}{Si #1 falla una tirada de salvació, pot triar superar-la.}
 	\set{mythic/title}{Monstre mític}

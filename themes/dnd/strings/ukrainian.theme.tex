@@ -34,6 +34,8 @@
 	\set{default/damage-type}{дробильної}
 	\set{default/plus-type}{рубальної}
 	\set{default/save-size}{18}
+	\set{default/line-width}{1,5}
+	\set{default/cylinder-height}{12}
 	\set{default/spellcasting}{Чаклування}
 	\set{default/recharge-time}{день}
 	\set{default/mythic-trait-name}{Друга фаза}
@@ -115,7 +117,6 @@
 
 	%% Actions
 	\set{action-cost}{(\RpgPlural[дії, дій]{#1}{дія})}
-	\set{reaction-trigger}{(Умова: #1)}
 
 	%% Attacks
 	\set{distance-unit}{~м}
@@ -130,19 +131,6 @@
 
 	%% Saving throws
 	\set{dc}{СК~#1}
-	\set{save/one-creature}{Одна істота в межах #1}
-	\set{save/one-enemy}{Один ворог у межах #1}
-	\set{save/all-creatures}{Усі істоти}
-	\set{save/all-enemies}{Усі вороги}
-	\set{save/area}{#1 #2}
-	\set{save/cone}{в конусі довжиною #1}
-	\set{save/sphere}{в сфері радіусом #1}
-	\set{save/line}{на лінії довжиною #1}
-	\set{save/cube}{в кубі з ребром #1}
-	\set{save/self}{в межах #1} %% not #2: `from' would need the name in the genitive
-	\set{save/choose}{Оберіть #1.}
-	\set{save/must-make}{#1 робить рятівний кидок #3 #2.}
-	\set{save/must-make-plural}{#1 роблять рятівний кидок #3 #2.}
 	\set{save/on-failure}{Провал:}
 	\set{save/on-success}{Успіх:}
 
@@ -159,10 +147,6 @@
 	\set{spell/per-time-each}{#1/#2 кожне:}
 
 	%% Legendary and mythic
-	\set{legendary/title}{Легендарні дії (\RpgPlural[використання, використань]{#1}{використання})}
-	\set{legendary/intro}{Одразу після ходу іншої істоти #1 може витратити легендарну дію, щоб виконати одну з наведених нижче дій. Витрачені дії відновлюються на початку кожного власного ходу.}
-	\set{legendary/defiance-name}{Легендарна непохитність}
-	\set{legendary/defiance}{#1 повторює рятівний кидок, провалений протягом останньої години, ефект якого досі діє. Штрафи, пов'язані з цим ефектом, під час повторного кидка не враховуються. У разі успіху ефект закінчується.}
 	\set{legendary/resistance-name}{Легендарний опір (#1/день)}
 	\set{legendary/resistance}{Якщо #1 провалює рятівний кидок, провал можна замінити успіхом.} %% no pronoun, which would need a gender
 	\set{mythic/title}{Міфічне чудовисько}

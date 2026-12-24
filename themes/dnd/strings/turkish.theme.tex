@@ -13,7 +13,7 @@
 %% and distances are followed by a word (içindeki, uzunluğunda) rather than an ending. A noun after a number stays
 %% singular (3 eylem), as the core plural rule sets
 %% Check: the area of a save comes before who is in it (`4,5 m uzunluğunda bir koni içindeki tüm yaratıklar'), so
-%% save/area swaps its arguments, and save/all-creatures and save/all-enemies are lower case
+%% save/area swaps its arguments, and save/each-creature and save/each-enemy are lower case
 %% Check: the components abbreviations, left as V, S, M
 
 \RpgStringBlock{turkish}
@@ -30,6 +30,8 @@
 	\set{default/damage-type}{ezme}
 	\set{default/plus-type}{kesme}
 	\set{default/save-size}{18}
+	\set{default/line-width}{1,5}
+	\set{default/cylinder-height}{12}
 	\set{default/spellcasting}{Büyü yapma}
 	\set{default/recharge-time}{gün}
 	\set{default/mythic-trait-name}{İkinci evre}
@@ -111,7 +113,6 @@
 
 	%% Actions
 	\set{action-cost}{(\RpgPlural{#1}{eylem})}
-	\set{reaction-trigger}{(Tetikleyici: #1)}
 
 	%% Attacks
 	\set{distance-unit}{~m}
@@ -126,19 +127,6 @@
 
 	%% Saving throws
 	\set{dc}{ZD~#1}
-	\set{save/one-creature}{#1 içindeki bir yaratık}
-	\set{save/one-enemy}{#1 içindeki bir düşman}
-	\set{save/all-creatures}{tüm yaratıklar}
-	\set{save/all-enemies}{tüm düşmanlar}
-	\set{save/area}{#2 #1} %% the shape first, then who is in it
-	\set{save/cone}{#1 uzunluğunda bir koni içindeki}
-	\set{save/sphere}{#1 yarıçaplı bir küre içindeki}
-	\set{save/line}{#1 uzunluğunda bir çizgi üzerindeki}
-	\set{save/cube}{#1 boyutunda bir küp içindeki}
-	\set{save/self}{#1 içindeki} %% not #2: `around' would need the name in the genitive (goblinin)
-	\set{save/choose}{Seç: #1.}
-	\set{save/must-make}{#1 bir #3 kurtarma zarı atmalıdır (#2).}
-	\set{save/must-make-plural}{#1 bir #3 kurtarma zarı atmalıdır (#2).}
 	\set{save/on-failure}{Başarısız:}
 	\set{save/on-success}{Başarılı:}
 
@@ -155,10 +143,6 @@
 	\set{spell/per-time-each}{Her biri #1/#2:}
 
 	%% Legendary and mythic
-	\set{legendary/title}{Efsanevi eylemler (\RpgPlural{#1}{kullanım})}
-	\set{legendary/intro}{Başka bir yaratığın turunun hemen ardından #1 bir efsanevi eylem harcayarak aşağıdaki eylemlerden birini gerçekleştirebilir. Harcanan eylemler her kendi turunun başında geri kazanılır.}
-	\set{legendary/defiance-name}{Efsanevi inat}
-	\set{legendary/defiance}{#1 son bir saat içinde başarısız olduğu ve etkisi hâlâ süren bir kurtarma zarını tekrarlar. Bu etkiyle ilgili cezalar yeni zarda göz ardı edilir. Başarılı olursa etki sona erer.}
 	\set{legendary/resistance-name}{Efsanevi direniş (#1/gün)}
 	\set{legendary/resistance}{#1 bir kurtarma zarında başarısız olursa, bunun yerine başarılı olmayı seçebilir.}
 	\set{mythic/title}{Mitik canavar}

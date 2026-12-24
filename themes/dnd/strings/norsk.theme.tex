@@ -28,6 +28,8 @@
 	\set{default/damage-type}{slagskade}
 	\set{default/plus-type}{huggskade}
 	\set{default/save-size}{18}
+	\set{default/line-width}{1,5}
+	\set{default/cylinder-height}{12}
 	\set{default/spellcasting}{Trylleformler}
 	\set{default/recharge-time}{dag}
 	\set{default/mythic-trait-name}{Andre fase}
@@ -109,7 +111,6 @@
 
 	%% Actions
 	\set{action-cost}{(\RpgPlural[handlinger]{#1}{handling})}
-	\set{reaction-trigger}{(Utløser: #1)}
 
 	%% Attacks
 	\set{distance-unit}{~m}
@@ -124,19 +125,6 @@
 
 	%% Saving throws
 	\set{dc}{VG~#1}
-	\set{save/one-creature}{Én skapning innenfor #1}
-	\set{save/one-enemy}{Én fiende innenfor #1}
-	\set{save/all-creatures}{Alle skapninger}
-	\set{save/all-enemies}{Alle fiender}
-	\set{save/area}{#1 #2}
-	\set{save/cone}{i en kjegle på #1}
-	\set{save/sphere}{i en kule med en radius på #1}
-	\set{save/line}{i en linje på #1}
-	\set{save/cube}{i en kube på #1}
-	\set{save/self}{innenfor #1 fra #2}
-	\set{save/choose}{Velg #1.}
-	\set{save/must-make}{#1 må slå et redningskast med #3 (#2).}
-	\set{save/must-make-plural}{#1 må slå et redningskast med #3 (#2).}
 	\set{save/on-failure}{Mislykket:}
 	\set{save/on-success}{Suksess:}
 
@@ -153,10 +141,6 @@
 	\set{spell/per-time-each}{#1/#2 hver:}
 
 	%% Legendary and mythic
-	\set{legendary/title}{Legendariske handlinger (\RpgPlural{#1}{bruk})}
-	\set{legendary/intro}{Umiddelbart etter en annen skapnings tur kan #1 bruke en legendarisk handling til å utføre en av følgende handlinger. Brukte handlinger gjenvinnes ved starten av hver egen tur.}
-	\set{legendary/defiance-name}{Legendarisk trass}
-	\set{legendary/defiance}{#1 gjentar et redningskast som mislyktes i løpet av den siste timen, og der virkningen fortsatt varer. Ulemper knyttet til virkningen ignoreres ved det nye redningskastet. Ved suksess opphører virkningen.}
 	\set{legendary/resistance-name}{Legendarisk motstand (#1/dag)}
 	\set{legendary/resistance}{Hvis #1 mislykkes med et redningskast, kan kastet i stedet regnes som en suksess.}
 	\set{mythic/title}{Mytisk monster}

@@ -137,11 +137,20 @@
 	\__dnd_subactions_unwind:
 }
 
-% As with action, but allows for an italicised trigger
+% As with action, with its trigger: Parry. Trigger: The bandit is hit by a melee attack roll. Response: ... (a full stop
+% is added to the trigger if missing). Without a trigger, it is a plain action
+\tl_clear_new:N \__dnd_statReactionTrigger
 \DeclareDocumentCommand\RpgStatReaction{m m}
 {
 	\RpgStatAction{#1}
-	\tl_if_blank:nF{#2}{~\textit{\RpgString{reaction-trigger}{#2}}\ }
+	\tl_if_blank:nF{#2}
+	{
+		\tl_set:Nn \__dnd_statReactionTrigger {#2}
+		\__dnd_append_if_missing:nn {\__dnd_statReactionTrigger} {.}
+		%% a ~ at the start of a line would be skipped
+		\c_space_tl \textit{\RpgString{reaction/trigger}}~\__dnd_statReactionTrigger
+		\ \textit{\RpgString{reaction/response}}\
+	}
 }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

@@ -27,6 +27,8 @@
 	\set{default/damage-type}{slagschade}
 	\set{default/plus-type}{snijschade}
 	\set{default/save-size}{18}
+	\set{default/line-width}{1,5}
+	\set{default/cylinder-height}{12}
 	\set{default/spellcasting}{Spreuken}
 	\set{default/recharge-time}{dag}
 	\set{default/mythic-trait-name}{Tweede fase}
@@ -108,7 +110,6 @@
 
 	%% Actions
 	\set{action-cost}{(\RpgPlural[acties]{#1}{actie})}
-	\set{reaction-trigger}{(Aanleiding: #1)}
 
 	%% Attacks
 	\set{distance-unit}{~m}
@@ -123,19 +124,6 @@
 
 	%% Saving throws
 	\set{dc}{MG~#1}
-	\set{save/one-creature}{Eén wezen binnen #1}
-	\set{save/one-enemy}{Eén vijand binnen #1}
-	\set{save/all-creatures}{Alle wezens}
-	\set{save/all-enemies}{Alle vijanden}
-	\set{save/area}{#1 #2}
-	\set{save/cone}{in een kegel van #1}
-	\set{save/sphere}{in een bol met een straal van #1}
-	\set{save/line}{in een lijn van #1}
-	\set{save/cube}{in een kubus van #1}
-	\set{save/self}{binnen #1 van #2}
-	\set{save/choose}{Kies #1.}
-	\set{save/must-make}{#1 moet een reddingsworp op #3 (#2) doen.}
-	\set{save/must-make-plural}{#1 moeten een reddingsworp op #3 (#2) doen.}
 	\set{save/on-failure}{Mislukt:}
 	\set{save/on-success}{Geslaagd:}
 
@@ -152,10 +140,6 @@
 	\set{spell/per-time-each}{#1/#2 elk:}
 
 	%% Legendary and mythic
-	\set{legendary/title}{Legendarische acties (\RpgPlural{#1}{keer})}
-	\set{legendary/intro}{Direct na de beurt van een ander wezen kan #1 een legendarische actie besteden om een van de volgende acties uit te voeren. Bestede acties worden aan het begin van elke eigen beurt herwonnen.}
-	\set{legendary/defiance-name}{Legendarisch verzet}
-	\set{legendary/defiance}{#1 herhaalt een reddingsworp die in het afgelopen uur is mislukt en waarvan het effect nog voortduurt. Nadelen die bij dat effect horen, worden bij deze nieuwe reddingsworp genegeerd. Bij succes eindigt het effect.}
 	\set{legendary/resistance-name}{Legendarische weerstand (#1/dag)}
 	\set{legendary/resistance}{Als #1 een reddingsworp niet haalt, mag in plaats daarvan voor een succes worden gekozen.}
 	\set{mythic/title}{Mythisch monster}

@@ -27,6 +27,8 @@
 	\set{default/damage-type}{de concussão}
 	\set{default/plus-type}{cortante}
 	\set{default/save-size}{18}
+	\set{default/line-width}{1,5}
+	\set{default/cylinder-height}{12}
 	\set{default/spellcasting}{Conjuração}
 	\set{default/recharge-time}{dia}
 	\set{default/mythic-trait-name}{Segunda fase}
@@ -108,7 +110,6 @@
 
 	%% Actions
 	\set{action-cost}{(\RpgPlural[ações]{#1}{ação})}
-	\set{reaction-trigger}{(Gatilho: #1)}
 
 	%% Attacks
 	\set{distance-unit}{~m}
@@ -123,19 +124,6 @@
 
 	%% Saving throws
 	\set{dc}{CD~#1}
-	\set{save/one-creature}{Uma criatura a até #1}
-	\set{save/one-enemy}{Um inimigo a até #1}
-	\set{save/all-creatures}{Todas as criaturas}
-	\set{save/all-enemies}{Todos os inimigos}
-	\set{save/area}{#1 #2}
-	\set{save/cone}{num cone de #1}
-	\set{save/sphere}{numa esfera de #1 de raio}
-	\set{save/line}{numa linha de #1}
-	\set{save/cube}{num cubo de #1}
-	\set{save/self}{num raio de #1} %% not #2: `de' + `o goblin' would need contracting to `do'
-	\set{save/choose}{Escolha #1.}
-	\set{save/must-make}{#1 deve fazer um teste de resistência #3 #2.}
-	\set{save/must-make-plural}{#1 devem fazer um teste de resistência #3 #2.}
 	\set{save/on-failure}{Falha:}
 	\set{save/on-success}{Sucesso:}
 
@@ -152,10 +140,6 @@
 	\set{spell/per-time-each}{#1/#2 cada:}
 
 	%% Legendary and mythic
-	\set{legendary/title}{Ações lendárias (\RpgPlural{#1}{uso})}
-	\set{legendary/intro}{Imediatamente após o turno de outra criatura, #1 pode gastar uma ação lendária para realizar uma das ações a seguir. As ações gastas são recuperadas no início de cada um de seus turnos.}
-	\set{legendary/defiance-name}{Desafio lendário}
-	\set{legendary/defiance}{#1 repete um teste de resistência em que falhou na última hora e cujo efeito ainda persiste. As penalidades associadas a esse efeito são ignoradas neste novo teste. Em caso de sucesso, o efeito termina.}
 	\set{legendary/resistance-name}{Resistência lendária (#1/dia)}
 	\set{legendary/resistance}{Se #1 falhar num teste de resistência, pode escolher ser bem-sucedido em vez disso.}
 	\set{mythic/title}{Monstro mítico}
@@ -194,10 +178,5 @@
 {
 	\set{default/mythic-trait}{Ao cair para 0~PV, #1 recupera todos os pontos de vida e se livra de todos os efeitos negativos.}
 	\set{challenge-text}{#1 (#2; bônus de proficiência #3)}
-	\set{save/cone}{em um cone de #1}
-	\set{save/sphere}{em uma esfera de #1 de raio}
-	\set{save/line}{em uma linha de #1}
-	\set{save/cube}{em um cubo de #1}
-	\set{save/self}{em um raio de #1}
 	\set{legendary/resistance}{Se #1 falhar em um teste de resistência, pode escolher ser bem-sucedido em vez disso.}
 }

@@ -160,7 +160,7 @@
 
 			\RpgFunction{RpgStatAction}[action]{[<cost>]\param{name}}
 			{
-				Begins a trait or action called \texttt{name}, followed by its description. The \texttt{cost} is the number of legendary actions it uses, and is shown as `(2 actions)'. It is also available as \cmd*{trait}.
+				Begins a trait or action called \texttt{name}, followed by its description. The optional \texttt{cost} is the number of legendary actions it uses, shown as `(2 actions)'. The 2024 rules give no costs (every legendary action uses one, and any limit is written in its description), so it is not shown unless it is given. It is also available as \cmd*{trait}.
 			}
 			\RpgEnvironment{RpgStatSubActions}[subactions]{\param{name} \param{description}}
 			{
@@ -172,7 +172,7 @@
 			}
 			\RpgFunction{RpgStatReaction}[reaction]{\param{name}\param{trigger}}
 			{
-				Begins a reaction called \texttt{name}, followed by its \texttt{trigger} in italics, and its description. If the \texttt{trigger} is empty, it is left out.
+				Begins a reaction called \texttt{name}, followed by its \texttt{trigger} and its description: `Parry. \textit{Trigger:} The guard is hit by a melee attack roll. \textit{Response:} The guard adds 2 to its AC.' The \texttt{trigger} is a sentence, such as \texttt{The guard is hit by a melee attack roll}, and a full stop is added if it is missing. If the \texttt{trigger} is empty, the reaction is a plain action, as for one which responds to something its description explains.
 			}
 			\RpgFunction{RpgStatSection}[section]{\param{title}}
 			{
@@ -237,20 +237,23 @@
 			A `saving throw' in the context of the main body of an \env{RpgStat} is \textit{an action which forces creatures to perform a saving throw}, such as a dragon's breath weapon.
 			\RpgFunction{RpgStatSaveEffect}[save]{[<cost>]\param{name}[<options>]}
 			{
-				Typesets an effect called \texttt{name} which forces a saving throw, such as a breath weapon, followed by its effects on a failed and a successful save. As with \cmdref{RpgStatAction}, the \texttt{cost} is the number of legendary actions it uses. The \texttt{options} are:
+				Typesets an effect called \texttt{name} which forces a saving throw, such as a breath weapon, in the standard form, `\textit{Dexterity Saving Throw:} DC 15, each creature in a 60-foot Cone.', followed by its effects on a failed and a successful save. As with \cmdref{RpgStatAction}, the \texttt{cost} is the number of legendary actions it uses. The \texttt{options} are:
 				\begin{RpgTable}{lXl}
 					Option & Effect & Default
 					\statRow{after-text}{Text placed after the effects of the save.}{\textit{(none)}}[A full stop is added if missing.]
-					\statRow{before-text}{Text placed before the description of the save.}{\textit{(none)}}[A full stop is added if missing. The deprecated name \texttt{text} still works, with a warning.]
-					\statRow{custom-target}{Who must make the save, as it is written, such as \texttt{All creatures in the entire world}.}{\textit{(none)}}[Replaces the text made from the \texttt{target}, \texttt{shape}, \texttt{size} and \texttt{origin}. It replaces \texttt{custom-origin} and \texttt{custom-shape}, which still work, with a warning.]
+					\statRow{before-text}{Text placed before the saving throw.}{\textit{(none)}}[A full stop is added if missing. The deprecated name \texttt{text} still works, with a warning.]
+					\statRow{custom-target}{Who must make the save, as it is written, such as \texttt{one creature the basilisk can see within 30 feet}.}{\textit{(none)}}[Replaces the text made from the \texttt{target}, \texttt{shape}, \texttt{size} and \texttt{origin}. It replaces \texttt{custom-origin} and \texttt{custom-shape}, which still work, with a warning.]
 					\statRow{dc}{The difficulty class of the save.}{\texttt{10}}
-					\statRow{failure, fail}{The effect on a failed save.}{\textit{(none)}}[A full stop is added if missing.]
+					\statRow{failure, fail}{The effect on a failed save, after `\textit{Failure:}'.}{\textit{(none)}}[Left out if it is empty. A full stop is added if missing.]
+					\statRow{failure-or-success}{The effect whether the save fails or succeeds, after `\textit{Failure or Success:}'.}{\textit{(none)}}[Left out if it is empty. A full stop is added if missing.]
+					\statRow{height}{The height of a \texttt{cylinder}.}{\texttt{40}}
 					\statRow{modifier}{The ability used for the save: \texttt{str}, \texttt{dex}, \texttt{con}, \texttt{int}, \texttt{wis} or \texttt{cha}, or the same in capitals.}{\texttt{dex}}
-					\statRow{origin}{Where an area effect is centred.}{\textit{(none)}}[Shown as `Choose a point \ldots' before the area.]
-					\statRow{shape}{\texttt{single}, \texttt{self}, \texttt{cone}, \texttt{sphere}, \texttt{line} or \texttt{cube}.}{\texttt{single}}[\texttt{single} affects one target within the \texttt{size}; the others affect every target in an area of that shape and \texttt{size}. The \texttt{self} option is used for effects that emanate from a creature (and so don't have a single point source, as they depend on creature size).]
-					\statRow{size}{The range, or the size of the area.}{\texttt{60}}[The language's unit is added if missing.]
-					\statRow{success, succeed}{The effect on a successful save.}{\textit{(none)}}[Left out if it is empty. A full stop is added if missing.]
+					\statRow{origin}{Where an area starts, or for a \texttt{sphere} or \texttt{cylinder} its centre, such as \texttt{a point within 120 feet}.}{\textit{(none)}}[When it is not given, the area starts at the creature, and nothing is said, as for a dragon's breath (`a 60-foot Cone'); except that an \texttt{emanation} always says that it starts at the creature (`originating from the basilisk'). Shown as `centered on \ldots' for a \texttt{sphere} or \texttt{cylinder}, and `originating from \ldots' for the others.]
+					\statRow{shape}{\texttt{single}, \texttt{cone}, \texttt{cube}, \texttt{cylinder}, \texttt{emanation}, \texttt{line} or \texttt{sphere}.}{\texttt{single}}[\texttt{single} affects one target within the \texttt{size}; the others affect every target in an area of that shape and \texttt{size}. An \texttt{emanation} surrounds the creature (or the \texttt{origin}), and moves with it. \texttt{self} is another name for \texttt{emanation}.]
+					\statRow{size}{The range, or the size of the area: the length of a \texttt{cone}, \texttt{cube}, \texttt{emanation} or \texttt{line}, or the radius of a \texttt{sphere} or \texttt{cylinder}.}{\texttt{60}}[A number: the language's strings add the unit (`60-foot Cone'). A unit given here is removed.]
+					\statRow{success, succeed}{The effect on a successful save, after `\textit{Success:}'.}{\textit{(none)}}[Left out if it is empty. A full stop is added if missing.]
 					\statRow{target}{\texttt{creature} or \texttt{enemy}.}{\texttt{creature}}
+					\statRow{width}{The width of a \texttt{line}.}{\texttt{5}}
 				\end{RpgTable}
 			}
 
@@ -347,39 +350,27 @@
 			The following commands are used to initiate the Legendary or Mythic actions section of a statblock -- in addition to the usual \cmd*{section} command, these insert the explanatory preambles. Their standard text is held in the \texttt{legendary/} and \texttt{mythic/} strings, which may be reworded or translated \RpgPage[p]{S:DndWording}.
 			\RpgFunction{RpgStatLegendarySection}{[<options>]}
 			{
-				Begins the `Legendary Actions' section, with the standard explanation of legendary actions. The actions follow, each begun with \cmd*{action} (with its cost in legendary actions, if more than one). The \texttt{options} are:
+				Begins the `Legendary Actions' section, with the number of uses and the standard explanation of legendary actions: `\textit{Legendary Action Uses:} 3 (4 in Lair). Immediately after another creature's turn, \ldots'. The uses in the lair (one more) are shown if the statblock has the \texttt{lair} flag. The actions follow, each begun with \cmd*{action}. The \texttt{options} are:
 				\begin{RpgTable}{lXl}
 					Option & Effect & Default
-					\statRow{defiance}{A flag, which adds the homebrew `Legendary Defiance' action.}{\textit{(off)}}
-					\statRow{uses}{The number of legendary actions the creature may take.}{\texttt{3}}
+					\statRow{uses}{The number of legendary action uses the creature has.}{\texttt{3}}
 				\end{RpgTable}
 			}
 			\RpgFunction{RpgStatMythicSection}{[<options>]}
 			{
-				Begins the `Mythic Monster' section: the mythic trait, followed by the traits and legendary actions the creature gains when it is activated. The \texttt{options} are:
+				Begins the `Mythic Monster' section: the mythic trait, followed by the traits and legendary actions the creature has while it is active. Mythic monsters are not part of the 2024 rules, but are kept, since they bridge the two editions. The \texttt{options} are:
 				\begin{RpgTable}{lXl}
 					Option & Effect & Default
 					\statRow{narration}{Text to be read aloud when the mythic trait activates, shown in an \envref{RpgNarration}.}{\textit{(none)}}
 					\statRow{passive}{A flag, for a creature which gains only traits, and no legendary actions.}{\textit{(off)}}
-					\statRow{trait}{The description of the mythic trait.}{\textit{(see notes)}}[By default, the trait restores the creature to full hit points, and removes any negative effects, when it is reduced to 0 hit points.]
+					\statRow{trait}{The description of the mythic trait.}{\textit{(see notes)}}[By default, the trait restores the creature to full Hit Points, and ends all conditions on it, when it would be reduced to 0 Hit Points.]
 					\statRow{trait-name}{The name of the mythic trait.}{\texttt{Second Phase}}
 				\end{RpgTable}
 			}
 
-			\RpgFunction{RpgStatLegendaryDefiance}{\param{}}
-			{
-				\begin{RpgSidebar}{Legendary Defiance is Homebrew}
-					Legendary Defiance is \textit{not} part of the official D\&D rules: it is a homebrew action, written for \rpgtex{} as an improved version of Legendary Resistance.
-
-					As a legendary action, the creature repeats a saving throw which it failed in the past hour, against an effect which is still ongoing. Any penalties from that effect are ignored for the new save, and the effect ends on a success.
-
-					It is never added to a statblock unless it is asked for, with \cmd{RpgStatLegendaryDefiance} or the \texttt{defiance} option of \cmd{RpgStatLegendarySection}. Check that it suits your table before using it.
-				\end{RpgSidebar}
-				Adds the homebrew `Legendary Defiance' action (see the sidebar above). It is usually added with the \texttt{defiance} option of \cmd{RpgStatLegendarySection}.
-			}
 			\RpgFunction{RpgStatLegendaryResistance}{\param{uses}}
 			{
-				Adds the standard `Legendary Resistance' trait, which may be used \texttt{uses} times per day.
+				Adds the standard `Legendary Resistance' trait, which may be used \texttt{uses} times per day (one more in the lair, which is shown if the statblock has the \texttt{lair} flag).
 			}
 
 			\RpgGetExample{dnd-stat-legendary}

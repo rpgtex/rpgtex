@@ -31,6 +31,8 @@
 	\set{default/damage-type}{ruhjevahinkoa}
 	\set{default/plus-type}{viiltovahinkoa}
 	\set{default/save-size}{18}
+	\set{default/line-width}{1,5}
+	\set{default/cylinder-height}{12}
 	\set{default/spellcasting}{Loitsiminen}
 	\set{default/recharge-time}{päivä}
 	\set{default/mythic-trait-name}{Toinen vaihe}
@@ -112,7 +114,6 @@
 
 	%% Actions
 	\set{action-cost}{(\RpgPlural[toimintoa]{#1}{toiminto})}
-	\set{reaction-trigger}{(Laukaisija: #1)}
 
 	%% Attacks
 	\set{distance-unit}{~m}
@@ -127,19 +128,6 @@
 
 	%% Saving throws
 	\set{dc}{VA~#1}
-	\set{save/one-creature}{Yksi olento enintään #1 päässä}
-	\set{save/one-enemy}{Yksi vihollinen enintään #1 päässä}
-	\set{save/all-creatures}{Kaikki olennot}
-	\set{save/all-enemies}{Kaikki viholliset}
-	\set{save/area}{#1 #2}
-	\set{save/cone}{#1 pituisessa kartiossa}
-	\set{save/sphere}{#1 säteisessä pallossa}
-	\set{save/line}{#1 pituisella viivalla}
-	\set{save/cube}{#1 kokoisessa kuutiossa}
-	\set{save/self}{enintään #1 päässä} %% not #2: `from' would need the name in the elative (goblinista)
-	\set{save/choose}{Valitse #1.}
-	\set{save/must-make}{#1 tekee #3-pelastusheiton (#2).}
-	\set{save/must-make-plural}{#1 tekevät #3-pelastusheiton (#2).}
 	\set{save/on-failure}{Epäonnistuminen:}
 	\set{save/on-success}{Onnistuminen:}
 
@@ -156,10 +144,6 @@
 	\set{spell/per-time-each}{#1/#2 kukin:}
 
 	%% Legendary and mythic
-	\set{legendary/title}{Legendaariset toiminnot (\RpgPlural[käyttökertaa]{#1}{käyttökerta})}
-	\set{legendary/intro}{Välittömästi toisen olennon vuoron jälkeen #1 voi käyttää legendaarisen toiminnon tehdäkseen yhden seuraavista toiminnoista. Käytetyt toiminnot palautuvat jokaisen oman vuoron alussa.}
-	\set{legendary/defiance-name}{Legendaarinen uhma}
-	\set{legendary/defiance}{#1 toistaa pelastusheiton, joka epäonnistui viimeisen tunnin aikana ja jonka vaikutus jatkuu yhä. Vaikutukseen liittyvät haitat jätetään huomiotta uutta pelastusheittoa tehtäessä. Jos heitto onnistuu, vaikutus päättyy.}
 	\set{legendary/resistance-name}{Legendaarinen vastustus (#1/päivä)}
 	\set{legendary/resistance}{Jos #1 epäonnistuu pelastusheitossa, se voi valita onnistuvansa.}
 	\set{mythic/title}{Myyttinen hirviö}

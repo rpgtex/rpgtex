@@ -51,17 +51,17 @@
 	{
 		{ melee }
 		{
-			\__dnd_attackRoll:nn { \RpgString{attack/label-melee}{\__dnd_attackType} }
+			\__dnd_statRollLabel:nn { \RpgString{attack/label-melee}{\__dnd_attackType} }
 			{ \RpgString{attack/reach}{\__dnd_attackToHit}{\__dnd_attackReach} }
 		}
 		{ ranged }
 		{
-			\__dnd_attackRoll:nn { \RpgString{attack/label-ranged}{\__dnd_attackType} }
+			\__dnd_statRollLabel:nn { \RpgString{attack/label-ranged}{\__dnd_attackType} }
 			{ \RpgString{attack/range}{\__dnd_attackToHit}{\__dnd_attackRange} }
 		}
 		{ both }
 		{
-			\__dnd_attackRoll:nn { \RpgString{attack/label-both}{\__dnd_attackType} }
+			\__dnd_statRollLabel:nn { \RpgString{attack/label-both}{\__dnd_attackType} }
 			{ \RpgString{attack/reach-or-range}{\__dnd_attackToHit}{\__dnd_attackReach}{\__dnd_attackRange} }
 		}
 	}
@@ -87,18 +87,6 @@
 	\group_end:
 }
 
-
-%% Typesets the label of an attack roll (in italics) and its bonus and distance (#2), as a sentence: a full stop is added
-%% unless the distance already ends with one (as the English unit, ft., does)
-\cs_set_protected:Npn \__dnd_attackRoll:nn #1#2
-{
-	\textit{#1}~#2
-	\str_set:Ne \__dnd_appendTail { \text_purify:n {#2} }
-	\regex_replace_once:nnN { [\s\x{A0}]* \Z } { } \__dnd_appendTail
-	%% the space before the next sentence (Hit:), as a token: a ~ alone at the start of a line would be skipped
-	\str_if_eq:eeF { \str_item:Nn \__dnd_appendTail { -1 } } { . } { . }
-	\c_space_tl
-}
 
 \cs_set_protected_nopar:Npn \__dnd_make_modifier:nnn#1#2#3
 {

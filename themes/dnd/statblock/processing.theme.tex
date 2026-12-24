@@ -166,12 +166,12 @@
 	%% \section always exists, and is deliberately replaced
 	\RenewDocumentCommand{\section}{m}{\RpgStatSection{##1}}
 
-	\__dnd_statShortCommand:Nnnn		\action		{O{1} m}		{\RpgStatAction[##1]{##2}}				{\RpgStatAction}
+	\__dnd_statShortCommand:Nnnn		\action		{O{} m}  		{\RpgStatAction[##1]{##2}}				{\RpgStatAction}
 	\__dnd_statShortCommand:Nnnn		\trait		{m}				{\RpgStatAction[]{##1}}					{\RpgStatAction}
 	\__dnd_statShortCommand:Nnnn		\reaction	{m m}			{\RpgStatReaction{##1}{##2}}			{\RpgStatReaction}
 	\__dnd_statShortCommand:Nnnn		\name		{}				{\RpgStatName{}}						{\RpgStatName}
 	\__dnd_statShortCommand:Nnnn		\stat		{m}				{\RpgStatMod{##1}}						{\RpgStatMod}
-	\__dnd_statShortCommand:Nnnn		\save		{O{1} m O{}}	{\RpgStatSaveEffect[##1]{##2}[##3]}		{\RpgStatSaveEffect}
+	\__dnd_statShortCommand:Nnnn		\save		{O{} m O{}} 	{\RpgStatSaveEffect[##1]{##2}[##3]}		{\RpgStatSaveEffect}
 	%% attacks
 	\__dnd_statShortCommand:Nnnn		\attack		{m O{}}			{\RpgStatAttack{##1}[##2]}				{\RpgStatAttack}
 	\__dnd_statShortCommand:Nnnn		\melee		{m O{}}			{\RpgStatAttack{##1}[##2,distance=melee]}	{\RpgStatAttack}
@@ -242,7 +242,32 @@
 	\regex_replace_once:nnN { \.\Z } { } \l_tmpa_str
 	\str_if_eq:eeF { \str_range:Nnn \__dnd_appendTail { - \str_count:N \l_tmpa_str } { -1 } } { \l_tmpa_str }
 	{ \tl_put_right:Nn #1 { \RpgString{distance-unit} } }
-}	%% If no nickname set, use the 'main name'
+}
+
+%% Removes the distance unit from the end of the distance in #1, if it is there (ignoring spaces and a final full stop, as
+%% for \__dnd_append_unit:N), for strings which add their own (60-foot Cone)
+\cs_set_protected:Npn \__dnd_strip_unit:N #1
+{
+	\str_set:Ne \l_tmpa_str { \text_purify:n { \RpgString{distance-unit} } }
+	\regex_replace_all:nnN { [\s\x{A0}\x{2009}\x{202F}] } { } \l_tmpa_str
+	\regex_replace_once:nnN { \.\Z } { } \l_tmpa_str
+	\str_set:Ne \__dnd_appendTail { \text_purify:n {#1} }
+	\regex_replace_once:nnNT { [\s\x{A0}\x{2009}\x{202F}]* \u{l_tmpa_str} \.? [\s\x{A0}\x{2009}\x{202F}]* \Z } { } \__dnd_appendTail
+	{ \tl_set_eq:NN #1 \__dnd_appendTail }
+}
+
+%% Typesets the label of a roll (in italics: Melee Attack Roll:, Dexterity Saving Throw:) and what follows it (#2: +5,
+%% reach 5 ft.), as a sentence: a full stop is added unless #2 already ends with one (as the English unit, ft., does)
+\cs_set_protected:Npn \__dnd_statRollLabel:nn #1#2
+{
+	\textit{#1}~#2
+	\str_set:Ne \__dnd_appendTail { \text_purify:n {#2} }
+	\regex_replace_once:nnN { [\s\x{A0}]* \Z } { } \__dnd_appendTail
+	%% the space before the next sentence (Hit:), as a token: a ~ alone at the start of a line would be skipped
+	\str_if_eq:eeF { \str_item:Nn \__dnd_appendTail { -1 } } { . } { . }
+	\c_space_tl
+}
+	%% If no nickname set, use the 'main name'
 	\cs_set_protected_nopar:Npn\__dnd_checkNickname:n#1
 	{
 		\tl_if_empty:eT{\__dnd_statName}

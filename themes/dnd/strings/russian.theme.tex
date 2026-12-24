@@ -34,6 +34,8 @@
 	\set{default/damage-type}{дробящего}
 	\set{default/plus-type}{рубящего}
 	\set{default/save-size}{18}
+	\set{default/line-width}{1,5}
+	\set{default/cylinder-height}{12}
 	\set{default/spellcasting}{Использование заклинаний}
 	\set{default/recharge-time}{день}
 	\set{default/mythic-trait-name}{Вторая фаза}
@@ -115,7 +117,6 @@
 
 	%% Actions
 	\set{action-cost}{(\RpgPlural[действия, действий]{#1}{действие})}
-	\set{reaction-trigger}{(Условие: #1)}
 
 	%% Attacks
 	\set{distance-unit}{~м}
@@ -130,19 +131,6 @@
 
 	%% Saving throws
 	\set{dc}{Сл~#1}
-	\set{save/one-creature}{Одно существо в пределах #1}
-	\set{save/one-enemy}{Один враг в пределах #1}
-	\set{save/all-creatures}{Все существа}
-	\set{save/all-enemies}{Все враги}
-	\set{save/area}{#1 #2}
-	\set{save/cone}{в конусе длиной #1}
-	\set{save/sphere}{в сфере радиусом #1}
-	\set{save/line}{на линии длиной #1}
-	\set{save/cube}{в кубе с ребром #1}
-	\set{save/self}{в пределах #1} %% not #2: `from' would need the name in the genitive
-	\set{save/choose}{Выберите #1.}
-	\set{save/must-make}{#1 совершает спасбросок #3 #2.}
-	\set{save/must-make-plural}{#1 совершают спасбросок #3 #2.}
 	\set{save/on-failure}{Провал:}
 	\set{save/on-success}{Успех:}
 
@@ -159,10 +147,6 @@
 	\set{spell/per-time-each}{#1/#2 каждое:}
 
 	%% Legendary and mythic
-	\set{legendary/title}{Легендарные действия (\RpgPlural[использования, использований]{#1}{использование})}
-	\set{legendary/intro}{Сразу после хода другого существа #1 может потратить легендарное действие, чтобы совершить одно из следующих действий. Потраченные действия восстанавливаются в начале каждого его хода.}
-	\set{legendary/defiance-name}{Легендарное упорство}
-	\set{legendary/defiance}{#1 повторяет проваленный за последний час спасбросок, эффект которого всё ещё действует. Штрафы, связанные с этим эффектом, при повторном броске не учитываются. При успехе эффект заканчивается.}
 	\set{legendary/resistance-name}{Легендарное сопротивление (#1/день)}
 	\set{legendary/resistance}{Если #1 проваливает спасбросок, провал можно заменить успехом.} %% no pronoun, which would need a gender
 	\set{mythic/title}{Мифическое чудовище}

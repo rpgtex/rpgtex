@@ -29,6 +29,8 @@
 	\set{default/damage-type}{κρούσης}
 	\set{default/plus-type}{κοπής}
 	\set{default/save-size}{18}
+	\set{default/line-width}{1,5}
+	\set{default/cylinder-height}{12}
 	\set{default/spellcasting}{Χρήση ξορκιών}
 	\set{default/recharge-time}{ημέρα}
 	\set{default/mythic-trait-name}{Δεύτερη φάση}
@@ -110,7 +112,6 @@
 
 	%% Actions
 	\set{action-cost}{(\RpgPlural[ενέργειες]{#1}{ενέργεια})}
-	\set{reaction-trigger}{(Έναυσμα: #1)}
 
 	%% Attacks
 	\set{distance-unit}{~μ.}
@@ -125,19 +126,6 @@
 
 	%% Saving throws
 	\set{dc}{ΔΔ~#1}
-	\set{save/one-creature}{Ένα πλάσμα σε απόσταση έως #1}
-	\set{save/one-enemy}{Ένας εχθρός σε απόσταση έως #1}
-	\set{save/all-creatures}{Όλα τα πλάσματα}
-	\set{save/all-enemies}{Όλοι οι εχθροί}
-	\set{save/area}{#1 #2}
-	\set{save/cone}{σε κώνο μήκους #1}
-	\set{save/sphere}{σε σφαίρα ακτίνας #1}
-	\set{save/line}{σε γραμμή μήκους #1}
-	\set{save/cube}{σε κύβο πλευράς #1}
-	\set{save/self}{σε απόσταση έως #1} %% not #2: `from' would need the name in the genitive
-	\set{save/choose}{Επιλέξτε #1.}
-	\set{save/must-make}{#1 πρέπει να κάνει ρίψη διάσωσης #3 #2.}
-	\set{save/must-make-plural}{#1 πρέπει να κάνουν ρίψη διάσωσης #3 #2.}
 	\set{save/on-failure}{Αποτυχία:}
 	\set{save/on-success}{Επιτυχία:}
 
@@ -154,10 +142,6 @@
 	\set{spell/per-time-each}{#1/#2 το καθένα:}
 
 	%% Legendary and mythic
-	\set{legendary/title}{Θρυλικές ενέργειες (\RpgPlural[χρήσεις]{#1}{χρήση})}
-	\set{legendary/intro}{Αμέσως μετά τη σειρά ενός άλλου πλάσματος, #1 μπορεί να ξοδέψει μια θρυλική ενέργεια για να εκτελέσει μία από τις παρακάτω ενέργειες. Οι ενέργειες που ξοδεύτηκαν ανακτώνται στην αρχή κάθε δικής του σειράς.}
-	\set{legendary/defiance-name}{Θρυλική αντίσταση στη μοίρα}
-	\set{legendary/defiance}{#1 επαναλαμβάνει μια ρίψη διάσωσης στην οποία απέτυχε την τελευταία ώρα και της οποίας η επίδραση συνεχίζεται. Τυχόν ποινές που σχετίζονται με αυτή την επίδραση αγνοούνται στη νέα ρίψη. Σε επιτυχία, η επίδραση τερματίζεται.}
 	\set{legendary/resistance-name}{Θρυλική αντίσταση (#1/ημέρα)}
 	\set{legendary/resistance}{Όταν #1 αποτυγχάνει σε μια ρίψη διάσωσης, η αποτυχία μπορεί να γίνει επιτυχία.} %% no pronoun, which would need a gender
 	\set{mythic/title}{Μυθικό τέρας}

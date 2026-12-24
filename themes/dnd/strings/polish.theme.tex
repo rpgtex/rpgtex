@@ -27,6 +27,8 @@
 	\set{default/damage-type}{obuchowych}
 	\set{default/plus-type}{ciętych}
 	\set{default/save-size}{18}
+	\set{default/line-width}{1,5}
+	\set{default/cylinder-height}{12}
 	\set{default/spellcasting}{Rzucanie czarów}
 	\set{default/recharge-time}{dzień}
 	\set{default/mythic-trait-name}{Druga faza}
@@ -109,7 +111,6 @@
 
 	%% Actions
 	\set{action-cost}{(\RpgPlural[akcje, akcji]{#1}{akcja})}
-	\set{reaction-trigger}{(Wyzwalacz: #1)}
 
 	%% Attacks
 	\set{distance-unit}{~m}
@@ -124,19 +125,6 @@
 
 	%% Saving throws
 	\set{dc}{ST~#1}
-	\set{save/one-creature}{Jedna istota w~promieniu #1}
-	\set{save/one-enemy}{Jeden wróg w~promieniu #1}
-	\set{save/all-creatures}{Wszystkie istoty}
-	\set{save/all-enemies}{Wszyscy wrogowie}
-	\set{save/area}{#1 #2}
-	\set{save/cone}{w~stożku o~długości #1}
-	\set{save/sphere}{w~kuli o~promieniu #1}
-	\set{save/line}{na linii o~długości #1}
-	\set{save/cube}{w~sześcianie o~boku #1}
-	\set{save/self}{w~promieniu #1} %% not #2: the name would need the genitive, and a name cannot be declined; the centre is clear from context
-	\set{save/choose}{Wybierz #1.}
-	\set{save/must-make}{#1 musi wykonać rzut obronny #3 o~#2.}
-	\set{save/must-make-plural}{#1 muszą wykonać rzut obronny #3 o~#2.}
 	\set{save/on-failure}{Porażka:}
 	\set{save/on-success}{Sukces:}
 
@@ -153,10 +141,6 @@
 	\set{spell/per-time-each}{#1/#2 każdy:}
 
 	%% Legendary and mythic
-	\set{legendary/title}{Akcje legendarne (\RpgPlural[użycia, użyć]{#1}{użycie})}
-	\set{legendary/intro}{Bezpośrednio po turze innej istoty #1 może wydać akcję legendarną, aby wykonać jedną z~poniższych akcji. Wydane akcje odzyskuje na początku każdej swojej tury.}
-	\set{legendary/defiance-name}{Legendarny upór}
-	\set{legendary/defiance}{#1 powtarza nieudany w~ciągu ostatniej godziny rzut obronny, którego efekt wciąż trwa. Podczas tego rzutu ignoruje wszelkie kary związane z~tym efektem. W~razie sukcesu efekt się kończy.}
 	\set{legendary/resistance-name}{Legendarna odporność (#1/dzień)}
 	\set{legendary/resistance}{Jeśli #1 nie zda rzutu obronnego, może zamiast tego uznać go za udany.}
 	\set{mythic/title}{Potwór mityczny}

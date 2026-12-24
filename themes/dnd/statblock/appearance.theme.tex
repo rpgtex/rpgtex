@@ -157,20 +157,21 @@
 	\vspace{8pt}
 }
 
-%% BASIC BLOCK -- AC and HP on the left, initiative on the right (starting halfway across), then speed across the line
+%% BASIC BLOCK -- AC and HP on the left, initiative on the right (lined up with the mental abilities' block below), then
+%% speed across the line
 \cs_set_protected_nopar:Npn \__dnd_stat_basics:
 {
 	\group_begin:
 	\noindent
 	\color{StatblockHeading}
-	\__dnd_statHalf:nn { 0.5\linewidth - 1em }
+	\__dnd_statHalf:nn { 0.5\linewidth - 0.5em }
 	{
 		\__dnd_statEntry:nn { ac-label } { \__dnd_statAC }
 		\par
 		\__dnd_statEntry:nn { hp-label } { \exp_args:Ne \RpgDice{\__dnd_statHP} }
 	}
 	\hfill
-	\__dnd_statHalf:nn { 0.5\linewidth }
+	\__dnd_statHalf:nn { 0.5\linewidth - 0.5em }
 	{
 		\__dnd_statEntry:nn { initiative-label }
 		{
@@ -257,8 +258,8 @@
 	}
 }
 
-%% A column of the header of width #1, holding #2: the left (AC and HP) is 1em narrower than half the line, so that
-%% it never runs into the right (initiative), which starts halfway across. Text too long for its column wraps within it
+%% A column of the header of width #1, holding #2: both are as wide as the blocks of the ability table, 1em apart, so
+%% that the initiative lines up with the mental abilities. Text too long for its column wraps within it
 \cs_set_protected:Npn \__dnd_statHalf:nn #1#2
 {
 	\parbox [t] { \dim_eval:n {#1} } { \RaggedRight #2 \strut }

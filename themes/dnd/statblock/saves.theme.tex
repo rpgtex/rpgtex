@@ -12,9 +12,14 @@
 	\RpgThemeTLKey{dc}	{\__dnd_statSaveDC}	{10}
 	\RpgThemeTLChoiceKey{modifier}	{\__dnd_statSaveMod}	{str,dex,con,int,wis,cha} {dex}
 	\RpgThemeTLMapKey{modifier}		{\__dnd_statSaveMod}	{STR,DEX,CON,INT,WIS,CHA}{str,dex,con,int,wis,cha} {DEX}
-	\RpgThemeTLChoiceKey{shape}		{\__dnd_statSaveShape}	{single,self,cone,sphere,line,cube} {single}
+	%% self is the 2014 name for an emanation
+	\RpgThemeTLChoiceKey{shape}		{\__dnd_statSaveShape}	{single,cone,cube,cylinder,emanation,line,sphere,self} {single}
 	\RpgThemeTLChoiceKey{target}	{\__dnd_statSaveTarget}	{creature,enemy} {creature}
+	%% the distance, or the size of the area (its length, or for a sphere or cylinder its radius), as a number
 	\RpgThemeTLKey{size}			{\__dnd_statSaveSize}	{\RpgString{default/save-size}}
+	\RpgThemeTLKey{width}			{\__dnd_statSaveWidth}	{\RpgString{default/line-width}}
+	\RpgThemeTLKey{height}			{\__dnd_statSaveHeight}	{\RpgString{default/cylinder-height}}
+	%% where the area starts, or its centre: when not given, it is the creature (except for an emanation, this is not said)
 	\RpgThemeTLKey{origin}			{\__dnd_statSaveOrigin}	{}
 	%% who must make the save, replacing the text made from the target, shape and size
 	\RpgThemeTLKey{custom-target}	{\__dnd_statSaveCustomTarget}	{}
@@ -23,10 +28,7 @@
 	\RpgThemeTLKey{fail}			{\__dnd_statSaveFail}	{}
 	\RpgThemeTLKey{success}			{\__dnd_statSaveSuccess}{}
 	\RpgThemeTLKey{succeed}			{\__dnd_statSaveSuccess}{}
-
-	% \RpgThemeTLKey{origin}			{\__dnd_statSaveOrigin}	{}
-
-
+	\RpgThemeTLKey{failure-or-success}	{\__dnd_statSaveEither}{}
 }
 
 %% DEPRECATED: `text' is the original name for before-text, and `custom-origin' and `custom-shape' for custom-target.
@@ -56,87 +58,94 @@
 {
 	\group_begin:
 	\keys_set:nn { rpg/stat/save}{#3}
-	%% the ability as it follows `of' (French: d'Intelligence)
-	\tl_set:Ne \__dnd_statSaveNiceName{ \exp_not:N \RpgString{ability/of-\prop_item:Ne{\__dnd_StatNames}{\__dnd_statSaveMod}} }
+	%% the ability, by name (Dexterity) and as it follows `of' (French: de Dextérité)
+	\tl_set:Ne \__dnd_statSaveAbility { \prop_item:Ne{\__dnd_StatNames}{\__dnd_statSaveMod} }
 	%% the DC, as text (DC 12)
 	\tl_set:Ne \__dnd_statSaveDC { \exp_not:N \RpgString{dc}{ \exp_not:V \__dnd_statSaveDC } }
 
-	\RpgStatAction[#1]{#2}\
-
-	\__dnd_statSaveMakeText:
-
-	% \begin{description}[itemindent=0em,nosep,topsep=-2pt]
-	% 	%%the two spaces here make on failure and on success line up!
-	% 	\item[On~Failure:]\ \ \__dnd_statSaveFail
-	% 	      \tl_if_empty:eF{\__dnd_statSaveSuccess}{\item[On~Success:]\ \__dnd_statSaveSuccess}
-	% \end{description}
-	\__dnd_append_if_missing:nn{\__dnd_statSaveFail}{.}
-	\ \textit{\RpgString{save/on-failure}}\ \__dnd_statSaveFail
-	\tl_if_empty:NF{\__dnd_statSaveSuccess}{
-		\__dnd_append_if_missing:nn{\__dnd_statSaveSuccess}{.}
-		\ \textit{\RpgString{save/on-success}}\ \__dnd_statSaveSuccess}
-
-	\tl_if_empty:NF{\__dnd_statSaveAfterText}{
-		\__dnd_append_if_missing:nn{\__dnd_statSaveAfterText}{.}
-		\ \__dnd_statSaveAfterText}
-	\group_end:
-}
-
-
-%% The sentence saying who must make the save: the target, shape and size (or the custom target), then the DC and the
-%% ability
-\cs_set_protected:Npn \__dnd_statSaveMakeText:
-{
+	\RpgStatAction[#1]{#2}~
 	\tl_if_empty:NF\__dnd_statSaveText
 	{
 		\__dnd_append_if_missing:nn{\__dnd_statSaveText}{.}
 		\__dnd_statSaveText\
 	}
-	\__dnd_append_unit:N \__dnd_statSaveSize
-
-	\tl_if_empty:NTF \__dnd_statSaveCustomTarget
+	%% Dexterity Saving Throw: DC 12, each creature in a 60-foot Cone.
+	\__dnd_statRollLabel:nn
 	{
-		\str_if_eq:eeTF{\__dnd_statSaveShape}{single}
-		{
-			\RpgString{save/must-make}
-			{
-				\str_if_eq:eeTF{\__dnd_statSaveTarget}{enemy}
-				{ \RpgString{save/one-enemy}{\__dnd_statSaveSize} }
-				{ \RpgString{save/one-creature}{\__dnd_statSaveSize} }
-			}
-			{\__dnd_statSaveDC}{\__dnd_statSaveNiceName}
-		}
-		{
-			\tl_if_empty:NF \__dnd_statSaveOrigin
-			{
-				\RpgString{save/choose}{\__dnd_statSaveOrigin}\
-			}
-			\RpgString{save/must-make-plural}{\__dnd_statShapeText:}{\__dnd_statSaveDC}{\__dnd_statSaveNiceName}
-		}
+		\RpgString{save/label}
+		{ \exp_args:Ne \RpgString { ability/\__dnd_statSaveAbility } }
+		{ \exp_args:Ne \RpgString { ability/of-\__dnd_statSaveAbility } }
 	}
+	{ \RpgString{save/dc-target}{\__dnd_statSaveDC}{\__dnd_statSaveTargetText:} }
+
+	\__dnd_statSaveOutcome:nN {save/on-failure} \__dnd_statSaveFail
+	\__dnd_statSaveOutcome:nN {save/on-success} \__dnd_statSaveSuccess
+	\__dnd_statSaveOutcome:nN {save/failure-or-success} \__dnd_statSaveEither
+	\tl_if_empty:NF{\__dnd_statSaveAfterText}{
+		\__dnd_append_if_missing:nn{\__dnd_statSaveAfterText}{.}
+		\__dnd_statSaveAfterText}
+	\group_end:
+}
+
+
+%% A labelled outcome (Failure: ...), followed by a space, if it is given
+\cs_set_protected:Npn \__dnd_statSaveOutcome:nN #1#2
+{
+	\tl_if_empty:NF #2
 	{
-		%% the custom target cannot be checked for a plural, so is taken to be singular (Each creature in the area)
-		\RpgString{save/must-make}{\__dnd_statSaveCustomTarget}{\__dnd_statSaveDC}{\__dnd_statSaveNiceName}
+		\__dnd_append_if_missing:nn{#2}{.}
+		\textit{\RpgString{#1}}~#2\
 	}
 }
 
-%% The creatures within the area of the save (All enemies within a 30ft cone)
-\cs_set_protected:Npn \__dnd_statShapeText:
+%% Who must make the save: the custom target, one creature within a distance, or each creature in an area. Sizes are
+%% plain numbers, which the strings give their unit (60-foot Cone, within 18 m), so a unit the author wrote is removed
+\cs_set_protected:Npn \__dnd_statSaveTargetText:
 {
-	\RpgString{save/area}
+	\tl_if_empty:NTF \__dnd_statSaveCustomTarget
 	{
-		\str_if_eq:eeTF{\__dnd_statSaveTarget}{enemy}
-		{ \RpgString{save/all-enemies} }
-		{ \RpgString{save/all-creatures} }
+		\__dnd_strip_unit:N \__dnd_statSaveSize
+		\str_if_eq:eeTF{\__dnd_statSaveShape}{single}
+		{ \exp_args:Ne \RpgString { save/one-\__dnd_statSaveTarget } {\__dnd_statSaveSize} }
+		{
+			\RpgString{save/area}
+			{ \exp_args:Ne \RpgString { save/each-\__dnd_statSaveTarget } }
+			{ \__dnd_statSaveShapeText: }
+		}
 	}
+	{ \__dnd_statSaveCustomTarget }
+}
+
+%% The area (60-foot Cone), and where it starts or is centred, if given (centered on a point within 120 feet). An
+%% emanation always says where it starts, which is the creature unless given
+\cs_set_protected:Npn \__dnd_statSaveShapeText:
+{
+	\str_if_eq:eeT{\__dnd_statSaveShape}{self} { \tl_set:Nn \__dnd_statSaveShape {emanation} }
+	\str_if_eq:eeT{\__dnd_statSaveShape}{emanation}
+	{ \tl_if_empty:NT \__dnd_statSaveOrigin { \tl_set:Nn \__dnd_statSaveOrigin { \RpgStatName*{} } } }
+	\__dnd_strip_unit:N \__dnd_statSaveWidth
+	\__dnd_strip_unit:N \__dnd_statSaveHeight
+	\RpgJoin{~}
 	{
 		\str_case:en{\__dnd_statSaveShape}
 		{
 			{cone}{\RpgString{save/cone}{\__dnd_statSaveSize}}
-			{sphere}{\RpgString{save/sphere}{\__dnd_statSaveSize}}
-			{line}{\RpgString{save/line}{\__dnd_statSaveSize}}
 			{cube}{\RpgString{save/cube}{\__dnd_statSaveSize}}
-			{self}{\RpgString{save/self}{\__dnd_statSaveSize}{\RpgStatName*{}}}
+			{cylinder}{\RpgString{save/cylinder}{\__dnd_statSaveSize}{\__dnd_statSaveHeight}}
+			{emanation}{\RpgString{save/emanation}{\__dnd_statSaveSize}}
+			{line}{\RpgString{save/line}{\__dnd_statSaveSize}{\__dnd_statSaveWidth}}
+			{sphere}{\RpgString{save/sphere}{\__dnd_statSaveSize}}
+		}
+	}
+	{
+		\tl_if_empty:NF \__dnd_statSaveOrigin
+		{
+			\str_case:enF{\__dnd_statSaveShape}
+			{
+				{cylinder}{\RpgString{save/centered-on}{\__dnd_statSaveOrigin}}
+				{sphere}{\RpgString{save/centered-on}{\__dnd_statSaveOrigin}}
+			}
+			{ \RpgString{save/originating-from}{\__dnd_statSaveOrigin} }
 		}
 	}
 }

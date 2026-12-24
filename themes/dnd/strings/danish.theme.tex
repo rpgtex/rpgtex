@@ -28,6 +28,8 @@
 	\set{default/damage-type}{slagskade}
 	\set{default/plus-type}{hugskade}
 	\set{default/save-size}{18}
+	\set{default/line-width}{1,5}
+	\set{default/cylinder-height}{12}
 	\set{default/spellcasting}{Besværgelser}
 	\set{default/recharge-time}{dag}
 	\set{default/mythic-trait-name}{Anden fase}
@@ -109,7 +111,6 @@
 
 	%% Actions
 	\set{action-cost}{(\RpgPlural[handlinger]{#1}{handling})}
-	\set{reaction-trigger}{(Udløser: #1)}
 
 	%% Attacks
 	\set{distance-unit}{~m}
@@ -124,19 +125,6 @@
 
 	%% Saving throws
 	\set{dc}{SV~#1}
-	\set{save/one-creature}{Én skabning inden for #1}
-	\set{save/one-enemy}{Én fjende inden for #1}
-	\set{save/all-creatures}{Alle skabninger}
-	\set{save/all-enemies}{Alle fjender}
-	\set{save/area}{#1 #2}
-	\set{save/cone}{i en kegle på #1}
-	\set{save/sphere}{i en kugle med en radius på #1}
-	\set{save/line}{i en linje på #1}
-	\set{save/cube}{i en terning på #1}
-	\set{save/self}{inden for #1 af #2}
-	\set{save/choose}{Vælg #1.}
-	\set{save/must-make}{#1 skal slå et redningskast med #3 (#2).}
-	\set{save/must-make-plural}{#1 skal slå et redningskast med #3 (#2).}
 	\set{save/on-failure}{Mislykket:}
 	\set{save/on-success}{Succes:}
 
@@ -153,10 +141,6 @@
 	\set{spell/per-time-each}{#1/#2 hver:}
 
 	%% Legendary and mythic
-	\set{legendary/title}{Legendariske handlinger (\RpgPlural[anvendelser]{#1}{anvendelse})}
-	\set{legendary/intro}{Umiddelbart efter en anden skabnings tur kan #1 bruge en legendarisk handling til at udføre en af følgende handlinger. Brugte handlinger genvindes i starten af hver egen tur.}
-	\set{legendary/defiance-name}{Legendarisk trods}
-	\set{legendary/defiance}{#1 gentager et redningskast, der mislykkedes inden for den sidste time, og hvis virkning stadig varer ved. Ulemper forbundet med virkningen ignoreres ved det nye redningskast. Ved succes ophører virkningen.}
 	\set{legendary/resistance-name}{Legendarisk modstand (#1/dag)}
 	\set{legendary/resistance}{Hvis #1 mislykkes med et redningskast, kan kastet i stedet regnes som en succes.}
 	\set{mythic/title}{Mytisk monster}

@@ -96,7 +96,7 @@
 		\section{Actions}
 			\action{Halberd Sweep} The guard attacks each creature within 10 feet.
 		\section{Reactions}
-			\reaction{Parry}{When hit by a melee attack} The guard adds 2 to its AC.
+			\reaction{Parry}{The guard is hit by a melee attack roll} The guard adds 2 to its AC against that attack, possibly causing it to miss.
 	\end{RpgStat}
 
 % example = dnd-stat-attacks
@@ -153,12 +153,12 @@
 % title = Legendary \& Mythic Actions, in a Full-Width Statblock
 % options = listing above text
 % highlight = RpgStat*, RpgStatLegendarySection, RpgStatLegendaryResistance, RpgStatMythicSection, action
-	\begin{RpgStat*}{Ancient Wyrm}[size=Gargantuan, type=Dragon, cr=20]
+	\begin{RpgStat*}{Ancient Wyrm}[size=Gargantuan, type=Dragon, cr=20, lair]
 		\section{Traits}
 			\RpgStatLegendaryResistance{3}
-		\RpgStatLegendarySection[uses=3, defiance]
+		\RpgStatLegendarySection[uses=3]
 			\action{Tail Swipe} The wyrm makes a tail attack.
-			\action[2]{Wing Attack} The wyrm beats its wings.
+			\action{Wing Attack} The wyrm beats its wings. It can't take this action again until the start of its next turn.
 		\RpgStatMythicSection[narration={The wyrm's scales blaze with light, and it rises again!}]
 			\action{Radiant Breath} The wyrm exhales radiant fire.
 	\end{RpgStat*}
@@ -169,11 +169,13 @@
 	\begin{RpgStat}{Basilisk}[con=15, cr=3]
 		\section{Actions}
 			\save{Petrifying Gaze}[modifier=con, dc=12,
-				failure={The target begins to turn to stone.}, success={The target is unaffected.}]
+				failure={The target has the Restrained condition}, success={The target is unaffected}]
 			\save{Venom Spray}[modifier=dex, dc=12, shape=cone, size=15,
-				failure={\RpgDice{3d6} poison damage}, success={Half damage}]
-
-			\save{Destroy the World}[custom-target={All creatures in the entire world}, failure={\RpgDice{100d100} force damage}]
+				failure={\RpgDice{3d6} Poison damage}, success={Half damage}]
+			\save{Rotten Breath}[modifier=con, dc=12, shape=emanation, size=10, target=enemy,
+				failure={The target has the Poisoned condition until the end of its next turn}]
+			\save{Destroy the World}[custom-target={each creature in the entire world}, failure={\RpgDice{100d100} Force damage},
+				failure-or-success={The basilisk feels very pleased with itself}]
 	\end{RpgStat}
 
 % example = dnd-stat-spells
@@ -200,10 +202,10 @@
 		\section{Actions}
 			\spellattack{Fire Bolt}{0}[distance=ranged, range=120, modifier=int, dmg=4d10, dmg-type=Fire]
 			\spellsave{Cone of Cold}{5}[modifier=con, dc=17, shape=cone, size=60,
-				failure={\RpgDice{8d8} cold damage}, success={Half damage}]
+				failure={\RpgDice{8d8} Cold damage}, success={Half damage}]
 			\spell{Misty Step}{2} The archmage teleports up to 30 feet to an unoccupied space it can see.
 		\section{Reactions}
-			\spellreaction{Shield}{1}{When hit by an attack} The archmage gains a +5 bonus to its AC until the start of its next turn.
+			\spellreaction{Shield}{1}{The archmage is hit by an attack roll} The archmage gains a +5 bonus to its AC until the start of its next turn.
 	\end{RpgStat}
 
 % example = dnd-tactics
