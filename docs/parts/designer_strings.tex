@@ -74,7 +74,7 @@
 
 		\RpgFunction{RpgStringBlock}{\param{language}\param{definitions}}
 		{
-			Sets many strings in one \texttt{language}. Within the \texttt{definitions}, \cmd{set}\param{key}\param{text} sets the text of the string \texttt{key}, \cmd{plural}\param{rules}\param{default} sets the language's plural rule (as \cmdref{RpgStringPluralRules}), and \cmd{grouping}\param{digits} its number grouping (as \cmdref{RpgStringNumberGrouping}). These are only defined within the block, and any existing meanings of \cmd{set}, \cmd{plural} and \cmd{grouping} are restored afterwards. The block is a group, so any other definitions made within it (such as a helper macro) are also lost at its end. The language is applied once, at the end of the block, so a block is quicker than setting each string separately with \cmdref{RpgStringSet}.
+			Sets many strings in one \texttt{language}. Within the \texttt{definitions}, \cmd{set}\param{key}\param{text} sets the text of the string \texttt{key}, \cmd{plural}\param{rules}\param{default} sets the language's plural rule (as \cmd{RpgStringPluralRules}), and \cmd{grouping}\param{digits} its number grouping (as \cmd{RpgStringNumberGrouping}). These are only defined within the block, and any existing meanings of \cmd{set}, \cmd{plural} and \cmd{grouping} are restored afterwards. The block is a group, so any other definitions made within it (such as a helper macro) are also lost at its end. The language is applied once, at the end of the block, so a block is quicker than setting each string separately with \cmd{RpgStringSet}.
 
 			\RpgGetExample{des-string-block}
 		}
@@ -92,7 +92,7 @@
 
 				\cmd*{RpgStringPluralRules}\{polish\}\{ \{\}\{1\}\{1\} \{100\}\{12-14\}\{3\} \{10\}\{2-4\}\{2\} \}\{3\}
 			\end{Code}
-			Within an \cmdref{RpgStringBlock}, \cmd{plural}\param{rules}\param{default} does the same for the block's language. A language which does not set a rule uses the rule of its parent, or of English. As with a string (see the rules below), the language must be declared, the rule is stored globally, and it takes effect straight away if the language is in use. It is not a string, though, so it is not listed by \cmdref{RpgStringReport}. The plural suffix, used when no plural forms are given, is the string \texttt{plural-suffix}.
+			Within an \cmd{RpgStringBlock}, \cmd{plural}\param{rules}\param{default} does the same for the block's language. A language which does not set a rule uses the rule of its parent, or of English. As with a string (see the rules below), the language must be declared, the rule is stored globally, and it takes effect straight away if the language is in use. It is not a string, though, so it is not listed by \cmdref{RpgStringReport}. The plural suffix, used when no plural forms are given, is the string \texttt{plural-suffix}.
 		}
 
 		\RpgFunction{RpgStringNumberGrouping}{\param{language}\param{digits}}
@@ -103,7 +103,7 @@
 
 				\cmd*{RpgStringNumberGrouping}\{polish\}\{5\}
 			\end{Code}
-			Within an \cmdref{RpgStringBlock}, \cmd{grouping}\param{digits} does the same for the block's language. Otherwise, it behaves as \cmdref{RpgStringPluralRules}: a language which does not set a grouping uses that of its parent, or of English, and it is not a string, so is not listed by \cmdref{RpgStringReport}. A count set with \cmdref{RpgNumberSetDigits} overrides it, whatever the language. The group separator and decimal marker, by contrast, are the strings \texttt{number/group-separator} and \texttt{number/decimal-marker}.
+			Within an \cmd{RpgStringBlock}, \cmd{grouping}\param{digits} does the same for the block's language. Otherwise, it behaves as \cmd{RpgStringPluralRules}: a language which does not set a grouping uses that of its parent, or of English, and it is not a string, so is not listed by \cmdref{RpgStringReport}. A count set with \cmdref{RpgNumberSetDigits} overrides it, whatever the language. The group separator and decimal marker, by contrast, are the strings \texttt{number/group-separator} and \texttt{number/decimal-marker}.
 		}
 
 		Strings are translated in the same way, whoever provides the translation: a theme may include its own translations, or a translation may be provided separately and loaded after the theme. The following rules apply to both commands:
@@ -159,14 +159,14 @@
 				Declares \texttt{alias} as another name for \texttt{language}, which must already be declared (as a language, a dialect, or another alias). The two names then share the same strings entirely. An alias may not take the name of a language or dialect, nor be redeclared as an alias of a different language.
 			}
 
-			\RpgFunction{RpgStringDeclareDialect}{\param{dialect}\param{parent}}
+			\RpgFunction{RpgStringDeclareDialect}{[<script>]\param{dialect}\param{parent}}
 			{
-				Declares \texttt{dialect}, which falls back to \texttt{parent}: a language, another dialect, or an alias of either, which must already be declared. An empty or undeclared parent is an error; if the document is compiled regardless, the dialect falls back to English instead. A dialect may not be redeclared with a different parent, nor as a language.
+				Declares \texttt{dialect}, which falls back to \texttt{parent}: a language, another dialect, or an alias of either, which must already be declared. The dialect is written in its parent's script, unless a different \texttt{script} is given. An empty or undeclared parent is an error; if the document is compiled regardless, the dialect falls back to English instead. A dialect may not be redeclared with a different parent, nor as a language.
 			}
 
-			\RpgFunction{RpgStringDeclareLanguage}{\param{language}}
+			\RpgFunction{RpgStringDeclareLanguage}{[<script>]\param{language}}
 			{
-				Declares \texttt{language}, which falls back to English. English itself always exists, and declaring it is an error. A language may not be redeclared as a dialect.
+				Declares \texttt{language}, which falls back to English, and is written in \texttt{script}: by default \texttt{latin}, and otherwise (for the languages declared by \rpgtex{}) \texttt{cyrillic} or \texttt{greek}. The script chooses the fonts' fallbacks \RpgPage[p]{S:ThemeFonts}: \texttt{\textbackslash RpgStringDeclareLanguage[cyrillic]\{russian\}}. English itself always exists, and declaring it is an error. A language may not be redeclared as a dialect.
 			}
 
 	\section{Checking Translations}

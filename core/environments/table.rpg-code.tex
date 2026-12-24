@@ -28,83 +28,26 @@
 }
 
 %% Centred X column
-\newcolumntype {Y} { > {\centering\arraybackslash } X } %% 
+\newcolumntype {Y} { > {\centering\arraybackslash } X } %%
 
-%% Column types and overloads for UK TeX FAQ 282 auto-formatting
-\newcolumntype {`} { > {\global\let\currentRpgRowStyle\relax } }
-\newcolumntype {^} { > {\currentRpgRowStyle} }
 \newcommand{\RpgRowStyle}[1]
 {
 	\gdef\currentRpgRowStyle{#1}#1\ignorespaces
 }
-\tl_new:N	\__rpg_tablePreamble		%% the column specification, with the header row style added to each column
-\bool_new:N	\__rpg_tableFirstCol		%% whether the column being read is the first
-\bool_new:N	\__rpg_tableColMarked		%% whether the column being read has had its style added (before its first >)
 
-
-
+%% A table in the style of the theme
+%% Arguments:	#1 The options (see the rpg/table keys)
+%%				#2 The column specification
+%%				#3 The table's contents
 \NewDocumentEnvironment{RpgTable}{ O{} m +b }
-{ 	%before
+{
 	\group_begin:
-	\tl_set:Nn{\__rpg_tableWidth}{\linewidth} %% have to reset each time in case lw has changed
-	\keys_set:nn { rpg/table } { #1 }
-
-	%%% set the row colors
-	\bool_if:NTF\__rpg_tableBothColored
-	{
-		\tl_set:Nn\__rpg_tableEvenColor{\__rpg_tableColor}
-		\tl_set:Nn\__rpg_tableOddColor{\__rpg_tableColor}
-	}
-	{
-		\bool_if:NTF\__rpg_tableOddColored
-		{
-			\tl_set:Nn\__rpg_tableEvenColor{}
-			\tl_set:Nn\__rpg_tableOddColor{\__rpg_tableColor}
-		}
-		{
-			\tl_set:Nn\__rpg_tableEvenColor{\__rpg_tableColor}
-			\tl_set:Nn\__rpg_tableOddColor{}
-		}
-	}
-
-
-	%%% Vertical spacer
-	\par \vspace{ \__rpg_tableVSkip } \noindent
-
-	%%% If in filigree mode, initialise the wrapper
-	\bool_if:NT{\__rpg_tableFiligree}
-	{
-		\tl_set:Nn\__rpg_tableArgs{opacityback=\__rpg_tableFiligreeOpacity,left=\__rpg_tableFiligreeHGap, right=\__rpg_tableFiligreeHGap}
-		\begin{RpgFiligree}[\__rpg_tableArgs]\noindent
-	}
-
-	\__rpg_tableMakeTitle:n{\__rpg_tableTitle}
-	\__rpg_tableMakeIntro:n{\__rpg_tableIntro}
-
-
-	\bool_if:NTF{\__rpg_tableSimpleMode}
-	{
-		\__rpg_tableMakeSimple:nn{#2}{#3}
-	}
-	{
-		\bool_if:NTF {\__rpg_tableBreakable}
-		{
-			\__rpg_tableMakeFancy:nnn{xltabular}{#2}{#3}
-		}
-		{
-			\__rpg_tableMakeFancy:nnn{tabularx}{#2}{#3}
-		}
-
-	}
-}{ % after
-
-	%%% If in filigree mode, then end the wrapper
-	\bool_if:NT{\__rpg_tableFiligree}
-	{
-		\end{RpgFiligree}
-	}
-	\par\vspace{\__rpg_tableVSkip}
-	 
+	\__rpg_tableSetOptions:n {#1}		%% the options, the width and the row colours
+	\__rpg_tableOpen:					%% the space above, the filigree, the title and the intro
+	\__rpg_tableTypeset:nn {#2} {#3}	%% the table itself
+}
+{
+	\__rpg_tableClose:					%% the filigree, and the space below
 	\group_end:
 }
 
@@ -113,74 +56,213 @@
 % Helpers
 %%%%%%%%%%%%
 
-%% Writes a title (if present)
-\cs_new_protected:Npn \__rpg_tableMakeTitle:n #1
+%% Styling a whole row (after UK TeX FAQ 282): each cell of a column marked with ^ applies the current row style, which
+%% \RpgRowStyle sets until the end of the row. RpgTable marks every column, and sets the header row's style itself
+\newcolumntype {^} { > { \__rpg_tableCellStart: } }
+
+\tl_new:N	\__rpg_tableOddColor		%% the colour of the odd rows (empty, for none)
+\tl_new:N	\__rpg_tableEvenColor		%% the colour of the even rows (empty, for none)
+\tl_new:N	\__rpg_tableArgs			%% the options of the filigree frame
+\tl_new:N	\__rpg_tablePreamble		%% the column specification, with the style column added to each column
+\bool_new:N	\__rpg_tableColMarked		%% whether the column being read has had its style added (before its first >)
+\bool_new:N	\__rpg_TableCellSeen		%% whether a cell has begun since the last row boundary
+\cs_gset_eq:NN \currentRpgRowStyle \relax	%% the style of the current row (see \RpgRowStyle)
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Around the table
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Sets the options (#1), and the row colours: the table colour on the even rows (so not the header), unless color-odd
+%% or color-both is set
+\cs_new_protected:Npn \__rpg_tableSetOptions:n #1
 {
-	 \tl_if_empty:NF #1
-    {
-      \group_begin:
-        \RpgFontTableTitle #1 \nopagebreak
-		\par \vspace{\__rpg_tableHeadSkip} \noindent
-      \group_end:
-    }
+	%% the width defaults to the line width where this table is, which may differ from the previous table's
+	\tl_set:Nn \__rpg_tableWidth { \linewidth }
+	\keys_set:nn { rpg/table } {#1}
+	\bool_if:NTF \__rpg_tableBothColored
+	{ \__rpg_tableSetRowColors:nn { \__rpg_tableColor } { \__rpg_tableColor } }
+	{
+		\bool_if:NTF \__rpg_tableOddColored
+		{ \__rpg_tableSetRowColors:nn { \__rpg_tableColor } { } }
+		{ \__rpg_tableSetRowColors:nn { } { \__rpg_tableColor } }
+	}
 }
 
-%% Writes an intro (if present)
-\cs_new_protected:Npn \__rpg_tableMakeIntro:n #1
+%% Sets the colours of the odd rows (#1) and the even rows (#2), each empty for none
+\cs_new_protected:Npn \__rpg_tableSetRowColors:nn #1 #2
 {
-	 \tl_if_empty:NF #1
-    {
-      \group_begin:
-        \normalfont #1 \nopagebreak
-		\par \vspace{\__rpg_tableIntroSkip} \noindent
-      \group_end:
-    }
+	\tl_set:Nn \__rpg_tableOddColor {#1}
+	\tl_set:Nn \__rpg_tableEvenColor {#2}
 }
 
-%% Initialises a basic tabular environment with specified row colors
-\cs_new_protected:Npn \__rpg_tableMakeSimple:nn#1#2
+%% Writes what comes before the table: the space above it, its filigree frame, and its title and intro
+\cs_new_protected:Npn \__rpg_tableOpen:
 {
-	{\RpgFontTableBody
+	\par \vspace{ \__rpg_tableVSkip } \noindent
+	\bool_if:NT \__rpg_tableFiligree
+	{
+		\tl_set:Nn \__rpg_tableArgs
+		{
+			opacityback = \__rpg_tableFiligreeOpacity,
+			left = \__rpg_tableFiligreeHGap,
+			right = \__rpg_tableFiligreeHGap
+		}
+		\begin{RpgFiligree}[\__rpg_tableArgs] \noindent
+	}
+	\__rpg_tableWriteAbove:NnN \__rpg_tableTitle { \RpgFontTableTitle } \__rpg_tableHeadSkip
+	\__rpg_tableWriteAbove:NnN \__rpg_tableIntro { \normalfont } \__rpg_tableIntroSkip
+}
 
-	\exp_args:NNee\rowcolors {1}{\__rpg_tableOddColor}{\__rpg_tableEvenColor}	
+%% Writes what comes after the table: the end of its filigree frame, and the space below it
+\cs_new_protected:Npn \__rpg_tableClose:
+{
+	\bool_if:NT \__rpg_tableFiligree
+	{
+		\end{RpgFiligree}
+	}
+	\par \vspace{ \__rpg_tableVSkip }
+}
+
+%% Writes a line above the table (the title or the intro, #1), unless it is empty, in its font (#2), and then the space
+%% below it (#3)
+\cs_new_protected:Npn \__rpg_tableWriteAbove:NnN #1 #2 #3
+{
+	\tl_if_empty:NF #1
+	{
+		\group_begin:
+			#2 #1 \nopagebreak
+			\par \vspace{#3} \noindent
+		\group_end:
+	}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% The table itself
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Typesets the table: a plain tabular, in simple mode, and otherwise one which fills the width (an xltabular, which may
+%% break across pages, if it is breakable, and otherwise a tabularx)
+%% Arguments:	#1 The column specification
+%%				#2 The table's contents
+\cs_new_protected:Npn \__rpg_tableTypeset:nn #1 #2
+{
+	\bool_if:NTF \__rpg_tableSimpleMode
+	{ \__rpg_tableTypesetSimple:nn {#1} {#2} }
+	{
+		\bool_if:NTF \__rpg_tableBreakable
+		{ \__rpg_tableTypesetStyled:nnn { xltabular } {#1} {#2} }
+		{ \__rpg_tableTypesetStyled:nnn { tabularx } {#1} {#2} }
+	}
+}
+
+%% A plain tabular, with no header row
+%% Arguments:	#1 The column specification
+%%				#2 The table's contents
+\cs_new_protected:Npn \__rpg_tableTypesetSimple:nn #1 #2
+{
+	\group_begin:
+		\__rpg_tableBodyStyle:
 		\begin{tabular}{#1}
 			#2
 		\end{tabular}
+	\group_end:
+}
+
+%% A table which fills the width, with row styles: its first row is styled as the header (unless noheader is set), and
+%% any row may be styled with \RpgRowStyle
+%% Arguments:	#1 The environment (tabularx or xltabular)
+%%				#2 The column specification
+%%				#3 The table's contents
+\cs_new_protected:Npn \__rpg_tableTypesetStyled:nnn #1 #2 #3
+{
+	\group_begin:
+		\__rpg_tableBodyStyle:
+		\__rpg_tableBeginStyled:nn {#1} {#2}
+			#3
+		\end{#1}
+		\__rpg_tableRowStylesEnd:
+	\group_end:
+}
+
+%% Begins a table (#1) with row styles: marks each column of the specification (#2) with ^ (after UK TeX FAQ 282), and
+%% sets up the row styles. This is inspired by, but rewritten from, the original DnD-Latex-5e-Template package
+\cs_new_protected:Npn \__rpg_tableBeginStyled:nn #1 #2
+{
+	\__rpg_tablePreambleParse:n {#2}
+	\__rpg_tableRowStyles:
+	\use:e { \exp_not:N \begin{#1} {\exp_not:V \__rpg_tableWidth} {\exp_not:V \__rpg_tablePreamble} }
+}
+
+%% The body font, and the row colours
+\cs_new_protected:Npn \__rpg_tableBodyStyle:
+{
+	\RpgFontTableBody
+	\exp_args:NNee \rowcolors {1} {\__rpg_tableOddColor} {\__rpg_tableEvenColor}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Row styles
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Sets up the row styles of a table (called after \rowcolors, and before the table begins). The style is reset at the
+%% end of each row, by a hook on TeX's \everycr (which runs after each row, and after the preamble). A row boundary
+%% with no cell since the last one is the start of the table (or of one of tabularx's trial runs), so the hook sets the
+%% header style there, rather than the table placing \RpgRowStyle in its first cell (which a \multicolumn must begin)
+%% The hook is added to the primitive \everycr, after colortbl's: colortbl's own \everycr token list is cleared by
+%% \ialign as each table begins. colortbl clears the primitive in each cell, so a table nested in a cell does not add
+%% to its container's hook (but its rows change the global state, which \__rpg_tableRowStylesEnd: restores)
+\cs_new_protected:Npn \__rpg_tableRowStyles:
+{
+	\cs_set_eq:NN \__rpg_tableOuterStyle \currentRpgRowStyle	%% the style of a containing table's row
+	\bool_gset_false:N \__rpg_TableCellSeen
+	\tex_everycr:D \exp_after:wN { \tex_the:D \tex_everycr:D \tex_noalign:D { \__rpg_tableRowEnd: } }
+	%% a \multicolumn replaces its columns' templates, so it is given the style column itself (unless a table which
+	%% contains this one has done so already)
+	\cs_if_eq:NNF \multicolumn \__rpg_tableMulticolumn:nn
+	{
+		\cs_set_eq:NN \__rpg_tableMulticolumnBase \multicolumn
+		\cs_set_eq:NN \multicolumn \__rpg_tableMulticolumn:nn
 	}
 }
 
-%% Initialises a more complex tabular, and tries to apply formatting to the first line
-\cs_new_protected:Npn \__rpg_tableMakeFancy:nnn#1#2#3
+%% Restores the row style of a table which contains this one: a table can only be nested in a cell, so that cell has
+%% begun (and the containing row's boundary must not be taken for the start of a table)
+\cs_new_protected:Npn \__rpg_tableRowStylesEnd:
 {
-	{\RpgFontTableBody
+	\cs_gset_eq:NN \currentRpgRowStyle \__rpg_tableOuterStyle
+	\bool_gset_true:N \__rpg_TableCellSeen
+}
 
-	%% Apply the row colors
-	\exp_args:NNee\rowcolors {1}{\__rpg_tableOddColor}{\__rpg_tableEvenColor}	
+%% The start of a cell in a column marked with ^: records that the row has begun, and applies its style
+\cs_new_protected:Npn \__rpg_tableCellStart:
+{
+	\bool_gset_true:N \__rpg_TableCellSeen
+	\currentRpgRowStyle
+}
 
-	%% determine how to open the table environment
-	\bool_if:NTF \__rpg_tableNoHeader
+%% A row boundary: ends the row's style, or, if no cell has begun since the last boundary (so the table is beginning),
+%% begins the header's (unless noheader is set)
+\cs_new_protected:Npn \__rpg_tableRowEnd:
+{
+	\bool_if:NTF \__rpg_TableCellSeen
+	{ \cs_gset_eq:NN \currentRpgRowStyle \relax }
 	{
-		\begin{#1} {\__rpg_tableWidth} {#2}
+		\bool_if:NTF \__rpg_tableNoHeader
+		{ \cs_gset_eq:NN \currentRpgRowStyle \relax }
+		{ \cs_gset:Npn \currentRpgRowStyle { \RpgFontTableHeader } }
 	}
-	{
-		%%% Adds a style column to each column of the specification (UK TeX FAQ 282), so that \RpgRowStyle styles the
-		%%% whole of the first row. This is inspired by but rewritten from the original DnD-Latex-5e-Template package
-		\__rpg_tablePreambleParse:n {#2}
-		\use:e { \exp_not:N \begin{#1} {\exp_not:V \__rpg_tableWidth} {\exp_not:V \__rpg_tablePreamble} }
-		\RpgRowStyle{\RpgFontTableHeader}
-	}
-		%%table contents!
-		#3
-	\end{#1}
-	}
+	\bool_gset_false:N \__rpg_TableCellSeen
+}
+
+%% \multicolumn, with the style column added to its column (expandable, since \multicolumn must begin its cell)
+\cs_new:Npn \__rpg_tableMulticolumn:nn #1 #2
+{
+	\__rpg_tableMulticolumnBase {#1} { ^ #2 }
 }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Column specification parser
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% Reads a column specification in order, and copies it into \__rpg_tablePreamble, adding ` before the first column and
-%% ^ before each other column (before the column's first >{...}, if it has any). Rules (|), and @{...} and !{...},
-%% are not columns, so are copied unchanged. Arguments are read as TeX arguments, so braces nest as they should
+%% Reads a column specification in order, and copies it into \__rpg_tablePreamble, adding ^ before each column (before
+%% the column's first >{...}, if it has any). Rules (|), and @{...} and !{...}, are not columns, so are copied
+%% unchanged. Arguments are read as TeX arguments, so braces nest as they should
 %% A column type made with \newcolumntype (such as Y, w{c}{2cm}, or a document's own) is replaced by its definition,
 %% as array does: its rewrite macro reads its own arguments, and leaves \NC@find before the definition, which is set
 %% here to carry on reading. *{n}{spec} is replaced by n copies of spec
@@ -188,7 +270,6 @@
 \cs_new_protected:Npn \__rpg_tablePreambleParse:n #1
 {
 	\tl_clear:N \__rpg_tablePreamble
-	\bool_set_true:N \__rpg_tableFirstCol
 	\bool_set_false:N \__rpg_tableColMarked
 	\group_begin:
 		\cs_set_eq:NN \NC@find \__rpg_tablePreambleNext:w
@@ -248,7 +329,6 @@
 \cs_new_protected:Npn \__rpg_tablePreambleColumn:nw #1
 {
 	\__rpg_tablePreambleMark:
-	\bool_set_false:N \__rpg_tableFirstCol
 	\bool_set_false:N \__rpg_tableColMarked
 	\__rpg_tablePreambleAdd:nw {#1}
 }
@@ -262,9 +342,7 @@
 {
 	\bool_if:NF \__rpg_tableColMarked
 	{
-		\bool_if:NTF \__rpg_tableFirstCol
-		{ \tl_put_right:Nn \__rpg_tablePreamble { ` } }
-		{ \tl_put_right:Nn \__rpg_tablePreamble { ^ } }
+		\tl_put_right:Nn \__rpg_tablePreamble { ^ }
 		\bool_set_true:N \__rpg_tableColMarked
 	}
 }

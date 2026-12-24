@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ## [unreleased]
 
 ### Translations & Strings
+* Languages written in other scripts are supported, and Russian, Ukrainian and Greek are restored, with core and dnd translations (**made by an LLM, and not yet checked by a speaker**). The bundled themes' font families only cover the Latin alphabet: in these languages, each one is replaced by Libertinus Serif or Libertinus Sans, which follow the language even within a paragraph ([#22](https://github.com/rpgtex/rpgtex/issues/22))
+* `\RpgStringDeclareLanguage` and `\RpgStringDeclareDialect` take an optional script (`\RpgStringDeclareLanguage[cyrillic]{russian}`), which is `latin` by default; a dialect uses its parent's unless it gives its own
 * The number of digits a number needs before `\RpgNumber` groups it now follows the language: 4 in English (1,500), but 5 in Polish, Spanish and Hungarian, which leave four-digit numbers ungrouped (1500, but 15 000). A count set with `\RpgNumberSetDigits` still overrides it
 * `\RpgDice` accepts the current language's dice letter as well as `d`, in either case: in German, `\RpgDice{1W6}` and `\RpgDice{1w6}` work, as well as `\RpgDice{1d6}`. The accepted letter is the language's `dice-letter` string, so no further setting is needed
 * Added `\RpgStringNumberGrouping{language}{digits}` (and `\grouping{digits}` within `\RpgStringBlock`), which sets a language's number grouping. Like the plural rule, it is not a string, so a language which does not set one quietly uses English's
@@ -24,10 +26,18 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### New Features
 * dnd statblocks have a `gear` line (shown after the immunities), and a `lair` flag, which adds the experience points in the creature's lair to the challenge line (`XP 33,000, or 41,000 in lair`), computed as those of a challenge rating one higher or given with `lair-xp`. `vulnerabilities`, `resistances` and `immunities` (or `immunity`) are aliases of the damage keys, to match their labels
+* Added `\RpgThemeFamilyFallback{command}{scripts}{font}[options]`, which chooses the font that replaces one of a theme's font families in languages written in other scripts (such as `\RpgThemeFamilyFallback{\gillius}{cyrillic}{PT Sans}`). A theme or a document may use it, and the font is only loaded the first time it is needed
 * `RpgTable` accepts any column specification that `tabularx` does, and still styles the header row: columns with arguments (`p{3cm}`, `m{...}`, `w{c}{2cm}`), `@{...}`, `!{...}`, `<{...}`, repeats (`*{3}{c}`), any number of `>{...}`, and column types made with `\newcolumntype` (including ones with arguments). Previously only plain letters, rules and a single `>{...}` worked: anything else with braces gave a stream of errors, and a second `>{...}` column was left out of the header style. The specification is now read by a parser rather than a regular expression, which is also about 17 times faster
+
+### Theme Design
+* Themes create their font families with `\RpgThemeCreateFamily{command}{font}[options]`, which takes the same arguments as `\newfontfamily`, in place of `\providefontfamily` within `\RpgIfFont`. Without the `font` option, the command does nothing, so a theme's styles may use it unguarded
+* The default theme's sans-serif text (the titles and headers of tables, the titles of tips and sidebars, and statblock sections) uses its own family, `\lrsans` (Latin Modern Sans, as before), rather than `\sffamily`, so that it follows the script
 
 ### Bugfixes
 * dnd statblocks take their experience points from the published table (the SRD's Experience Points by Challenge Rating), rather than an approximate formula which was off for many challenge ratings (CR 1/2 gave 50 XP rather than 100, CR 5 gave 1,500 rather than 1,800, and CR 30 gave 52,000 rather than 155,000). CR 0 is worth 10 XP; above CR 30, the table's trend continues (+20,000 XP per challenge rating); and any other challenge rating (such as 2.5) is rounded to the nearest whole number, halves rounding up
+* An `RpgTable` whose header row begins with `\multicolumn` no longer fails ('Misplaced \omit'), and a `\multicolumn` in the header row is styled as the header. The header style is now set at the row boundaries, rather than placed in the first cell, which a `\multicolumn` must begin
+* `\RpgRowStyle` styles the whole of its row in a `noheader` table too, rather than only the cell it is placed in; and a `\multicolumn` later in a styled row is styled with the rest of it
+* A dnd statblock with sub-actions, and `RpgTactics`, no longer fail when the `font` option is not active (such as when loading the package directly): they used the theme's family commands, which were then undefined
 * `\RpgDice` no longer fails on an expression with a trailing space and no modifier (`\RpgDice{ 3d8 }` gave '0 (3d8+())' and an error). A space may now also separate the count from the dice letter (`2 d6`), but a space inside a number makes the expression invalid, so that it is printed as given (`2d1 0` was read as `2d1` with a modifier of 0)
 * `\RpgDice` is about two and a half times faster: it reads the expression in order, rather than with a regular expression
 

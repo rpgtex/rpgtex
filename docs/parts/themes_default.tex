@@ -8,10 +8,13 @@
 
 	\section{Appearance}
 		\subsection{Fonts}
-			If the \texttt{font} option is active, the default theme defines a single font family, \cmd{lrfont}: Latin Modern Roman, the standard \LaTeX{} font. For consistency with the rest of the library (which uses fontspec-defined fonts), we have used an OTF version of Latin Modern Roman, which is available on all systems with a TeX Live installation. It is used for the body text and the headings. The titles and headers of tables, the titles of tips and sidebars, and the section headings of statblocks instead use the standard sans-serif family, Latin Modern Sans.
+			If the \texttt{font} option is active, the default theme defines two font families. The first, \cmd{lrfont}, is Latin Modern Roman, the standard \LaTeX{} font. For consistency with the rest of the library (which uses fontspec-defined fonts), we have used an OTF version of Latin Modern Roman, which is available on all systems with a TeX Live installation. It is used for the body text and the headings. The titles and headers of tables, the titles of tips and sidebars, and the section headings of statblocks instead use a second family, \cmd{lrsans}: Latin Modern Sans, the standard sans-serif \LaTeX{} font.
 
 			\RpgFunction{lrfont}{\param{}}{
 				Applies the Latin Modern Roman font-family (extended with a small-caps font; Latin Modern Roman Caps) defined by the default theme
+			}
+			\RpgFunction{lrsans}{\param{}}{
+				Applies the Latin Modern Sans font-family defined by the default theme
 			}
 
 			The values assigned to the font elements are as follows (note that \cmd{normalfont} is aliased to the value of \FontRef{Body}).

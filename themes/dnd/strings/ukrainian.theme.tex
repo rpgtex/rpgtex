@@ -1,0 +1,201 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% dnd Strings: Ukrainian
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% The Ukrainian text of the dnd strings declared in english.theme.tex. Read in normal syntax
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% TRANSLATED WITH AI, AND NOT YET CHECKED BY A HUMAN. If you speak this language, please check these translations,
+%% correct them, and then delete this notice.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% There is no official Ukrainian translation of the 5th edition: the terms follow those common among Ukrainian players
+%% (КБ, хіти, СИЛ/СПР/СТА/ІНТ/МДР/ХАР, СК, рятівний кидок, замовляння, комірка заклинань)
+%% Ukrainian has no articles, so the creature's name stands alone (default/article is empty), and the sentences are
+%% written with the name as their subject, in the nominative, since a name cannot be declined. Counted nouns take the
+%% three Ukrainian plural forms (1 дія, 2 дії, 5 дій) through \RpgPlural's list of forms
+%% The core ordinal suffix is the masculine nominative (1-й рівень): where a level appears in another case, its ending
+%% is
+%% written out instead (на 5-му рівні, вище 1-го)
+%% Check: the default size and alignment are feminine (Середня, нейтральна), to agree with the default type (істота); a
+%% masculine type, such as гуманоїд, needs the size given too
+%% Check: the damage line. The damage arrives as dice text (7 (1к8+3)), not a number, so the genitive is used throughout
+%% (дробильної шкоди), with the damage types to match
+%% Check: the saving throw sentence, in the present tense (робить рятівний кидок), so that it needs no gender
+
+\RpgStringBlock{ukrainian}
+{
+	%% Defaults
+	\set{default/size}{Середня}
+	\set{default/type}{істота}
+	\set{default/alignment}{нейтральна}
+	\set{default/speed}{9~м}
+	\set{default/article}{}
+	\set{default/multiattack}{Мультиатака}
+	\set{default/reach}{1,5}
+	\set{default/range}{6/18}
+	\set{default/damage-type}{дробильної}
+	\set{default/plus-type}{рубальної}
+	\set{default/save-size}{18}
+	\set{default/spellcasting}{Чаклування}
+	\set{default/recharge-time}{день}
+	\set{default/mythic-trait-name}{Друга фаза}
+	\set{default/upcast-lead}{Шкода збільшується на}
+	\set{default/scaling-header}{Шкода}
+	\set{default/casting-time}{1 дія}
+	\set{default/spell-range}{на себе}
+	\set{default/components}{В, С, М}
+	\set{default/duration}{миттєва}
+	\set{default/mythic-trait}{Опустившись до 0~хітів, #1 відновлює всі хіти та позбувається всіх негативних ефектів.}
+
+	%% Top block
+	\set{ac-label}{КБ}
+	\set{hp-label}{Хіти}
+	\set{speed-label}{Швидкість}
+	\set{initiative-label}{Ініціатива}
+
+	%% Abilities
+	\set{ability/str}{СИЛ}
+	\set{ability/dex}{СПР}
+	\set{ability/con}{СТА}
+	\set{ability/int}{ІНТ}
+	\set{ability/wis}{МДР}
+	\set{ability/cha}{ХАР}
+	\set{ability/strength}{Сила}
+	\set{ability/dexterity}{Спритність}
+	\set{ability/constitution}{Статура}
+	\set{ability/intelligence}{Інтелект}
+	\set{ability/wisdom}{Мудрість}
+	\set{ability/charisma}{Харизма}
+	\set{ability/of-strength}{Сили}
+	\set{ability/of-dexterity}{Спритності}
+	\set{ability/of-constitution}{Статури}
+	\set{ability/of-intelligence}{Інтелекту}
+	\set{ability/of-wisdom}{Мудрості}
+	\set{ability/of-charisma}{Харизми}
+
+	%% Skills
+	\set{skill/athletics}{Атлетика}
+	\set{skill/acrobatics}{Акробатика}
+	\set{skill/sleight of hand}{Спритність рук}
+	\set{skill/stealth}{Непомітність}
+	\set{skill/arcana}{Магія}
+	\set{skill/history}{Історія}
+	\set{skill/investigation}{Розслідування}
+	\set{skill/nature}{Природа}
+	\set{skill/religion}{Релігія}
+	\set{skill/animal handling}{Поводження з тваринами}
+	\set{skill/insight}{Проникливість}
+	\set{skill/medicine}{Медицина}
+	\set{skill/perception}{Уважність}
+	\set{skill/survival}{Виживання}
+	\set{skill/deception}{Обман}
+	\set{skill/intimidation}{Залякування}
+	\set{skill/performance}{Виступ}
+	\set{skill/persuasion}{Переконання}
+
+	%% Ability table and details
+	\set{modifier-abbreviated}{мод.}
+	\set{save-label}{рят.}
+	\set{score-and-modifier}{#1 (#2)}
+	\set{book-origin}{Джерело: #1}
+	\set{subtitle}{\RpgJoin{, }{\RpgJoin{ }{#1}{#2}}{#3}}
+	\set{skills}{Навички}
+	\set{saving-throws}{Рятівні кидки}
+	\set{damage-vuln}{Вразливість}
+	\set{damage-resist}{Опір}
+	\set{damage-immune}{Імунітет}
+	\set{condition-immune}{Імунітет до станів}
+	\set{senses}{Чуття}
+	\set{passive-perception}{Пасивна Уважність #1}
+	\set{languages}{Мови}
+	\set{challenge}{Небезпека}
+	\set{challenge-text}{#1 (#2; бонус майстерності #3)}
+	\set{xp-text}{#1~досвіду}
+	\set{xp-in-lair}{#1~досвіду, або #2 у лігві}
+	\set{languages-none}{Немає}
+	\set{gear}{Спорядження}
+
+	%% Actions
+	\set{action-cost}{(\RpgPlural[дії, дій]{#1}{дія})}
+	\set{reaction-trigger}{(Умова: #1)}
+
+	%% Attacks
+	\set{distance-unit}{~м}
+	\set{attack/type-weapon}{зброєю}
+	\set{attack/type-spell}{заклинанням}
+	\set{attack/melee}{\RpgJoin{\ }{Рукопашна атака}{#1} (#2):}
+	\set{attack/ranged}{\RpgJoin{\ }{Дальня атака}{#1} (#2):}
+	\set{attack/both}{\RpgJoin{\ }{Рукопашна (#2) або дальня (#3) атака}{#1}:}
+	\set{attack/to-hit}{#1 до влучання.}
+	\set{attack/on-hit}{Влучання:}
+	\set{attack/on-miss}{Промах:}
+	\set{attack/hit-or-miss}{Влучання або промах:}
+	\set{attack/damage}{#1 #2 шкоди}
+	\set{attack/damage-or}{, або \RpgJoin{\ }{#1 #2 шкоди}{#3}}
+	\set{attack/damage-plus}{\ плюс #1 #2 шкоди}
+
+	%% Saving throws
+	\set{dc}{СК~#1}
+	\set{save/one-creature}{Одна істота в межах #1}
+	\set{save/one-enemy}{Один ворог у межах #1}
+	\set{save/all-creatures}{Усі істоти}
+	\set{save/all-enemies}{Усі вороги}
+	\set{save/area}{#1 #2}
+	\set{save/cone}{в конусі довжиною #1}
+	\set{save/sphere}{в сфері радіусом #1}
+	\set{save/line}{на лінії довжиною #1}
+	\set{save/cube}{в кубі з ребром #1}
+	\set{save/self}{в межах #1} %% not #2: `from' would need the name in the genitive
+	\set{save/choose}{Оберіть #1.}
+	\set{save/must-make}{#1 робить рятівний кидок #3 #2.}
+	\set{save/must-make-plural}{#1 роблять рятівний кидок #3 #2.}
+	\set{save/on-failure}{Провал:}
+	\set{save/on-success}{Успіх:}
+
+	%% Spellcasting
+	\set{spell/intro}{\RpgJoin{\ }{\RpgJoin{\ }{#1 може творити такі заклинання}{#2}}{#3}.}
+	\set{spell/at-level}{на #1-му рівні}
+	\set{spell/innate}{без компонентів}
+	\set{spell/bonus}{Бонус атаки заклинанням #1, СК рятівного кидка #2.}
+	\set{spell/cantrips}{Замовляння:}
+	\set{spell/slots}{\RpgOrdinal{#1}~рівень (\RpgPlural[комірки, комірок]{#2}{комірка}):}
+	\set{spell/level-at-will}{\RpgOrdinal{#1}~рівень (необмежено):}
+	\set{spell/at-will}{Необмежено:}
+	\set{spell/per-time}{#1/#2:}
+	\set{spell/per-time-each}{#1/#2 кожне:}
+
+	%% Legendary and mythic
+	\set{legendary/title}{Легендарні дії (\RpgPlural[використання, використань]{#1}{використання})}
+	\set{legendary/intro}{Одразу після ходу іншої істоти #1 може витратити легендарну дію, щоб виконати одну з наведених нижче дій. Витрачені дії відновлюються на початку кожного власного ходу.}
+	\set{legendary/defiance-name}{Легендарна непохитність}
+	\set{legendary/defiance}{#1 повторює рятівний кидок, провалений протягом останньої години, ефект якого досі діє. Штрафи, пов'язані з цим ефектом, під час повторного кидка не враховуються. У разі успіху ефект закінчується.}
+	\set{legendary/resistance-name}{Легендарний опір (#1/день)}
+	\set{legendary/resistance}{Якщо #1 провалює рятівний кидок, провал можна замінити успіхом.} %% no pronoun, which would need a gender
+	\set{mythic/title}{Міфічне чудовисько}
+	\set{mythic/narration-intro}{Коли спрацьовує міфічна риса, прочитайте вголос таке:}
+	\set{mythic/gains}{Коли спрацьовує міфічна риса, #1 отримує такі риси.}
+	\set{mythic/gains-actions}{Коли спрацьовує міфічна риса, #1 отримує такі риси та легендарні дії.}
+
+	%% Spells
+	\set{spell/cantrip-header}{\RpgJoin{,\ }{Замовляння}{#1}}
+	\set{spell/level-header}{\RpgJoin{,\ }{\RpgOrdinal{#1}~рівень}{#2}}
+	\set{spell/casting-time}{Час творення}
+	\set{spell/range}{Дальність}
+	\set{spell/area}{Область}
+	\set{spell/components}{Компоненти}
+	\set{spell/duration}{Тривалість}
+	\set{spell/source}{Джерело}
+	\set{spell/higher-levels}{На вищих рівнях}
+	\set{spell/upcast}{#1 #2 за \RpgByNumber{#3}{ {=}{1}{кожен рівень комірки} }{кожні \RpgPlural[рівні, рівнів]{#3}{рівень} комірки} понад #4-й.}
+	\set{spell/cantrip-scaling}{Це замовляння посилюється з рівнем вашого персонажа:}
+	\set{spell/scaling-level}{Рівень}
+	\set{spell/scaling-column}{\RpgOrdinal{#1}}
+
+	%% Items
+	\set{item/rarity-type}{\RpgJoin{,\ }{#2}{#1}}
+	\set{item/attunement}{\RpgJoin{\ }{Потребує налаштування}{#1}}
+
+	%% Tactics
+	\set{tactics/spine}{Тактика чудовиська}
+	\set{tactics/engages}{Вступає в бій}
+	\set{tactics/targets}{Цілі}
+	\set{tactics/retreats}{Відступає}
+}

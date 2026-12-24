@@ -3,50 +3,67 @@
 \ExplSyntaxOn
 % \begin{noindent}
 
-\RpgIfFont{
-	\providefontfamily{\kepler}{KpSans}
-	[
-		Extension = .otf,
-		UprightFont = *-Regular,
-		BoldFont= *-Bold,
-		ItalicFont=*-Italic,
-		BoldItalicFont=*-BoldItalic,
-	]
+\RpgThemeCreateFamily{\kepler}{KpSans}
+[
+	Extension = .otf,
+	UprightFont = *-Regular,
+	BoldFont= *-Bold,
+	ItalicFont=*-Italic,
+	BoldItalicFont=*-BoldItalic,
+]
 
-	\providefontfamily{\keplerserif}{KpRoman}
-	[
-		Extension = .otf,
-		UprightFont = *-Regular,
-		BoldFont= *-Bold,
-		ItalicFont=*-Italic,
-		BoldItalicFont=*-BoldItalic,
-	]
+\RpgThemeCreateFamily{\keplerserif}{KpRoman}
+[
+	Extension = .otf,
+	UprightFont = *-Regular,
+	BoldFont= *-Bold,
+	ItalicFont=*-Italic,
+	BoldItalicFont=*-BoldItalic,
+]
 
-	%% GilliusRpg, bundled with the theme: Gillius ADF No2 with the letters it lacks added (such as č, ą, ğ and ő), and
-	%% Lato Heavy, scaled to match it, as its bold (Gillius's own bold is too light to stand out). It is built by
-	%% scripts/make-gilliusrpg
-	%% (each face is given its path, rather than the family a Path, which would also be searched for the small caps)
-	\providefontfamily{\gillius}{GilliusRpg}
-	[
-		UprightFont = \__dnd_ThemeDir/fonts/GilliusRpg-Regular.otf,
-		ItalicFont = \__dnd_ThemeDir/fonts/GilliusRpg-Italic.otf,
-		BoldFont = \__dnd_ThemeDir/fonts/GilliusRpg-Bold.ttf,
-		BoldItalicFont = \__dnd_ThemeDir/fonts/GilliusRpg-BoldItalic.ttf,
-		SmallCapsFont=EBGaramond-Regular.otf,
-		SmallCapsFeatures = {Letters =SmallCaps},
-	]
+%% GilliusRpg, bundled with the theme: Gillius ADF No2 with the letters it lacks added (such as č, ą, ğ and ő), and
+%% Lato Heavy, scaled to match it, as its bold (Gillius's own bold is too light to stand out). It is built by
+%% scripts/make-gilliusrpg. Each face is given its path, rather than the family a Path, which would also be searched
+%% for the small caps
+\RpgThemeCreateFamily{\gillius}{GilliusRpg}
+[
+	UprightFont = \__dnd_ThemeDir/fonts/GilliusRpg-Regular.otf,
+	ItalicFont = \__dnd_ThemeDir/fonts/GilliusRpg-Italic.otf,
+	BoldFont = \__dnd_ThemeDir/fonts/GilliusRpg-Bold.ttf,
+	BoldItalicFont = \__dnd_ThemeDir/fonts/GilliusRpg-BoldItalic.ttf,
+	SmallCapsFont=EBGaramond-Regular.otf,
+	SmallCapsFeatures = {Letters =SmallCaps},
+]
 
-	\providefontfamily{\gyreBonum}{texgyrebonum}
-	[
-		Extension      = .otf,
-		UprightFont    = *-regular,
-		BoldFont       = *-bold,
-		ItalicFont     = *-italic,
-		BoldItalicFont = *-bolditalic,
-		SmallCapsFont  = EBGaramond-Regular.otf,
-		SmallCapsFeatures = {Letters =SmallCaps},
-	]
-}
+
+\RpgThemeCreateFamily{\gyreBonum}{texgyrebonum}
+[
+	Extension      = .otf,
+	UprightFont    = *-regular,
+	BoldFont       = *-bold,
+	ItalicFont     = *-italic,
+	BoldItalicFont = *-bolditalic,
+	SmallCapsFont  = EBGaramond-Regular.otf,
+	SmallCapsFeatures = {Letters =SmallCaps},
+]
+
+%% None of these families covers the Cyrillic or Greek scripts: the sans-serif ones fall back to Libertinus Sans (the
+%% others use the default, Libertinus Serif)
+\RpgThemeFamilyFallback{\kepler}{cyrillic, greek}{LibertinusSans}
+[
+	Extension = .otf,
+	UprightFont = *-Regular,
+	BoldFont = *-Bold,
+	ItalicFont = *-Italic,
+]
+\RpgThemeFamilyFallback{\gillius}{cyrillic, greek}{LibertinusSans}
+[
+	Extension = .otf,
+	UprightFont = *-Regular,
+	BoldFont = *-Bold,
+	ItalicFont = *-Italic,
+]
+
 
 
 
