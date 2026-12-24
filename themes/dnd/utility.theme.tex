@@ -14,8 +14,13 @@
 	\tl_set:Nn \__dnd_diceMean { \fp_eval:n {
 			floor (\tl_use:N{\__dnd_diceCount} * ( #2 + 1 ) / 2 ) + (#3)
 		}}
+	%% the modifier is spaced, with a true minus sign: 6 (1d6 + 3), 2 (1d4 − 1)
 	\__dnd_diceMean{}~(\__dnd_diceCount \RpgString{dice-letter}#2
-	\fp_compare:nNnTF { #3 } { = } { 0 }{}{#3})
+	\fp_compare:nNnTF { #3 } = { 0 } {}
+	{
+		\nobreakspace \fp_compare:nNnTF { #3 } < { 0 } { \textminus } { + }
+		\nobreakspace \fp_eval:n { abs( #3 ) }
+	})
 }
 % \end{noindent}
 \ExplSyntaxOff

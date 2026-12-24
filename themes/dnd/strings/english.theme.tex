@@ -9,13 +9,13 @@
 \RpgStringDeclare{default/size}{Medium}
 \RpgStringDeclare{default/type}{Creature}
 \RpgStringDeclare{default/alignment}{Neutral}
-\RpgStringDeclare{default/speed}{30ft}
+\RpgStringDeclare{default/speed}{30~ft.}
 \RpgStringDeclare{default/article}{the}
 \RpgStringDeclare{default/multiattack}{Multiattack}
 \RpgStringDeclare{default/reach}{5}
 \RpgStringDeclare{default/range}{20/60}
-\RpgStringDeclare{default/damage-type}{bludgeoning}
-\RpgStringDeclare{default/plus-type}{slashing}
+\RpgStringDeclare{default/damage-type}{Bludgeoning}
+\RpgStringDeclare{default/plus-type}{Slashing}
 \RpgStringDeclare{default/save-size}{60}
 \RpgStringDeclare{default/spellcasting}{Spellcasting}
 \RpgStringDeclare{default/recharge-time}{day}
@@ -98,19 +98,24 @@
 \RpgStringDeclare{reaction-trigger}[1]{(Trigger: #1)}
 
 %% Attacks
-\RpgStringDeclare{distance-unit}{ft} % appended to reach and range, unless they already end with it
+\RpgStringDeclare{distance-unit}{~ft.} % appended to reach and range, unless they already end with it (ignoring spaces and a full stop)
+%% the type of an attack (type=weapon or type=spell), given to the labels: the 2024 rules no longer distinguish them,
+%% so both are empty (the 2014 variant sets type-spell to Spell)
 \RpgStringDeclare{attack/type-weapon}{}
-\RpgStringDeclare{attack/type-spell}{Spell}
-\RpgStringDeclare{attack/melee}[2]{\RpgJoin{\ }{Melee}{#1} (#2):} % #1: the type, #2: the reach
-\RpgStringDeclare{attack/ranged}[2]{\RpgJoin{\ }{Ranged}{#1} (#2):} % #1: the type, #2: the range
-\RpgStringDeclare{attack/both}[3]{Melee (#2) or \RpgJoin{\ }{Ranged (#3)}{#1}:}
-\RpgStringDeclare{attack/to-hit}[1]{#1 to hit.}
-\RpgStringDeclare{attack/on-hit}{On Hit:}
+\RpgStringDeclare{attack/type-spell}{}
+\RpgStringDeclare{attack/label-melee}[1]{Melee \RpgJoin{\ }{#1}{Attack Roll}:} % in italics; #1: the type
+\RpgStringDeclare{attack/label-ranged}[1]{Ranged \RpgJoin{\ }{#1}{Attack Roll}:}
+\RpgStringDeclare{attack/label-both}[1]{Melee or Ranged \RpgJoin{\ }{#1}{Attack Roll}:}
+%% after the label: #1: the bonus, #2: the reach or range (#3: the range). A full stop is added unless it ends with one
+\RpgStringDeclare{attack/reach}[2]{#1, reach #2}
+\RpgStringDeclare{attack/range}[2]{#1, range #2}
+\RpgStringDeclare{attack/reach-or-range}[3]{#1, reach #2 or range #3}
+\RpgStringDeclare{attack/on-hit}{Hit:}
 \RpgStringDeclare{attack/on-miss}{Miss:}
 \RpgStringDeclare{attack/hit-or-miss}{Hit or Miss:}
 \RpgStringDeclare{attack/damage}[2]{#1 #2 damage} % #1: the damage, #2: its type
 \RpgStringDeclare{attack/damage-or}[3]{, or \RpgJoin{\ }{#1 #2 damage}{#3}} % #3: when (such as `if used with two hands')
-\RpgStringDeclare{attack/damage-plus}[2]{\ plus #1 #2 damage}
+\RpgStringDeclare{attack/damage-plus}[3]{\ plus \RpgJoin{\ }{#1 #2 damage}{#3}} % #3: when (such as `if the attack roll had Advantage'), which the code puts a comma before
 
 %% Saving throws
 \RpgStringDeclare{dc}[1]{DC #1} % a difficulty class

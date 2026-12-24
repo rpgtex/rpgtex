@@ -90,11 +90,11 @@
 % example = dnd-stat-actions
 % title = Sections, Traits \& Reactions
 % highlight = RpgStat, section, trait, action, reaction
-	\begin{RpgStat}{Guard}[ac=16 (chain shirt), hp=\RpgDice{3d8+3}, str=13, con=12]
+	\begin{RpgStat}{Guard}[ac=16, hp=\RpgDice{3d8+3}, str=13, con=12]
 		\section{Traits}
 			\trait{Watchful} The guard can't be surprised while conscious.
 		\section{Actions}
-			\action{Halberd Sweep} The guard attacks each creature within 10ft.
+			\action{Halberd Sweep} The guard attacks each creature within 10 feet.
 		\section{Reactions}
 			\reaction{Parry}{When hit by a melee attack} The guard adds 2 to its AC.
 	\end{RpgStat}
@@ -104,12 +104,12 @@
 % highlight = RpgStat, melee, ranged, attack, RpgStatMod
 	\begin{RpgStat}{Bandit Captain}[str=15, DEX=16, cr=2,type={Humanoid (Elf)}]
 		\section{Actions}
-			\ranged{Dagger}[modifier=dex, range=20/60, dmg=1d4+2*\RpgStatMod{dex}, dmg-type=piercing]
-			\attack{Spear}[distance=both, reach=5, range=20/60, dmg=1d6+\RpgStatMod{str}, dmg-type=piercing, or-dmg=1d6+2*\RpgStatMod{str}, or-type=piercing, or-when={when used with two hands}]
+			\ranged{Dagger}[modifier=dex, range=20/60, dmg=1d4+2*\RpgStatMod{dex}, dmg-type=Piercing]
+			\attack{Spear}[distance=both, reach=5, range=20/60, dmg=1d6+\RpgStatMod{str}, dmg-type=Piercing, or-dmg=1d6+2*\RpgStatMod{str}, or-type=Piercing, or-when={if used with two hands}]
 
 			\begin{multiattack}[Spinning Swords]{The \name{} makes three attacks with any combination of its Scimitar or Flame Blade}
-			\melee{Scimitar}[modifier=dex, dmg=1d6+\RpgStatMod{dex}, dmg-type=slashing]
-			\melee{Flame Blade}[type=spell, modifier=cha, dmg=3d6, dmg-type=fire, extra={and the target catches fire}, miss={Half damage}]
+			\melee{Scimitar}[modifier=dex, dmg=1d6+\RpgStatMod{dex}, dmg-type=Slashing]
+			\melee{Flame Blade}[modifier=cha, dmg=3d6, dmg-type=Fire, extra={and the target catches fire}, miss={Half damage}]
 			\end{multiattack}
 	\end{RpgStat}
 
@@ -119,21 +119,21 @@
 	\begin{RpgStat}{Gorgenhar, the Devourer}[
 		nickname = Gorgenhar,
 		size = Large, type = Fiend, alignment = Chaotic Evil,
-		ac = 17 (natural armor), hp = \RpgDice{10d10+30}, speed = 40ft,
+		ac = 17, hp = \RpgDice{10d10+30}, speed = 40 ft.,
 		str = 20, dex = 14, con = 16, int = 11, wis = 13, cha = 18,
 		str-save, con-save,
 		skills = {perception, athletics}, skills-expertise = {stealth},
-		senses = darkvision 60ft, languages = Abyssal,
+		senses = darkvision 60 ft., languages = Abyssal,
 		damage-resistances = fire, condition-immunities = poisoned,
 		cr = 7,
 		source={My Imagination}
 	]
 		\section{Traits}
-			\trait{Fiery Aura} At the start of each of its turns, each creature within 5ft of \name{} takes \RpgDice{1d6} fire damage.
+			\trait{Fiery Aura} At the start of each of its turns, each creature within 5 feet of \name{} takes \RpgDice{1d6} Fire damage.
 		\section{Actions}
 
 			\begin{multiattack}[Raking Claws]{\name{} makes thirty attacks with its Claws}
-			\melee{Claw}[dmg=2d6+5, dmg-type=slashing, plus-dmg=1d6, plus-type=fire]
+			\melee{Claw}[dmg=2d6+5, dmg-type=Slashing, plus-dmg=1d6, plus-type=Fire]
 			\end{multiattack}
 	\end{RpgStat}
 
@@ -144,7 +144,7 @@
 		\RpgStatLegacyMode{}
 		\begin{RpgStat}{Commoner}[type=Humanoid, languages=Common]
 			\section{Actions}
-				\melee{Club}[dmg=1d4, dmg-type=bludgeoning]
+				\melee{Club}[dmg=1d4, dmg-type=Bludgeoning]
 		\end{RpgStat}
 	}
 	% outside the braces, the 2024 appearance returns
@@ -198,10 +198,10 @@
 % highlight = RpgStat, spell, spellreaction, spellattack, spellsave
 	\begin{RpgStat}{Archmage}[int=20, cr=12]
 		\section{Actions}
-			\spellattack{Fire Bolt}{0}[distance=ranged, range=120, type=spell, modifier=int, dmg=4d10, dmg-type=fire]
+			\spellattack{Fire Bolt}{0}[distance=ranged, range=120, modifier=int, dmg=4d10, dmg-type=Fire]
 			\spellsave{Cone of Cold}{5}[modifier=con, dc=17, shape=cone, size=60,
 				failure={\RpgDice{8d8} cold damage}, success={Half damage}]
-			\spell{Misty Step}{2} The archmage teleports up to 30ft, to an unoccupied space it can see.
+			\spell{Misty Step}{2} The archmage teleports up to 30 feet to an unoccupied space it can see.
 		\section{Reactions}
 			\spellreaction{Shield}{1}{When hit by an attack} The archmage gains a +5 bonus to its AC until the start of its next turn.
 	\end{RpgStat}

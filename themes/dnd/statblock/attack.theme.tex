@@ -20,6 +20,7 @@
 	\RpgThemeTLKey			{dmg-type}	{\__dnd_attackDmgType}	{\RpgString{default/damage-type}}
 	\RpgThemeTLKey			{plus-dmg}	{\__dnd_attackPlusDmg}	{}
 	\RpgThemeTLKey			{plus-type}	{\__dnd_attackPlusType}	{\RpgString{default/plus-type}}
+	\RpgThemeTLKey			{plus-when}	{\__dnd_attackPlusWhen}	{}
 	\RpgThemeTLKey			{or-dmg}	{\__dnd_attackOrDmg}	{}
 	\RpgThemeTLKey			{or-type}	{\__dnd_attackOrType}	{}
 	\RpgThemeTLKey			{or-when}	{\__dnd_attackOrWhen}	{}
@@ -29,8 +30,8 @@
 }
 
 %% Formats the attack into the standard form:
-%% Melee/Ranged (distance-in-ft): +x to hit. On hit [damage-calculation] damage, [optional or], [optional plus]
-%% [optional extra]. Miss: [optional complete sentence]. Hit or Miss: [optional complete sentence].
+%% Melee/Ranged Attack Roll: +x, reach/range [distance]. Hit: [damage] damage[, or ...][ plus ...][ extra]. Miss:
+%% [optional complete sentence]. Hit or Miss: [optional complete sentence].
 
 \DeclareDocumentCommand {\RpgStatAttack} {m O{}}
 {
@@ -44,15 +45,26 @@
 	% %Compute the to-hit modifier
 	\__dnd_make_modifier:nnn{\__dnd_attackToHit}{\__dnd_attackStat}{\__dnd_attackBonus}
 
-	%%Typeset the main attack
-		\RpgStatAction{#1}~
+	%% Typeset the main attack: the label (in italics), then the bonus and the distance
+	\RpgStatAction{#1}~
 	\str_case_e:nn {\__dnd_attackDistance}
 	{
-		{ melee }   { \textit{ \RpgString{attack/melee}{\__dnd_attackType}{\__dnd_attackReach} } ~ }
-			{ ranged }  { \textit{ \RpgString{attack/ranged}{\__dnd_attackType}{\__dnd_attackRange} } ~ }
-			{ both }    { \textit{ \RpgString{attack/both}{\__dnd_attackType}{\__dnd_attackReach}{\__dnd_attackRange} } ~ }
+		{ melee }
+		{
+			\__dnd_attackRoll:nn { \RpgString{attack/label-melee}{\__dnd_attackType} }
+			{ \RpgString{attack/reach}{\__dnd_attackToHit}{\__dnd_attackReach} }
+		}
+		{ ranged }
+		{
+			\__dnd_attackRoll:nn { \RpgString{attack/label-ranged}{\__dnd_attackType} }
+			{ \RpgString{attack/range}{\__dnd_attackToHit}{\__dnd_attackRange} }
+		}
+		{ both }
+		{
+			\__dnd_attackRoll:nn { \RpgString{attack/label-both}{\__dnd_attackType} }
+			{ \RpgString{attack/reach-or-range}{\__dnd_attackToHit}{\__dnd_attackReach}{\__dnd_attackRange} }
+		}
 	}
-	\RpgString{attack/to-hit}{\__dnd_attackToHit} ~
 
 	%% the on-hit text is left out entirely when there is no damage and no extra text
 	\__dnd_on_hit_text:
@@ -76,6 +88,18 @@
 }
 
 
+%% Typesets the label of an attack roll (in italics) and its bonus and distance (#2), as a sentence: a full stop is added
+%% unless the distance already ends with one (as the English unit, ft., does)
+\cs_set_protected:Npn \__dnd_attackRoll:nn #1#2
+{
+	\textit{#1}~#2
+	\str_set:Ne \__dnd_appendTail { \text_purify:n {#2} }
+	\regex_replace_once:nnN { [\s\x{A0}]* \Z } { } \__dnd_appendTail
+	%% the space before the next sentence (Hit:), as a token: a ~ alone at the start of a line would be skipped
+	\str_if_eq:eeF { \str_item:Nn \__dnd_appendTail { -1 } } { . } { . }
+	\c_space_tl
+}
+
 \cs_set_protected_nopar:Npn \__dnd_make_modifier:nnn#1#2#3
 {
 	\tl_set:Ne#1{\__dnd_format_signed_integer:N{\int_eval:n{\__dnd_statPB+#3+\use:c{__dnd_#2 Mod}}}}
@@ -96,12 +120,14 @@
 			{
 				\exp_not:N \RpgString{attack/damage-or}
 				{ \RpgDice{\__dnd_attackOrDmg} }{ \exp_not:V \__dnd_attackOrType }{ \exp_not:V \__dnd_attackOrWhen }
-				%% the comma before a following `plus'
-				\tl_if_empty:NF \__dnd_attackPlusDmg {,}
 			}
 			\tl_if_empty:NF \__dnd_attackPlusDmg
 			{
-				\exp_not:N \RpgString{attack/damage-plus}{ \RpgDice{\__dnd_attackPlusDmg} }{ \exp_not:V \__dnd_attackPlusType }
+				%% a `plus' takes a comma after an `or', or when it has a condition (`, plus 2 (1d4) Slashing damage if the
+				%% attack roll had Advantage'), but not otherwise (`Slashing damage plus 3 (1d6) Fire damage')
+				\bool_lazy_or:nnT { ! \tl_if_empty_p:N \__dnd_attackOrDmg } { ! \tl_if_blank_p:V \__dnd_attackPlusWhen } {,}
+				\exp_not:N \RpgString{attack/damage-plus}
+				{ \RpgDice{\__dnd_attackPlusDmg} }{ \exp_not:V \__dnd_attackPlusType }{ \exp_not:V \__dnd_attackPlusWhen }
 			}
 		}
 	}
@@ -109,7 +135,12 @@
 	% include or leave out)
 	\str_if_empty:NF {\__dnd_attackExtra}
 	{
-		\tl_if_empty:NF \l_tmpa_tl { \tl_put_right:Nn \l_tmpa_tl {\ } }
+		%% no space before text which begins with punctuation (`, and the target has the Paralyzed condition')
+		\str_set:Ne \l_tmpa_str { \tl_to_str:N \__dnd_attackExtra }
+		\tl_if_empty:NF \l_tmpa_tl
+		{
+			\exp_args:Nne \str_if_in:nnF { ,;:. } { \str_head:N \l_tmpa_str } { \tl_put_right:Nn \l_tmpa_tl {\ } }
+		}
 		%% not e-expanded: fragile commands in the text (such as \textit) break when expanded
 		\tl_put_right:NV \l_tmpa_tl \__dnd_attackExtra
 	}

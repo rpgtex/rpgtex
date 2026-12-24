@@ -49,14 +49,14 @@
 			\begin{RpgTable}[breakable]{lXl}
 				Property & Effect & Default
 				\statRow{alignment}{The alignment of the creature, shown after its size and type.}{\texttt{Neutral}}
-				\statRow{armor-class, ac, AC}{The armor class, which may include an explanation, such as \texttt{15 (natural armor)}.}{\texttt{10}}
+				\statRow{armor-class, ac, AC}{The armor class, which may include an explanation, such as \texttt{15 (Plate Armor)}.}{\texttt{10}}
 				\statRow{article}{The word placed before the creature's name in the generated text (`the goblin'), capitalised at the start of a sentence.}{\textit{(the language's)}}[By default, the language's definite article (\texttt{the} in English). Set it to suit the name: \texttt{la} for a feminine name in French, \texttt{az} before a name beginning with a vowel in Hungarian, or empty (\texttt{article=}) for a creature's own name, such as `Tiamat'.]
 				\statRow{hit-points, hp, HP}{The hit points, usually expressed as a dice expression.}{\texttt{1d8}}[Valid dice expressions are resolved automatically with \cmd{RpgDice}, otherwise printed as-is.]
 				\statRow{initiative}{A comma-separated list of \texttt{proficient} (or \texttt{proficiency}) or \texttt{expert} (or \texttt{expertise}), \texttt{advantage} or \texttt{disadvantage}, and a whole-number bonus, such as \texttt{\{expert, advantage\}} or \texttt{+7}.}{\textit{(computed)}}[The bonus and the initiative score are computed from it \RpgPage[p]{S:StatDerived}. Anything else is printed as written, with no score.]
 				\statRow{nickname, name}{A shorter name for the creature, such as `Gorgenhar' for `Gorgenhar, the Devourer'.}{\textit{(the title)}}[Use \cmd{RpgStatName} (or \cmd*{name}) in the abilities to refer to the creature by this name.]
 				\statRow{singular}{A flag, which leaves out the article, for statblocks that are a creature's name (not a species).}{\textit{(off)}}[A shorthand for \texttt{article=}.]
 				\statRow{size}{The size of the creature, shown beneath its name.}{\texttt{Medium}}
-				\statRow{speed}{The speed of the creature, used as it is written.}{\texttt{30ft}}[Include the units and any other movement, such as \texttt{30ft, fly 60ft}.]
+				\statRow{speed}{The speed of the creature, used as it is written.}{\texttt{30 ft.}}[Include the units and any other movement, such as \texttt{30 ft., Fly 60 ft.}]
 				\statRow{source}{The origin of the statblock}{\it (empty)}[Use if copying stat blocks from other sources]
 				\statRow{type}{The type of the creature, shown after its size.}{\texttt{Creature}}
 			\end{RpgTable}
@@ -187,7 +187,7 @@
 
 			\RpgFunction{RpgStatAttack}[attack]{\param{name}[<options>]}
 			{
-				Typesets an attack called \texttt{name} in the standard form, `\textit{Melee (5ft):} +5 to hit. \textit{On Hit:} \ldots', followed by its effects on a miss, if any. The \texttt{options} are:
+				Typesets an attack called \texttt{name} in the standard form, `\textit{Melee Attack Roll:} +5, reach 5 ft. \textit{Hit:} \ldots', followed by its effects on a miss, if any. The \texttt{options} are:
 				\begin{RpgTable}[breakable,width=0.8\linewidth]{lXl}
 					Option & Effect & Default
 					\statRow{bonus}{An extra bonus to hit.}{\texttt{0}}
@@ -195,19 +195,20 @@
 					\statRow{dmg}{The damage of the attack, as dice, such as \texttt{1d6+3}.}{\texttt{1d4}}[
 						Unlike to-hit, the modifier is not added here, but may be included in the calculation using \cmd{RpgStatMod}, which allows numerical expressions.
 					]
-					\statRow{dmg-type}{The type of the damage.}{\texttt{bludgeoning}}[In languages which join the type and the word for `damage' into one word, such as German, this is the whole phrase (\texttt{Hiebschaden}) \RpgPage[p]{S:DndWording}. The same applies to \texttt{or-type} and \texttt{plus-type}.]
-					\statRow{extra}{Any further effect of a hit, added after the damage, within the same sentence.}{\textit{(none)}}[Written to follow on from the damage, such as \texttt{and the target is grappled}. A full stop is added after it if missing.]
+					\statRow{dmg-type}{The type of the damage.}{\texttt{Bludgeoning}}[In languages which join the type and the word for `damage' into one word, such as German, this is the whole phrase (\texttt{Hiebschaden}) \RpgPage[p]{S:DndWording}. The same applies to \texttt{or-type} and \texttt{plus-type}.]
+					\statRow{extra}{Any further effect of a hit, added after the damage, within the same sentence.}{\textit{(none)}}[Written to follow on from the damage, such as \texttt{and the target is pushed}, or \texttt{, and the target has the Grappled condition} (no space is added before a comma). A full stop is added after it if missing.]
 					\statRow{hit-or-miss}{The effect of the attack whether it hits or misses, after `\textit{Hit or Miss:}'.}{\textit{(none)}}[Placed after the effect of a miss. A full stop is added if missing.]
 					\statRow{miss}{The effect of a miss, after `\textit{Miss:}', such as \texttt{Half damage}.}{\textit{(none)}}[A full stop is added if missing.]
 					\statRow{modifier}{The ability used by the attack: \texttt{str}, \texttt{dex}, \texttt{con}, \texttt{int}, \texttt{wis} or \texttt{cha}, or the same in capitals.}{\texttt{str}}
 					\statRow{or-dmg}{Alternative damage, such as for a weapon used with two hands.}{\textit{(none)}}
 					\statRow{or-type}{The type of the alternative damage.}{\textit{(none)}}
-					\statRow{or-when}{When the alternative damage applies, such as \texttt{when used with two hands}.}{\textit{(none)}}
+					\statRow{or-when}{When the alternative damage applies, such as \texttt{if used with two hands}.}{\textit{(none)}}
 					\statRow{plus-dmg}{Additional damage, added to the main damage.}{\textit{(none)}}
-					\statRow{plus-type}{The type of the additional damage.}{\texttt{slashing}}
-					\statRow{range}{The range of a ranged attack.}{\texttt{20/60}}[Used when \texttt{distance} is \texttt{ranged} or \texttt{both}. The language's unit (\texttt{ft} in English, \texttt{m} in French) is added if missing.]
+					\statRow{plus-type}{The type of the additional damage.}{\texttt{Slashing}}
+					\statRow{plus-when}{When the additional damage applies, such as \texttt{if the attack roll had Advantage}.}{\textit{(none)}}[A conditional addition follows a comma; an unconditional one does not.]
+					\statRow{range}{The range of a ranged attack.}{\texttt{20/60}}[Used when \texttt{distance} is \texttt{ranged} or \texttt{both}. The language's unit (\texttt{ft.} in English, \texttt{m} in French) is added if missing; a unit already given is kept as written, whether or not it has a full stop (\texttt{5ft}, \texttt{5 ft.}).]
 					\statRow{reach}{The reach of a melee attack.}{\texttt{5}}[Used when \texttt{distance} is \texttt{melee} or \texttt{both}. The language's unit is added if missing.]
-					\statRow{type}{\texttt{weapon} or \texttt{spell}.}{\texttt{weapon}}[A spell attack is shown as `Melee Spell' or `Ranged Spell'.]
+					\statRow{type}{\texttt{weapon} or \texttt{spell}.}{\texttt{weapon}}[Has no visible effect in this theme, since the 2024 rules no longer distinguish weapon and spell attacks. It is kept for variants of the theme (such as one for the 2014 rules) which show a spell attack as `Melee Spell'. To mark an attack as a spell, use \cmdref{spellattack}.]
 				\end{RpgTable}
 
 				The displayed to-hit modifier is computed automatically from:
@@ -226,6 +227,8 @@
 			\RpgEnvironment{multiattack}{[name] \param{description}}
 			{
 				An alias for \envref{RpgStatSubActions}, with the name defaulting to `Multiattack'.
+
+				The 2024 statblocks write a multiattack as an ordinary action which names the attacks, followed by the attacks themselves as actions of their own: \cmd{action}\texttt{\{Multiattack\} The goblin makes two Scimitar attacks.} This environment is an alternative, for grouping the attacks under the multiattack which uses them.
 			}
 			\RpgGetExample{dnd-stat-attacks}
 
@@ -329,7 +332,7 @@
 			}
 			\RpgFunction{RpgStatSpellAttack}[spellattack]{\param{name}\param{level}[<options>]}
 			{
-				A spell which makes an attack roll, such as \textit{fire bolt}. The same as \cmd{RpgStatAttack}\param{name}[<options>], with the star in front of the name. To show the attack as a `Melee Spell' or `Ranged Spell' attack, include \texttt{type=spell} in the \texttt{options}.
+				A spell which makes an attack roll, such as \textit{fire bolt}. The same as \cmd{RpgStatAttack}\param{name}[<options>], with the star in front of the name. The symbol marks the attack as a spell, and shows its level.
 			}
 			\RpgFunction{RpgStatSpellSave}[spellsave]{\param{name}\param{level}[<options>]}
 			{
