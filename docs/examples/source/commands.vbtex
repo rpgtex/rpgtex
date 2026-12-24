@@ -29,11 +29,11 @@
 
 % example = modify-font
 % title = Font Interface
-% highlight = RpgThemeFont
+% highlight = RpgThemeFont, RpgThemeCreateFamily
 	\subsection{The Original Font}
 		Here is some text
 
-		\newfontfamily{\courier}{Courier}
+		\RpgThemeCreateFamily{\courier}{Courier}
 		\RpgThemeFont{main-body-family=\courier,
 			subsection-style=\slshape\Huge}
 
@@ -42,9 +42,9 @@
 
 % example = create-font
 % title = Create Font
-% highlight = RpgThemeCreateFont
+% highlight = RpgThemeCreateFont, RpgThemeCreateFamily
 	\RpgThemeCreateFont{\MyFont}{myfont}
-	\newfontfamily{\courier}{Courier}
+	\RpgThemeCreateFamily{\courier}{Courier}
 	\RpgThemeFont{
 		myfont-family = \courier,
 		myfont-style = \slshape

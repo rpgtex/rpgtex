@@ -1,16 +1,67 @@
 % !TEX root = ../documentation.tex
 \chapter{Fonts} \label{C:Fonts}
 
+	\LaTeX{} has traditionally had a difficult relationship with fonts and typefaces: this is part of why the \texttt{fontspec} package, XeTeX and LuaTeX exist. Even so, selecting a typeface can feel cumbersome and difficult, which is problematic since getting the typeface right can be important for making an RPG \textit{feel} right. The framework established in this chapter is designed to make this process easier.
 
-	\rpgtex{} allows a high degree of customisation of the fonts and typefaces used throughout a document. Rather than setting fonts directly, each part of the document (headings, table text, footers and so on) draws its font from a named \emph{font element}, such as \FontRef{Section}. The theme defines the appearance of each element using \cmd{RpgThemeFont}, and assigns each element to the relevant part of the document. Changing the appearance of an element therefore changes it consistently wherever that element is used.
+	\subsection*{Terms \& Definitions}
 
-	\begin{RpgSidebar}{Why didn't my font change?}
-		\cmd{RpgThemeFont} does not change any fonts directly: it updates the stored definition of a \emph{font element}, which a theme designer must then assign to the relevant part of the document. For example, the \FontRef{Section} element does not `hook in' to the \cmd{section} command by itself; it changes the section font only because most themes call \texttt{\textbackslash{}titleformat\{\textbackslash{}section\}\{\textbackslash{}RpgFontSection\}...}. If the \texttt{titleformat} were later changed (for whatever reason), the section font would no longer update.
+		The word `font' is often used interchangeably with a number of related but distinct terms, so it is helpful to first establish a consistent terminology that \rpgtex{} uses:
 
-		If an element does not change font after its definition is updated, first check that the font element is actually being invoked -- and if not, invoke it manually. Once the command is in place, the font will change as expected.
+		\begin{RpgTable}{lX}
+			Term & Definition \\
+			\it Family &  A typeface (such as Arial, Jura or Comic Sans), with its weights and shapes. A theme creates each family with \cmdref{RpgThemeCreateFamily}, which defines a command that selects it (such as \cmd*{jura}).
+			\\
+			\it Style &  Everything else about the text's appearance: which of the family's weights and shapes to use, and its size, colour and so on (such as \cmd*{Large}\cmd*{bfseries}).
+			\\
+			\it Font element & A named pair of a family and a style, such as \FontRef{Section}, which the theme assigns to part of the document.
+		\end{RpgTable}
 
-		Note also that \cmd{RpgThemeFont} has no effect unless the \texttt{font} option is active \RpgPage[p]{S:PackageOptions}. This is the default when using one of the \rpgtex{} classes.
-	\end{RpgSidebar}
+		In the names of \rpgtex{}'s commands, `Font' always means a font element: \cmd{RpgThemeCreateFont} and \cmdref{RpgThemeFont} create and set elements respectively, and commands such as \FontRef{Section} apply the named element. The commands which deal with families say so (\cmdref{RpgThemeCreateFamily}).
+
+	\subsection*{Methodology}
+
+		Rather than fiddling with the font in each individual case (headings, table text, footers and so on), each \rpgtex{} theme defines and sets, up front, an array of named font elements (such as \FontRef{Section}), giving them a family and a style which are used consistently throughout the document: the designer doesn't have to remember `oh, tables use \cmd*{bfseries}\cmd*{tiny} in their header', they simply invoke \FontRef{TableHeader}.
+
+		This allows all the font definitions to be centralised in one place, and changing the appearance of one element consistently changes it wherever it is used: in the \texttt{dnd} theme, for example, the headers of spell, feat and item cards all use \FontRef{CardHeader}, so changing that one element changes all three.
+
+		\begin{RpgSidebar}{Why didn't my font change?}
+			\cmdref{RpgThemeFont} does not change any fonts directly: it updates the stored definition of a \emph{font element}, which a theme designer must then assign to the relevant part of the document. For example, the \FontRef{Section} element does not `hook in' to the \cmd{section} command by itself; it changes the section font only because most themes call \texttt{\textbackslash{}titleformat\{\textbackslash{}section\}\{\textbackslash{}RpgFontSection\}...}. If the \texttt{titleformat} were later changed (for whatever reason), the section font would no longer update.
+
+			If an element does not change font after its definition is updated, first check that the font element is actually being invoked -- and if not, invoke it manually. Once the command is in place, the font will change as expected.
+
+			Note also that \cmd{RpgThemeFont} has no effect unless the \texttt{font} option is active \RpgPage[p]{S:PackageOptions}. This is the default when using one of the \rpgtex{} classes.
+		\end{RpgSidebar}
+
+
+	\section{Font Families}\label{S:ThemeFonts}
+
+		A theme creates each of its families with \cmd{RpgThemeCreateFamily}, which takes the same arguments as \texttt{fontspec}'s \cmd*{newfontfamily}, including the location of the font files. For example, the \texttt{scifi} theme creates the family for its body text (from its own directory, stored as described on \RpgPage{S:ThemeResources}) with:
+		\begin{Code}
+			\cmd*{RpgThemeCreateFamily}\{\cmd*{jura}\}\{Jura\}[
+
+			\quad Path = \cmd*{__scifi_ThemeDir}/fonts/,
+
+			\quad UprightFont = *-Regular,
+
+			\quad \ldots
+
+			]
+		\end{Code}
+		Neither \cmd{RpgThemeCreateFamily} nor \cmdref{RpgThemeFont} need to be placed within \cmdref{RpgIfFont}: both do nothing to the fonts unless the \texttt{font} option is active.
+
+		Few families cover scripts other than the Latin alphabet, so each family has a \textit{fallback}: the font which replaces it in a language written in another script, such as Russian (in the Cyrillic script) or Greek. The script of each language is part of its declaration \RpgPage[p]{S:DeclaringLanguages}. The fallbacks follow the language, even within a paragraph (as in \cmd*{foreignlanguage}), and are only loaded the first time they are needed, so a document in a Latin-script language never loads them. A family with no fallback for a script uses Libertinus Serif, which covers the Latin, Cyrillic and Greek scripts; the bundled themes give their sans-serif families Libertinus Sans instead. Only the families created with \cmd{RpgThemeCreateFamily} follow the script, so a theme's styles should use them, rather than \LaTeX{}'s own families (\cmd*{rmfamily}, \cmd*{sffamily} and \cmd*{ttfamily}).
+
+		\RpgFunction{RpgThemeCreateFamily}{\param{command}\param{font}[<options>]}
+		{
+			Creates one of the theme's families, and defines \texttt{command} (such as \cmd*{jura}), which selects it. The \texttt{font} and \texttt{options} are those of \texttt{fontspec}'s \cmd*{newfontfamily}. If the \texttt{font} option is not active, \texttt{command} does nothing, so that its text stays in the surrounding font.
+		}
+		\RpgFunction{RpgThemeFamilyFallback}{\param{command}\param{scripts}\param{font}[<options>]}
+		{
+			Sets the fallback of the family selected by \texttt{command}: the \texttt{font} (with \texttt{fontspec}'s \texttt{options}) which replaces it in a language written in one of the \texttt{scripts}, a comma-separated list (such as \texttt{cyrillic, greek}). A theme gives its fallbacks after creating the family; a document may give its own, to replace the theme's. The font is only loaded the first time it is needed, so a font which cannot be found only gives an error then. As with \cmd{RpgThemeCreateFamily}, the font files may be bundled with the theme, and found with \texttt{Path}. For example, the \texttt{scifi} theme falls back to Libertinus Sans:
+			\begin{Code}
+				\cmd*{RpgThemeFamilyFallback}\{\cmd*{jura}\}\{cyrillic, greek\}\{LibertinusSans\}[Extension = .otf, \ldots]
+			\end{Code}
+		}
 
 
 	\section{Font Commands}
@@ -20,7 +71,7 @@
 		{
 			Updates the font elements specified by a comma-separated list of key-value pairs. Each element has two keys, \texttt{<name>-family} and \texttt{<name>-style}, where \texttt{<name>} is given in the `Components' column of the table below (or was assigned by \cmd{RpgThemeCreateFont}).
 
-			The values may be any \LaTeX{} font or formatting commands (such as \texttt{\textbackslash{}slshape\textbackslash{}scriptsize\textbackslash{}bfseries}), which are applied whenever the element is invoked. To change the typeface itself, a font family must first be defined, for example using \cmd*{newfontfamily} from the \texttt{fontspec} package.
+			The values may be any \LaTeX{} font or formatting commands (such as \texttt{\textbackslash{}slshape\textbackslash{}scriptsize\textbackslash{}bfseries}), which are applied whenever the element is invoked. To change the family itself, it must first be created with \cmdref{RpgThemeCreateFamily} \RpgPage[p]{S:ThemeFonts}.
 
 			\RpgGetExample{modify-font}
 		}
@@ -36,9 +87,7 @@
 		\rpgtex{} provides 35 font elements by default (themes may define more). Since each element is assigned to part of the document by the theme designer, an element intended for one purpose (such as section headings) may be used for a different purpose within another theme. The descriptions below therefore reflect how the elements are used by \rpgtex{} itself and by the provided themes.
 
 		\begin{RpgSidebar}{Family vs Style}
-			Each font element is defined by two components: a \texttt{family} and a \texttt{style}. Formally, the \texttt{family} defines the \textbf{typeface} used by the element, whilst the \texttt{style} determines the options applied to that typeface (weight, shape, size, colour and so on).
-
-			In practice the distinction is largely one of clarity, since the font element simply applies the two in sequence:
+			The distinction between an element's \texttt{family} and its \texttt{style} is largely one of clarity, since the element simply applies the two in sequence:
 			\begin{Code}
 				\textbackslash{}RpgFontX = <x-family> <x-style>
 			\end{Code}

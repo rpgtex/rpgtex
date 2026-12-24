@@ -1,10 +1,10 @@
 % title = Font Interface
-% highlight = RpgThemeFont
-\begin{ExampleBlock}[RpgThemeFont][listing side text]{Font Interface}
+% highlight = RpgThemeFont, RpgThemeCreateFamily
+\begin{ExampleBlock}[RpgThemeFont, RpgThemeCreateFamily][listing side text]{Font Interface}
 \subsection{The Original Font}
     Here is some text
 
-    \newfontfamily{\courier}{Courier}
+    \RpgThemeCreateFamily{\courier}{Courier}
     \RpgThemeFont{main-body-family=\courier,
         subsection-style=\slshape\Huge}
 

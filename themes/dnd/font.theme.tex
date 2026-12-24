@@ -3,48 +3,64 @@
 \ExplSyntaxOn
 % \begin{noindent}
 
-\RpgIfFont{
-	\providefontfamily{\kepler}{KpSans}
-	[
-		Extension = .otf,
-		UprightFont = *-Regular,
-		BoldFont= *-Bold,
-		ItalicFont=*-Italic,
-		BoldItalicFont=*-BoldItalic,
-	]
+\RpgThemeCreateFamily{\kepler}{KpSans}
+[
+	Extension = .otf,
+	UprightFont = *-Regular,
+	BoldFont= *-Bold,
+	ItalicFont=*-Italic,
+	BoldItalicFont=*-BoldItalic,
+]
 
-	\providefontfamily{\keplerserif}{KpRoman}
-	[
-		Extension = .otf,
-		UprightFont = *-Regular,
-		BoldFont= *-Bold,
-		ItalicFont=*-Italic,
-		BoldItalicFont=*-BoldItalic,
-	]
+\RpgThemeCreateFamily{\keplerserif}{KpRoman}
+[
+	Extension = .otf,
+	UprightFont = *-Regular,
+	BoldFont= *-Bold,
+	ItalicFont=*-Italic,
+	BoldItalicFont=*-BoldItalic,
+]
 
-	\providefontfamily{\gillius}{GilliusADFNo2}
-	[
-		Extension = .otf,
-		UprightFont = *-Regular,
-		BoldFont= *-Bold,
-		ItalicFont=*-Italic,
-		BoldItalicFont=*-BoldItalic,
-		SmallCapsFont=EBGaramond-Regular.otf,
-		SmallCapsFeatures = {Letters =SmallCaps},
-	]
+\RpgThemeCreateFamily{\gillius}{GilliusADFNo2}
+[
+	Extension = .otf,
+	UprightFont = *-Regular,
+	BoldFont= *-Bold,
+	ItalicFont=*-Italic,
+	BoldItalicFont=*-BoldItalic,
+	SmallCapsFont=EBGaramond-Regular.otf,
+	SmallCapsFeatures = {Letters =SmallCaps},
+]
 
 
-	\providefontfamily{\gyreBonum}{texgyrebonum}
-	[
-		Extension      = .otf,
-		UprightFont    = *-regular,
-		BoldFont       = *-bold,
-		ItalicFont     = *-italic,
-		BoldItalicFont = *-bolditalic,
-		SmallCapsFont  = EBGaramond-Regular.otf,
-		SmallCapsFeatures = {Letters =SmallCaps},
-	]
-}
+\RpgThemeCreateFamily{\gyreBonum}{texgyrebonum}
+[
+	Extension      = .otf,
+	UprightFont    = *-regular,
+	BoldFont       = *-bold,
+	ItalicFont     = *-italic,
+	BoldItalicFont = *-bolditalic,
+	SmallCapsFont  = EBGaramond-Regular.otf,
+	SmallCapsFeatures = {Letters =SmallCaps},
+]
+
+%% None of these families covers the Cyrillic or Greek scripts: the sans-serif ones fall back to Libertinus Sans (the
+%% others use the default, Libertinus Serif)
+\RpgThemeFamilyFallback{\kepler}{cyrillic, greek}{LibertinusSans}
+[
+	Extension = .otf,
+	UprightFont = *-Regular,
+	BoldFont = *-Bold,
+	ItalicFont = *-Italic,
+]
+\RpgThemeFamilyFallback{\gillius}{cyrillic, greek}{LibertinusSans}
+[
+	Extension = .otf,
+	UprightFont = *-Regular,
+	BoldFont = *-Bold,
+	ItalicFont = *-Italic,
+]
+
 
 
 

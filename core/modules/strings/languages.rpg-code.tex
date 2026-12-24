@@ -7,27 +7,29 @@
 
 %% Declares a language: a translation, which falls back to English, and whose missing strings are reported
 %% Redeclaring a language does nothing; redeclaring a dialect or an alias as a language is an error
-%% Arguments:	#1 The language
-\NewDocumentCommand\RpgStringDeclareLanguage{m}
+%% Arguments:	#1 The script it is written in (latin, if blank), which chooses the fonts' fallbacks (see \RpgThemeFamilyFallback)
+%%				#2 The language
+\NewDocumentCommand\RpgStringDeclareLanguage{O{} m}
 {
+	\__rpg_languageSetScript:nn {#2} {#1}
 	%% English is the root, which always exists: declaring it is an error (and is ignored)
-	\str_if_eq:nnTF {#1} {english}
+	\str_if_eq:nnTF {#2} {english}
 	{
 		\msg_error:nn {rpg} {string-english}
 	}
 	{
 		%% Check if the language was already declared...
-		\tl_if_exist:cTF {__rpg_Language_#1}
+		\tl_if_exist:cTF {__rpg_Language_#2}
 		{
 			%% It already exists: throw an error if it was previously declared as a dialect
-			\__rpg_checkLanguageType:n{#1}
+			\__rpg_checkLanguageType:n{#2}
 		}
 		{
 			%% It is new (unless it is an alias): create a token list which will be replayed when the language is activated
-			\__rpg_checkNotAlias:nn {#1}
+			\__rpg_checkNotAlias:nn {#2}
 			{
-				\tl_new:c {__rpg_Language_#1}
-				\seq_gput_right:Nn \__rpg_Languages {#1}
+				\tl_new:c {__rpg_Language_#2}
+				\seq_gput_right:Nn \__rpg_Languages {#2}
 			}
 		}
 	}
@@ -36,25 +38,27 @@
 %% Declares a dialect: a variant of an already-declared language (or dialect), which only lists its differences from
 %% it. A dialect falls back to its parent, and is judged by its parent's coverage when missing strings are reported
 %% Redeclaring a dialect is allowed (as a no-op), iff the parents match
-%% Arguments:	#1 The dialect
-%%				#2 The parent, which must already be declared (such as french, for Quebecois)
-\NewDocumentCommand\RpgStringDeclareDialect{m m}
+%% Arguments:	#1 The script it is written in, if it differs from its parent's (blank, otherwise)
+%%				#2 The dialect
+%%				#3 The parent, which must already be declared (such as french, for Quebecois)
+\NewDocumentCommand\RpgStringDeclareDialect{O{} m m}
 {
+	\__rpg_languageSetScript:nn {#2} {#1}
 	%% already declared: only an error if it was declared as a language (as English always is), or the parent differs
-	\tl_if_exist:cTF {__rpg_Language_#1}
+	\tl_if_exist:cTF {__rpg_Language_#2}
 	{
-		\__rpg_checkDialectType:nn{#1}{#2}
+		\__rpg_checkDialectType:nn{#2}{#3}
 	}
 	{
-		\__rpg_checkNotAlias:nn {#1}
+		\__rpg_checkNotAlias:nn {#2}
 		{
 			%% the parent to use (English, if it is not valid), in \__rpg_languageNewParent
-			\__rpg_checkParentValid:nn{#1}{#2}
-			\prop_gput:NnV \__rpg_LanguageParents {#1} \__rpg_languageNewParent
+			\__rpg_checkParentValid:nn{#2}{#3}
+			\prop_gput:NnV \__rpg_LanguageParents {#2} \__rpg_languageNewParent
 
 			%% token list which will be replayed when the dialect is activated
-			\tl_new:c {__rpg_Language_#1}
-			\seq_gput_right:Nn \__rpg_Languages {#1}
+			\tl_new:c {__rpg_Language_#2}
+			\seq_gput_right:Nn \__rpg_Languages {#2}
 		}
 	}
 }
@@ -240,6 +244,7 @@
 {
 	\tl_set:Ne \__rpg_currentLanguage { \__rpg_languageName:n {#1} }
 	\prop_clear:N \__rpg_languageChain
+	\tl_set:Nn \__rpg_languageScript {latin}
 	%% a declared language's chain of parents ends at English; an undeclared language has no strings (or parent) of its
 	%% own, so is simply English. It is still put in the chain, so that strings set in it later (once it is declared)
 	%% are applied straight away
@@ -253,6 +258,11 @@
 	}
 	%% remembered for the summary of missing translations at the end of the document
 	\prop_gput:NVn \__rpg_UsedLanguages \__rpg_currentLanguage {}
+	%% the fonts follow the language's script (once the fonts module is loaded)
+	\cs_if_exist:NT \__rpg_fontApplyScript:V
+	{
+		\__rpg_fontApplyScript:V \__rpg_languageScript
+	}
 }
 \cs_generate_variant:Nn \__rpg_languageSet:n {e, V}
 
@@ -348,8 +358,28 @@
 		}
 	}
 	\tl_use:c {__rpg_Language_#1}
+	%% the script is the last one set along the chain (a dialect's own, or else its parent's)
+	\prop_get:NnNT \__rpg_LanguageScripts {#1} \__rpg_languageScriptOwn
+	{
+		\tl_set_eq:NN \__rpg_languageScript \__rpg_languageScriptOwn
+	}
 }
 \cs_generate_variant:Nn \__rpg_languageApply:n {V}
+
+%% Records the script a language or dialect is written in, unless blank (when it uses its parent's, or the Latin
+%% script). Kept apart from the language's code, which \RpgStringReset empties: declarations outlast it
+%% Arguments:	#1 The language
+%%				#2 The script
+\cs_new_protected:Npn \__rpg_languageSetScript:nn #1#2
+{
+	\tl_if_blank:nF {#2}
+	{
+		\prop_gput:Nnn \__rpg_LanguageScripts {#1} {#2}
+	}
+}
+\prop_new:N \__rpg_LanguageScripts		%% language -> script, for those not in the Latin script (or a dialect's own)
+\tl_new:N \__rpg_languageScript			%% working variable: the script of the language being applied
+\tl_new:N \__rpg_languageScriptOwn		%% working variable: the script a language in the chain sets
 
 % \end{noindent}
 \ExplSyntaxOff

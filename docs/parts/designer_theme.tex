@@ -71,25 +71,7 @@
 			\begin{Code}
 				\cmd*{RpgThemePaperImage}\{\cmd*{__dnd_ThemeDir}/img/paper\}
 			\end{Code}
-			Each theme should store its directory under a name of its own, since one theme may load another (as the \texttt{dnd} theme loads the default theme).
-
-			Fonts are loaded by giving \texttt{fontspec} the location of the font files. For example, the \texttt{scifi} theme loads its body font with:
-			\begin{Code}
-				\cmd*{RpgIfFont}\{
-
-				\quad\cmd*{providefontfamily}\{\cmd*{jura}\}\{Jura\}[
-
-				\quad\quad Path = \cmd*{__scifi_ThemeDir}/fonts/,
-
-				\quad\quad UprightFont = *-Regular,
-
-				\quad\quad \ldots
-
-				\quad]
-
-				\}
-			\end{Code}
-			\cmdref{RpgThemeFont} may be used unguarded, since it does not load any fonts itself, but the font declarations should be placed within \cmdref{RpgIfFont}, so that fonts are only loaded when the \texttt{font} option is active.
+			Each theme should store its directory under a name of its own, since one theme may load another (as the \texttt{dnd} theme loads the default theme). Fonts are found in the same way, with \texttt{fontspec}'s \texttt{Path} option \RpgPage[p]{S:ThemeFonts}.
 
 	\section{Conditional Code}\label{S:ThemeConditional}
 
@@ -126,6 +108,11 @@
 		\RpgFunction{RpgIfFontTF}[RpgIfFont]{\param{true code}\param{false code}}
 		{
 			Runs \texttt{true code} if the \texttt{font} option is active \RpgPage[p]{S:PackageOptions}, and \texttt{false code} otherwise. The alias \cmd{RpgIfFont}\param{code} takes a single argument, and is equivalent to \cmd{RpgIfFontTF}\param{code}\{\}.
+
+			A theme's font families need no guard, since \cmdref{RpgThemeCreateFamily} and \cmdref{RpgThemeFont} already do nothing to the fonts without the \texttt{font} option \RpgPage[p]{S:ThemeFonts}. Without it, however, \texttt{fontspec} is not loaded at all, so any other code which needs \texttt{fontspec} must be placed within \cmd{RpgIfFont}. For example, to set the document's main family (\cmd*{rmfamily}) as well:
+			\begin{Code}
+				\cmd*{RpgIfFont}\{\cmd*{setmainfont}\{Jura\}[\ldots]\}
+			\end{Code}
 		}
 		\RpgFunction{RpgIfPaperTF}[RpgIfPaper]{\param{true code}\param{false code}}
 		{

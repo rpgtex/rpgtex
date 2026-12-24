@@ -1,9 +1,13 @@
 %%%reactivate the original rm-font loaded
-\RpgIfFont{
-	\providefontfamily{\lrfont}{Latin Modern Roman} [
-		SmallCapsFont=Latin Modern Roman Caps
-	]
-}
+\RpgThemeCreateFamily{\lrfont}{Latin Modern Roman} [
+	SmallCapsFont=Latin Modern Roman Caps
+]
+\RpgThemeCreateFamily{\lrsans}{Latin Modern Sans}
+
+%% Latin Modern does not cover the Cyrillic or Greek scripts: its sans-serif falls back to Libertinus Sans (and its
+%% serif to the default, Libertinus Serif)
+\RpgThemeFamilyFallback{\lrsans}{cyrillic, greek}{LibertinusSans}[Extension = .otf, UprightFont = *-Regular, BoldFont = *-Bold, ItalicFont = *-Italic]
+
 
 
 
@@ -41,10 +45,10 @@
 	% Tables
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 	% Table title
-	table-title-family         = \sffamily,
+	table-title-family         = \lrsans,
 	table-title-style         = \bfseries \large,
 	% Table header
-	table-header-family         = \sffamily,
+	table-header-family         = \lrsans,
 	table-header-style         = \bfseries,
 	% Table body
 	table-body-family         = \normalfont,
@@ -53,7 +57,7 @@
 	% Tip boxes
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 	% Tip title
-	tip-title-family         = \sffamily,
+	tip-title-family         = \lrsans,
 	tip-title-style         = \bfseries,
 	% Tip body
 	tip-body-family         = \normalfont,
@@ -62,7 +66,7 @@
 	% Sidebars
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 	% Sidebar title
-	sidebar-title-family         = \sffamily,
+	sidebar-title-family         = \lrsans,
 	sidebar-title-style         = \bfseries\normalsize,
 	% Sidebar body
 	sidebar-body-family         = \normalfont,
@@ -106,7 +110,7 @@
 	stat-block-body-family         = \normalfont,
 	stat-block-body-style         = \small,
 	% Stat block section
-	stat-block-section-family         = \sffamily,
+	stat-block-section-family         = \lrsans,
 	stat-block-section-style         = \large,
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 	% Miscellaneous
