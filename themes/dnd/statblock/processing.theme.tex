@@ -158,40 +158,36 @@
 	\bool_if:NT \__dnd_statIsSingular { \tl_clear:N \__dnd_statArticle }
 }
 
-% Defines a bunch of commands; or redefines existing ones; within the statblock scope
-% Use 'Provide' so no conflicts with pre-existing definitions
+%% Defines the short names of the statblock commands (\action for \RpgStatAction, and so on), within the statblock.
+%% A name which the document (or a package) has already defined keeps that meaning, since the author presumably wants
+%% it, and a warning (once for each name) points to the long form, which always works
 \cs_set_protected_nopar:Npn\__dnd_remap_functions:
 {
-%alias a command that definitely exists
-\RenewDocumentCommand{		\section}{m}		{\RpgStatSection{##1}}
+	%% \section always exists, and is deliberately replaced
+	\RenewDocumentCommand{\section}{m}{\RpgStatSection{##1}}
 
-	%provide short names that are likely to collide.
-	%'Provide' ensures that if a command with that name exists, the local version is used
-	\ProvideDocumentCommand		{\action}	{O{1} m}		{\RpgStatAction[##1]{##2}}
-	\ProvideDocumentCommand		{\trait}	{ m}		{\RpgStatAction[]{##1}}
-	\ProvideDocumentCommand		{\reaction}{m m}		{\RpgStatReaction{##1}{##2}}
-	\ProvideDocumentCommand		{\name}{}			{\RpgStatName{}}
-	\ProvideDocumentCommand		{\stat}{m}			{\RpgStatMod{##1}}
-	\ProvideDocumentCommand		{\save}{O{1} m O{}}		{\RpgStatSaveEffect[##1]{##2}[##3]}
-	%attacks
-	\ProvideDocumentCommand		{\attack}{m O{}}	{\RpgStatAttack{##1}[##2]}
-	\ProvideDocumentEnvironment	{subactions}{m m}				{\begin{RpgStatSubActions}{##1}{##2}}{\end{RpgStatSubActions}}
-	\ProvideDocumentEnvironment	{subactions*}{}					{\begin{RpgStatSubActions*}}{\end{RpgStatSubActions*}}
-	\ProvideDocumentEnvironment	{choices}{}						{\begin{RpgStatSubActions*}}{\end{RpgStatSubActions*}}
-	\ProvideDocumentEnvironment	{multiattack}{O{\RpgString{default/multiattack}} m}	{\begin{RpgStatSubActions}{##1}{##2}}{\end{RpgStatSubActions}}
-	\ProvideDocumentCommand		{\melee}{m O{}}		{\RpgStatAttack{##1}[##2,distance=melee]}
-	\ProvideDocumentCommand		{\ranged}{m O{}}	{\RpgStatAttack{##1}[##2,distance=ranged]}
-	%spellss
-	\ProvideDocumentEnvironment	{spells}{O{}}		{\begin{RpgStatSpells}[##1]}{\end{RpgStatSpells}}
-	%spell actions: {name}{level}, then the arguments of the original
-	\ProvideDocumentCommand		{\spell}{m m O{}}			{\RpgStatSpellAction{##1}{##2}[##3]}
-	\ProvideDocumentCommand		{\spellreaction}{m m m}	{\RpgStatSpellReaction{##1}{##2}{##3}}
-	\ProvideDocumentCommand		{\spellattack}{m m O{}}	{\RpgStatSpellAttack{##1}{##2}[##3]}
-	\ProvideDocumentCommand		{\spellsave}{m m O{}}		{\RpgStatSpellSave{##1}{##2}[##3]}
-	% \ProvideDocumentCommand		{\slot}{o o m}		{\RpgStatSpellSlots[##1][##2]{##3}}
-	% \ProvideDocumentCommand		{\innate}{O{} m}	{\RpgStatSpellList[##1]{##2}}
-
-	}
+	\__dnd_statShortCommand:Nnnn		\action		{O{1} m}		{\RpgStatAction[##1]{##2}}				{\RpgStatAction}
+	\__dnd_statShortCommand:Nnnn		\trait		{m}				{\RpgStatAction[]{##1}}					{\RpgStatAction}
+	\__dnd_statShortCommand:Nnnn		\reaction	{m m}			{\RpgStatReaction{##1}{##2}}			{\RpgStatReaction}
+	\__dnd_statShortCommand:Nnnn		\name		{}				{\RpgStatName{}}						{\RpgStatName}
+	\__dnd_statShortCommand:Nnnn		\stat		{m}				{\RpgStatMod{##1}}						{\RpgStatMod}
+	\__dnd_statShortCommand:Nnnn		\save		{O{1} m O{}}	{\RpgStatSaveEffect[##1]{##2}[##3]}		{\RpgStatSaveEffect}
+	%% attacks
+	\__dnd_statShortCommand:Nnnn		\attack		{m O{}}			{\RpgStatAttack{##1}[##2]}				{\RpgStatAttack}
+	\__dnd_statShortCommand:Nnnn		\melee		{m O{}}			{\RpgStatAttack{##1}[##2,distance=melee]}	{\RpgStatAttack}
+	\__dnd_statShortCommand:Nnnn		\ranged		{m O{}}			{\RpgStatAttack{##1}[##2,distance=ranged]}	{\RpgStatAttack}
+	\__dnd_statShortEnvironment:nnnnn	{subactions}	{m m}		{\begin{RpgStatSubActions}{##1}{##2}}	{\end{RpgStatSubActions}}	{RpgStatSubActions}
+	\__dnd_statShortEnvironment:nnnnn	{subactions*}	{}			{\begin{RpgStatSubActions*}}				{\end{RpgStatSubActions*}}	{RpgStatSubActions*}
+	\__dnd_statShortEnvironment:nnnnn	{choices}		{}			{\begin{RpgStatSubActions*}}				{\end{RpgStatSubActions*}}	{RpgStatSubActions*}
+	\__dnd_statShortEnvironment:nnnnn	{multiattack}	{O{\RpgString{default/multiattack}} m}	{\begin{RpgStatSubActions}{##1}{##2}}	{\end{RpgStatSubActions}}	{RpgStatSubActions}
+	%% spells
+	\__dnd_statShortEnvironment:nnnnn	{spells}		{O{}}		{\begin{RpgStatSpells}[##1]}				{\end{RpgStatSpells}}		{RpgStatSpells}
+	%% spell actions: {name}{level}, then the arguments of the original
+	\__dnd_statShortCommand:Nnnn		\spell			{m m O{}}	{\RpgStatSpellAction{##1}{##2}[##3]}		{\RpgStatSpellAction}
+	\__dnd_statShortCommand:Nnnn		\spellreaction	{m m m}		{\RpgStatSpellReaction{##1}{##2}{##3}}	{\RpgStatSpellReaction}
+	\__dnd_statShortCommand:Nnnn		\spellattack	{m m O{}}	{\RpgStatSpellAttack{##1}{##2}[##3]}		{\RpgStatSpellAttack}
+	\__dnd_statShortCommand:Nnnn		\spellsave		{m m O{}}	{\RpgStatSpellSave{##1}{##2}[##3]}		{\RpgStatSpellSave}
+}
 
 	%%%%%%%%%%%%%%%%%%%%%%%%
 	% String Manipulation
@@ -554,6 +550,59 @@
 		%%save the sequence as a string; use seq to automatically format the list delimiters
 		\tl_set:Nn{\__dnd_statProcessedSkills }{\seq_use:Nn{\__dnd_statSkillHolder}{,~}}
 	}
+
+%%%%%%%%%%%%%%%%%%%%
+%% Helpers
+%%%%%%%%%%%%%%%%%%%%
+
+\seq_if_exist:NF \__dnd_StatShortWarned { \seq_new:N \__dnd_StatShortWarned }	%% the short names already warned about
+\msg_set:nnn {rpg} {stat-short-name} {#1~is~already~defined,~so~it~keeps~that~meaning~in~statblocks:~use~#2~instead.}
+
+%% Defines a statblock's short command, unless the name is already taken (see \__dnd_remap_functions:)
+%% Arguments:	#1 The short command
+%%				#2 Its argument specification
+%%				#3 Its code
+%%				#4 The long form, named in the warning
+\cs_set_protected:Npn \__dnd_statShortCommand:Nnnn #1#2#3#4
+{
+	\cs_if_exist:NTF #1
+	{
+		\__dnd_statShortWarn:ee { \token_to_str:N #1 } { \token_to_str:N #4 }
+	}
+	{
+		\DeclareDocumentCommand #1 {#2} {#3}
+	}
+}
+
+%% As \__dnd_statShortCommand:Nnnn, for a short environment
+%% Arguments:	#1 The short environment's name
+%%				#2 Its argument specification
+%%				#3 Its begin code
+%%				#4 Its end code
+%%				#5 The long form's name, named in the warning
+\cs_set_protected:Npn \__dnd_statShortEnvironment:nnnnn #1#2#3#4#5
+{
+	\cs_if_exist:cTF {#1}
+	{
+		\__dnd_statShortWarn:nn { the~environment~#1 } { the~environment~#5 }
+	}
+	{
+		\DeclareDocumentEnvironment {#1} {#2} {#3} {#4}
+	}
+}
+
+%% Warns that a short name is taken, once for each name in the document
+%% Arguments:	#1 The short name, as it is to be printed
+%%				#2 The long form, as it is to be printed
+\cs_set_protected:Npn \__dnd_statShortWarn:nn #1#2
+{
+	\seq_if_in:NnF \__dnd_StatShortWarned {#1}
+	{
+		\seq_gput_right:Nn \__dnd_StatShortWarned {#1}
+		\msg_warning:nnnn {rpg} {stat-short-name} {#1} {#2}
+	}
+}
+\cs_generate_variant:Nn \__dnd_statShortWarn:nn {ee}
 
 % \end{noindent}
 \ExplSyntaxOff

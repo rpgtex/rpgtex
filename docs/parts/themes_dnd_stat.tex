@@ -151,7 +151,7 @@
 		The abilities of the creature are written in the body of the environment, using the commands below. As with the statistics, defaults which are text are shown here in English, but follow the language of the document.
 
 		\begin{RpgSidebar}{Short Names}
-			Within an \texttt{RpgStat}, each of the following commands has a short name, given as its alias below: \cmd*{action} for \cmd*{RpgStatAction}, for example. The short names are only created if no command of that name already exists, so they never replace a command of the document's own. The one exception is \cmd*{section}, which is always replaced by \cmd*{RpgStatSection} within a statblock.
+			Within an \texttt{RpgStat}, each of the following commands has a short name, given as its alias below: \cmd*{action} for \cmd*{RpgStatAction}, for example. The short names are only created if no command of that name already exists, so they never replace a command of the document's own (or of another package): a short name which is already taken keeps its own meaning within statblocks, and a warning, given once for each such name, names the long form to use instead. The one exception is \cmd*{section}, which is always replaced by \cmd*{RpgStatSection} within a statblock.
 		\end{RpgSidebar}
 
 		\subsubsection{Sections \& Actions}
