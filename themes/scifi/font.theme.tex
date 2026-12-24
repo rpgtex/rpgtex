@@ -3,30 +3,53 @@
 % \begin{noindent}
 
 
-\RpgIfFont{
-	\providefontfamily{\galaxy}{GalaxyEdge} % <--- Use Family + Style
-	[Path=\__scifi_ThemeDir/fonts/]
+\RpgThemeCreateFamily{\galaxy}{GalaxyEdge} % <--- Use Family + Style
+[Path=\__scifi_ThemeDir/fonts/]
 
-	\providefontfamily{\scifi}{Orbitron}
-	[
-		Path=\__scifi_ThemeDir/fonts/,
-		UprightFont = *-Bold,
-		BoldFont= *-ExtraBold,
-		ItalicFont=*-Bold,
-	]
+\RpgThemeCreateFamily{\scifi}{Orbitron}
+[
+	Path=\__scifi_ThemeDir/fonts/,
+	UprightFont = *-Bold,
+	BoldFont= *-ExtraBold,
+	ItalicFont=*-Bold,
+]
 
-	\providefontfamily{\jura}{Jura}
-	[
-		Path=\__scifi_ThemeDir/fonts/,
-		UprightFont = *-Regular,
-		BoldFont= *-Bold,
-		AutoFakeSlant=0.2,
-		%% Jura's own small caps only cover some letters, so borrow Fira Sans' (weights chosen to match Jura's)
-		SmallCapsFont = FiraSans-Light.otf,
-		SmallCapsFeatures = {Letters=SmallCaps},
-		BoldFeatures = {SmallCapsFont = FiraSans-Medium.otf, SmallCapsFeatures = {Letters=SmallCaps}},
-	]
-}
+\RpgThemeCreateFamily{\jura}{Jura}
+[
+	Path=\__scifi_ThemeDir/fonts/,
+	UprightFont = *-Regular,
+	BoldFont= *-Bold,
+	AutoFakeSlant=0.2,
+	%% Jura's own small caps only cover some letters, so borrow Fira Sans' (weights chosen to match Jura's)
+	SmallCapsFont = FiraSans-Light.otf,
+	SmallCapsFeatures = {Letters=SmallCaps},
+	BoldFeatures = {SmallCapsFont = FiraSans-Medium.otf, SmallCapsFeatures = {Letters=SmallCaps}},
+]
+
+%% None of these families covers the Cyrillic or Greek scripts: all of them are sans-serif, so fall back to
+%% Libertinus Sans
+\RpgThemeFamilyFallback{\galaxy}{cyrillic, greek}{LibertinusSans}
+[
+	Extension = .otf,
+	UprightFont = *-Regular,
+	BoldFont = *-Bold,
+	ItalicFont = *-Italic,
+]
+\RpgThemeFamilyFallback{\scifi}{cyrillic, greek}{LibertinusSans}
+[
+	Extension = .otf,
+	UprightFont = *-Regular,
+	BoldFont = *-Bold,
+	ItalicFont = *-Italic,
+]
+\RpgThemeFamilyFallback{\jura}{cyrillic, greek}{LibertinusSans}
+[
+	Extension = .otf,
+	UprightFont = *-Regular,
+	BoldFont = *-Bold,
+	ItalicFont = *-Italic,
+]
+
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%

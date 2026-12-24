@@ -133,6 +133,8 @@ Package rpg Warning: No strings have been translated into 'swedish', so
 			\\
 			\quad\texttt{swissgerman} & \cmark* & $\uparrow$ & $\uparrow$ & \texttt{nswissgerman} & Own number separators.
 			\\
+			{\bf\texttt{greek}} & \cmark* & \cmark* & \cmark* & & Greek script.
+			\\
 			{\bf\texttt{hungarian}} & \cmark* & \cmark* & \cmark* & \texttt{magyar} & Nouns stay singular after a number. Four-digit numbers ungrouped.
 			\\
 			{\bf\texttt{italian}} & \cmark* & \cmark* & \cmark* & &
@@ -149,11 +151,15 @@ Package rpg Warning: No strings have been translated into 'swedish', so
 			\\
 			\quad\texttt{brazilian} & \cmark* & $\uparrow$ & $\uparrow$ & \texttt{brazil} & Own ordinal suffix; 0 takes the singular.
 			\\
+			{\bf\texttt{russian}} & \cmark* & \cmark* & \cmark* & & Cyrillic script. Plurals: 1 (but not 11) / 2--4 (but not 12--14) / the rest. Four-digit numbers ungrouped.
+			\\
 			{\bf\texttt{spanish}} & \cmark* & \cmark* & \cmark* & & Four-digit numbers ungrouped.
 			\\
 			{\bf\texttt{swedish}} & \cmark* & \cmark* & \cmark* & &
 			\\
 			{\bf\texttt{turkish}} & \cmark* & \cmark* & \cmark* & & Nouns stay singular after a number.
+			\\
+			{\bf\texttt{ukrainian}} & \cmark* & \cmark* & \cmark* & & Cyrillic script. Plurals as Russian. Four-digit numbers ungrouped.
 		\end{RpgTable}
 
 		The \textit{core} strings are the text \rpgtex{} generates itself, whatever the theme (page references, chapter labels, number formats and so on); the other columns are the text each bundled theme provides. In each column:
@@ -164,8 +170,8 @@ Package rpg Warning: No strings have been translated into 'swedish', so
 			\item[\xmark] Not translated, so the text appears in English.
 		\end{description}
 
-		\begin{RpgSidebar}{Known Limitation}
-			No languages written in a non-Latin alphabet are yet supported, as our bundled fonts are all Latin-only.
+		\begin{RpgSidebar}{Other Scripts}
+			The bundled themes' font families only cover the Latin alphabet. In a language written in another script (Russian, Ukrainian or Greek), each family is replaced by Libertinus Serif or Libertinus Sans, which cover the Cyrillic and Greek scripts: the whole of the theme's text switches, even for a phrase within a paragraph (as with \texttt{\textbackslash foreignlanguage}), while its sizes, colours and layout stay the same. A document may choose its own replacements with \cmdref{RpgThemeFamilyFallback}. Text in \LaTeX{}'s own families (such as \texttt{\textbackslash ttfamily}) does not switch, and should be given a suitable font with \texttt{babel}'s \texttt{\textbackslash babelfont}.
 		\end{RpgSidebar}
 
 

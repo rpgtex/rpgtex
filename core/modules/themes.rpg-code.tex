@@ -14,6 +14,8 @@
 	{
 		\msg_error:nnn {rpg} {theme-in-group} {#1}
 	}
+	%% a theme creates its own families (see \RpgThemeCreateFamily)
+	\__rpg_fontReset:
 
 	%%%first try looking in the package themes
 	\def\temp@themePath{\__rpg_ThemePath/#1/#1.cfg}

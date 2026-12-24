@@ -1,0 +1,197 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% dnd Strings: Russian
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% The Russian text of the dnd strings declared in english.theme.tex. Read in normal syntax
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% TRANSLATED WITH AI, AND NOT YET CHECKED BY A HUMAN. If you speak this language, please check these translations,
+%% correct them, and then delete this notice.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Terms follow the Russian translation of the 5th edition (КД, хиты, СИЛ/ЛОВ/ТЕЛ/ИНТ/МДР/ХАР, Сл, спасбросок, заговор,
+%% ячейка заклинаний)
+%% Russian has no articles, so the creature's name stands alone (default/article is empty), and the sentences are
+%% written
+%% with the name as their subject, in the nominative, since a name cannot be declined. Counted nouns take the three
+%% Russian plural forms (1 действие, 2 действия, 5 действий) through \RpgPlural's list of forms
+%% The core ordinal suffix is the masculine nominative (1-й уровень): where a level appears in another case, its ending
+%% is written out instead (на 5-м уровне, выше 1-го)
+%% Check: the default size and alignment are neuter (Среднее, нейтральное), to agree with the default type (существо); a
+%% masculine type, such as гуманоид, needs the size given too
+%% Check: the damage line. The damage arrives as dice text (7 (1к8+3)), not a number, so the genitive is used throughout
+%% (дробящего урона), with the damage types to match
+%% Check: the saving throw sentence, in the present tense (совершает спасбросок), so that it needs no gender
+
+\RpgStringBlock{russian}
+{
+	%% Defaults
+	\set{default/size}{Среднее}
+	\set{default/type}{существо}
+	\set{default/alignment}{нейтральное}
+	\set{default/speed}{9~м}
+	\set{default/article}{}
+	\set{default/multiattack}{Мультиатака}
+	\set{default/reach}{1,5}
+	\set{default/range}{6/18}
+	\set{default/damage-type}{дробящего}
+	\set{default/plus-type}{рубящего}
+	\set{default/save-size}{18}
+	\set{default/spellcasting}{Использование заклинаний}
+	\set{default/recharge-time}{день}
+	\set{default/mythic-trait-name}{Вторая фаза}
+	\set{default/upcast-lead}{Урон увеличивается на}
+	\set{default/scaling-header}{Урон}
+	\set{default/casting-time}{1 действие}
+	\set{default/spell-range}{на себя}
+	\set{default/components}{В, С, М}
+	\set{default/duration}{мгновенная}
+	\set{default/mythic-trait}{Опустившись до 0~хитов, #1 восстанавливает все хиты и избавляется от всех негативных эффектов.}
+
+	%% Top block
+	\set{ac-label}{КД}
+	\set{hp-label}{Хиты}
+	\set{speed-label}{Скорость}
+	\set{initiative-label}{Инициатива}
+
+	%% Abilities
+	\set{ability/str}{СИЛ}
+	\set{ability/dex}{ЛОВ}
+	\set{ability/con}{ТЕЛ}
+	\set{ability/int}{ИНТ}
+	\set{ability/wis}{МДР}
+	\set{ability/cha}{ХАР}
+	\set{ability/strength}{Сила}
+	\set{ability/dexterity}{Ловкость}
+	\set{ability/constitution}{Телосложение}
+	\set{ability/intelligence}{Интеллект}
+	\set{ability/wisdom}{Мудрость}
+	\set{ability/charisma}{Харизма}
+	\set{ability/of-strength}{Силы}
+	\set{ability/of-dexterity}{Ловкости}
+	\set{ability/of-constitution}{Телосложения}
+	\set{ability/of-intelligence}{Интеллекта}
+	\set{ability/of-wisdom}{Мудрости}
+	\set{ability/of-charisma}{Харизмы}
+
+	%% Skills
+	\set{skill/athletics}{Атлетика}
+	\set{skill/acrobatics}{Акробатика}
+	\set{skill/sleight of hand}{Ловкость рук}
+	\set{skill/stealth}{Скрытность}
+	\set{skill/arcana}{Магия}
+	\set{skill/history}{История}
+	\set{skill/investigation}{Анализ}
+	\set{skill/nature}{Природа}
+	\set{skill/religion}{Религия}
+	\set{skill/animal handling}{Уход за животными}
+	\set{skill/insight}{Проницательность}
+	\set{skill/medicine}{Медицина}
+	\set{skill/perception}{Внимательность}
+	\set{skill/survival}{Выживание}
+	\set{skill/deception}{Обман}
+	\set{skill/intimidation}{Запугивание}
+	\set{skill/performance}{Выступление}
+	\set{skill/persuasion}{Убеждение}
+
+	%% Ability table and details
+	\set{modifier-abbreviated}{мод.}
+	\set{save-label}{спас.}
+	\set{score-and-modifier}{#1 (#2)}
+	\set{book-origin}{Источник: #1}
+	\set{subtitle}{\RpgJoin{, }{\RpgJoin{ }{#1}{#2}}{#3}}
+	\set{skills}{Навыки}
+	\set{saving-throws}{Спасброски}
+	\set{damage-vuln}{Уязвимость к урону}
+	\set{damage-resist}{Сопротивление урону}
+	\set{damage-immune}{Иммунитет к урону}
+	\set{condition-immune}{Иммунитет к состояниям}
+	\set{senses}{Чувства}
+	\set{passive-perception}{пассивная Внимательность #1}
+	\set{languages}{Языки}
+	\set{challenge}{Опасность}
+	\set{challenge-text}{#1 (#2~опыта, бонус мастерства #3)}
+
+	%% Actions
+	\set{action-cost}{(\RpgPlural[действия, действий]{#1}{действие})}
+	\set{reaction-trigger}{(Условие: #1)}
+
+	%% Attacks
+	\set{distance-unit}{~м}
+	\set{attack/type-weapon}{оружием}
+	\set{attack/type-spell}{заклинанием}
+	\set{attack/melee}{\RpgJoin{\ }{Рукопашная атака}{#1} (#2):}
+	\set{attack/ranged}{\RpgJoin{\ }{Дальнобойная атака}{#1} (#2):}
+	\set{attack/both}{\RpgJoin{\ }{Рукопашная (#2) или дальнобойная (#3) атака}{#1}:}
+	\set{attack/to-hit}{#1 к попаданию.}
+	\set{attack/on-hit}{Попадание:}
+	\set{attack/on-miss}{Промах:}
+	\set{attack/hit-or-miss}{Попадание или промах:}
+	\set{attack/damage}{#1 #2 урона}
+	\set{attack/damage-or}{, или \RpgJoin{\ }{#1 #2 урона}{#3}}
+	\set{attack/damage-plus}{\ плюс #1 #2 урона}
+
+	%% Saving throws
+	\set{dc}{Сл~#1}
+	\set{save/one-creature}{Одно существо в пределах #1}
+	\set{save/one-enemy}{Один враг в пределах #1}
+	\set{save/all-creatures}{Все существа}
+	\set{save/all-enemies}{Все враги}
+	\set{save/area}{#1 #2}
+	\set{save/cone}{в конусе длиной #1}
+	\set{save/sphere}{в сфере радиусом #1}
+	\set{save/line}{на линии длиной #1}
+	\set{save/cube}{в кубе с ребром #1}
+	\set{save/self}{в пределах #1} %% not #2: `from' would need the name in the genitive
+	\set{save/choose}{Выберите #1.}
+	\set{save/must-make}{#1 совершает спасбросок #3 #2.}
+	\set{save/must-make-plural}{#1 совершают спасбросок #3 #2.}
+	\set{save/on-failure}{Провал:}
+	\set{save/on-success}{Успех:}
+
+	%% Spellcasting
+	\set{spell/intro}{\RpgJoin{\ }{\RpgJoin{\ }{#1 может накладывать следующие заклинания}{#2}}{#3}.}
+	\set{spell/at-level}{на #1-м уровне}
+	\set{spell/innate}{без компонентов}
+	\set{spell/bonus}{Бонус атаки заклинанием #1, Сл спасброска #2.}
+	\set{spell/cantrips}{Заговоры:}
+	\set{spell/slots}{\RpgOrdinal{#1}~уровень (\RpgPlural[ячейки, ячеек]{#2}{ячейка}):}
+	\set{spell/level-at-will}{\RpgOrdinal{#1}~уровень (неограниченно):}
+	\set{spell/at-will}{Неограниченно:}
+	\set{spell/per-time}{#1/#2:}
+	\set{spell/per-time-each}{#1/#2 каждое:}
+
+	%% Legendary and mythic
+	\set{legendary/title}{Легендарные действия (\RpgPlural[использования, использований]{#1}{использование})}
+	\set{legendary/intro}{Сразу после хода другого существа #1 может потратить легендарное действие, чтобы совершить одно из следующих действий. Потраченные действия восстанавливаются в начале каждого его хода.}
+	\set{legendary/defiance-name}{Легендарное упорство}
+	\set{legendary/defiance}{#1 повторяет проваленный за последний час спасбросок, эффект которого всё ещё действует. Штрафы, связанные с этим эффектом, при повторном броске не учитываются. При успехе эффект заканчивается.}
+	\set{legendary/resistance-name}{Легендарное сопротивление (#1/день)}
+	\set{legendary/resistance}{Если #1 проваливает спасбросок, провал можно заменить успехом.} %% no pronoun, which would need a gender
+	\set{mythic/title}{Мифическое чудовище}
+	\set{mythic/narration-intro}{Когда срабатывает мифическая особенность, прочитайте вслух следующее:}
+	\set{mythic/gains}{Когда срабатывает мифическая особенность, #1 получает следующие особенности.}
+	\set{mythic/gains-actions}{Когда срабатывает мифическая особенность, #1 получает следующие особенности и легендарные действия.}
+
+	%% Spells
+	\set{spell/cantrip-header}{\RpgJoin{,\ }{Заговор}{#1}}
+	\set{spell/level-header}{\RpgJoin{,\ }{\RpgOrdinal{#1}~уровень}{#2}}
+	\set{spell/casting-time}{Время накладывания}
+	\set{spell/range}{Дистанция}
+	\set{spell/area}{Область}
+	\set{spell/components}{Компоненты}
+	\set{spell/duration}{Длительность}
+	\set{spell/source}{Источник}
+	\set{spell/higher-levels}{На более высоких уровнях}
+	\set{spell/upcast}{#1 #2 за \RpgByNumber{#3}{ {=}{1}{каждый уровень ячейки} }{каждые \RpgPlural[уровня, уровней]{#3}{уровень} ячейки} выше #4-го.}
+	\set{spell/cantrip-scaling}{Этот заговор усиливается с уровнем вашего персонажа:}
+	\set{spell/scaling-level}{Уровень}
+	\set{spell/scaling-column}{\RpgOrdinal{#1}}
+
+	%% Items
+	\set{item/rarity-type}{\RpgJoin{,\ }{#2}{#1}}
+	\set{item/attunement}{\RpgJoin{\ }{Требует настройки}{#1}}
+
+	%% Tactics
+	\set{tactics/spine}{Тактика чудовища}
+	\set{tactics/engages}{Вступает в бой}
+	\set{tactics/targets}{Цели}
+	\set{tactics/retreats}{Отступает}
+}

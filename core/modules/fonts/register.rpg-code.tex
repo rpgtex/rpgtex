@@ -1,0 +1,182 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Fonts: Register
+%%%%%%%%%%%%%%%%%%%%%%%%%
+%% The font families of a theme, and their fallbacks for languages written in other scripts. A theme creates each family
+%% with \RpgThemeCreateFamily, which defines a family command (such as \gillius). In a language written in another script
+%% (such as Russian, in Cyrillic), the family command is rebound to its fallback for that script, which is loaded the
+%% first time it is needed: the theme's families rarely cover other scripts. Fonts are only ever loaded once: a change of
+%% language only rebinds the family commands, and reselects the family in use
+\ExplSyntaxOn
+% \begin{noindent}
+
+%% Creates one of the theme's font families, and defines its family command: the same arguments as fontspec's
+%% \newfontfamily. Without the font option, the family command does nothing, so that the text stays in the current font
+%% Arguments:	#1 The family command (such as \gillius)
+%%				#2 The font
+%%				#3 fontspec's options
+\NewDocumentCommand\RpgThemeCreateFamily{m m O{}}
+{
+	\RpgIfFontTF
+	{
+		\str_set:Ne \__rpg_fontName { \cs_to_str:N #1 }
+		\seq_if_in:NVF \__rpg_FontFamilies \__rpg_fontName
+		{
+			\seq_gput_right:NV \__rpg_FontFamilies \__rpg_fontName
+		}
+		\__rpg_fontLoad:VVnn \__rpg_fontName \__rpg_fontName {#2} {#3}
+		\__rpg_fontBind:V \__rpg_fontName
+	}
+	{
+		\cs_set_protected:Npn #1 { }
+	}
+}
+
+%% Declares the fallback of a family for some scripts: the font it uses in a language written in one of them. It may
+%% be used by a theme (after \RpgThemeCreateFamily), or by a document, to choose its own fallback. The fallback is loaded
+%% the first time it is needed
+%% Arguments:	#1 The family command
+%%				#2 The scripts (such as {cyrillic, greek})
+%%				#3 The font
+%%				#4 fontspec's options
+\NewDocumentCommand\RpgThemeFamilyFallback{m m m O{}}
+{
+	\RpgIfFont
+	{
+		\str_set:Ne \__rpg_fontName { \cs_to_str:N #1 }
+		\clist_map_inline:nn {#2}
+		{
+			\prop_gput:Nen \__rpg_FontFallbacks { \__rpg_fontName / ##1 } { {#3} {#4} }
+			%% a fallback already loaded is replaced, and the family is rebound if it is in use
+			\prop_gremove:Ne \__rpg_FontLoaded { \__rpg_fontName / ##1 }
+			\str_if_eq:VnT \__rpg_fontScript {##1}
+			{
+				\seq_if_in:NVT \__rpg_FontFamilies \__rpg_fontName
+				{
+					\__rpg_fontBind:V \__rpg_fontName
+				}
+			}
+		}
+	}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Internal functions
+%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\seq_new:N	\__rpg_FontFamilies		%% the registered family commands, by name (gillius, for \gillius)
+\prop_new:N	\__rpg_FontFallbacks	%% name/script -> {font}{options}, for the fallbacks which have been declared
+\prop_new:N	\__rpg_FontLoaded		%% name or name/script -> its NFSS family, for the faces which have been loaded
+\tl_new:N	\__rpg_fontScript		%% the script the family commands are bound for (local, as the language is)
+\tl_set:Nn	\__rpg_fontScript {latin}
+\tl_new:N	\__rpg_fontCurrent		%% the family last selected through a family command (local, as the font is)
+
+%% The fallback of a family with none declared for a script: Libertinus covers the Latin, Cyrillic and Greek scripts
+\tl_const:Nn \__rpg_FontDefaultFallback
+{
+	{LibertinusSerif}
+	{ Extension = .otf, UprightFont = *-Regular, BoldFont = *-Bold, ItalicFont = *-Italic, BoldItalicFont = *-BoldItalic }
+}
+
+%% Applies a script (see \__rpg_languageSet:n): rebinds every family command to its face in the script, loading the
+%% fallbacks the first time, and reselects the family in use. Local, so that the end of a group undoes it
+%% Arguments:	#1 The script
+\cs_new_protected:Npn \__rpg_fontApplyScript:n #1
+{
+	\bool_if:NT \__rpg_UseFontOption
+	{
+		\str_if_eq:VnF \__rpg_fontScript {#1}
+		{
+			%% the family in use is only reselected if it is still the face it was selected as (and not, say, \ttfamily)
+			\bool_set_false:N \__rpg_fontReselect
+			\tl_if_empty:NF \__rpg_fontCurrent
+			{
+				\str_if_eq:eeT { \f@family } { \prop_item:Ne \__rpg_FontLoaded { \__rpg_fontKey:V \__rpg_fontCurrent } }
+				{
+					\bool_set_true:N \__rpg_fontReselect
+				}
+			}
+			\tl_set:Nn \__rpg_fontScript {#1}
+			\seq_map_function:NN \__rpg_FontFamilies \__rpg_fontBind:n
+			\bool_if:NT \__rpg_fontReselect
+			{
+				\use:c { \__rpg_fontCurrent }
+			}
+		}
+	}
+}
+\cs_generate_variant:Nn \__rpg_fontApplyScript:n {V}
+
+%% Forgets the registered families, so that a new theme only rebinds its own (see \RpgSetTheme). The fonts stay loaded,
+%% and the fallbacks declared (by name), so that a document's own fallbacks outlast a change of theme
+\cs_new_protected:Npn \__rpg_fontReset:
+{
+	\seq_gclear:N \__rpg_FontFamilies
+}
+
+\str_new:N	\__rpg_fontName			%% working variable: the family being declared
+\tl_new:N	\__rpg_fontNfss			%% working variable: the NFSS family of the face being loaded
+\tl_new:N	\__rpg_fontSpec			%% working variable: the {font}{options} of the fallback being loaded
+\bool_new:N	\__rpg_fontReselect		%% working variable: whether the family in use is reselected
+
+%% The key of a family's face in the current script: its name in the Latin script, and name/script in any other
+%% Arguments:	#1 The family's name
+\cs_new:Npn \__rpg_fontKey:n #1
+{
+	#1 \str_if_eq:VnF \__rpg_fontScript {latin} { / \__rpg_fontScript }
+}
+\cs_generate_variant:Nn \__rpg_fontKey:n {V}
+
+%% Loads a face, and defines the command which selects it (globally, since a fallback may first be loaded inside a
+%% group, such as \foreignlanguage). The command records the family selected, for reselecting it in another script,
+%% and otherwise does what a command made by \newfontfamily does (including setting fontspec's encoding: the document's
+%% may be another, such as T1)
+%% Arguments:	#1 The family's name
+%%				#2 The face's key (see \__rpg_fontKey:n)
+%%				#3 The font
+%%				#4 fontspec's options
+\cs_new_protected:Npn \__rpg_fontLoad:nnnn #1#2#3#4
+{
+	\fontspec_set_family:Nnn \__rpg_fontNfss {#4} {#3}
+	\prop_gput:NnV \__rpg_FontLoaded {#2} \__rpg_fontNfss
+	\cs_gset_protected:cpe { __rpg_FontFace/#2 }
+	{
+		\tl_set:Nn \exp_not:N \__rpg_fontCurrent {#1}
+		\exp_not:N \fontfamily { \__rpg_fontNfss }
+		\exp_not:N \fontencoding { \g__fontspec_nfss_enc_tl }
+		\exp_not:N \selectfont
+	}
+}
+\cs_generate_variant:Nn \__rpg_fontLoad:nnnn {VVnn}
+
+%% Binds a family command to its face in the current script, loading its fallback (or the default fallback) the first
+%% time it is needed
+%% Arguments:	#1 The family's name
+\cs_new_protected:Npn \__rpg_fontBind:n #1
+{
+	\prop_if_in:NeF \__rpg_FontLoaded { \__rpg_fontKey:n {#1} }
+	{
+		\prop_get:NeNF \__rpg_FontFallbacks { \__rpg_fontKey:n {#1} } \__rpg_fontSpec
+		{
+			\tl_set_eq:NN \__rpg_fontSpec \__rpg_FontDefaultFallback
+		}
+		\__rpg_fontLoadSpec:neV {#1} { \__rpg_fontKey:n {#1} } \__rpg_fontSpec
+	}
+	\cs_set_eq:cc {#1} { __rpg_FontFace/ \__rpg_fontKey:n {#1} }
+}
+\cs_generate_variant:Nn \__rpg_fontBind:n {V}
+
+%% Loads a face from its {font}{options} (#3)
+\cs_new_protected:Npn \__rpg_fontLoadSpec:nnn #1#2#3
+{
+	\__rpg_fontLoad:nnnn {#1} {#2} #3
+}
+\cs_generate_variant:Nn \__rpg_fontLoadSpec:nnn {neV}
+
+\cs_generate_variant:Nn \prop_item:Nn {Ne}
+\cs_generate_variant:Nn \prop_gremove:Nn {Ne}
+\prg_generate_conditional_variant:Nnn \prop_if_in:Nn {Ne} {F}
+\prg_generate_conditional_variant:Nnn \prop_get:NnN {NeN} {F}
+\prg_generate_conditional_variant:Nnn \seq_if_in:Nn {NV} {T, F}
+
+% \end{noindent}
+\ExplSyntaxOff

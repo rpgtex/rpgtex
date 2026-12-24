@@ -9,7 +9,6 @@
 %% (a bare name is a language; dialect = parent is a dialect, and comes after its parent)
 \keyval_parse:nnn \RpgStringDeclareLanguage \RpgStringDeclareDialect
 {
-	%% only languages written in the Latin alphabet: the bundled themes' fonts cannot display any other
 	french, german, spanish, italian, portuguese, dutch, polish, czech, swedish, danish, norsk, finnish, hungarian,
 	catalan, turkish, latin,
 	british = english,
@@ -18,6 +17,11 @@
 	brazilian = portuguese,
 	nynorsk = norsk
 }
+
+%% Languages written in other scripts: the font families fall back to ones which cover the script (see \RpgThemeFamilyFallback)
+\RpgStringDeclareLanguage[cyrillic]{russian}
+\RpgStringDeclareLanguage[cyrillic]{ukrainian}
+\RpgStringDeclareLanguage[greek]{greek}
 
 %% babel's other names for the same languages (alias = language), including its names for the new German spelling:
 %% translations into German are written once, for german, rather than once for each spelling

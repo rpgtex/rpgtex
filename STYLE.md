@@ -8,7 +8,7 @@ It is helpful to enforce some consistent styling rules to be used throughout thi
 
 * All global-scope user-facing code begins with the prefix `\Rpg`
 * Exceptions are allowed for locally redefined functions (the `\area` function/environment for RpgMaps, for example)
-* All functions used to modify the theme (i.e. those called by designers, not by users) begin with the prefix `RpgTheme`
+* All functions used to modify the theme's settings begin with the prefix `RpgTheme`, whether they are called by a designer or by a document (such as `\RpgThemeFont`, which a document may use to change a theme's fonts)
 * All functions used to declare, set or translate strings (i.e. those called by designers and translators to manage the generated text) begin with the prefix `RpgString`
 	* String keys use lowercase letters, digits and hyphens (`hit-points`), with slashes to separate similar names in different categories (`stat/hit-points`, `character-sheet/hit-points`). A category is only used when several keys share it: a lone key is just hyphenated (`dice-letter`, not `dice/letter`). Keys have no per-theme prefix: only one theme is loaded at a time, and loading a theme resets the strings
 
