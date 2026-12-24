@@ -42,7 +42,7 @@
 
 			The classes forbid automatic hyphenation. A paragraph which cannot be broken well without it has its spaces stretched instead, so lines may be loosely spaced, but never run into the margin. The same applies inside \texttt{multicols}, whose own settings are replaced to match.
 
-			Hyphenation may be turned back on by setting \cmd*{hyphenpenalty} anywhere after \cmd*{documentclass}, such as \cmd*{hyphenpenalty}\texttt{=50}. This is recommended for languages with long compound words, such as German, Hungarian or Finnish, which otherwise leave narrow columns (such as those of a statblock) badly stretched.
+			Hyphenation may be turned back on by setting \cmd*{hyphenpenalty} anywhere after \cmd*{documentclass}, such as \cmd*{hyphenpenalty}\texttt{=50}. This is recommended for languages with long words, such as German, Dutch, Hungarian, Finnish, Russian or Ukrainian, which otherwise leave narrow columns (such as those of a statblock) badly stretched. \TeX{} hyphenates by the rules of the language chosen with \texttt{babel} or \texttt{polyglossia} (English, if neither is loaded), rather than the one chosen with \cmdref{RpgSetLanguage}.
 
 		\subsection{Font Sizes}\label{S:ClassSizes}
 

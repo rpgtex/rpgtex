@@ -50,7 +50,11 @@
 
 			If this command is used in the preamble, `the current group' is the entire document, and so the automatic integration is disabled everywhere.
 
-			For languages with long compound words, such as German, Hungarian or Finnish, it is worth turning hyphenation back on \RpgPage[p]{S:LineBreaking}.
+			\cmd{RpgSetLanguage} changes only \rpgtex{}'s strings: it does not change the rules by which \TeX{} hyphenates and breaks lines, which come from \texttt{babel} or \texttt{polyglossia}. A document in a language other than English should therefore still load one of them, even if \cmd{RpgSetLanguage} is used to choose the strings. In particular:
+			\begin{itemize}
+				\item For languages with long words, such as German, Dutch, Hungarian, Finnish, Russian or Ukrainian, it is worth turning hyphenation back on \RpgPage[p]{S:LineBreaking}, as narrow columns (such as those of a statblock) are otherwise badly stretched. Without \texttt{babel} or \texttt{polyglossia}, the words are hyphenated by the English rules.
+				\item Polish and Czech typesetting forbid a one-letter word (such as \textit{w}, \textit{z} or \textit{v}) at the end of a line. The bundled translations keep these words with the next word, but the author's own text must do the same, with \texttt{\textasciitilde{}} (\texttt{w\textasciitilde{}legowisku}), or automatically with the \texttt{xevlna} package (for \texttt{xelatex}) or the \texttt{luavlna} package (for \texttt{lualatex}).
+			\end{itemize}
 
 	\section{Errors \& Warnings}
 

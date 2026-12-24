@@ -252,7 +252,7 @@
 	\tl_set_eq:NN \__dnd_statImmunitiesText \__dnd_statDamageImmune
 	\tl_if_blank:VF \__dnd_statConditionImmune
 	{
-		\tl_if_blank:VF \__dnd_statImmunitiesText { \tl_put_right:Nn \__dnd_statImmunitiesText { ;~ } }
+		\tl_if_blank:VF \__dnd_statImmunitiesText { \tl_put_right:Nn \__dnd_statImmunitiesText { \RpgString{list-separator}~ } }
 		\tl_put_right:NV \__dnd_statImmunitiesText \__dnd_statConditionImmune
 	}
 }

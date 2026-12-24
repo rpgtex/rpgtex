@@ -7,7 +7,9 @@
 %% correct them, and then delete this notice.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Terms follow the Brazilian translation of the 5th edition, the only official one (CA, PV, CD, ND, XP, teste de
-%% resistência, truque, espaço de magia); European Portuguese inherits them
+%% resistência, truque, espaço de magia), in both varieties. The portuguese block is spelt and phrased as European
+%% Portuguese (bónus, livra-se, num), as the core strings are; the brazilian block, at the end, sets the strings which
+%% differ in Brazilian Portuguese (bônus, se livra, em um)
 %% Check: the subtitle puts the type before the size (`Criatura Média, neutro')
 %% Check: the article (o, a: set by the author) is never contracted, so `de' and `a' never stand before the name
 
@@ -34,7 +36,7 @@
 	\set{default/spell-range}{pessoal}
 	\set{default/components}{V, S, M}
 	\set{default/duration}{instantânea}
-	\set{default/mythic-trait}{Ao cair para 0~PV, #1 recupera todos os pontos de vida e se livra de todos os efeitos negativos.}
+	\set{default/mythic-trait}{Ao cair para 0~PV, #1 recupera todos os pontos de vida e livra-se de todos os efeitos negativos.}
 
 	%% Top block
 	\set{ac-label}{CA}
@@ -98,7 +100,7 @@
 	\set{passive-perception}{Percepção passiva #1}
 	\set{languages}{Idiomas}
 	\set{challenge}{Desafio}
-	\set{challenge-text}{#1 (#2; bônus de proficiência #3)}
+	\set{challenge-text}{#1 (#2; bónus de proficiência #3)}
 	\set{xp-text}{#1~XP}
 	\set{xp-in-lair}{#1~XP, ou #2 no covil}
 	\set{languages-none}{Nenhum}
@@ -130,11 +132,11 @@
 	\set{save/all-creatures}{Todas as criaturas}
 	\set{save/all-enemies}{Todos os inimigos}
 	\set{save/area}{#1 #2}
-	\set{save/cone}{em um cone de #1}
-	\set{save/sphere}{em uma esfera de #1 de raio}
-	\set{save/line}{em uma linha de #1}
-	\set{save/cube}{em um cubo de #1}
-	\set{save/self}{em um raio de #1} %% not #2: `de' + `o goblin' would need contracting to `do'
+	\set{save/cone}{num cone de #1}
+	\set{save/sphere}{numa esfera de #1 de raio}
+	\set{save/line}{numa linha de #1}
+	\set{save/cube}{num cubo de #1}
+	\set{save/self}{num raio de #1} %% not #2: `de' + `o goblin' would need contracting to `do'
 	\set{save/choose}{Escolha #1.}
 	\set{save/must-make}{#1 deve fazer um teste de resistência #3 #2.}
 	\set{save/must-make-plural}{#1 devem fazer um teste de resistência #3 #2.}
@@ -159,7 +161,7 @@
 	\set{legendary/defiance-name}{Desafio lendário}
 	\set{legendary/defiance}{#1 repete um teste de resistência em que falhou na última hora e cujo efeito ainda persiste. As penalidades associadas a esse efeito são ignoradas neste novo teste. Em caso de sucesso, o efeito termina.}
 	\set{legendary/resistance-name}{Resistência lendária (#1/dia)}
-	\set{legendary/resistance}{Se #1 falhar em um teste de resistência, pode escolher ser bem-sucedido em vez disso.}
+	\set{legendary/resistance}{Se #1 falhar num teste de resistência, pode escolher ser bem-sucedido em vez disso.}
 	\set{mythic/title}{Monstro mítico}
 	\set{mythic/narration-intro}{Quando o traço mítico é ativado, leia o seguinte em voz alta:}
 	\set{mythic/gains}{Quando o traço mítico é ativado, #1 ganha os seguintes traços.}
@@ -189,4 +191,17 @@
 	\set{tactics/engages}{Combate}
 	\set{tactics/targets}{Alvos}
 	\set{tactics/retreats}{Recuo}
+}
+
+%% Brazilian Portuguese: the strings whose spelling or phrasing differs from the European (the rest fall back to them)
+\RpgStringBlock{brazilian}
+{
+	\set{default/mythic-trait}{Ao cair para 0~PV, #1 recupera todos os pontos de vida e se livra de todos os efeitos negativos.}
+	\set{challenge-text}{#1 (#2; bônus de proficiência #3)}
+	\set{save/cone}{em um cone de #1}
+	\set{save/sphere}{em uma esfera de #1 de raio}
+	\set{save/line}{em uma linha de #1}
+	\set{save/cube}{em um cubo de #1}
+	\set{save/self}{em um raio de #1}
+	\set{legendary/resistance}{Se #1 falhar em um teste de resistência, pode escolher ser bem-sucedido em vez disso.}
 }

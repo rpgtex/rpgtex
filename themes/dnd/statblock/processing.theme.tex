@@ -256,7 +256,7 @@
 	%% If no senses provided, just uses passive, otherwise put other senses first
 	\cs_set_protected_nopar:Npn \__dnd_construct_perception:
 	{
-		\RpgJoin{;~}{\__dnd_statSenses}{\RpgString{passive-perception}{\__dnd_statPP}}
+		\RpgJoin{\RpgString{list-separator}~}{\__dnd_statSenses}{\RpgString{passive-perception}{\__dnd_statPP}}
 	}
 
 	%% Computes the initiative bonus and score from the initiative property, a comma-separated list of:

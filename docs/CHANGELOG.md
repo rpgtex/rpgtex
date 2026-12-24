@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 * The number of digits a number needs before `\RpgNumber` groups it now follows the language: 4 in English (1,500), but 5 in Polish, Spanish and Hungarian, which leave four-digit numbers ungrouped (1500, but 15 000). A count set with `\RpgNumberSetDigits` still overrides it
 * `\RpgDice` accepts the current language's dice letter as well as `d`, in either case: in German, `\RpgDice{1W6}` and `\RpgDice{1w6}` work, as well as `\RpgDice{1d6}`. The accepted letter is the language's `dice-letter` string, so no further setting is needed
 * Added `\RpgStringNumberGrouping{language}{digits}` (and `\grouping{digits}` within `\RpgStringBlock`), which sets a language's number grouping. Like the plural rule, it is not a string, so a language which does not set one quietly uses English's
+* Added the `list-separator` string, which separates items that may themselves contain commas (`;` in English, `·` in Greek, where `;` is the question mark). The dnd statblocks use it between the senses and the passive Perception, and between the damage and condition immunities
+* Spanish separates groups of digits with a thin space (33 000), as the RAE recommends, rather than a full stop (33.000)
+* The dnd theme's `portuguese` strings are spelt as European Portuguese (`bónus`, `livra-se`, `num`), to match the core strings, and the Brazilian spellings (`bônus`, `se livra`, `em um`) are set for `brazilian`. Previously a `portuguese` document mixed Brazilian text with European ordinals
+* The Polish and Czech dnd strings keep one-letter words (such as `w`, `z` and `v`) with the word after them, as those languages' typesetting requires, rather than leaving them at the end of a line
 
 ### Breaking Changes
 * The `dnd` statblocks follow the 2024 appearance (#21). Documents still compile unchanged, but look different:
