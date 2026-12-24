@@ -9,7 +9,7 @@
 
 			The initial theme is set by the \texttt{theme} option \RpgPage[p]{S:PackageOptions}.
 
-			\cmd{RpgSetTheme} may be called anywhere on the page, but this may cause unpredictable effects due to the order in which, for example, headers are rendered. As such, it is best called at the start of a new page.
+			\cmd{RpgSetTheme} may be called any number of times in the preamble: each theme starts from a blank canvas \RpgPage[p]{S:ThemeReset}, so the last one called is the one used. In the document body, it may only be called if the \texttt{multitheme} option is given \RpgPage[p]{flag:multitheme}; it should then be called at the start of a new page, and each theme's environments used only while that theme is active.
 
 			This command can \textit{only} be used at `group level 0' -- in the preamble, or directly in the document body. Attempting to modify the theme whilst nested inside a group or environment will cause an error.
 		}

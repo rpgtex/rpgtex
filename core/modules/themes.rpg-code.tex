@@ -6,6 +6,9 @@
 %% The function used to switch themes. Immediately loads in the new overloads, overloading any previous definitions
 %% A theme's .cfg is always read in normal (not expl3) syntax, wherever \RpgSetTheme is called from, and expl3 syntax
 %% is left off afterwards
+%% The author may only set the theme in the preamble, unless the multitheme option is given: a theme cannot undo
+%% everything the one before it did (see \RpgThemeReset). A theme building on another (as dnd builds on default) may
+%% always call it, since it is then called while a theme is being read
 \NewDocumentCommand\RpgSetTheme { m }
 {
 	%% Most of a theme is local, but some of it (such as its strings) is global, so a theme set inside a group would
@@ -14,6 +17,17 @@
 	{
 		\msg_error:nnn {rpg} {theme-in-group} {#1}
 	}
+	\int_compare:nNnT { \__rpg_ThemeDepth } = { 0 }
+	{
+		\RpgIfPreambleTF {}
+		{
+			\bool_if:NF \__rpg_MultiTheme
+			{
+				\msg_error:nnn {rpg} {theme-in-document} {#1}
+			}
+		}
+	}
+	\int_gincr:N \__rpg_ThemeDepth
 	%% a theme creates its own families (see \RpgThemeCreateFamily)
 	\__rpg_fontReset:
 
@@ -44,13 +58,31 @@
 		}
 	}
 
+	\int_gdecr:N \__rpg_ThemeDepth
 	\RpgThemePaperColor{PaperColor}
+}
+
+%% Clears away as much of the previous themes as can be undone, so that a theme starts from a blank canvas: the strings
+%% are reset (see \RpgStringReset); every rule environment loses its properties, and its formats return to the plain
+%% fallback (the name as a subsection, then the body); and the rule environments which a theme created are removed.
+%% Commands, colors and layout settings which a theme defines are not undone (nothing records them), but the next
+%% theme overrides whichever of them it sets
+%% default.cfg calls this, so that every theme (each of which builds on default) starts afresh
+\NewDocumentCommand\RpgThemeReset{}
+{
+	\RpgStringReset
+	\__rpg_ruleEnvResetAll:
 }
 
 \msg_new:nnn {rpg} {theme-in-group}	{The~theme~'#1'~was~set~inside~a~group~or~environment:~most~of~it~would~be~
 										undone~at~the~end~of~the~group,~but~not~all~of~it~(such~as~its~strings).~Set~
 										themes~outside~any~group.~Continuing~will~load~the~theme~regardless.}
+\msg_new:nnn {rpg} {theme-in-document}	{The~theme~'#1'~was~set~in~the~document~body.~A~theme~can~only~be~set~in~
+										the~preamble,~unless~the~multitheme~option~is~given,~as~it~cannot~undo~
+										everything~the~previous~theme~did.~Continuing~will~load~the~theme~regardless.}
 \msg_new:nnn { rpg } { theme_missing } {Could~not~locate~theme~#1~directly,~and~is~not~on~theme~path(#2)}
+
+\int_new:N \__rpg_ThemeDepth	%% the number of theme files being read: above 0, \RpgSetTheme is called by a theme
 
 \NewDocumentCommand\RpgSetThemePath { m }
 {

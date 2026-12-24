@@ -68,6 +68,11 @@
 		{
 			If present, sets the text to be justified throughout the document. By default, text is left-aligned (`ragged right').
 		}
+		\RpgFlag{multitheme}{ \label{flag:multitheme}
+			If present, \cmdref{RpgSetTheme} may also be used in the document body. Without it, the theme can only be set in the preamble, and setting it in the body is an error.
+
+			A theme cannot undo everything the theme before it did \RpgPage[p]{S:ThemeReset}, so switching themes part-way through a document is only intended for showing several themes side by side (as this documentation does), and is used at your own risk. Switch at the start of a new page, and use each theme's environments (such as the \texttt{dnd} statblocks) only while that theme is active.
+		}
 		\RpgFlag{noemph}{
 			If present, the default behaviour of \cmd{emph} is left unchanged. By default, \cmd{emph} is redefined to be an alias of \cmdref{RpgKey}.
 		}

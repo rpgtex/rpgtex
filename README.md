@@ -29,7 +29,7 @@
 * **`default`**: a clean, minimal look, close to standard LaTeX.
 * **`dnd`**: modelled on the *Dungeons & Dragons* sourcebooks, with parchment pages, a color scheme that changes with each part of the book, and *Player's Handbook* or *Dungeon Master's Guide* style part pages.
 * **`scifi`**: angular fonts, a cool grey page, and starship-style footers and frames.
-* Themes can be switched part-way through a document, and the documentation includes a full guide to building your own: fonts, colors, page designs, boxes and more.
+* The documentation includes a full guide to building your own theme: fonts, colors, page designs, boxes and more.
 
 ### Text and layout
 

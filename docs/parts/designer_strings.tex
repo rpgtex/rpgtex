@@ -55,7 +55,7 @@
 
 			Resetting removes translations as well as the theme's own text, so any translations (and any changes to the English text, including of the core strings) must be set again after a theme which resets the strings is loaded.
 
-			The \texttt{default} theme calls this command at the top of its configuration. Since every theme builds on \texttt{default}, each one starts from the core strings alone, without the previous theme's: themes need not (and should not) call it themselves. In particular, variant themes (e.g. an \textit{eberron} theme which modifies \texttt{dnd}) rely on their `parent theme' to provide a baseline of strings, which they change with \cmdref{RpgStringSet}.
+			The \texttt{default} theme calls \cmdref{RpgThemeReset} at the top of its configuration, which calls this command. Since every theme builds on \texttt{default}, each one starts from the core strings alone, without the previous theme's: themes need not (and should not) call it themselves. In particular, variant themes (e.g. an \textit{eberron} theme which modifies \texttt{dnd}) rely on their `parent theme' to provide a baseline of strings, which they change with \cmdref{RpgStringSet}.
 
 	\section{Using Strings}
 

@@ -127,7 +127,7 @@
 %% afresh (see core_strings). For a theme which starts afresh, rather than adding to the strings of the theme before it
 %% Languages, dialects and aliases stay declared
 %% Global, like the strings themselves: it is not undone at the end of a group
-%% default.cfg calls this, so that every theme (each of which builds on default) starts afresh
+%% \RpgThemeReset (which default.cfg calls, so that every theme starts afresh) calls this
 \NewDocumentCommand\RpgStringReset{}
 {
 	\__rpg_stringClearAll:

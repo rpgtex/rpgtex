@@ -39,7 +39,7 @@
 
 		\subsection{Theme Code}\label{S:ThemeCode}
 
-			Since themes are inserted entirely through \cmd*{input} commands, and may be introduced midway through a document, there are some restrictions and limitations on what should go inside a theme file or its subsidiary files:
+			Since themes are inserted entirely through \cmd*{input} commands, and may be introduced midway through a document (with the \texttt{multitheme} option \RpgPage[p]{flag:multitheme}), there are some restrictions and limitations on what should go inside a theme file or its subsidiary files:
 
 			\begin{enumerate}
 				\item \textbf{Packages.} Any package loading content (\cmd*{usepackage}, \cmd*{tcbuselibrary}) should be wrapped in a \cmdref{RpgIfPreamble} block, and appropriate guards put in place in case the packages cannot be loaded (because the theme was first activated in the document body).
@@ -52,6 +52,17 @@
 				\item \textbf{Category codes.} A theme file is read with the category codes in force where \cmd{RpgSetTheme} is called. When it is called in the document body, \LaTeX{}3 syntax is off and \texttt{@} is not a letter. Each file should therefore begin with \cmd*{ExplSyntaxOn} if it uses \LaTeX{}3 syntax, and with \cmd*{makeatletter} if it uses internal commands such as \cmd*{@title}, rather than relying on the settings left by the file before it.
 				\item \textbf{Timing.} A theme only affects material created after it is loaded. In particular, it cannot change the options passed to the underlying class (such as the font size or the number of columns), and it does not restyle a table of contents which has already been typeset. Changes to the formatting of the contents (with \cmd*{titlecontents}) should be wrapped in \cmdref{RpgIfPreamble}: in the document body, the \texttt{titletoc} package writes them into the \texttt{.toc} file, where they are read on the next compilation before the theme has been loaded, and so may refer to colors or fonts which do not yet exist.
 			\end{enumerate}
+
+		\subsection{Resetting Themes}\label{S:ThemeReset}
+
+			A theme is a series of definitions, made on top of those of the theme before it, and most of them cannot be undone. So that each theme starts from the same blank canvas, the \texttt{default} theme begins by clearing away as much of the previous theme as can be undone:
+
+			\RpgFunction{RpgThemeReset}{\param{}}
+			{
+				Resets the strings with \cmdref{RpgStringReset}. Every rule environment \RpgPage[p]{S:RuleProperties} then loses its properties, and its formats return to the plain fallback (the name as a subsection, followed by the body). The rule environments which a theme created (such as the \texttt{dnd} theme's \texttt{RpgTactics}) are removed entirely, so that using one after another theme is loaded is an error; the four standard environments, and any created by the document itself, remain.
+			}
+
+			Commands, colors and layout settings which a theme defines are not undone, since nothing records them: the next theme overrides whichever of them it sets itself, and the rest remain. Since every theme builds on \texttt{default}, themes need not (and should not) call this command themselves; a theme which does not build on \texttt{default} may call it to start afresh.
 
 		\subsection{Theme Resources}\label{S:ThemeResources}
 

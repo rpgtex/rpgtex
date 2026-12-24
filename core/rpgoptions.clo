@@ -27,6 +27,7 @@
 	\RpgThemeTLKey		{size}		{\__rpg_FontSize}	{10pt}
 	\RpgThemeTLKey		{themepath}	{\__rpg_ThemePath}	{\RpgPackagePath/themes}
 	\RpgThemeTLKey		{theme}		{\__rpg_Theme}		{default}
+	\RpgThemeBoolKey	{multitheme}{\__rpg_MultiTheme}	%% allows \RpgSetTheme in the document body
 
 	\RpgThemeTLMapKey	{columns}	{\__rpg_PageColumns}	{1,2}	{onecolumn,twocolumn} {2}
 
