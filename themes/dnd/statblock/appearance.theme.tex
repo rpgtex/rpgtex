@@ -103,6 +103,8 @@
 {
 	\vspace{3pt}
 	\ignorespaces\noindent	{\RpgFontStatBlockTitle #1}
+	\par
+	\RpgStatLine
 
 	%% not e-expanded: the parts are typed by the author, and fragile commands break when stored expanded
 	\tl_set:Nn \__dnd_statSubtitle { \RpgString{subtitle}{\__dnd_statSize}{\__dnd_statType}{\__dnd_statAlignment} }
@@ -141,34 +143,47 @@
 	%% the statblock's \parskip is for its body text: the header is spaced by hand
 	\skip_zero:N \parskip
 	\RpgStatTitle{#1}
-	\RpgStatLine
-	\__dnd_stat_basics:
-	\RpgStatLine
-	\__dnd_stat_ability_scores:
-	\RpgStatLine
-	\__dnd_stat_details:
-	\RpgStatLine
-	\skip_set_eq:NN \parskip \__dnd_statParSkip
+	\par
+	%% a twocolumn statblock splits into columns here, below the title, the rule and the subtitle
+	\__dnd_statColumnsBegin:
 	\vspace{4pt}
+	\__dnd_stat_basics:
+	\vspace{4pt}
+	\__dnd_stat_ability_scores:
+	\vspace{4pt}
+	\__dnd_stat_details:
+	\skip_set_eq:NN \parskip \__dnd_statParSkip
+	\vspace{8pt}
 }
 
-%% BASIC BLOCK -- HP / AC / etc.
+%% BASIC BLOCK -- AC and HP on the left, initiative on the right (starting halfway across), then speed across the line
 \cs_set_protected_nopar:Npn \__dnd_stat_basics:
 {
+	\group_begin:
+	\noindent
+	\color{StatblockHeading}
+	\__dnd_statHalf:nn { 0.5\linewidth - 1em }
 	{
-			\color{StatblockHeading}
-			\noindent
-			\begin{tabularx}{\linewidth}{lXlX}
-				\textbf{\RpgString{ac-label}}       & \RaggedRight\noindent \__dnd_statAC
-													&
-				\textbf{\RpgString{speed-label}}	& \RaggedRight\noindent \__dnd_statSpeed
-				\\
-				\textbf{\RpgString{hp-label}}		& \RaggedRight\noindent \exp_args:Ne\RpgDice{\__dnd_statHP}
-													&
-				\textbf{\RpgString{initiative-label}}	& \RaggedRight\noindent \__dnd_statInitiativeBonus
-			\end{tabularx}
+		\__dnd_statEntry:nn { ac-label } { \__dnd_statAC }
+		\par
+		\__dnd_statEntry:nn { hp-label } { \exp_args:Ne \RpgDice{\__dnd_statHP} }
+	}
+	\hfill
+	\__dnd_statHalf:nn { 0.5\linewidth }
+	{
+		\__dnd_statEntry:nn { initiative-label }
+		{
+			\__dnd_statInitiativeBonus
+			\tl_if_empty:NF \__dnd_statInitiativeScore { \c_space_tl ( \__dnd_statInitiativeScore ) }
 		}
+	}
+	\par
+	\group_end:
+	\__dnd_statListBegin:
+	\item [\RpgString{speed-label}] \__dnd_statSpeed
+	\end {description}
 }
+
 %% ABILITY SCORE BLOCK
 %%Formatters for ability table
 
@@ -224,11 +239,7 @@
 {
 	%% Each item is wrapped in command that ensures it only appears
 	%% if the value is non-empty
-	\begin {description}[
-		before   = \color {StatblockHeading},
-		font     = \RpgFontStatBlockBody\color {StatblockHeading},
-		labelsep = \__rpg_SpaceDim,
-		nosep]
+	\__dnd_statListBegin:
 
 	\__maybe_item:ne {skills}					{\__dnd_statProcessedSkills} %% use e variant to force expansion if empty
 	\__maybe_item:nn {damage-vuln}				{\__dnd_statDamageWeak}
@@ -241,14 +252,60 @@
 	\end {description}
 }
 
-% Fancy DnD 5e stat block rule
+%% Opens the list of labelled lines used by the header and the details (closed with \end{description})
+\cs_set_protected_nopar:Npn \__dnd_statListBegin:
+{
+	\begin {description}[
+		before   = \color {StatblockHeading},
+		font     = \RpgFontStatBlockBody\color {StatblockHeading},
+		labelsep = \__rpg_SpaceDim,
+		nosep]
+}
+
+%% A column of the header of width #1, holding #2: the left (AC and HP) is 1em narrower than half the line, so that
+%% it never runs into the right (initiative), which starts halfway across. Text too long for its column wraps within it
+\cs_set_protected:Npn \__dnd_statHalf:nn #1#2
+{
+	\parbox [t] { \dim_eval:n {#1} } { \RaggedRight #2 }
+}
+
+%% A labelled line of the header (#1, the key of the label's string; #2, the value)
+\cs_set_protected:Npn \__dnd_statEntry:nn #1#2
+{
+	\noindent
+	\textbf{\RpgString{#1}} \hspace{\__rpg_SpaceDim} #2
+}
+
+%% Opens the columns of a twocolumn statblock (closed by \__dnd_statColumnsEnd:)
+\bool_if_exist:NF \__dnd_statColumnsOpen { \bool_new:N \__dnd_statColumnsOpen }
+\cs_set_protected_nopar:Npn \__dnd_statColumnsBegin:
+{
+	\bool_if:NT \__dnd_statTwocol
+	{
+		\bool_set_true:N \__dnd_statColumnsOpen
+		\dim_set:Nn \columnsep { 0.8 \columnsep } %% narrower than the page's columns
+		\begin{multicols}{2}
+	}
+}
+\cs_set_protected_nopar:Npn \__dnd_statColumnsEnd:
+{
+	\bool_if:NT \__dnd_statColumnsOpen
+	{
+		\end{multicols}
+		\bool_set_false:N \__dnd_statColumnsOpen
+	}
+}
+
+%% The rule below the name of a statblock, across the width of the text
 \DeclareDocumentCommand {\RpgStatLine} {}
 {
-	\par \vspace{-2pt} \noindent
-	\begin {tikzpicture}
-	\fill [StatblockRule] ( 0, 0 ) -- ( 0, 0.1 ) -- ( \linewidth, 0.05 );
-	\end {tikzpicture}
 	\par
+	\nointerlineskip
+	\vspace{1pt}
+	\noindent
+	\textcolor{StatblockRule}{ \rule{\linewidth}{0.8pt} }
+	\par
+	\vspace{1pt}
 }
 
 % \end{noindent}

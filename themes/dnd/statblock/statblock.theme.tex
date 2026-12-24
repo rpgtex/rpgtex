@@ -99,13 +99,11 @@
 	}
 
 	\begin{RpgStatBox}[\__dnd_statBoxOptions]
-
-		\bool_if:NT\__dnd_statTwocol{ \begin{multicols}{2} }
 }
 
 \cs_set_protected_nopar:Npn\__stat_end:
 {
-		\bool_if:NT\__dnd_statTwocol { \end{multicols} } 
+		\__dnd_statColumnsEnd: 
 	\end{RpgStatBox}
 	 
 	\tl_if_blank:eF{\__dnd_statFloat}

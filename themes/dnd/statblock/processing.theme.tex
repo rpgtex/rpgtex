@@ -121,6 +121,14 @@
 
 
 \tl_clear_new:N \__dnd_statProcessedSkills %%storage for skills (& expertise) after processing
+\tl_clear_new:N \__dnd_statInitiativeScore %% 10 + the initiative bonus (+/- 5), or empty if the initiative is printed as written
+\tl_clear_new:N \__dnd_initiativeOverride
+\int_zero_new:N \__dnd_initiativeValue
+\int_zero_new:N \__dnd_initiativeProficiency
+\int_zero_new:N \__dnd_initiativeAdvantage
+\bool_if_exist:NF \__dnd_initiativeKnown { \bool_new:N \__dnd_initiativeKnown }
+\str_clear_new:N \__dnd_integerStr
+\bool_if_exist:NF \__dnd_integerBool { \bool_new:N \__dnd_integerBool }
 
 %%%%%%%%%%%%%%%%%%%%%%%
 %% Preprocessing
@@ -248,13 +256,76 @@
 		\RpgJoin{,~}{\__dnd_statSenses}{\RpgString{passive-perception}{\__dnd_statPP}}
 	}
 
-	%% Checks if a manual initiative value was passed
+	%% Computes the initiative bonus and score from the initiative property, a comma-separated list of:
+	%%   proficient / expert	adds the proficiency bonus (or twice it) to the Dexterity modifier (or proficiency / expertise)
+	%%   advantage / disadvantage	adds 5 to the score (or takes 5 from it): the bonus is unchanged, and the two cancel
+	%%   a whole number			the bonus itself (such as +7), in place of the Dexterity modifier and any proficiency
+	%% The score is always 10 + the bonus (+/- 5). If any item is not one of these, the whole property is printed as
+	%% written, with no score
 	\cs_set_protected_nopar:Npn \__dnd_checkInitiative:
 	{
-		\tl_if_blank:eT{\__dnd_statInitiativeBonus}
+		\bool_set_true:N \__dnd_initiativeKnown
+		\int_zero:N \__dnd_initiativeProficiency
+		\int_zero:N \__dnd_initiativeAdvantage
+		\tl_clear:N \__dnd_initiativeOverride
+		\exp_args:NV \clist_map_inline:nn \__dnd_statInitiativeBonus
 		{
-			\tl_set:Ne\__dnd_statInitiativeBonus{\__dnd_format_signed_integer:N \__dnd_dexMod}
+			\str_case:enF { \str_casefold:n {##1} }
+			{
+				{proficient}	{ \int_set:Nn \__dnd_initiativeProficiency { 1 } }
+				{proficiency}	{ \int_set:Nn \__dnd_initiativeProficiency { 1 } }
+				{expert}		{ \int_set:Nn \__dnd_initiativeProficiency { 2 } }
+				{expertise}		{ \int_set:Nn \__dnd_initiativeProficiency { 2 } }
+				{advantage}		{ \int_incr:N \__dnd_initiativeAdvantage }
+				{disadvantage}	{ \int_decr:N \__dnd_initiativeAdvantage }
+			}
+			{
+				\__dnd_ifInteger:nTF {##1}
+				{ \tl_set:Nn \__dnd_initiativeOverride {##1} }
+				{
+					\bool_set_false:N \__dnd_initiativeKnown
+					\clist_map_break:
+				}
+			}
 		}
+		\bool_if:NTF \__dnd_initiativeKnown
+		{
+			\tl_if_empty:NTF \__dnd_initiativeOverride
+			{
+				\int_set:Nn \__dnd_initiativeValue
+				{ \__dnd_dexMod + \__dnd_initiativeProficiency * ( \__dnd_statPB ) }
+			}
+			{
+				\int_set:Nn \__dnd_initiativeValue { \__dnd_initiativeOverride }
+			}
+			\tl_set:Ne \__dnd_statInitiativeBonus
+			{ \__dnd_format_signed_integer:N { \int_use:N \__dnd_initiativeValue } }
+			\tl_set:Ne \__dnd_statInitiativeScore
+			{ \int_eval:n { 10 + \__dnd_initiativeValue + 5 * \int_sign:n { \__dnd_initiativeAdvantage } } }
+		}
+		{
+			\tl_clear:N \__dnd_statInitiativeScore
+		}
+	}
+
+	%% Whether #1 is a whole number, with an optional sign: true for 7, +7 and -1; false for +7 (advantage), or a macro
+	\prg_set_conditional:Npnn \__dnd_ifInteger:n #1 { TF }
+	{
+		\str_set:Ne \__dnd_integerStr { \tl_trim_spaces:e { \tl_to_str:n {#1} } }
+		\exp_args:Nne \str_if_in:nnT { +- } { \str_head:N \__dnd_integerStr }
+		{
+			\str_set:Ne \__dnd_integerStr { \str_tail:N \__dnd_integerStr }
+		}
+		\bool_set:Nn \__dnd_integerBool { ! \str_if_empty_p:N \__dnd_integerStr }
+		\str_map_inline:Nn \__dnd_integerStr
+		{
+			\str_if_in:nnF { 0123456789 } {##1}
+			{
+				\bool_set_false:N \__dnd_integerBool
+				\str_map_break:
+			}
+		}
+		\bool_if:NTF \__dnd_integerBool { \prg_return_true: } { \prg_return_false: }
 	}
 
 
