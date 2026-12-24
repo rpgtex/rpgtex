@@ -6,7 +6,7 @@
 % \begin{noindent}
 
 
-%% Parses input of the form { #d# | d# | #d# ± # | d# ± #}
+%% Parses input of the form { #d# | d# | #d# ± # | d# ± #}, where d may also be the language's dice letter (1W6 in German)
 %%Final argument (the ± term) can be arbitrary arithmetic statements
 %% Output format depends on the theme
 \DeclareDocumentCommand { \RpgDice } { m }
@@ -23,58 +23,163 @@
 }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Dice parsing Regex
+% Dice parsing
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \cs_new:Nn		\__rpg_DiceFormatter:nnn{#1\RpgString{dice-letter}#2#3}						 % This is where the RpgThemeDiceFormat is stored
-%% TODO: accept each language's dice letter as well as d/D (German 1W6), through a per-language regex: compiled once by
-%% a helper (\RpgDiceAcceptLetters{language}{letters}) and copied into place when the language is applied (see the
-%% strings module). d/D must always be accepted, so that 1d6 works in every language
-\regex_const:Nn	\__rpg_ValidDiceRegex	{ \A\s*(\d*)[dD](\d+)(.*)\s*\Z } % This regex matches allowed input strings
 
-
-% Define the temporary values we store things in (not technically needed due to their types, but good practice)
-\seq_new:N		\__rpg_diceArgs
+% Define the temporary values we store things in
 \tl_new:N		\__rpg_diceNumber
 \tl_new:N		\__rpg_diceSides
 \tl_new:N		\__rpg_diceMod
+\fp_new:N		\__rpg_diceModValue
+\str_new:N		\__rpg_diceLetter
+\str_new:N		\__rpg_diceLetters
 
 %% Parse an input string of the form (ndx + m) into (n,x,m), and pass these on to the formatter
-%% Allows n to be missing, and evaluates m from floating point expressions
+%% The input is read in order: the count (digits, possibly none), a dice letter, the sides (at least one digit), and
+%% the rest as the modifier, evaluated as a floating point expression. Anything else is printed as given
+%% The dice letter is d, or the current language's (the dice-letter string, such as W in German), in either case; a
+%% language letter of more than one character is not accepted, so that only d works there. Reading in order (rather
+%% than with a regex) makes the accepted letters a plain list, and is faster
 \cs_new_protected:Npn \__rpg_DiceParse:n #1
 {
 	\group_begin:
-	\regex_extract_once:NnNTF { \__rpg_ValidDiceRegex } { #1 } \__rpg_diceArgs
-	{
-		\seq_pop_left:NN \__rpg_diceArgs \__tmpStr			% First element is the string (discard)
-		\seq_pop_left:NN \__rpg_diceArgs \__rpg_diceNumber	% # of dice
-		\seq_pop_left:NN \__rpg_diceArgs \__rpg_diceSides	% # of sides
-		\seq_pop_left:NN \__rpg_diceArgs \__rpg_diceMod		% modifier
+		\tl_clear:N \__rpg_diceNumber
+		\tl_clear:N \__rpg_diceSides
+		\tl_clear:N \__rpg_diceMod
+		\str_set:Ne \__rpg_diceLetter { \str_casefold:e { \RpgString{dice-letter} } }
+		\str_set:Ne \__rpg_diceLetters
+		{ d \int_compare:nNnT { \str_count:N \__rpg_diceLetter } = {1} { \__rpg_diceLetter } }
 
+		%% the parsing functions (below) leave the first of these if the input is a valid dice string, and the second if not
+		\__rpg_diceCount:w #1 \q_nil \q_stop
+		{
+			%% evaluate the dice mod using the standard floating point arithmetic parser (0 if there is none)
+			\fp_set:Nn \__rpg_diceModValue { \tl_if_blank:VTF \__rpg_diceMod {0} {\__rpg_diceMod} }
 
-		%% Evaluate the dice mod using standard floating point arithmetic parser 
-		\fp_set:Nn \__rpg_evaluatedMod {
-			\tl_if_empty:NTF \__rpg_diceMod
-			{	%(if no diceMod present, set it equal to 0) 
-				0
-			}
-			{
-				\__rpg_diceMod
-			}
+			% --- Pass everything to the formatter ---
+			\__rpg_DiceFormatter:nnn
+			{ \__rpg_diceNumber }	% #1: Number/Dice Count
+			{ \__rpg_diceSides }	% #2: Size of dice
+			{ \fp_compare:nNnF { \__rpg_diceModValue } < {0} {+} \fp_use:N \__rpg_diceModValue } % #3 final computed modifier (with + if positive)
 		}
-
-
-		% --- Pass everything to the formatter ---
-		\__rpg_DiceFormatter:nnn
-		{ \__rpg_diceNumber }     % #1: Number/Dice Count 
-		{ \__rpg_diceSides  }      % #2: Size of dice
-		{ \fp_compare:nNnF { \fp_use:N \__rpg_evaluatedMod } { < } { 0 }{+}\fp_use:N \__rpg_evaluatedMod} % #3 final computed modifier (with + if positive)
-	}
-	{
-		%% If a bad string is passed, we do not formatting; just return the input string
-		#1
-	}
+		{
+			%% If a bad string is passed, we do no formatting; just return the input string
+			#1
+		}
 	\group_end:
 }
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Parsing helpers
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Each takes the next token of the input (#1) and the rest of it (#2, ending in \q_nil), and finally leaves the first
+%% of the two branches which follow \q_stop if the input was valid, or the second if not
+%% Taking a token skips any spaces before it, so a number ends wherever the rest begins with a space (1 2d6 is not
+%% read as 12d6, and 2d1 0 is not valid), and the sides must follow the dice letter directly
+
+%% The count: digits, until the dice letter
+\cs_new_protected:Npn \__rpg_diceCount:w #1 #2 \q_stop
+{
+	\__rpg_diceIfDigit:nTF {#1}
+	{
+		\tl_put_right:Nn \__rpg_diceNumber {#1}
+		\tl_if_head_is_space:nTF {#2}
+		{ \__rpg_diceLetter:w #2 \q_stop }
+		{ \__rpg_diceCount:w #2 \q_stop }
+	}
+	{ \__rpg_diceLetter:w #1 #2 \q_stop }
+}
+
+%% The dice letter, which the sides must follow directly
+\cs_new_protected:Npn \__rpg_diceLetter:w #1 #2 \q_stop
+{
+	\__rpg_diceIfLetter:nTF {#1}
+	{
+		\tl_if_head_is_space:nTF {#2}
+		{ \__rpg_diceFail:w #2 \q_stop }
+		{ \__rpg_diceSidesFirst:w #2 \q_stop }
+	}
+	{ \__rpg_diceFail:w #2 \q_stop }
+}
+
+%% The first digit of the sides, which must be present
+\cs_new_protected:Npn \__rpg_diceSidesFirst:w #1 #2 \q_stop
+{
+	\__rpg_diceIfDigit:nTF {#1}
+	{
+		\tl_put_right:Nn \__rpg_diceSides {#1}
+		\tl_if_head_is_space:nTF {#2}
+		{ \__rpg_diceAfterSides:w #2 \q_stop }
+		{ \__rpg_diceSides:w #2 \q_stop }
+	}
+	{ \__rpg_diceFail:w #2 \q_stop }
+}
+
+%% The rest of the sides; what follows them (up to the \q_nil) is the modifier
+\cs_new_protected:Npn \__rpg_diceSides:w #1 #2 \q_stop
+{
+	\__rpg_diceIfDigit:nTF {#1}
+	{
+		\tl_put_right:Nn \__rpg_diceSides {#1}
+		\tl_if_head_is_space:nTF {#2}
+		{ \__rpg_diceAfterSides:w #2 \q_stop }
+		{ \__rpg_diceSides:w #2 \q_stop }
+	}
+	{
+		\quark_if_nil:nF {#1} { \__rpg_diceSetMod:w #1 #2 \q_stop }
+		\use_i:nn
+	}
+}
+%% After a space which ends the sides: a digit would continue the number (2d1 0), so is not allowed
+\cs_new_protected:Npn \__rpg_diceAfterSides:w #1 #2 \q_stop
+{
+	\__rpg_diceIfDigit:nTF {#1}
+	{ \__rpg_diceFail:w #2 \q_stop }
+	{
+		\quark_if_nil:nF {#1} { \__rpg_diceSetMod:w #1 #2 \q_stop }
+		\use_i:nn
+	}
+}
+\cs_new_protected:Npn \__rpg_diceSetMod:w #1 \q_nil \q_stop
+{
+	\tl_set:Nn \__rpg_diceMod {#1}
+}
+\cs_new:Npn \__rpg_diceFail:w #1 \q_stop { \use_ii:nn }
+
+%% Whether #1 is a single digit
+\prg_new_conditional:Npnn \__rpg_diceIfDigit:n #1 {TF}
+{
+	\tl_if_single_token:nTF {#1}
+	{
+		\token_if_other:NTF #1
+		{
+			\bool_lazy_and:nnTF { \int_compare_p:nNn {`#1} > {47} } { \int_compare_p:nNn {`#1} < {58} }
+			{ \prg_return_true: }
+			{ \prg_return_false: }
+		}
+		{ \prg_return_false: }
+	}
+	{ \prg_return_false: }
+}
+
+%% Whether #1 is one of the accepted dice letters, in either case
+\prg_new_protected_conditional:Npnn \__rpg_diceIfLetter:n #1 {TF}
+{
+	\tl_if_single_token:nTF {#1}
+	{
+		\token_if_letter:NTF #1
+		{
+			\str_if_in:NeTF \__rpg_diceLetters { \str_casefold:n {#1} }
+			{ \prg_return_true: }
+			{ \prg_return_false: }
+		}
+		{ \prg_return_false: }
+	}
+	{ \prg_return_false: }
+}
+\cs_generate_variant:Nn \str_casefold:n {e}
+\prg_generate_conditional_variant:Nnn \str_if_in:Nn {Ne} {TF}
 % \end{noindent}
 \ExplSyntaxOff

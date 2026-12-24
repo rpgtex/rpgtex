@@ -37,8 +37,9 @@
 {
 	\gdef\currentRpgRowStyle{#1}#1\ignorespaces
 }
-% Matches {, }, >,  , and any other character
-\regex_const:Nn \__rpg_TablePreambleRegex {\|+|>\s*{.*}\s*\S|\S}
+\tl_new:N	\__rpg_tablePreamble		%% the column specification, with the header row style added to each column
+\bool_new:N	\__rpg_tableFirstCol		%% whether the column being read is the first
+\bool_new:N	\__rpg_tableColMarked		%% whether the column being read has had its style added (before its first >)
 
 
 
@@ -162,43 +163,120 @@
 		\begin{#1} {\__rpg_tableWidth} {#2}
 	}
 	{
-		%%% Uses a regex to automatically parse the column specifiers and apply UK TeX FAQ fix 282 to a row
-		%%% This allows automatic formatting of the entire first row 
-		%%% This is inspired by but rewritten from the original DnD-Latex-5e-Template package to allow i.e. "|"
-		\regex_extract_all:NnNTF \__rpg_TablePreambleRegex {#2} \l_tmpa_seq
-		{
-			\bool_set_true:N \__rpg_tableFirstCol
-				\seq_map_inline:Nn \l_tmpa_seq
-				{
-					\regex_match:nnTF {^\|+$} {##1}
-					{
-						% a rule token — pass through completely untouched
-						\seq_put_right:Nn \l_tmpb_seq {##1}
-					}
-					{
-						% a real column
-						\bool_if:NTF \__rpg_tableFirstCol
-						{
-							\seq_put_right:Nn \l_tmpb_seq {`##1}
-							\bool_set_false:N \__rpg_tableFirstCol
-						}
-						{
-							\seq_put_right:Nn \l_tmpb_seq {^##1}
-						}
-					}
-				}
-				\tl_set:Nn \l_tmpa_tl {\seq_use:Nn \l_tmpb_seq {}}
-				\use:x { \exp_not:n {\begin}{#1}{\__rpg_tableWidth}{\l_tmpa_tl} }
-				\RpgRowStyle{\RpgFontTableHeader}
-		}
-		{
-			%% If we can't parse the table, then the formatting is not applied
-			\begin{#1} {\__rpg_tableWidth} {#2}
-		}
+		%%% Adds a style column to each column of the specification (UK TeX FAQ 282), so that \RpgRowStyle styles the
+		%%% whole of the first row. This is inspired by but rewritten from the original DnD-Latex-5e-Template package
+		\__rpg_tablePreambleParse:n {#2}
+		\use:e { \exp_not:N \begin{#1} {\exp_not:V \__rpg_tableWidth} {\exp_not:V \__rpg_tablePreamble} }
+		\RpgRowStyle{\RpgFontTableHeader}
 	}
 		%%table contents!
 		#3
 	\end{#1}
+	}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Column specification parser
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Reads a column specification in order, and copies it into \__rpg_tablePreamble, adding ` before the first column and
+%% ^ before each other column (before the column's first >{...}, if it has any). Rules (|), and @{...} and !{...},
+%% are not columns, so are copied unchanged. Arguments are read as TeX arguments, so braces nest as they should
+%% A column type made with \newcolumntype (such as Y, w{c}{2cm}, or a document's own) is replaced by its definition,
+%% as array does: its rewrite macro reads its own arguments, and leaves \NC@find before the definition, which is set
+%% here to carry on reading. *{n}{spec} is replaced by n copies of spec
+%% Arguments:	#1 The column specification
+\cs_new_protected:Npn \__rpg_tablePreambleParse:n #1
+{
+	\tl_clear:N \__rpg_tablePreamble
+	\bool_set_true:N \__rpg_tableFirstCol
+	\bool_set_false:N \__rpg_tableColMarked
+	\group_begin:
+		\cs_set_eq:NN \NC@find \__rpg_tablePreambleNext:w
+		\__rpg_tablePreambleNext:w #1 \q_nil \q_stop
+	\exp_args:NNNV \group_end:
+	\tl_set:Nn \__rpg_tablePreamble \__rpg_tablePreamble
+}
+
+%% Reads the next token of the specification (#1), with the rest of it in #2
+\cs_new_protected:Npn \__rpg_tablePreambleNext:w #1 #2 \q_stop
+{
+	\quark_if_nil:nF {#1}
+	{
+		\str_case_e:nnF { \tl_to_str:n {#1} }
+		{
+			{ | }	{ \__rpg_tablePreambleAdd:nw { | } #2 \q_stop }
+			{ @ }	{ \__rpg_tablePreambleWithArg:nw { @ } #2 \q_stop }
+			{ ! }	{ \__rpg_tablePreambleWithArg:nw { ! } #2 \q_stop }
+			{ < }	{ \__rpg_tablePreambleWithArg:nw { < } #2 \q_stop }
+			{ > }
+			{
+				\__rpg_tablePreambleMark:
+				\__rpg_tablePreambleWithArg:nw { > } #2 \q_stop
+			}
+			{ * }	{ \__rpg_tablePreambleRepeat:nnw #2 \q_stop }
+			{ l }	{ \__rpg_tablePreambleColumn:nw { l } #2 \q_stop }
+			{ c }	{ \__rpg_tablePreambleColumn:nw { c } #2 \q_stop }
+			{ r }	{ \__rpg_tablePreambleColumn:nw { r } #2 \q_stop }
+			{ X }	{ \__rpg_tablePreambleColumn:nw { X } #2 \q_stop }
+			{ p }	{ \__rpg_tablePreambleSized:nw { p } #2 \q_stop }
+			{ m }	{ \__rpg_tablePreambleSized:nw { m } #2 \q_stop }
+			{ b }	{ \__rpg_tablePreambleSized:nw { b } #2 \q_stop }
+		}
+		{
+			%% a column type made with \newcolumntype is replaced by its definition; anything else is taken to be a column
+			\cs_if_exist:cTF { NC@rewrite@ \tl_to_str:n {#1} }
+			{ \use:c { NC@rewrite@ \tl_to_str:n {#1} } #2 \q_stop }
+			{ \__rpg_tablePreambleColumn:nw {#1} #2 \q_stop }
+		}
+	}
+}
+
+%% Copies #1 into the specification, and carries on
+\cs_new_protected:Npn \__rpg_tablePreambleAdd:nw #1
+{
+	\tl_put_right:Nn \__rpg_tablePreamble {#1}
+	\__rpg_tablePreambleNext:w
+}
+
+%% Copies #1 and its argument #2 (such as >{...}), and carries on
+\cs_new_protected:Npn \__rpg_tablePreambleWithArg:nw #1 #2
+{
+	\__rpg_tablePreambleAdd:nw { #1 {#2} }
+}
+
+%% A column with no argument (#1), or with a width (#2)
+\cs_new_protected:Npn \__rpg_tablePreambleColumn:nw #1
+{
+	\__rpg_tablePreambleMark:
+	\bool_set_false:N \__rpg_tableFirstCol
+	\bool_set_false:N \__rpg_tableColMarked
+	\__rpg_tablePreambleAdd:nw {#1}
+}
+\cs_new_protected:Npn \__rpg_tablePreambleSized:nw #1 #2
+{
+	\__rpg_tablePreambleColumn:nw { #1 {#2} }
+}
+
+%% Adds the style column to the column being read, unless it has one already
+\cs_new_protected:Npn \__rpg_tablePreambleMark:
+{
+	\bool_if:NF \__rpg_tableColMarked
+	{
+		\bool_if:NTF \__rpg_tableFirstCol
+		{ \tl_put_right:Nn \__rpg_tablePreamble { ` } }
+		{ \tl_put_right:Nn \__rpg_tablePreamble { ^ } }
+		\bool_set_true:N \__rpg_tableColMarked
+	}
+}
+
+%% *{#1}{#2}: reads #1 copies of #2, then the rest (#3)
+\cs_new_protected:Npn \__rpg_tablePreambleRepeat:nnw #1 #2 #3 \q_stop
+{
+	\use:e
+	{
+		\exp_not:N \__rpg_tablePreambleNext:w
+		\prg_replicate:nn {#1} { \exp_not:n {#2} }
+		\exp_not:n {#3} \exp_not:N \q_stop
 	}
 }
 % \end{noindent}

@@ -116,9 +116,9 @@
 	\tl_set:Nn \__rpg_numberGroupDigits {#1}
 }
 
-%% by default, the separator is the language's (a separator set explicitly replaces it, in every language)
+%% by default, the separator and the digits are the language's (a value set explicitly replaces it, in every language)
 \RpgNumberSetSeparator{\RpgString{number/group-separator}}
-\RpgNumberSetDigits{4}
+\RpgNumberSetDigits{\int_use:N \__rpg_NumberGroupDigits}
 
 
 %%%%%%%%%%%%%%%%

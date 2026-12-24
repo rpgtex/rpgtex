@@ -171,13 +171,13 @@
 		{
 			Parses a dice expression of the form \texttt{<count>d<sides><modifier>} and typesets it in the format defined by the theme. The expression must satisfy the following rules:
 			\begin{itemize}
-				\item It contains a dice symbol (\texttt{d} or \texttt{D}), immediately followed by the number of sides.
+				\item It contains a dice symbol, immediately followed by the number of sides. The symbol is \texttt{d}, or the dice letter of the current language (such as \texttt{W} in German), compared in a case-insensitive fashion. The dice symbol rendered may differ from the one typed.
 				\item The dice symbol may be preceded by the number of dice. If it is omitted, the theme determines how the expression is displayed.
 				\item Anything following the number of sides is treated as the modifier, which may be any numerical expression (such as \texttt{+3*2}). It is evaluated to a single number before being displayed.
 			\end{itemize}
-			Leading and trailing spaces are ignored. If the expression does not match this form, it is printed unchanged.
+			Spaces may separate the count from the dice symbol, and the number of sides from the modifier, but may not split a number, or separate the dice symbol from the number of sides. If the expression does not match this form, it is printed unchanged.
 
-			The expression must always use \texttt{d} or \texttt{D}, whatever the language, but the output follows it: in German, \texttt{2d6} is typeset as `2W6'.
+			The output always uses the language's dice letter: in German, both \texttt{2d6} and \texttt{2w6} are typeset as `2W6'. Since \texttt{d} is accepted in every language, it is the safest choice for text which may appear in more than one language.
 
 			\RpgGetExample{cmd-dice}
 		}
@@ -219,7 +219,7 @@
 		}
 		\RpgFunction{RpgNumberSetDigits}{\param{count}}
 		{
-			Sets the minimum number of digits a number must have before \cmd{RpgNumber} groups it. The default is 4, so that 1234 is typeset as `1,234'; with 5, four-digit numbers are left as they are.
+			Sets the minimum number of digits a number must have before \cmd{RpgNumber} groups it. By default, the count is the current language's \RpgPage[p]{S:SupportedLanguages}: 4 in English, so that 1234 is typeset as `1,234', but 5 in languages which leave four-digit numbers as they are (such as Polish, Spanish and Hungarian). A count set with this command overrides it, whatever the language.
 		}
 
 

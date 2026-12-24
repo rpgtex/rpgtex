@@ -5,6 +5,20 @@
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## [unreleased]
+
+### Translations & Strings
+* The number of digits a number needs before `\RpgNumber` groups it now follows the language: 4 in English (1,500), but 5 in Polish, Spanish and Hungarian, which leave four-digit numbers ungrouped (1500, but 15 000). A count set with `\RpgNumberSetDigits` still overrides it
+* `\RpgDice` accepts the current language's dice letter as well as `d`, in either case: in German, `\RpgDice{1W6}` and `\RpgDice{1w6}` work, as well as `\RpgDice{1d6}`. The accepted letter is the language's `dice-letter` string, so no further setting is needed
+* Added `\RpgStringNumberGrouping{language}{digits}` (and `\grouping{digits}` within `\RpgStringBlock`), which sets a language's number grouping. Like the plural rule, it is not a string, so a language which does not set one quietly uses English's
+
+### New Features
+* `RpgTable` accepts any column specification that `tabularx` does, and still styles the header row: columns with arguments (`p{3cm}`, `m{...}`, `w{c}{2cm}`), `@{...}`, `!{...}`, `<{...}`, repeats (`*{3}{c}`), any number of `>{...}`, and column types made with `\newcolumntype` (including ones with arguments). Previously only plain letters, rules and a single `>{...}` worked: anything else with braces gave a stream of errors, and a second `>{...}` column was left out of the header style. The specification is now read by a parser rather than a regular expression, which is also about 17 times faster
+
+### Bugfixes
+* `\RpgDice` no longer fails on an expression with a trailing space and no modifier (`\RpgDice{ 3d8 }` gave '0 (3d8+())' and an error). A space may now also separate the count from the dice letter (`2 d6`), but a space inside a number makes the expression invalid, so that it is printed as given (`2d1 0` was read as `2d1` with a modifier of 0)
+* `\RpgDice` is about two and a half times faster: it reads the expression in order, rather than with a regular expression
+
 ## [2.0.0-alpha.1] 2026-12-23
 
 A pre-release of 2.0.0. The final 2.0.0 will also restyle the dnd statblocks to match the 2024 layout, which is a further breaking change ([#21](https://github.com/rpgtex/rpgtex/issues/21)).
