@@ -31,6 +31,30 @@
 }
 %% whether the current row of an RpgTable is styled (as the header, or by \RpgRowStyle)
 \cs_new:Npn \SmokeRowStyled { \cs_if_eq:NNTF \currentRpgRowStyle \relax {plain} {styled} }
+
+%% Checks for the dnd statblock maths, which are only run in the dnd theme. They read the values the statblock computed,
+%% so are used within its body (which is set after the header, once every value is final)
+\cs_new_protected:Npn \SmokeIfDnd #1 { \str_if_eq:VnT \__rpg_Theme {dnd} {#1} }
+%% a value of the statblock: PB, CR, XP, LairXP, PP (passive Perception), InitiativeScore, InitiativeBonus
+\cs_new:Npn \SmokeStat #1 { \tl_use:c {__dnd_stat#1} }
+%% an ability's modifier
+\cs_new:Npn \SmokeMod #1 { \int_use:c {__dnd_#1Mod} }
+%% an ability's save, empty if the creature is not proficient in it
+\cs_new:Npn \SmokeSave #1 { \tl_use:c {__#1Save} }
+%% saves and the initiative bonus are stored with the statblock's (protected) signed-number formatter, which gives a
+%% true minus sign: they are checked with an expandable copy of it, which gives a hyphen instead
+\cs_new_protected:Npn \SmokeSignedCheck #1#2
+{
+	\group_begin:
+	\cs_set:Npn \__dnd_format_signed_integer:N ##1 { \int_compare:nNnTF {##1} < {0} {-} {+} \int_abs:n {##1} }
+	\SmokeCheck {#1} {#2}
+	\group_end:
+}
+%% the skills listed, in order, each with the multiple of the proficiency bonus it adds (2 for expertise), such as
+%% stealth=2,perception=1,
+\cs_new:Npn \SmokeSkills { \seq_map_function:NN \__dnd_statSkillHolder \__smoke_skill:n }
+\cs_new:Npn \__smoke_skill:n #1 { \__smoke_skill:Nnn #1 }
+\cs_new:Npn \__smoke_skill:Nnn #1#2#3 { #2=#3, }
 \ExplSyntaxOff
 
 \begin{document}
@@ -122,6 +146,59 @@
 \begin{RpgStat}{A Creature}
 	The body of the statblock.
 \end{RpgStat}
+
+\section{Statblock Maths}
+
+%% The values a dnd statblock computes. Non-default scores, and multi-word skills (in mixed case, with stray spaces, and
+%% one given twice), so that a silent lookup failure shows
+\SmokeIfDnd{
+	%% modifiers, saves (only proficient ones), skills (expertise first, each listed once), passive Perception with
+	%% proficiency, initiative with proficiency and advantage, and the XP of CR 5, and in its lair (that of CR 6)
+	\begin{RpgStat}{A Tested Creature}[str=18, dex=14, con=9, int=7, wis=13, cha=10, dex-save, wis-save, cr=5, lair,
+			skills={sleight of hand, Animal Handling , perception, stealth}, expertise={stealth}, initiative={proficient, advantage}]
+		\SmokeCheck{\SmokeMod{str} \SmokeMod{dex} \SmokeMod{con} \SmokeMod{int} \SmokeMod{wis} \SmokeMod{cha}}{4 2 -1 -2 1 0}
+		\SmokeSignedCheck{[\SmokeSave{str}] [\SmokeSave{dex}] [\SmokeSave{wis}]}{[] [+5] [+4]}
+		\SmokeCheck{\SmokeSkills}{stealth=2,sleight of hand=1,animal handling=1,perception=1,}
+		\SmokeCheck{\SmokeStat{PB} \SmokeStat{PP}}{3 14}
+		\SmokeSignedCheck{\SmokeStat{InitiativeBonus} \SmokeStat{InitiativeScore}}{+5 20}
+		\SmokeCheck{\SmokeStat{XP} \SmokeStat{LairXP}}{1800 2300}
+	\end{RpgStat}
+
+	%% a negative save; no challenge rating (CR 0, PB 2); a whole-number initiative; passive Perception without proficiency;
+	%% and lair XP given by hand
+	\begin{RpgStat}{A Weak Creature}[str=3, str-save, wis=11, initiative=+7, lair, lair-xp=12345]
+		\SmokeSignedCheck{\SmokeMod{str} \SmokeSave{str}}{-4 -2}
+		\SmokeCheck{\SmokeStat{CR} \SmokeStat{PB} \SmokeStat{XP} \SmokeStat{LairXP} \SmokeStat{PP}}{0 2 10 12345 10}
+		\SmokeSignedCheck{\SmokeStat{InitiativeBonus} \SmokeStat{InitiativeScore}}{+7 17}
+	\end{RpgStat}
+
+	%% the challenge rating from the proficiency bonus; expertise in Perception; initiative with expertise and disadvantage
+	\begin{RpgStat}{A Wise Creature}[pb=4, dex=12, wis=8, expertise={perception}, initiative={expert, disadvantage}]
+		\SmokeCheck{\SmokeStat{CR} \SmokeStat{XP} \SmokeStat{PP}}{9 5000 17}
+		\SmokeSignedCheck{\SmokeStat{InitiativeBonus} \SmokeStat{InitiativeScore}}{+9 14}
+	\end{RpgStat}
+
+	%% an initiative which is not understood is printed as written, with no score
+	\begin{RpgStat}{An Odd Creature}[initiative={+3 (Dex)}]
+		\SmokeSignedCheck{[\SmokeStat{InitiativeBonus}] [\SmokeStat{InitiativeScore}]}{[+3 (Dex)] []}
+	\end{RpgStat}
+
+	%% the proficiency bonus and XP across the table: a fraction, the top of the table, beyond it, and a challenge rating
+	%% between two rows (rounded, halves up)
+	\begin{RpgStat}{CR 1/2}[cr=1/2]\SmokeCheck{\SmokeStat{PB} \SmokeStat{XP}}{2 100}\end{RpgStat}
+	\begin{RpgStat}{CR 30}[cr=30]\SmokeCheck{\SmokeStat{PB} \SmokeStat{XP}}{9 155000}\end{RpgStat}
+	\begin{RpgStat}{CR 31}[cr=31]\SmokeCheck{\SmokeStat{PB} \SmokeStat{XP}}{9 175000}\end{RpgStat}
+	\begin{RpgStat}{CR 2.5}[cr=2.5]\SmokeCheck{\SmokeStat{PB} \SmokeStat{XP}}{2 700}\end{RpgStat}
+
+	%% skills named in the document's language, in any case
+	{
+		\RpgSetLanguage{german}
+		\begin{RpgStat}{Ein Wesen}[str=14, wis=12, skills={Athletik, wahrnehmung}]
+			\SmokeCheck{\SmokeSkills}{athletics=1,perception=1,}
+			\SmokeCheck{\SmokeStat{PP}}{13}
+		\end{RpgStat}
+	}
+}
 
 \section{Numbers \& Languages}
 

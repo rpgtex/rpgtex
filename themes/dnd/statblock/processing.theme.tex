@@ -148,12 +148,12 @@
 		\__dnd_storeAbilityModifier:n{##1}
 		\__dnd_storeSaveModifier:n{##1}
 	}
-	% % compute skill bonuses
-	\__dnd_statProcessSkills:
-	%
-	% % check if values provided; otherwise compute from default assumptions
+	% % check if values provided; otherwise compute from default assumptions. The passive Perception comes before the
+	% % skills, which add the proficiency in Perception to it
 	\__dnd_checkInitiative:
 	\__dnd_checkPP:
+	% % compute skill bonuses
+	\__dnd_statProcessSkills:
 
 	\bool_if:NT \__dnd_statIsSingular { \tl_clear:N \__dnd_statArticle }
 }
@@ -484,19 +484,12 @@
 		\tl_set:Ne \l_tmpa_tl {\prop_item:Nn \__dnd_Skills {#1}}
 		\tl_set:Ne\l_tmpa_tl{\__dnd_format_signed_integer:N{\fp_eval:n{\l_tmpa_tl + +#2*\__dnd_statPB}}}
 		\RpgString{skill/#1}~\l_tmpa_tl
-
-		\bool_if:NT{\__dnd_searchPerception}
-		{
-			\str_if_eq:nnT {#1} {perception}
-			{
-				\tl_set:Ne{\__dnd_statPP}{\fp_eval:n{\__dnd_statPP +#2*\__dnd_statPB}}
-			}
-		}
 	}
 
 	%% Adds a skill to the list, with #2 times the proficiency bonus. Each of the D&D skills is only listed once, the first
 	%% time it is seen (so expertise, which is processed first, wins over proficiency, and a skill given twice in the same
-	%% list appears once); anything else (such as a manual override) is always listed, as written.
+	%% list appears once); anything else (such as a manual override) is always listed, as written. Perception also adds
+	%% to the passive Perception, unless one was given
 	\cs_set_protected:Npn \__dnd_statAddSkill:nn #1 #2
 	{
 		\__dnd_statParseSkill:n {#1}
@@ -507,6 +500,13 @@
 				\seq_put_right:NV \__dnd_statSkillsSeen \__dnd_statSkillKey
 				\seq_put_right:Ne \__dnd_statSkillHolder
 				{ \exp_not:N \__dnd_statComputeBonuses:nn { \__dnd_statSkillKey } {#2} }
+				\bool_if:NT \__dnd_searchPerception
+				{
+					\str_if_eq:VnT \__dnd_statSkillKey {perception}
+					{
+						\tl_set:Ne \__dnd_statPP { \fp_eval:n { \__dnd_statPP + #2 * \__dnd_statPB } }
+					}
+				}
 			}
 		}
 		{

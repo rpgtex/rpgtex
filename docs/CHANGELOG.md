@@ -43,6 +43,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 * The default theme's sans-serif text (the titles and headers of tables, the titles of tips and sidebars, and statblock sections) uses its own family, `\lrsans` (Latin Modern Sans, as before), rather than `\sffamily`, so that it follows the script
 
 ### Bugfixes
+* A dnd statblock's passive Perception is computed with its other values, before anything is printed. Proficiency in Perception was previously added while the skills were being printed, so the passive Perception was only right where it followed the skills line, and wrong anywhere else (such as in the body of the statblock)
 * A dnd statblock short name (such as `\name`, `\spell` or `choices`) which the document or a package has already defined keeps that meaning, as before, but now gives a warning, once for each name, naming the long form to use instead (such as `\RpgStatName`). Previously the statblock silently used the document's command
 * Switching from the dnd theme to another no longer leaves statblocks and spells running the dnd theme's code without its strings (dozens of errors on each `RpgStat` or `RpgSpell`, even after a switch in the preamble): no theme but dnd set their formats, so nothing replaced them
 * The dnd theme's narration box no longer logs 'Missing character: There is no ; in font nullfont' (a stray semicolon after the loop which draws its corner dots)
