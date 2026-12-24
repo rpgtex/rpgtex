@@ -21,18 +21,18 @@
 	BoldItalicFont=*-BoldItalic,
 ]
 
-%% GilliusRpg, bundled with the theme: Gillius ADF No2 with the letters it lacks added (such as č, ą, ğ and ő), and
-%% Lato Heavy, scaled to match it, as its bold (Gillius's own bold is too light to stand out). It is built by
-%% scripts/make-gilliusrpg. Each face is given its path, rather than the family a Path, which would also be searched
-%% for the small caps
+%% GilliusRpg, bundled with the theme: Gillius ADF No2 with the letters it lacks added (such as č, ą, ğ and ő), Lato
+%% Heavy, scaled to match it, as its bold (Gillius's own bold is too light to stand out), and EB Garamond's small caps.
+%% It is built by scripts/make-gilliusrpg
 \RpgThemeCreateFamily{\gillius}{GilliusRpg}
 [
-	UprightFont = \__dnd_ThemeDir/fonts/GilliusRpg-Regular.otf,
-	ItalicFont = \__dnd_ThemeDir/fonts/GilliusRpg-Italic.otf,
-	BoldFont = \__dnd_ThemeDir/fonts/GilliusRpg-Bold.ttf,
-	BoldItalicFont = \__dnd_ThemeDir/fonts/GilliusRpg-BoldItalic.ttf,
-	SmallCapsFont=EBGaramond-Regular.otf,
-	SmallCapsFeatures = {Letters =SmallCaps},
+	Path = \__dnd_ThemeDir/fonts/,
+	UprightFont = *-Regular.otf,
+	ItalicFont = *-Italic.otf,
+	BoldFont = *-Bold.ttf,
+	BoldItalicFont = *-BoldItalic.ttf,
+	SmallCapsFont = *-SmallCaps.otf,
+	SmallCapsFeatures = {Letters = SmallCaps},
 ]
 
 

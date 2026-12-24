@@ -5,8 +5,8 @@ GilliusRpg is built from two typefaces, by scripts/make-gilliusrpg, and its face
     package on CTAN. Copyright (c) Arkandis Digital Foundry.
     Licensed under the GNU General Public License, version 2 or later, with the font exception (both below).
     Modified: the letters of Latin Extended-A (such as c with caron, a with ogonek, o with double acute) and a dotless
-    j were added, composed from the font's own letters and accents, and kerned as their base letters; the family was
-    renamed. The source of the modification is scripts/make-gilliusrpg, applied to the original fonts.
+    j were added, composed from the font's own letters and accents, and kerned as their base letters; its required
+    ligatures (which joined ae, oe, AE and OE into single letters) were removed; the family was renamed. The source of the modification is scripts/make-gilliusrpg, applied to the original fonts.
 
   GilliusRpg-Bold.ttf, GilliusRpg-BoldItalic.ttf
     From Lato Heavy and Lato Heavy Italic, version 2.015, by Lukasz Dziedzic (tyPoland), as distributed in the lato
@@ -15,6 +15,12 @@ GilliusRpg is built from two typefaces, by scripts/make-gilliusrpg, and its face
     Licensed under the SIL Open Font License, Version 1.1 (below).
     Modified: scaled to 95%, cut down to the characters of the regular faces, hinting removed, the vertical metrics set
     to Gillius's, and renamed (a modified version may not use the Reserved Font Name "Lato").
+
+  GilliusRpg-SmallCaps.otf
+    From EB Garamond Regular, version 1.001, as distributed in the ebgaramond package on CTAN. Copyright 2017 The EB
+    Garamond Project Authors (https://github.com/octaviopardo/EBGaramond12).
+    Licensed under the SIL Open Font License, Version 1.1 (below).
+    Modified: cut down to the characters of the regular faces, hinting removed, and renamed.
 
 
 ========================================================================================================================
@@ -377,7 +383,7 @@ Public License instead of this License.
 
 
 ========================================================================================================================
-SIL Open Font License, Version 1.1 (applies to GilliusRpg-Bold.ttf and GilliusRpg-BoldItalic.ttf)
+SIL Open Font License, Version 1.1 (applies to GilliusRpg-Bold.ttf, GilliusRpg-BoldItalic.ttf and GilliusRpg-SmallCaps.otf)
 ========================================================================================================================
 
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007

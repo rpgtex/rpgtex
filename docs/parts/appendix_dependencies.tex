@@ -64,11 +64,10 @@
 
 	\section{Fonts}
 
-		The \texttt{default} and \texttt{dnd} themes use fonts from the \TeX{} distribution, while the fonts of the \texttt{scifi} theme are distributed with \rpgtex{} itself, in \texttt{themes/scifi/fonts}. Fonts are only loaded when the \texttt{font} option is active. The \texttt{default} theme uses Latin Modern, which is part of every \TeX{} distribution; the \texttt{dnd} theme uses:
+		The \texttt{default} and \texttt{dnd} themes use fonts from the \TeX{} distribution, while the fonts of the \texttt{scifi} theme, and the GilliusRpg family of the \texttt{dnd} theme, are distributed with \rpgtex{} itself, in \texttt{themes/scifi/fonts} and \texttt{themes/dnd/fonts}. Fonts are only loaded when the \texttt{font} option is active. The \texttt{default} theme uses Latin Modern, which is part of every \TeX{} distribution; the \texttt{dnd} theme uses:
 		\begin{itemize}
 			\item \texttt{texgyrebonum-*.otf} (\texttt{tex-gyre}): TeX Gyre Bonum, the main body font.
 			\item \texttt{EBGaramond-Regular.otf} (\texttt{ebgaramond}): EB Garamond, used for small capitals.
 			\item \texttt{KpSans-*.otf} and \texttt{KpRoman-*.otf} (\texttt{kpfonts-otf}): Kp-Fonts, used for titles and table headings.
-			\item \texttt{GilliusADFNo2-*.otf} (\texttt{gillius}): Gillius ADF No2, used for subtitles and table text.
-			\item \texttt{Lato-Heavy.ttf} and \texttt{Lato-HeavyItalic.ttf} (\texttt{lato}): Lato, used for the bold of Gillius.
+			\item \texttt{GilliusRpg-*} (distributed with the theme): GilliusRpg, used for statblocks, subtitles and table text. It is built from Gillius ADF No2 (\texttt{gillius}), Lato Heavy (\texttt{lato}) and EB Garamond (\texttt{ebgaramond}) by \texttt{scripts/make-gilliusrpg}, which is only needed to rebuild it; their licences are in \texttt{themes/dnd/fonts/GilliusRpg-LICENSE.txt}.
 		\end{itemize}

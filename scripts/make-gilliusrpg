@@ -2,22 +2,28 @@
 ## Builds GilliusRpg, the sans-serif family of the dnd theme, into themes/dnd/fonts/:
 ##   GilliusRpg-Regular.otf, GilliusRpg-Italic.otf		Gillius ADF No2, with the letters it lacks added
 ##   GilliusRpg-Bold.ttf, GilliusRpg-BoldItalic.ttf	Lato Heavy, scaled to sit with Gillius
+##   GilliusRpg-SmallCaps.otf						EB Garamond, whose small caps the family uses (Gillius has none)
 ##
 ## Gillius has no letters beyond Latin-1 (it has no č, ą, ğ or ő, so Czech, Polish, Turkish and Hungarian text loses
 ## letters), and its own bold is too light to stand out from its regular text. So:
 ##   - the letters of Latin Extended-A are composed from Gillius's own base letters and accents, placed as Gillius places
 ##     them in the accented letters it has (the caron at the height of the one in š, and so on). The caron of ď, ť, ľ
 ##     and Ľ is an apostrophe beside the stem, as usual. Each new letter is kerned as its base letter is;
+##   - Gillius's required ligatures (rlig, which every engine applies) are removed: they turn ae, oe, AE and OE into
+##     æ, œ, Æ and Œ, so that "Faerie" printed as "Færie";
 ##   - the bold is Lato Heavy, scaled by 95% so that its capitals match Gillius's, and cut down to the characters of the
 ##     regular faces. Lato's Cyrillic and Greek are left out: in those scripts the theme falls back to another family.
-## The four faces share the family name GilliusRpg, so they are paired as regular, italic, bold and bold italic.
+##   - the small caps are EB Garamond's (as the theme used before), cut down in the same way. It is bundled so that
+##     every face of the family is in the theme's folder: fontspec looks for all of a family's faces in its Path.
+## The four main faces share the family name GilliusRpg, so they are paired as regular, italic, bold and bold italic.
 ##
 ## Lato's Reserved Font Name means that no modified version of it may be called Lato, and the family is renamed in any
 ## case, so that it never clashes with an installed Gillius. Gillius is licensed under the GPL (version 2 or later),
-## with the font exception, which is extended to this version; Lato under the SIL Open Font License 1.1. The licences
-## are written beside the fonts, in GilliusRpg-LICENSE.txt.
+## with the font exception, which is extended to this version; Lato and EB Garamond under the SIL Open Font License
+## 1.1. The licences are written beside the fonts, in GilliusRpg-LICENSE.txt.
 ##
-## The sources are read from TeX Live (the gillius and lato packages, found with kpsewhich). Requires fontTools.
+## The sources are read from TeX Live (the gillius, lato and ebgaramond packages, found with kpsewhich). Requires
+## fontTools (pip install fonttools).
 ##
 ## Usage:    scripts/make-gilliusrpg [output folder]      (default: themes/dnd/fonts)
 import math
@@ -38,7 +44,7 @@ FAMILY = 'GilliusRpg'
 BOLD_SCALE = 0.95
 MODIFIED = (' Modified for rpgtex as GilliusRpg: letters added (composed from the font\'s own letters and accents)'
 			' to the regular and italic, from Gillius ADF No2; the bold and bold italic scaled and cut down, from Lato'
-			' Heavy.')
+			' Heavy; the small caps cut down, from EB Garamond.')
 
 ## the accents which combine with a letter, by their combining character, and the font's own (spacing) accent
 ACCENTS = {
@@ -90,6 +96,12 @@ def main():
 		path = os.path.join(out, f'{FAMILY}-{style}.ttf')
 		save(font, path)
 		print(f'{path}: {len(font.getGlyphOrder())} glyphs')
+
+	font = cutDown(find('EBGaramond-Regular.otf'), characters)
+	rename(font, 'Regular', MODIFIED, family=f'{FAMILY} SmallCaps')
+	path = os.path.join(out, f'{FAMILY}-SmallCaps.otf')
+	save(font, path)
+	print(f'{path}: {len(font.getGlyphOrder())} glyphs')
 
 	missing = ''.join(c for c in SKIPPED)
 	print(f'Not composed (nothing to build them from): {missing}')
@@ -169,6 +181,7 @@ class Gillius:
 	## Composing
 
 	def extend(self):
+		self.dropRequiredLigatures()
 		self.makeDotlessJ()
 		self.measureAccents()
 		for codepoint in range(0x0100, 0x0180):
@@ -182,6 +195,24 @@ class Gillius:
 		os2.ulUnicodeRange1 |= 1 << 2		# Latin Extended-A
 		os2.usLastCharIndex = max(c for c in self.cmap if c < 0x10000)
 		return self.added
+
+	def dropRequiredLigatures(self):
+		## Gillius's rlig feature joins ae, oe, AE and OE into single letters, which is wrong for nearly every word
+		## (Faerie, Phoenix); and an engine always applies rlig. The feature is removed from each script and language
+		gsub = self.font['GSUB'].table
+		keep = [i for i, record in enumerate(gsub.FeatureList.FeatureRecord) if record.FeatureTag != 'rlig']
+		renumber = {old: new for new, old in enumerate(keep)}
+		gsub.FeatureList.FeatureRecord = [gsub.FeatureList.FeatureRecord[i] for i in keep]
+		gsub.FeatureList.FeatureCount = len(keep)
+		for script in gsub.ScriptList.ScriptRecord:
+			systems = [script.Script.DefaultLangSys] + [l.LangSys for l in script.Script.LangSysRecord]
+			for system in systems:
+				if system is None:
+					continue
+				system.FeatureIndex = [renumber[i] for i in system.FeatureIndex if i in renumber]
+				system.FeatureCount = len(system.FeatureIndex)
+				if system.ReqFeatureIndex != 0xFFFF:
+					system.ReqFeatureIndex = renumber.get(system.ReqFeatureIndex, 0xFFFF)
 
 	def makeDotlessJ(self):
 		## j without its dot (for ĵ): its outline without the contour above the x-height
@@ -434,7 +465,9 @@ class Gillius:
 ## Lato Heavy: the bold
 #########################################################################################################################
 
-def boldFace(path, characters, regular, style):
+def cutDown(path, characters):
+	## a font with only the characters of the regular faces and Latin Extended-A, keeping its features (such as its
+	## small caps) and glyph names, without hinting
 	font = TTFont(path)
 	options = subset.Options()
 	options.layout_features = ['*']
@@ -446,6 +479,11 @@ def boldFace(path, characters, regular, style):
 	subsetter = subset.Subsetter(options)
 	subsetter.populate(unicodes=characters | set(range(0x0100, 0x0180)))
 	subsetter.subset(font)
+	return font
+
+
+def boldFace(path, characters, regular, style):
+	font = cutDown(path, characters)
 
 	## scaling the units per em by 95%, then restoring the number, shrinks every outline and metric to 95%
 	upem = font['head'].unitsPerEm
@@ -468,9 +506,9 @@ def boldFace(path, characters, regular, style):
 	return font
 
 
-def rename(font, style, modified):
+def rename(font, style, modified, family=FAMILY):
 	## the family name, style names and PostScript name, with the copyright notices kept and the change noted
-	postscript = f'{FAMILY}-{style.replace(" ", "")}'
+	postscript = f'{family.replace(" ", "")}-{style.replace(" ", "")}'
 	table = font['name']
 	for record in list(table.names):
 		if record.nameID in (16, 17, 21, 22, 25):
@@ -478,10 +516,10 @@ def rename(font, style, modified):
 	copyright = table.getDebugName(0) or ''
 	for platform in [(3, 1, 0x409), (1, 0, 0)]:
 		table.setName(copyright + modified, 0, *platform)
-		table.setName(FAMILY, 1, *platform)
+		table.setName(family, 1, *platform)
 		table.setName(style, 2, *platform)
 		table.setName(f'{postscript};rpgtex', 3, *platform)
-		table.setName(f'{FAMILY} {style}', 4, *platform)
+		table.setName(f'{family} {style}', 4, *platform)
 		table.setName(postscript, 6, *platform)
 
 
