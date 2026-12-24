@@ -150,7 +150,6 @@
 	%% a twocolumn statblock splits into columns here, below the title, the rule and the subtitle
 	\__dnd_statColumnsBegin:
 	\__dnd_stat_basics:
-	\vspace{4pt}
 	\__dnd_stat_ability_scores:
 	\vspace{4pt}
 	\__dnd_stat_details:
@@ -180,6 +179,10 @@
 		}
 	}
 	\par
+	%% the boxes are one line to TeX, as deep as the rest of the taller box, so TeX would set the speed just below them.
+	%% The last line of each box ends with a \strut, and we are now at the bottom of that strut: giving TeX the strut's
+	%% depth as the depth of the last line puts the speed a normal line below it
+	\tex_prevdepth:D = \box_dp:N \strutbox \scan_stop:
 	\group_end:
 	\__dnd_statListBegin:
 	\item [\RpgString{speed-label}] \__dnd_statSpeed
@@ -191,6 +194,9 @@
 \cs_set_protected_nopar:Npn \__dnd_stat_ability_scores:
 {
 	\group_begin:
+	%% a fixed gap below the speed, rather than a full line's: the first line here is the small MOD and SAVE labels
+	\par \nointerlineskip
+	\vspace{3pt}
 	\noindent
 	\color{StatblockHeading}
 	\__dnd_statAbilityBlock:nnn { str, dex, con } { StatblockAbilityPhysical } { StatblockAbilityPhysicalMod }
@@ -204,17 +210,27 @@
 \cs_set_protected_nopar:Npn \__dnd_stat_details:
 {
 	%% Each item is wrapped in command that ensures it only appears
-	%% if the value is non-empty
+	%% if the value is non-empty, except the senses (which always have the passive Perception) and the languages
+	\__dnd_statImmunities:
 	\__dnd_statListBegin:
 
 	\__maybe_item:ne {skills}					{\__dnd_statProcessedSkills} %% use e variant to force expansion if empty
 	\__maybe_item:nn {damage-vuln}				{\__dnd_statDamageWeak}
 	\__maybe_item:nn {damage-resist}			{\__dnd_statDamageResist}
-	\__maybe_item:nn {damage-immune}			{\__dnd_statDamageImmune}
-	\__maybe_item:nn {condition-immune}		{\__dnd_statConditionImmune}
+	\__maybe_item:nn {damage-immune}			{\__dnd_statImmunitiesText}
+	\__maybe_item:nn {gear}						{\__dnd_statGear}
 	\__maybe_item:nn {senses}					{\__dnd_construct_perception:}
-	\__maybe_item:nn {languages}				{\__dnd_statLanguages}
-	\__maybe_item:nn {challenge}				{\RpgString{challenge-text}{\__dnd_statCR}{\RpgNumber{\__dnd_statXP}}{\__dnd_format_signed_integer:N{\__dnd_statPB}}}
+	\item [\RpgString{languages}]
+	\tl_if_blank:VTF \__dnd_statLanguages { \RpgString{languages-none} } { \__dnd_statLanguages }
+	\item [\RpgString{challenge}]
+	\RpgString{challenge-text}
+		{ \__dnd_statCR }
+		{
+			\bool_if:NTF \__dnd_statLair
+			{ \RpgString{xp-in-lair} { \RpgNumber{\__dnd_statXP} } { \RpgNumber{\__dnd_statLairXP} } }
+			{ \RpgString{xp-text} { \RpgNumber{\__dnd_statXP} } }
+		}
+		{ \__dnd_format_signed_integer:N{\__dnd_statPB} }
 	\end {description}
 }
 
@@ -228,11 +244,24 @@
 		nosep]
 }
 
+%% Sets \__dnd_statImmunitiesText to the damage immunities, then the condition immunities, separated by a semicolon
+%% (if there are both): the two are given in separate keys, but share a line
+\tl_clear_new:N \__dnd_statImmunitiesText
+\cs_set_protected_nopar:Npn \__dnd_statImmunities:
+{
+	\tl_set_eq:NN \__dnd_statImmunitiesText \__dnd_statDamageImmune
+	\tl_if_blank:VF \__dnd_statConditionImmune
+	{
+		\tl_if_blank:VF \__dnd_statImmunitiesText { \tl_put_right:Nn \__dnd_statImmunitiesText { ;~ } }
+		\tl_put_right:NV \__dnd_statImmunitiesText \__dnd_statConditionImmune
+	}
+}
+
 %% A column of the header of width #1, holding #2: the left (AC and HP) is 1em narrower than half the line, so that
 %% it never runs into the right (initiative), which starts halfway across. Text too long for its column wraps within it
 \cs_set_protected:Npn \__dnd_statHalf:nn #1#2
 {
-	\parbox [t] { \dim_eval:n {#1} } { \RaggedRight #2 }
+	\parbox [t] { \dim_eval:n {#1} } { \RaggedRight #2 \strut }
 }
 
 %% A labelled line of the header (#1, the key of the label's string; #2, the value)
@@ -244,8 +273,10 @@
 
 %% One block of the ability table: the abilities #1 (a comma-separated list), with the ability and score in cells of
 %% color #2, and the modifier and save in cells of color #3 (and lines between the rows in the background color, so that
-%% they show as gaps). The columns are of equal width, and the two blocks are
-%% separated by 1em. The rows are built before the table is opened, as a mapping cannot span the cells of a table
+%% they show as gaps). The columns are of equal width, and the two blocks are separated by 1em. The MOD and SAVE labels
+%% are a line of their own above it, in boxes as wide as its columns (a row of the table would be as tall as the others,
+%% and a table's rows are sized differently by XeLaTeX and LuaLaTeX). The rows are built
+%% before the table is opened, as a mapping cannot span the cells of a table
 \tl_clear_new:N \__dnd_statAbilityRows
 \cs_set_protected:Npn \__dnd_statAbilityBlock:nnn #1#2#3
 {
@@ -265,16 +296,29 @@
 			\exp_not:N \\ \exp_not:N \hline
 		}
 	}
-	\cs_set:Npn \arraystretch { 1.3 }
 	\dim_set:Nn \tabcolsep { 1pt }
-	\dim_set:Nn \arrayrulewidth { 0.8pt }
-	\arrayrulecolor{StatblockBackground} %% the lines between the rows are gaps, in the color of the background
-	\begin{tabularx}{ \dim_eval:n { 0.5\linewidth - 0.5em } }{ @{} *{4}{ >{\centering\arraybackslash}X } @{} }
-		& & \__dnd_statAbilityLabel:n { \RpgString{modifier-abbreviated} }
-		& \__dnd_statAbilityLabel:n { \RpgString{save-label} }
-		\\ \hline
-		\__dnd_statAbilityRows
-	\end{tabularx}
+	\begin{minipage}[t]{ \dim_eval:n { 0.5\linewidth - 0.5em } }
+		%% the columns are (\linewidth - 6\tabcolsep) / 4 wide, with 2\tabcolsep between them
+		\dim_set:Nn \l_tmpa_dim { ( \linewidth - 6\tabcolsep ) / 4 }
+		\noindent
+		\hbox_to_wd:nn { \linewidth }
+		{
+			\skip_horizontal:n { 2\l_tmpa_dim + 4\tabcolsep }
+			\hbox_to_wd:nn { \l_tmpa_dim } { \hss \__dnd_statAbilityLabel:n { \RpgString{modifier-abbreviated} } \hss }
+			\skip_horizontal:n { 2\tabcolsep }
+			\hbox_to_wd:nn { \l_tmpa_dim } { \hss \__dnd_statAbilityLabel:n { \RpgString{save-label} } \hss }
+			\hss
+		}
+		\par \nointerlineskip
+		\vspace{1pt}
+		\cs_set:Npn \arraystretch { 1.3 }
+		\dim_set:Nn \arrayrulewidth { 0.8pt }
+		\arrayrulecolor{StatblockBackground} %% the lines between the rows are gaps, in the color of the background
+		\begin{tabularx}{ \linewidth }{ @{} *{4}{ >{\centering\arraybackslash}X } @{} }
+			\hline
+			\__dnd_statAbilityRows
+		\end{tabularx}
+	\end{minipage}
 }
 
 %% A label above the modifier and save columns of the ability table

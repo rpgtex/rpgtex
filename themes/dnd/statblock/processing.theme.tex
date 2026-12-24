@@ -114,10 +114,13 @@
 \RpgStatAddProperty {proficiency-bonus}[proficiency,pb]{\__dnd_statPB}	{}
 \RpgStatAddProperty {challenge}[cr,CR]		{\__dnd_statCR}				{}
 \RpgStatAddProperty {xp}[XP,experience]		{\__dnd_statXP}				{}
-\RpgStatAddProperty {damage-vulnerabilities}{\__dnd_statDamageWeak}		{}
-\RpgStatAddProperty {damage-resistances}	{\__dnd_statDamageResist}	{}
-\RpgStatAddProperty {damage-immunities}		{\__dnd_statDamageImmune}	{}
+\RpgStatAddBoolean	{lair}						{\__dnd_statLair} %% the XP in its lair is also given
+\RpgStatAddProperty {lair-xp}[lair-XP]		{\__dnd_statLairXP}			{}
+\RpgStatAddProperty {damage-vulnerabilities}[vulnerabilities]{\__dnd_statDamageWeak}		{}
+\RpgStatAddProperty {damage-resistances}[resistances]	{\__dnd_statDamageResist}	{}
+\RpgStatAddProperty {damage-immunities}[immunities,immunity]	{\__dnd_statDamageImmune}	{}
 \RpgStatAddProperty {condition-immunities}	{\__dnd_statConditionImmune}{}
+\RpgStatAddProperty {gear}					{\__dnd_statGear}			{}
 
 
 \tl_clear_new:N \__dnd_statProcessedSkills %%storage for skills (& expertise) after processing
@@ -253,7 +256,7 @@
 	%% If no senses provided, just uses passive, otherwise put other senses first
 	\cs_set_protected_nopar:Npn \__dnd_construct_perception:
 	{
-		\RpgJoin{,~}{\__dnd_statSenses}{\RpgString{passive-perception}{\__dnd_statPP}}
+		\RpgJoin{;~}{\__dnd_statSenses}{\RpgString{passive-perception}{\__dnd_statPP}}
 	}
 
 	%% Computes the initiative bonus and score from the initiative property, a comma-separated list of:
@@ -405,24 +408,34 @@
 
 		\tl_if_blank:eT{\__dnd_statXP}
 		{
-			\__dnd_statComputeXP:
+			\__dnd_statComputeXP:Nn \__dnd_statXP { \__dnd_statCR }
+		}
+
+		%% in its lair, a creature is worth the experience points of a challenge rating one higher
+		\bool_if:NT \__dnd_statLair
+		{
+			\tl_if_blank:eT{\__dnd_statLairXP}
+			{
+				\__dnd_statComputeXP:Nn \__dnd_statLairXP { ( \__dnd_statCR ) + 1 }
+			}
 		}
 	}
 
-	%% Computes the experience points from the challenge rating: the published value for each challenge rating the table
-	%% lists (0, 1/8, 1/4, 1/2, and 1 to 30), continuing its trend above 30 (+20,000 for each challenge rating). Any other
-	%% challenge rating (such as 2.5) is rounded to the nearest whole number, halves rounding up, and looked up in turn
-	\cs_set_protected_nopar:Npn \__dnd_statComputeXP:
+	%% Sets #1 to the experience points of the challenge rating #2 (an expression): the published value for each challenge
+	%% rating the table lists (0, 1/8, 1/4, 1/2, and 1 to 30), continuing its trend above 30 (+20,000 for each challenge
+	%% rating). Any other challenge rating (such as 2.5) is rounded to the nearest whole number, halves rounding up, and
+	%% looked up in turn
+	\cs_set_protected:Npn \__dnd_statComputeXP:Nn #1#2
 	{
-		\fp_compare:nNnTF { \__dnd_statCR } > { 30 }
+		\fp_compare:nNnTF { #2 } > { 30 }
 		{
-			\tl_set:Ne \__dnd_statXP { \fp_eval:n { round( 155000 + 20000 * ( ( \__dnd_statCR ) - 30 ) ) } }
+			\tl_set:Ne #1 { \fp_eval:n { round( 155000 + 20000 * ( ( #2 ) - 30 ) ) } }
 		}
 		{
-			\tl_set:Ne \__dnd_statXP { \__dnd_statTableXP:e { \fp_eval:n { \__dnd_statCR } } }
-			\tl_if_empty:NT \__dnd_statXP
+			\tl_set:Ne #1 { \__dnd_statTableXP:e { \fp_eval:n { #2 } } }
+			\tl_if_empty:NT #1
 			{
-				\tl_set:Ne \__dnd_statXP { \__dnd_statTableXP:e { \fp_eval:n { max( 0, floor( ( \__dnd_statCR ) + 0.5 ) ) } } }
+				\tl_set:Ne #1 { \__dnd_statTableXP:e { \fp_eval:n { max( 0, floor( ( #2 ) + 0.5 ) ) } } }
 			}
 		}
 	}
@@ -474,7 +487,7 @@
 	{
 		\tl_set:Ne \l_tmpa_tl {\prop_item:Nn \__dnd_Skills {#1}}
 		\tl_set:Ne\l_tmpa_tl{\__dnd_format_signed_integer:N{\fp_eval:n{\l_tmpa_tl + +#2*\__dnd_statPB}}}
-		\RpgString{skill/#1}~(\l_tmpa_tl)
+		\RpgString{skill/#1}~\l_tmpa_tl
 
 		\bool_if:NT{\__dnd_searchPerception}
 		{

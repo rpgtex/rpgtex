@@ -79,15 +79,19 @@
 \RpgStringDeclare{subtitle}[3]{\RpgJoin{, }{\RpgJoin{ }{#1}{#2}}{#3}} % size, type, alignment: Medium Creature, Neutral
 \RpgStringDeclare{skills}{Skills}
 \RpgStringDeclare{saving-throws}{Saving Throws}
-\RpgStringDeclare{damage-vuln}{Damage Vulnerabilities}
-\RpgStringDeclare{damage-resist}{Damage Resistances}
-\RpgStringDeclare{damage-immune}{Damage Immunities}
-\RpgStringDeclare{condition-immune}{Condition Immunities}
+\RpgStringDeclare{damage-vuln}{Vulnerabilities}
+\RpgStringDeclare{damage-resist}{Resistances}
+\RpgStringDeclare{damage-immune}{Immunities}%% damage, then condition, immunities
+\RpgStringDeclare{condition-immune}{Condition Immunities}%% only in the legacy appearance
 \RpgStringDeclare{senses}{Senses}
-\RpgStringDeclare{passive-perception}[1]{passive Perception #1}
+\RpgStringDeclare{passive-perception}[1]{Passive Perception #1}
 \RpgStringDeclare{languages}{Languages}
-\RpgStringDeclare{challenge}{Challenge}
-\RpgStringDeclare{challenge-text}[3]{#1 (#2xp, proficiency: #3)}
+\RpgStringDeclare{challenge}{CR}
+\RpgStringDeclare{challenge-text}[3]{#1 (#2; PB #3)} % CR, the XP (xp-text or xp-in-lair), PB
+\RpgStringDeclare{xp-text}[1]{XP #1}
+\RpgStringDeclare{xp-in-lair}[2]{XP #1, or #2 in lair}
+\RpgStringDeclare{languages-none}{None}
+\RpgStringDeclare{gear}{Gear}
 
 %% Actions
 \RpgStringDeclare{action-cost}[1]{(\RpgPlural{#1}{action})} % the cost of a legendary action

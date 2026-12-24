@@ -115,7 +115,7 @@ fontlower        = \RpgFontStatBlockBody,
 	\__maybe_item:nn {condition-immune}		{\__dnd_statConditionImmune}
 	\__maybe_item:nn {senses}					{\__dnd_construct_perception:}
 	\__maybe_item:nn {languages}				{\__dnd_statLanguages}
-	\__maybe_item:nn {challenge}				{\RpgString{challenge-text}{\__dnd_statCR}{\RpgNumber{\__dnd_statXP}}{\__dnd_format_signed_integer:N{\__dnd_statPB}}}
+	\__maybe_item:nn {challenge}				{\RpgString{challenge-text}{\__dnd_statCR}{\RpgString{xp-text}{\RpgNumber{\__dnd_statXP}}}{\__dnd_format_signed_integer:N{\__dnd_statPB}}}
 	\end {description}
 }
 

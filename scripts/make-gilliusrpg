@@ -1,0 +1,489 @@
+#!/usr/bin/env python3
+## Builds GilliusRpg, the sans-serif family of the dnd theme, into themes/dnd/fonts/:
+##   GilliusRpg-Regular.otf, GilliusRpg-Italic.otf		Gillius ADF No2, with the letters it lacks added
+##   GilliusRpg-Bold.ttf, GilliusRpg-BoldItalic.ttf	Lato Heavy, scaled to sit with Gillius
+##
+## Gillius has no letters beyond Latin-1 (it has no č, ą, ğ or ő, so Czech, Polish, Turkish and Hungarian text loses
+## letters), and its own bold is too light to stand out from its regular text. So:
+##   - the letters of Latin Extended-A are composed from Gillius's own base letters and accents, placed as Gillius places
+##     them in the accented letters it has (the caron at the height of the one in š, and so on). The caron of ď, ť, ľ
+##     and Ľ is an apostrophe beside the stem, as usual. Each new letter is kerned as its base letter is;
+##   - the bold is Lato Heavy, scaled by 95% so that its capitals match Gillius's, and cut down to the characters of the
+##     regular faces. Lato's Cyrillic and Greek are left out: in those scripts the theme falls back to another family.
+## The four faces share the family name GilliusRpg, so they are paired as regular, italic, bold and bold italic.
+##
+## Lato's Reserved Font Name means that no modified version of it may be called Lato, and the family is renamed in any
+## case, so that it never clashes with an installed Gillius. Gillius is licensed under the GPL (version 2 or later),
+## with the font exception, which is extended to this version; Lato under the SIL Open Font License 1.1. The licences
+## are written beside the fonts, in GilliusRpg-LICENSE.txt.
+##
+## The sources are read from TeX Live (the gillius and lato packages, found with kpsewhich). Requires fontTools.
+##
+## Usage:    scripts/make-gilliusrpg [output folder]      (default: themes/dnd/fonts)
+import math
+import os
+import subprocess
+import sys
+import unicodedata
+
+from fontTools import subset
+from fontTools.pens.boundsPen import BoundsPen
+from fontTools.pens.recordingPen import DecomposingRecordingPen
+from fontTools.pens.t2CharStringPen import T2CharStringPen
+from fontTools.pens.transformPen import TransformPen
+from fontTools.ttLib import TTFont
+from fontTools.ttLib.scaleUpem import scale_upem
+
+FAMILY = 'GilliusRpg'
+BOLD_SCALE = 0.95
+MODIFIED = (' Modified for rpgtex as GilliusRpg: letters added (composed from the font\'s own letters and accents)'
+			' to the regular and italic, from Gillius ADF No2; the bold and bold italic scaled and cut down, from Lato'
+			' Heavy.')
+
+## the accents which combine with a letter, by their combining character, and the font's own (spacing) accent
+ACCENTS = {
+	0x0300: 'grave', 0x0301: 'acute', 0x0302: 'circumflex', 0x0303: 'tilde', 0x0304: 'macron', 0x0306: 'breve',
+	0x0307: 'dotaccent', 0x0308: 'dieresis', 0x030A: 'ring', 0x030B: 'hungarumlaut', 0x030C: 'caron',
+	0x0327: 'cedilla', 0x0328: 'ogonek',
+}
+BELOW = {'cedilla', 'ogonek'}
+## accents which Gillius has no accented letter to copy the height of, and the accent whose height they take instead
+HEIGHT_LIKE = {'macron': 'acute', 'breve': 'acute', 'hungarumlaut': 'acute', 'dotaccent': 'dieresis'}
+## letters whose caron is an apostrophe beside the stem (Czech and Slovak)
+APOSTROPHE_CARON = {'d', 't', 'l', 'L'}
+## letters which are not composed: Gillius has nothing to build them from (a barred d, h or t; eng; kra; long s is
+## already in the font). None is needed by the languages rpgtex supports
+SKIPPED = '\u0111\u0126\u0127\u0166\u0167\u014A\u014B\u0138'
+
+
+def save(font, path):
+	## the source's timestamp is kept (rather than the time of the build), so that a rebuild gives the same files
+	font.recalcTimestamp = False
+	font.save(path)
+
+
+def find(name):
+	path = subprocess.run(['kpsewhich', name], capture_output=True, text=True).stdout.strip()
+	if not path:
+		sys.exit(f'{name} not found: is the TeX Live package which provides it installed?')
+	return path
+
+
+def main():
+	here = os.path.dirname(os.path.abspath(__file__))
+	out = os.path.normpath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(here, '..', 'themes', 'dnd', 'fonts'))
+	os.makedirs(out, exist_ok=True)
+
+	regulars = {}
+	for style in ['Regular', 'Italic']:
+		font = Gillius(find(f'GilliusADFNo2-{style}.otf'))
+		built = font.extend()
+		font.rename(style)
+		path = os.path.join(out, f'{FAMILY}-{style}.otf')
+		save(font.font, path)
+		regulars[style] = font.font
+		print(f'{path}: {len(built)} letters added')
+
+	characters = set(regulars['Regular'].getBestCmap()) | set(regulars['Italic'].getBestCmap())
+	for style, source in [('Bold', 'Lato-Heavy.ttf'), ('BoldItalic', 'Lato-HeavyItalic.ttf')]:
+		font = boldFace(find(source), characters, regulars['Regular'], style)
+		path = os.path.join(out, f'{FAMILY}-{style}.ttf')
+		save(font, path)
+		print(f'{path}: {len(font.getGlyphOrder())} glyphs')
+
+	missing = ''.join(c for c in SKIPPED)
+	print(f'Not composed (nothing to build them from): {missing}')
+
+
+#########################################################################################################################
+## Gillius: composing the letters it lacks
+#########################################################################################################################
+
+class Gillius:
+	def __init__(self, path):
+		self.font = TTFont(path)
+		self.cff = self.font['CFF '].cff
+		self.top = self.cff[self.cff.fontNames[0]]
+		self.slant = math.tan(math.radians(-self.font['post'].italicAngle))
+		self.cmap = self.font.getBestCmap()
+		self.added = {}		# new glyph -> (glyph kerned as its left side, glyph kerned as its right side, or None)
+
+	## Outlines and measurements
+
+	def glyphSet(self):
+		return self.font.getGlyphSet()
+
+	def name(self, char):
+		return self.cmap.get(ord(char))
+
+	def bounds(self, glyph):
+		pen = BoundsPen(self.glyphSet())
+		self.glyphSet()[glyph].draw(pen)
+		return pen.bounds
+
+	def points(self, glyph):
+		## the points of a glyph's outline
+		pen = DecomposingRecordingPen(self.glyphSet())
+		self.glyphSet()[glyph].draw(pen)
+		return [pt for op, args in pen.value for pt in args]
+
+	def width(self, glyph):
+		return self.font['hmtx'][glyph][0]
+
+	def centre(self, glyph, height):
+		## the horizontal centre of a glyph, moved along the slant to a height
+		x0, y0, x1, y1 = self.bounds(glyph)
+		return (x0 + x1) / 2 + self.slant * (height - (y0 + y1) / 2)
+
+	def zone(self, glyph, low, high):
+		## the leftmost and rightmost points of a glyph between two fractions of its height (such as its foot)
+		x0, y0, x1, y1 = self.bounds(glyph)
+		xs = [x for x, y in self.points(glyph) if y0 + low * (y1 - y0) <= y <= y0 + high * (y1 - y0)]
+		return min(xs), max(xs)
+
+	## Adding a glyph
+
+	def add(self, glyph, codepoint, parts, width, kernAs):
+		## parts: (glyph, transformation) to draw, each a 6-tuple affine transformation
+		glyphSet = self.glyphSet()
+		pen = T2CharStringPen(width, glyphSet)
+		for part, transform in parts:
+			glyphSet[part].draw(TransformPen(pen, transform))
+		charString = pen.getCharString(private=self.top.Private, globalSubrs=self.cff.GlobalSubrs)
+		charStrings = self.top.CharStrings
+		charStrings.charStrings[glyph] = len(charStrings.charStringsIndex)
+		charStrings.charStringsIndex.append(charString)
+		self.top.charset.append(glyph)
+		self.font.setGlyphOrder(list(self.top.charset))
+		self.font['maxp'].numGlyphs = len(self.top.charset)
+		self.font['hmtx'][glyph] = (int(round(width)), 0)		# measured below, once the glyph can be drawn
+		bounds = self.bounds(glyph)
+		self.font['hmtx'][glyph] = (int(round(width)), int(round(bounds[0])) if bounds else 0)
+		if codepoint is not None:
+			for table in self.font['cmap'].tables:
+				if table.isUnicode():
+					table.cmap[codepoint] = glyph
+			self.cmap[codepoint] = glyph
+		self.added[glyph] = kernAs
+
+	## Composing
+
+	def extend(self):
+		self.makeDotlessJ()
+		self.measureAccents()
+		for codepoint in range(0x0100, 0x0180):
+			char = chr(codepoint)
+			if codepoint in self.cmap or char in SKIPPED:
+				continue
+			self.composeLetter(codepoint)
+		self.updateKerning()
+		self.updateClasses()
+		os2 = self.font['OS/2']
+		os2.ulUnicodeRange1 |= 1 << 2		# Latin Extended-A
+		os2.usLastCharIndex = max(c for c in self.cmap if c < 0x10000)
+		return self.added
+
+	def makeDotlessJ(self):
+		## j without its dot (for ĵ): its outline without the contour above the x-height
+		glyphSet = self.glyphSet()
+		pen = DecomposingRecordingPen(glyphSet)
+		glyphSet['j'].draw(pen)
+		xHeight = self.bounds('x')[3]
+		contours, current = [], []
+		for op, args in pen.value:
+			current.append((op, args))
+			if op in ('closePath', 'endPath'):
+				contours.append(current)
+				current = []
+		keep = [c for c in contours if min(y for op, args in c for x, y in args) < xHeight * 0.9]
+		charPen = T2CharStringPen(self.width('j'), glyphSet)
+		for contour in keep:
+			for op, args in contour:
+				getattr(charPen, op)(*args)
+		charString = charPen.getCharString(private=self.top.Private, globalSubrs=self.cff.GlobalSubrs)
+		charStrings = self.top.CharStrings
+		charStrings.charStrings['dotlessj'] = len(charStrings.charStringsIndex)
+		charStrings.charStringsIndex.append(charString)
+		self.top.charset.append('dotlessj')
+		self.font.setGlyphOrder(list(self.top.charset))
+		self.font['maxp'].numGlyphs = len(self.top.charset)
+		self.font['hmtx']['dotlessj'] = self.font['hmtx']['j']
+		for table in self.font['cmap'].tables:
+			if table.isUnicode():
+				table.cmap[0x0237] = 'dotlessj'
+		self.cmap[0x0237] = 'dotlessj'
+		self.added['dotlessj'] = ('j', 'j')
+
+	def measureAccents(self):
+		## the gap between the top of a letter and the bottom of an accent over it, for small letters and capitals, taken
+		## from the accented letters Gillius has; and where it hangs the cedilla
+		self.gaps = {}
+		for codepoint, glyph in self.cmap.items():
+			parts = unicodedata.decomposition(chr(codepoint)).split()
+			if len(parts) != 2 or parts[0].startswith('<'):
+				continue
+			base, mark = chr(int(parts[0], 16)), int(parts[1], 16)
+			accent = ACCENTS.get(mark)
+			if accent is None or accent in BELOW or base in 'ij' or self.name(base) is None:
+				continue
+			case = 'upper' if base.isupper() else 'lower'
+			ay0, ay1 = self.bounds(accent)[1], self.bounds(accent)[3]
+			gap = self.bounds(glyph)[3] - (ay1 - ay0) - self.bounds(self.name(base))[3]
+			self.gaps.setdefault((accent, case), gap)
+		## the cedilla: how far below the letter it hangs, and how far right of the centre of its foot, as in ç and Ç
+		self.cedilla = {}
+		for case, letter in [('lower', 'c'), ('upper', 'C')]:
+			glyph = self.name(unicodedata.normalize('NFC', letter + '\u0327'))
+			below = [(x, y) for x, y in self.points(glyph) if y < -5]
+			footLeft, footRight = self.zone(letter, 0, 0.12)
+			cx0, cy0, cx1, cy1 = self.bounds('cedilla')
+			self.cedilla[case] = (
+				(min(x for x, y in below) + max(x for x, y in below)) / 2 - (footLeft + footRight) / 2,
+				min(y for x, y in below) - cy0)
+
+	def gap(self, accent, case):
+		for name in [accent, HEIGHT_LIKE.get(accent), 'acute']:
+			if (name, case) in self.gaps:
+				return self.gaps[(name, case)]
+
+	def above(self, base, accent, case):
+		## an accent over a letter, at the gap Gillius leaves, centred on the letter
+		ax0, ay0, ax1, ay1 = self.bounds(accent)
+		dy = self.bounds(base)[3] + self.gap(accent, case) - ay0
+		middle = (ay0 + ay1) / 2 + dy
+		dx = self.centre(base, middle) - (ax0 + ax1) / 2
+		return (accent, (1, 0, 0, 1, dx, dy))
+
+	def composeLetter(self, codepoint):
+		char = chr(codepoint)
+		glyph = f'uni{codepoint:04X}'
+		parts = unicodedata.decomposition(char).split()
+		special = {
+			'\u0110': self.composeDcroat, '\u0132': self.composeIJ, '\u0133': self.composeIJ,
+			'\u013F': self.composeLdot, '\u0140': self.composeLdot, '\u0149': self.composeNapostrophe,
+			'\u0123': self.composeGcommaaccent,
+		}
+		if char in special:
+			special[char](glyph, codepoint)
+			return
+		if len(parts) != 2 or parts[0].startswith('<'):
+			print(f'  skipped {char} (U+{codepoint:04X}): no decomposition')
+			return
+		base, accent = chr(int(parts[0], 16)), ACCENTS.get(int(parts[1], 16))
+		baseGlyph = self.name(base)
+		if accent is None or baseGlyph is None:
+			print(f'  skipped {char} (U+{codepoint:04X}): no base or accent')
+			return
+		case = 'upper' if base.isupper() else 'lower'
+		identity = (1, 0, 0, 1, 0, 0)
+		width = self.width(baseGlyph)
+		kernAs = (baseGlyph, baseGlyph)
+		if accent == 'caron' and base in APOSTROPHE_CARON:
+			parts, width = self.apostropheCaron(baseGlyph, base)
+			## not kerned on the right as the base is: the apostrophe fills the space a kern would close (as in LT)
+			kernAs = (baseGlyph, None)
+		elif accent == 'cedilla':
+			parts = [(baseGlyph, identity), self.cedillaUnder(baseGlyph, case)]
+		elif accent == 'ogonek':
+			parts = [(baseGlyph, identity), self.ogonekUnder(baseGlyph)]
+		else:
+			## accents over i and j go on the dotless letters
+			drawn = {'i': 'dotlessi', 'j': 'dotlessj'}.get(base, baseGlyph)
+			parts = [(drawn, identity), self.above(drawn, accent, case)]
+		self.add(glyph, codepoint, parts, width, kernAs)
+
+	def apostropheCaron(self, baseGlyph, base):
+		## the caron of ď, ť, ľ and Ľ: a smaller apostrophe, just right of the top of the stem
+		scale = 0.8
+		qx0, qy0, qx1, qy1 = self.bounds('quoteright')
+		stemRight = self.zone(baseGlyph, 0.85, 1.0)[1]
+		top = self.bounds(baseGlyph)[3]
+		if base == 't':
+			top = max(top, 0.97 * self.bounds('l')[3])
+		dy = top - qy1 * scale
+		dx = stemRight + 12 - qx0 * scale
+		## the apostrophe widens the letter by as far as it reaches past the stem, measured along the slant (in the
+		## italic, the top of the letter leans right, as the next letter does)
+		right = dx + qx1 * scale - self.slant * (top - qy1 * scale + (qy0 + qy1) / 2 * scale)
+		width = max(self.width(baseGlyph), right + 20)
+		return [(baseGlyph, (1, 0, 0, 1, 0, 0)), ('quoteright', (scale, 0, 0, scale, dx, dy))], width
+
+	def cedillaUnder(self, baseGlyph, case):
+		offset, dy = self.cedilla[case]
+		footLeft, footRight = self.zone(baseGlyph, 0, 0.12)
+		cx0, cy0, cx1, cy1 = self.bounds('cedilla')
+		dx = (footLeft + footRight) / 2 + offset - (cx0 + cx1) / 2
+		return ('cedilla', (1, 0, 0, 1, dx, dy))
+
+	def ogonekUnder(self, baseGlyph):
+		## the ogonek hangs from the right of the foot of the letter (its lowest part, so the italic's slant is followed)
+		footRight = self.zone(baseGlyph, 0, 0.12)[1]
+		ox0, oy0, ox1, oy1 = self.bounds('ogonek')
+		return ('ogonek', (1, 0, 0, 1, footRight + 10 - ox1, 15 - oy1))
+
+	def composeDcroat(self, glyph, codepoint):
+		## Đ is drawn as Ð
+		self.add(glyph, codepoint, [('Eth', (1, 0, 0, 1, 0, 0))], self.width('Eth'), ('Eth', 'Eth'))
+
+	def composeIJ(self, glyph, codepoint):
+		first, second = ('I', 'J') if codepoint == 0x0132 else ('i', 'j')
+		width = self.width(first) + self.width(second)
+		self.add(glyph, codepoint, [(first, (1, 0, 0, 1, 0, 0)), (second, (1, 0, 0, 1, self.width(first), 0))],
+				 width, (first, second))
+
+	def composeLdot(self, glyph, codepoint):
+		## ŀ is l followed by a middle dot; in Ŀ the dot sits in the corner of the L
+		base = 'L' if codepoint == 0x013F else 'l'
+		px0 = self.bounds('periodcentered')[0]
+		if base == 'L':
+			dx = self.zone('L', 0.85, 1.0)[1] + 40 - px0
+			width = self.width('L')
+		else:
+			dx = self.width('l')
+			width = self.width('l') + self.width('periodcentered')
+		self.add(glyph, codepoint, [(base, (1, 0, 0, 1, 0, 0)), ('periodcentered', (1, 0, 0, 1, dx, 0))], width,
+				 (base, 'periodcentered' if base == 'l' else base))
+
+	def composeNapostrophe(self, glyph, codepoint):
+		width = self.width('quoteright') + self.width('n')
+		self.add(glyph, codepoint, [('quoteright', (1, 0, 0, 1, 0, 0)), ('n', (1, 0, 0, 1, self.width('quoteright'), 0))],
+				 width, ('quoteright', 'n'))
+
+	def composeGcommaaccent(self, glyph, codepoint):
+		## ģ has a turned comma over it (a smaller left quote), rather than a cedilla under its descender
+		scale = 0.8
+		qx0, qy0, qx1, qy1 = self.bounds('quoteleft')
+		dy = self.bounds('g')[3] + self.gap('acute', 'lower') - qy0 * scale
+		middle = (qy0 + qy1) / 2 * scale + dy
+		dx = self.centre('g', middle) - (qx0 + qx1) / 2 * scale
+		self.add(glyph, codepoint, [('g', (1, 0, 0, 1, 0, 0)), ('quoteleft', (scale, 0, 0, scale, dx, dy))],
+				 self.width('g'), ('g', 'g'))
+
+	## Kerning and classes: each new letter as its base
+
+	def updateKerning(self):
+		gpos = self.font['GPOS'].table
+		for lookup in gpos.LookupList.Lookup:
+			for sub in lookup.SubTable:
+				if lookup.LookupType == 2 and sub.Format == 1:
+					self.kernPairs(sub)
+				elif lookup.LookupType == 1:
+					self.singlePositions(sub)
+		if 'kern' in self.font:
+			for table in self.font['kern'].kernTables:
+				pairs = table.kernTable
+				lefts = {new: left for new, (left, right) in self.added.items()}
+				rights = {new: right for new, (left, right) in self.added.items()}
+				for (first, second), value in list(pairs.items()):
+					for new, right in rights.items():
+						if right is not None and first == right:
+							pairs[(new, second)] = value
+				for (first, second), value in list(pairs.items()):
+					for new, left in lefts.items():
+						if second == left:
+							pairs[(first, new)] = value
+
+	def kernPairs(self, sub):
+		## the new glyphs have the highest glyph numbers, so appending them keeps the coverage and each set in order
+		import copy
+		coverage = sub.Coverage.glyphs
+		for new, (left, right) in self.added.items():
+			## as the first of a pair, a letter is kerned by its right side
+			if right is not None and right in coverage:
+				coverage.append(new)
+				sub.PairSet.append(copy.deepcopy(sub.PairSet[coverage.index(right)]))
+		for pairSet in sub.PairSet:
+			records = pairSet.PairValueRecord
+			for new, (left, right) in self.added.items():
+				for record in list(records):
+					if record.SecondGlyph == left:
+						extra = copy.deepcopy(record)
+						extra.SecondGlyph = new
+						records.append(extra)
+			pairSet.PairValueCount = len(records)
+		sub.PairSetCount = len(sub.PairSet)
+
+	def singlePositions(self, sub):
+		coverage = sub.Coverage.glyphs
+		for new, (left, right) in self.added.items():
+			if left in coverage:
+				index = coverage.index(left)
+				coverage.append(new)
+				if sub.Format == 2:
+					sub.Value.append(sub.Value[index])
+					sub.ValueCount = len(sub.Value)
+
+	def updateClasses(self):
+		gdef = self.font['GDEF'].table if 'GDEF' in self.font else None
+		if gdef and gdef.GlyphClassDef:
+			classes = gdef.GlyphClassDef.classDefs
+			for new, (left, right) in self.added.items():
+				classes[new] = classes.get(left, 1)
+
+	## Names
+
+	def rename(self, style):
+		rename(self.font, style, MODIFIED)
+		self.cff.fontNames = [f'{FAMILY}-{style}']
+		self.top.FamilyName = FAMILY
+		self.top.FullName = f'{FAMILY} {style}'
+		self.top.Notice = self.top.Notice + MODIFIED if hasattr(self.top, 'Notice') else MODIFIED.strip()
+
+
+#########################################################################################################################
+## Lato Heavy: the bold
+#########################################################################################################################
+
+def boldFace(path, characters, regular, style):
+	font = TTFont(path)
+	options = subset.Options()
+	options.layout_features = ['*']
+	options.name_IDs = ['*']
+	options.name_languages = ['*']
+	options.glyph_names = True
+	options.notdef_outline = True
+	options.hinting = False
+	subsetter = subset.Subsetter(options)
+	subsetter.populate(unicodes=characters | set(range(0x0100, 0x0180)))
+	subsetter.subset(font)
+
+	## scaling the units per em by 95%, then restoring the number, shrinks every outline and metric to 95%
+	upem = font['head'].unitsPerEm
+	scale_upem(font, round(upem * BOLD_SCALE))
+	font['head'].unitsPerEm = upem
+
+	## the vertical metrics of Gillius, so the family's lines are spaced alike
+	ratio = upem / regular['head'].unitsPerEm
+	for table, fields in [('hhea', ['ascent', 'descent', 'lineGap']),
+						  ('OS/2', ['sTypoAscender', 'sTypoDescender', 'sTypoLineGap', 'usWinAscent', 'usWinDescent'])]:
+		for field in fields:
+			setattr(font[table], field, round(getattr(regular[table], field) * ratio))
+
+	italic = style == 'BoldItalic'
+	os2 = font['OS/2']
+	os2.usWeightClass = 700
+	os2.fsSelection = (os2.fsSelection & ~0b1100001) | (1 << 5) | (1 if italic else 0)
+	font['head'].macStyle = 1 | (2 if italic else 0)
+	rename(font, 'Bold Italic' if italic else 'Bold', MODIFIED)
+	return font
+
+
+def rename(font, style, modified):
+	## the family name, style names and PostScript name, with the copyright notices kept and the change noted
+	postscript = f'{FAMILY}-{style.replace(" ", "")}'
+	table = font['name']
+	for record in list(table.names):
+		if record.nameID in (16, 17, 21, 22, 25):
+			table.removeNames(nameID=record.nameID)
+	copyright = table.getDebugName(0) or ''
+	for platform in [(3, 1, 0x409), (1, 0, 0)]:
+		table.setName(copyright + modified, 0, *platform)
+		table.setName(FAMILY, 1, *platform)
+		table.setName(style, 2, *platform)
+		table.setName(f'{postscript};rpgtex', 3, *platform)
+		table.setName(f'{FAMILY} {style}', 4, *platform)
+		table.setName(postscript, 6, *platform)
+
+
+if __name__ == '__main__':
+	main()

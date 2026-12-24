@@ -73,14 +73,17 @@
 			\begin{RpgTable}[breakable]{lXl}
 				Property & Effect & Default
 				\statRow{challenge, cr, CR}{The challenge rating, which may be a fraction, such as \texttt{1/4}.}{\textit{(computed)}}[If it is not given, it is computed from the proficiency bonus, or is 0 if neither is given \RpgPage[p]{S:StatDerived}.]
-				\statRow{condition-immunities}{The conditions to which the creature is immune.}{\textit{(none)}}
-				\statRow{damage-immunities}{The damage types to which the creature is immune.}{\textit{(none)}}
-				\statRow{damage-resistances}{The damage types to which the creature is resistant.}{\textit{(none)}}
-				\statRow{damage-vulnerabilities}{The damage types to which the creature is vulnerable.}{\textit{(none)}}
-				\statRow{languages, language}{The languages the creature speaks or understands.}{\textit{(none)}}
+				\statRow{condition-immunities}{The conditions to which the creature is immune.}{\textit{(none)}}[They are shown on the line of the damage immunities, after them.]
+				\statRow{damage-immunities, immunities, immunity}{The damage types to which the creature is immune.}{\textit{(none)}}[The damage and condition immunities share a line, separated by a semicolon. They may also be given together here, as they are to be printed: \texttt{immunities=\{Poison; Charmed\}}.]
+				\statRow{damage-resistances, resistances}{The damage types to which the creature is resistant.}{\textit{(none)}}
+				\statRow{damage-vulnerabilities, vulnerabilities}{The damage types to which the creature is vulnerable.}{\textit{(none)}}
+				\statRow{gear}{The equipment the creature carries, which can be taken from it.}{\textit{(none)}}
+				\statRow{languages, language}{The languages the creature speaks or understands.}{\textit{(none)}}[The line is always shown: with no languages, it reads `None'.]
+				\statRow{lair}{A flag, which adds the experience points for the creature in its lair.}{\textit{(off)}}
+				\statRow{lair-xp, lair-XP}{The experience points for defeating the creature in its lair.}{\textit{(computed)}}[If it is not given, it is the experience points of a challenge rating one higher. It is only shown with \texttt{lair}.]
 				\statRow{passive-perception}{The passive Perception, used as it is written.}{\textit{(computed)}}[If it is not given, it is 10 plus the Wisdom (Perception) bonus.]
 				\statRow{senses}{Any special senses, shown before the passive Perception.}{\textit{(none)}}
-				\statRow{skills, skill, proficient}{A comma-separated list of the skills in which the creature is proficient.}{\textit{(none)}}[Each of the eighteen D\&D skills is given its bonus automatically, and shown in the language of the document; anything else, such as \texttt{Acrobatics (+9)}, is shown as it is written. The skills may be typed in English or in the language of the document (\texttt{Athlétisme} in French).]
+				\statRow{skills, skill, proficient}{A comma-separated list of the skills in which the creature is proficient.}{\textit{(none)}}[Each of the eighteen D\&D skills is given its bonus automatically, and shown in the language of the document; anything else, such as \texttt{Acrobatics +9}, is shown as it is written. The skills may be typed in English or in the language of the document (\texttt{Athlétisme} in French).]
 				\statRow{skills-expertise, expert, expertise}{A comma-separated list of the skills in which the creature has expertise.}{\textit{(none)}}[These skills are listed before the others, with twice the proficiency bonus. A D\&D skill given more than once (in both lists, or twice in one) is listed only once, with expertise taking priority.]
 				\statRow{experience, xp, XP}{The experience points for defeating the creature.}{\textit{(computed)}}[If it is not given, it is computed from the challenge rating.]
 			\end{RpgTable}
@@ -110,13 +113,13 @@
 					      \item If both are given, they are both displayed (even if they would contradict the established formula), and the provided PB is used in all calculations going forward.
 				      \end{enumerate}
 				\item If the creature is declared proficient in a saving throw, a row of save bonuses (computed from the modifier + the proficiency bonus) is shown beneath the modifiers. Only the proficient scores are shown.
-				\item The experience points are taken from the challenge rating, using the Experience Points by Challenge Rating table of the System Reference Document (the same in the 2014 and 2024 rules). Challenge 0 is worth 10 XP (the table gives 0 or 10: 0 is for a creature with no effective attacks, and may be given with \texttt{xp=0}). Above challenge 30, the table's trend is continued, at 20,000 XP for each challenge rating, and any other challenge rating which the table does not list (such as 2.5) is rounded to the nearest whole number (halves rounding up) and looked up in the table.
+				\item The experience points are taken from the challenge rating, using the Experience Points by Challenge Rating table of the System Reference Document (the same in the 2014 and 2024 rules). Challenge 0 is worth 10 XP (the table gives 0 or 10: 0 is for a creature with no effective attacks, and may be given with \texttt{xp=0}). Above challenge 30, the table's trend is continued, at 20,000 XP for each challenge rating, and any other challenge rating which the table does not list (such as 2.5) is rounded to the nearest whole number (halves rounding up) and looked up in the table. With \texttt{lair}, the experience points in the creature's lair are those of a challenge rating one higher (CR 21 is worth 33,000 XP, or 41,000 in its lair), as they are in the published statblocks.
 				\item The initiative bonus is the Dexterity modifier, plus the proficiency bonus if the `initiative' field includes \texttt{proficient}, or twice it for \texttt{expert}. A whole number in the field (such as \texttt{+7}) is used as the bonus instead.
 				\item The initiative score is always computed, as 10 + the bonus, plus 5 for \texttt{advantage} or minus 5 for \texttt{disadvantage} (the two cancel); the bonus itself is unchanged by them. If the field holds anything else, such as \texttt{+3 (with surprise)}, it is printed exactly as written, with no score
 				\item Skills (and expertises) can be declared as comma-separated lists:
 				      \begin{enumerate}[leftmargin=1cm]
 					      \item If the name matches (case-insensitive, in English or in the language of the document) one of the 18 D\&D skills, the value is typeset with a bonus computed from the associated ability modifier plus the PB (or twice the PB for expertise). The associated ability is hardcoded (so Intimidation always uses the Charisma bonus).
-					      \item If the name does not match, it is typeset exactly. Custom bonuses can be given this way, as ``Athletics (+18)'' would not match ``Athletics''.
+					      \item If the name does not match, it is typeset exactly. Custom bonuses can be given this way, as ``Athletics +18'' would not match ``Athletics''.
 				      \end{enumerate}
 				\item The passive Perception is $10$ plus the Wisdom (Perception) bonus, taking into account the assigned proficiency.
 			\end{itemize}
