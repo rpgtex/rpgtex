@@ -20,7 +20,7 @@
 \RpgStringDeclare{default/line-width}{5}
 \RpgStringDeclare{default/cylinder-height}{40}
 \RpgStringDeclare{default/spellcasting}{Spellcasting}
-\RpgStringDeclare{default/recharge-time}{day}
+\RpgStringDeclare{default/recharge-time}{Day}
 \RpgStringDeclare{default/mythic-trait-name}{Second Phase}
 \RpgStringDeclare{default/upcast-lead}{The damage increases by}
 \RpgStringDeclare{default/scaling-header}{Damage}
@@ -144,17 +144,24 @@
 
 %% Spellcasting. Spell levels are given as plain numbers, since some languages use ordinals for them (3rd level) and
 %% some do not (French: niveau 3)
-%% #1: the creature's name, #2: the level clause (spell/at-level, or empty), #3: the innate clause (or empty)
-\RpgStringDeclare{spell/intro}[3]{\RpgJoin{\ }{\RpgJoin{\ }{#1 may cast the following spells}{#2}}{#3}.}
-\RpgStringDeclare{spell/at-level}[1]{at \RpgOrdinal{#1} level}
-\RpgStringDeclare{spell/innate}{without requiring components}
-\RpgStringDeclare{spell/bonus}[2]{They have #1 to hit, save DC #2.} % #1: the attack bonus, #2: the save DC
+%% #1: the creature's name (at the start of a sentence), #2: the level clause (spell/at-level, or empty), #3: the
+%% components clause (spell/no-..., or empty), #4: the spellcasting ability, #5: the save DC and attack bonus
+%% (spell/details, or empty)
+\RpgStringDeclare{spell/intro}[5]{\RpgJoin{\ }{#1 casts one of the following spells}{#2}, \RpgJoin{\ }{#3}{using #4 as the spellcasting ability}#5:}
+\RpgStringDeclare{spell/at-level}[1]{at level #1} % from fix-level, for casters whose slots are all one level
+\RpgStringDeclare{spell/no-material}{requiring no Material components and}
+\RpgStringDeclare{spell/no-somatic-material}{requiring no Somatic or Material components and}
+\RpgStringDeclare{spell/no-all}{requiring no spell components and}
+\RpgStringDeclare{spell/details}[1]{\ (#1)} % #1: the save DC and the attack bonus, or either one, joined by a comma
+\RpgStringDeclare{spell/save-dc}[1]{spell save DC #1}
+\RpgStringDeclare{spell/attack}[1]{#1 to hit with spell attacks} % #1: the attack bonus
+%% the slot-based lists, a variant (the 2024 statblocks list spells by uses)
 \RpgStringDeclare{spell/cantrips}{Cantrips:}
-\RpgStringDeclare{spell/slots}[2]{\RpgOrdinal{#1} level (\RpgPlural{#2}{slot}):} % #1: the level, #2: the slots
-\RpgStringDeclare{spell/level-at-will}[1]{\RpgOrdinal{#1} level (at will):}
-\RpgStringDeclare{spell/at-will}{At will:}
-\RpgStringDeclare{spell/per-time}[2]{#1/#2:} % #1: the uses, #2: the recharge time (day)
-\RpgStringDeclare{spell/per-time-each}[2]{#1/#2 each:}
+\RpgStringDeclare{spell/slots}[2]{Level #1 (\RpgPlural{#2}{Slot}):} % #1: the level, #2: the slots
+\RpgStringDeclare{spell/level-at-will}[1]{Level #1 (At Will):}
+\RpgStringDeclare{spell/at-will}{At Will:}
+\RpgStringDeclare{spell/per-time}[2]{#1/#2:} % #1: the uses, #2: the recharge time (Day)
+\RpgStringDeclare{spell/per-time-each}[2]{#1/#2 Each:}
 
 %% Legendary and mythic. #1 is the creature's name (the goblin; capitalised at the start of a sentence)
 \RpgStringDeclare{legendary/title}{Legendary Actions}

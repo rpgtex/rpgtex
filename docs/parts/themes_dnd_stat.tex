@@ -263,55 +263,45 @@
 
 			\RpgEnvironment{RpgStatSpells}[spells]{[<options>]}
 			{
-				Lists the spells the creature can cast, after a sentence giving its bonus to hit and its spell save DC (the proficiency bonus, plus the modifier of its spellcasting ability, plus any extra \texttt{bonus}; and 8 more than this, respectively). The \texttt{options} are:
+				Typesets the Spellcasting action: a sentence naming the creature's spellcasting ability, its spell save DC and its attack bonus, then the lists of spells, such as `\textbf{Spellcasting.} The lich casts one of the following spells, using Intelligence as the spellcasting ability (spell save DC 20, +12 to hit with spell attacks):'. The save DC is 8, plus the proficiency bonus, plus the modifier of the spellcasting ability, plus any extra \texttt{bonus}; the attack bonus is the same, without the 8. The 2024 statblocks place it under Actions. The \texttt{options} are:
 				\begin{RpgTable}{lXl}
 					Option & Effect & Default
 					\statRow{bonus}{An extra bonus to hit, and to the save DC.}{\texttt{0}}
-					\statRow{innate}{A flag, which says the spells are cast `without requiring components'.}{\textit{(off)}}
+					\statRow{fix-level}{A level at which every spell is cast, for a caster whose spell slots are all of one level (such as a warlock), shown as `casts one of the following spells at level 5'.}{\textit{(none)}}
 					\statRow{modifier}{The spellcasting ability: \texttt{str}, \texttt{dex}, \texttt{con}, \texttt{int}, \texttt{wis} or \texttt{cha}, or the same in capitals.}{\texttt{int}}
-					\statRow{no-intro}{A flag, which leaves out the introductory sentence.}{\textit{(off)}}
-					\statRow{recharge-time}{The period over which limited uses are counted, as in `2/day': for example, \texttt{recharge-time=long rest} gives `2/long rest'.}{\texttt{day}}
-					\statRow{title}{The name of the trait.}{\texttt{Spellcasting}}
+					\statRow{no-components}{The components the spells are cast without: \texttt{none}, \texttt{material} (`requiring no Material components'), \texttt{somatic-material} (`requiring no Somatic or Material components') or \texttt{all} (`requiring no spell components').}{\texttt{none}}
+					\statRow{no-attack}{A flag, which leaves out the attack bonus (`+10 to hit with spell attacks').}{\textit{(off)}}[The 2024 statblocks only give the attack bonus when one of the spells makes an attack roll. \rpgtex{} shows it unless told not to, since a missing bonus costs more at the table than a spare one.]
+					\statRow{no-intro}{A flag, which leaves out the name and the sentence, for a further list of spells.}{\textit{(off)}}
+					\statRow{no-save}{A flag, which leaves out the spell save DC, for spells which need none.}{\textit{(off)}}[The 2024 statblocks always give it. With both \texttt{no-save} and \texttt{no-attack}, the sentence ends at the spellcasting ability. Since both are shown unless left out, leaving them out tells the reader at a glance that the spells need neither: a block with no DC and no bonus is all utility.]
+					\statRow{recharge-time}{The period over which limited uses are counted, as in `2/Day': for example, \texttt{recharge-time=Long Rest} gives `2/Long Rest'.}{\texttt{Day}}
+					\statRow{title}{The name of the action.}{\texttt{Spellcasting}}
 				\end{RpgTable}
 			}
 
-			Each line of spells is typeset with one of the following commands, where the spells are given as a comma-separated list, and are set in italics.
+			Each line of spells is typeset with one of the following commands, where the spells are given as a comma-separated list, and are set in italics. The 2024 statblocks list spells by how often they can be cast: `At Will' and `2/Day Each'. Lists by spell slot, as in the 2014 statblocks, are kept as a variant.
 
-			The following commands function anywhere (even outside an \env{RpgStat}), so long as it is inside a list environment, such as \texttt{itemize}.
-			\RpgFunction{RpgStatSpellList}{[<uses>]\param{spells}}
-			{
-				Used for the modern `innate' style of spellcasting which does not track spell slots. The spells are typeset as either:
-				\begin{enumerate}
-					\item `At will' (if no <uses> argument given)
-					\item `<x>/day' (if only one spell given)
-					\item `<x>/day each' (if more than one spell given)
-				\end{enumerate}
-				Inside an \env{RpgStatSpells} with a \texttt{recharge-time}, that period replaces `day'.
-			}
-			\RpgFunction{RpgStatSpellSlots}{[<level>][<slots>]\param{spells}}
-			{
-				Used for the traditional slot-based spellcasting. The spells are typeset as either:
-				\begin{enumerate}
-					\item `Cantrips:' (if no <level> argument given)
-					\item `3rd level (at will):' if a <level> is given, but no <slots>
-					\item `3rd level (2 slots):' if both a <level> and <slots> are given.
-				\end{enumerate}
-				Whether the level is shown as an ordinal depends on the language: in French, for example, it is `Niveau~3'.
-			}
-
-			Within \env{RpgStatSpells}, the following short names are also available. Like the other short names \RpgPage[p]{S:DndStatAbilities}, each is only created if no command of that name already exists, and they cannot be used outside the environment:
-
+			Within \env{RpgStatSpells}, these short names are available. Like the other short names \RpgPage[p]{S:DndStatAbilities}, each is only created if no command of that name already exists (with a warning if one does), and they cannot be used outside the environment:
 			\RpgFunction{atWill}{\param{spells}}
 			{
-				Lists spells which can be cast at will. It is the same as \cmd{RpgStatSpellList}\param{spells}.
-			}
-			\RpgFunction{level}{[<level>][<slots>]\param{spells}}
-			{
-				Lists spells which are cast using spell slots. It is the same as \cmd{RpgStatSpellSlots}[<level>][<slots>]\param{spells}.
+				Lists spells which can be cast at will, as `At Will:'.
 			}
 			\RpgFunction{perDay}{\param{uses}\param{spells}}
 			{
-				Lists spells which can be cast \texttt{uses} times per day (or per \texttt{recharge-time}, if it is set). It is the same as \cmd{RpgStatSpellList}[<uses>]\param{spells}, except that the number of \texttt{uses} is required.
+				Lists spells which can be cast \texttt{uses} times per day (or per \texttt{recharge-time}, if it is set), as `2/Day:' for one spell, or `2/Day Each:' for more than one.
+			}
+			\RpgFunction{level}{[<level>][<slots>]\param{spells}}
+			{
+				\textit{A variant.} Lists spells which are cast using spell slots: as `Cantrips:' with no \texttt{level}, `Level 3 (At Will):' with a \texttt{level} but no \texttt{slots}, and `Level 3 (2 Slots):' with both.
+			}
+
+			The short names are the same as the following commands, which also work outside an \env{RpgStat}, in any list environment (such as \texttt{itemize}):
+			\RpgFunction{RpgStatSpellList}{[<uses>]\param{spells}}
+			{
+				The same as \cmd{atWill}\param{spells} without \texttt{uses}, and \cmd{perDay}\param{uses}\param{spells} with them.
+			}
+			\RpgFunction{RpgStatSpellSlots}{[<level>][<slots>]\param{spells}}
+			{
+				The same as \cmd{level}[<level>][<slots>]\param{spells}.
 			}
 
 			\RpgGetExample{dnd-stat-spells}
