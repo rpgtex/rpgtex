@@ -233,17 +233,19 @@
 		\begin{RpgTable}{lXl}
 			Property & Effect & Default
 			\\
-			\texttt{area} & The area of effect of the spell. If given, `Area of Effect' is shown in place of `Range', with the range in brackets after it. & \textit{(none)}
+			\texttt{area} & The area of effect of the spell. If given, `Area of Effect' is shown in place of `Range', with the range in brackets after it. This is a variant, kept from earlier versions: the 2024 books give the area in the spell's text (`each creature in a 60-foot Cone'). & \textit{(none)}
 			\\
-			\texttt{casting-time} & The time taken to cast the spell. & \texttt{1 action}
+			\texttt{casting-time} & The time taken to cast the spell, such as \texttt{Bonus Action} or \texttt{Action or Ritual}. & \texttt{Action}
 			\\
-			\texttt{components} & The verbal, somatic and material components of the spell. & \texttt{VSM}
+			\texttt{class} (or \texttt{classes}) & The classes which have the spell on their lists, shown in brackets after the level and school (but not on a card). & \textit{(none)}
 			\\
-			\texttt{duration} & The duration of the spell. & \texttt{Instantaneous}
+			\texttt{components} & The verbal, somatic and material components of the spell, such as \texttt{\{V, S, M (a pinch of sulfur)\}}. & \texttt{V, S, M}
+			\\
+			\texttt{duration} & The duration of the spell, such as \texttt{\{Concentration, up to 1 minute\}}. & \texttt{Instantaneous}
 			\\
 			\texttt{level} & The level of the spell, as a whole number. Level \texttt{0} is shown as a cantrip. & \texttt{0}
 			\\
-			\texttt{range} & The range of the spell. & \texttt{self}
+			\texttt{range} & The range of the spell, such as \texttt{120 feet}. & \texttt{Self}
 			\\
 			\texttt{school} & The school of magic of the spell, such as \texttt{Evocation}. & \textit{(none)}
 			\\
@@ -251,7 +253,7 @@
 		\end{RpgTable}
 		Any of these may contain a \cmd{footnote}, although only a single footnote may be used on a card \RpgPage[p]{Env:RpgCard}.
 
-		In text mode, the name of the spell is typeset as a \cmd{subsubsection}, followed by its level and school in italics (such as `3rd level Evocation', or `Evocation Cantrip'), a list of its components, and the body:
+		In text mode, the name of the spell is typeset as a \cmd{subsubsection}, followed by its level, school and classes in italics (such as `Level 3 Evocation (Sorcerer, Wizard)', or `Evocation Cantrip'), a list of its components, and the body:
 
 		\RpgGetExample{dnd-spell-text}
 

@@ -74,7 +74,7 @@
 	\subsubsection{#1}
 
 
-	%% Formats `3rd level conjuration' or `Evocation cantrip'
+	%% the level and school, then the classes: `Level 3 Evocation (Sorcerer, Wizard)', or `Evocation Cantrip'
 	\textit{\__rpg_dnd_spell_header:}
 	\par \vspace{3pt} \noindent \ignorespaces
 
@@ -98,7 +98,8 @@
 	#2
 }
 
-%% Formats `3rd level conjuration' or `Evocation cantrip'
+%% Formats the level and school, then the classes: `Level 3 Evocation (Sorcerer, Wizard)', or `Evocation Cantrip'.
+%% The classes are left out on a card (spell/classes has an empty card form)
 \cs_set_protected:Npn \__rpg_dnd_spell_header:
 {
 	%% GetKey doesn't expand very nicely, so call the macros by name

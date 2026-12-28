@@ -50,7 +50,7 @@
 			]
 			\RpgStatLegendaryResistance{2}
 
-			\begin{RpgStatSpells}[title={Drowned Spellcasting}, innate, modifier=int]
+			\begin{RpgStatSpells}[title={Drowned Spellcasting}, no-components=all, modifier=int]
 				\atWill{faulty preamble, thunderclap}
 				\perDay{2}{fireball}
 				\level[3][2]{compile document}
@@ -120,10 +120,9 @@
 					level=3,
 					school=Conjuration,
 					range={60 feet},
-					area={30-foot cube},
-					components=VS,
+					components={V, S},
 				]
-				Roll \RpgDice{1d4}. That many documents within the area are converted into a \textit{Powerful Dragon Format}, which acts on its own initiative and regards you as an ally. For each dragon created in this way, you regain 5 hit points.
+				Roll 1d4. That many documents within a 30-foot Cube you can see within range are converted into a \textit{Powerful Dragon Format}, which acts on its own initiative and regards you as an ally. For each dragon created in this way, you regain 5 hit points.
 
 				\RpgSpellUpcast[The hit points restored by each dragon increase by]{5}
 			\end{RpgSpell}
@@ -132,7 +131,7 @@
 					range=Touch,
 					duration={Until dispelled},
 				]
-				You corrupt a document that you touch. When this document is next affected by \textit{compile document}, it does not become a Powerful Dragon Format. Instead, it deals \RpgDice{1d10} psychic damage to the creature attempting the compilation.
+				You corrupt a document that you touch. When this document is next affected by \textit{compile document}, it does not become a Powerful Dragon Format. Instead, it deals 1d10 Psychic damage to the creature attempting the compilation.
 
 				\RpgCantripScaling{1}{10}{1}
 			\end{RpgSpell}
