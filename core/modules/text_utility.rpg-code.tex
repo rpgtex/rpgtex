@@ -80,6 +80,13 @@
 	\RpgOrdinal[\textsuperscript]{#1}
 }
 
+%% Sets the following text ragged right, unless the document is justified (the justified class option). For text in a
+%% minipage or \parbox, which resets the alignment to justified: a tcolorbox follows the option already (see rpgcore)
+\DeclareDocumentCommand\RpgConditionalRagged{}
+{
+	\bool_if:NF \__rpg_IsJustified {\RaggedRight}
+}
+
 %%%%%%%%%%%%%%%%%%%
 % Number formatter
 %%%%%%%%%%%%%%%%%%%

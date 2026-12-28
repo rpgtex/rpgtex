@@ -35,14 +35,14 @@
 			\begin{itemize}
 				\item Activates the \texttt{font}, \texttt{background} and \texttt{sections} modules \RpgPage[p]{S:PackageOptions}. Every class except \texttt{rpgcard} also activates the \texttt{title} module.
 				\item Sets the page size (A4, except in the screen mode of \texttt{rpgcard}) and margins, and passes the \texttt{size}, \texttt{columns}, \texttt{openright} and \texttt{oneside} options to the underlying class.
-				\item Applies \rpgtex{}'s overall text layout: hyphenation is restricted \RpgPage[p]{S:LineBreaking}, text is left-aligned unless the \texttt{justified} option is given, lists are spaced more compactly, and the table of contents is set in two columns unless the \texttt{nomultitoc} option is given.
+				\item Applies \rpgtex{}'s overall text layout: hyphenation is made occasional \RpgPage[p]{S:LineBreaking}, text is left-aligned (in boxes as well as on the page) unless the \texttt{justified} option is given, lists are spaced more compactly, and the table of contents is set in two columns unless the \texttt{nomultitoc} option is given.
 			\end{itemize}
 
 		\subsection{Line Breaking}\label{S:LineBreaking}
 
-			The classes forbid automatic hyphenation. A paragraph which cannot be broken well without it has its spaces stretched instead, so lines may be loosely spaced, but never run into the margin. The same applies inside \texttt{multicols}, whose own settings are replaced to match.
+			The classes hyphenate words occasionally: about as often as the published fifth-edition books do, which is roughly a dozen times on a page of prose. This is set with \cmd*{hyphenpenalty}, which the classes set to \texttt{300}; it may be changed anywhere after \cmd*{documentclass}, with a lower value hyphenating more often (\TeX{}'s own default is \texttt{50}), and \texttt{10000} forbidding hyphenation altogether. Languages with long words, such as German, Dutch, Hungarian, Finnish, Russian or Ukrainian, may be better with a lower value, as narrow columns (such as those of a statblock) are otherwise loosely spaced. \TeX{} hyphenates by the rules of the language chosen with \texttt{babel} or \texttt{polyglossia} (English, if neither is loaded), rather than the one chosen with \cmdref{RpgSetLanguage}.
 
-			Hyphenation may be turned back on by setting \cmd*{hyphenpenalty} anywhere after \cmd*{documentclass}, such as \cmd*{hyphenpenalty}\texttt{=50}. This is recommended for languages with long words, such as German, Dutch, Hungarian, Finnish, Russian or Ukrainian, which otherwise leave narrow columns (such as those of a statblock) badly stretched. \TeX{} hyphenates by the rules of the language chosen with \texttt{babel} or \texttt{polyglossia} (English, if neither is loaded), rather than the one chosen with \cmdref{RpgSetLanguage}.
+			Text is left-aligned (`ragged right'), unless the \texttt{justified} option is given \RpgPage[p]{S:PackageOptions}. In a justified document, a paragraph which cannot be broken well has its spaces stretched instead, so lines may be loosely spaced, but never run into the margin. The same applies inside \texttt{multicols}, whose own settings are replaced to match.
 
 		\subsection{Font Sizes}\label{S:ClassSizes}
 

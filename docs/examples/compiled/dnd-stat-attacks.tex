@@ -3,12 +3,12 @@
 \begin{ExampleBlock}[RpgStat, melee, ranged, attack, RpgStatMod][listing side text]{Attacks}
 \begin{RpgStat}{Bandit Captain}[str=15, DEX=16, cr=2,type={Humanoid (Elf)}]
     \section{Actions}
-        \ranged{Dagger}[modifier=dex, range=20/60, dmg=1d4+2*\RpgStatMod{dex}, dmg-type=piercing]
-        \attack{Spear}[distance=both, reach=5, range=20/60, dmg=1d6+\RpgStatMod{str}, dmg-type=piercing, or-dmg=1d6+2*\RpgStatMod{str}, or-type=piercing, or-when={when used with two hands}]
+        \ranged{Dagger}[modifier=dex, range=20/60, dmg=1d4+2*\RpgStatMod{dex}, dmg-type=Piercing]
+        \attack{Spear}[distance=both, reach=5, range=20/60, dmg=1d6+\RpgStatMod{str}, dmg-type=Piercing, or-dmg=1d6+2*\RpgStatMod{str}, or-type=Piercing, or-when={if used with two hands}]
 
         \begin{multiattack}[Spinning Swords]{The \name{} makes three attacks with any combination of its Scimitar or Flame Blade}
-        \melee{Scimitar}[modifier=dex, dmg=1d6+\RpgStatMod{dex}, dmg-type=slashing]
-        \melee{Flame Blade}[type=spell, modifier=cha, dmg=3d6, dmg-type=fire, extra={and the target catches fire}, miss={Half damage}]
+        \melee{Scimitar}[modifier=dex, dmg=1d6+\RpgStatMod{dex}, dmg-type=Slashing]
+        \melee{Flame Blade}[modifier=cha, dmg=3d6, dmg-type=Fire, extra={and the target catches fire}, miss={Half damage}]
         \end{multiattack}
 \end{RpgStat}
 

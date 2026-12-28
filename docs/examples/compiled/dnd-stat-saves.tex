@@ -4,11 +4,13 @@
 \begin{RpgStat}{Basilisk}[con=15, cr=3]
     \section{Actions}
         \save{Petrifying Gaze}[modifier=con, dc=12,
-            failure={The target begins to turn to stone.}, success={The target is unaffected.}]
+            failure={The target has the Restrained condition}, success={The target is unaffected}]
         \save{Venom Spray}[modifier=dex, dc=12, shape=cone, size=15,
-            failure={\RpgDice{3d6} poison damage}, success={Half damage}]
-
-        \save{Destroy the World}[custom-target={All creatures in the entire world}, failure={\RpgDice{100d100} force damage}]
+            failure={\RpgDice{3d6} Poison damage}, success={Half damage}]
+        \save{Rotten Breath}[modifier=con, dc=12, shape=emanation, size=10, target=enemy,
+            failure={The target has the Poisoned condition until the end of its next turn}]
+        \save{Destroy the World}[custom-target={each creature in the entire world}, failure={\RpgDice{100d100} Force damage},
+            failure-or-success={The basilisk feels very pleased with itself}]
 \end{RpgStat}
 
 

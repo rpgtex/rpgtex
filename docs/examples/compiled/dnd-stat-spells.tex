@@ -4,14 +4,13 @@
 \begin{RpgStat}{Mage}[int=17, cr=6]
     \section{Actions}
         \begin{RpgStatSpells}[modifier=int]
-            \atWill{mage hand, light}
-            \perDay{2}{fly, counterspell}
-            \level{fire bolt, shocking grasp}
-            \level[1][4]{magic missile, shield}
+            \atWill{Mage Hand, Light, Fire Bolt}
+            \perDay{2}{Fly, Counterspell}
+            \perDay{1}{Cone of Cold}
         \end{RpgStatSpells}
-        \begin{RpgStatSpells}[modifier=cha, title=Innate Spellcasting, innate]
-            \perDay{1}{misty step}
-            \level[9]{Wish}
+        \begin{RpgStatSpells}[modifier=cha, title=Pact Magic, fix-level=3, no-components=material, no-attack]
+            \level{Eldritch Blast}
+            \level[3][2]{Hold Person, Misty Step}
         \end{RpgStatSpells}
 \end{RpgStat}
 

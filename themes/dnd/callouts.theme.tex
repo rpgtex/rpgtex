@@ -1,17 +1,12 @@
 
 \ExplSyntaxOn
 % \begin{noindent}
-\ProvideDocumentCommand\ConditionalRagged{}
-{
-	\bool_if:NF \__rpg_IsJustified {\RaggedRight}
-}
 %%% Sidebar
 % \end{noindent}
 \ExplSyntaxOff
 
 \tcbset{
 	rpgsidebar/.style={
-		before upper     = \ConditionalRagged{},
 		code={\linespread{.9}},
 		frame hidden,
 		boxrule          = 0pt,
@@ -40,7 +35,6 @@
 
 \tcbset{
 	rpgnarration/.style={
-		before upper    = \ConditionalRagged{},
 		code            = {\linespread {1.1} },
 		enhanced jigsaw,
 		frame hidden,
@@ -71,7 +65,6 @@
 %% tip
 \tcbset{
 	rpgtip/.style={
-		before upper = \ConditionalRagged{},
 		code         = {\linespread{.9}},
 		frame hidden,
 		boxrule      = 0pt,

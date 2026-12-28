@@ -9,7 +9,8 @@
 %% Arguments:	#1 The key of the string
 %%				[#2] The number of arguments the string takes (default: 0)
 %%				#3 The English text, using #1, #2... for its arguments
-\NewDocumentCommand\RpgStringDeclare{m O{0} +m}
+%%				[#4] The English text in card mode (default: the same as #3)
+\NewDocumentCommand\RpgStringDeclare{m O{0} +m +o}
 {
 	\cs_if_exist:cTF {__rpg_StringArity/\tl_to_str:n {#1}}
 	{
@@ -20,7 +21,9 @@
 		%% for 2.5); a string with an invalid number is not declared
 		\str_case:nnTF {#2} { {0}{} {1}{} {2}{} {3}{} {4}{} {5}{} {6}{} {7}{} {8}{} {9}{} }
 		{
-			\__rpg_stringNew:nnn {#1} {#2} {#3}
+			\IfNoValueTF {#4}
+			{ \__rpg_stringNew:nnnn {#1} {#2} {#3} {#3} }
+			{ \__rpg_stringNew:nnnn {#1} {#2} {#3} {#4} }
 		}
 		{
 			\msg_error:nnnn {rpg} {string-arity} {#1} {#2}
@@ -38,24 +41,46 @@
 	}
 }
 
+
+\NewDocumentCommand{\RpgStringUseCardMode}{}
+{
+	\cs_set_eq:NN\RpgString\RpgStringCard
+}
+
+%% Outputs the card-version of a string. Otherwise identical to RpgString.
+%% Card versions are guaranteed to exist if the baseline string does, as they're co-created
+\cs_new:Npn \RpgStringCard #1
+{
+	\cs_if_exist_use:cF {__rpg_String_\tl_to_str:n {#1}/__card}
+	{
+		\msg_expandable_error:nnn {rpg} {string-use-undeclared} {#1}
+	}
+}
+
 %% Sets a string in a language: stored, and applied straight away if the language is in use (see languages)
-%% Arguments:	#1 The language
+%% Arguments:	(*) Leaves the card form as it is (as the language's parent left it), rather than setting it: for a dialect,
+%%				or an author changing a string, keeping its parent's card form. A translation does not use it, or it
+%%				would keep English's card form
+%%				#1 The language
 %%				#2 The key of the string
 %%				#3 The text, using #1, #2... for the string's arguments
-\NewDocumentCommand\RpgStringSet{m m +m}
+%%				[#4] The text to be used in card mode (defaults to #3 if not given). An empty #4 is an empty card form, not
+%%				a missing one, so a card can leave a string out. Not with the star
+\NewDocumentCommand\RpgStringSet{s m m +m +o}
 {
-	\__rpg_languageIfExist:nTF {#1}
+	\__rpg_languageIfExist:nTF {#2}
 	{
-		\__rpg_stringStore:nnn {#1} {#2} {#3}
-		\__rpg_languageUpdate:n {#1}
+		\__rpg_stringStoreWithCard:nnnnn {#1} {#2} {#3} {#4} {#5}
+		\__rpg_languageUpdate:n {#2}
 	}
 	{
-		\msg_error:nnn {rpg} {string-language-unknown} {#1}
+		\msg_error:nnn {rpg} {string-language-unknown} {#2}
 	}
 }
 
 %% Sets many strings in one language (for a translation, or a theme changing some of its parent's text): within the
-%% block, \set{key}{text} stores a string in this language, \plural{rules}{default} its plural rule (as
+%% block, \set{key}{text}[card text] stores a string in this language (with its card form, as \RpgStringSet, and
+%% \set* likewise), \plural{rules}{default} its plural rule (as
 %% \RpgStringPluralRules), and \grouping{digits} its number grouping (as \RpgStringNumberGrouping). The language is applied once, at the end of the block, rather than once for each string
 %% Arguments:	#1 The language
 %%				#2 The block of \set (and \plural and \grouping) commands
@@ -67,9 +92,10 @@
 		%% a group, so that \set, \plural and \grouping are only defined within the block (blocks can be nested): the strings are
 		%% stored globally, so they outlast it, and the language is applied after it ends
 		\group_begin:
-			\cs_set_protected:Npn \set ##1 ##2
+			%% a document command, for the star and the optional card form: like \cs_set, it is local to the group
+			\DeclareDocumentCommand \set { s m +m +o }
 			{
-				\__rpg_stringStore:nnn {#1} {##1} {##2}
+				\__rpg_stringStoreWithCard:nnnnn {##1} {#1} {##2} {##3} {##4}
 			}
 			\cs_set_protected:Npn \plural ##1 ##2
 			{
@@ -179,23 +205,33 @@
 \msg_new:nnn {rpg} {string-arity}		{Cannot~declare~the~string~'#1':~its~number~of~arguments~must~be~from~0~to~9,~not~'#2'.}
 \msg_new:nnn {rpg} {string-set-undeclared}	{Cannot~set~the~string~'#1':~no~theme~has~declared~it~(check~the~spelling).}
 \msg_new:nnn {rpg} {string-use-undeclared}	{The~string~'#1'~has~not~been~declared.}
+\msg_new:nnn {rpg} {string-star-card}		{The~string~'#1'~is~set~with~a~star,~which~keeps~its~card~form,~and~also~given~a~
+											card~form:~use~one~or~the~other.}
 \msg_new:nnn {rpg} {string-language-unknown}	{Cannot~set~strings~in~language~'#1':~it~has~not~been~declared~(check~the~
 											spelling,~or~declare~it~with~\token_to_str:N \RpgStringDeclareLanguage).}
 
-%% Creates a string: records its key and number of arguments, and stores its English text
+%% Creates a string: records its key and number of arguments, and stores its English text. Every string has a twin,
+%% <key>/__card, used in card mode, with the same number of arguments: it is not in the list of keys, so the report of
+%% missing translations lists each string once (\__rpg_stringClearAll: removes it with its key)
 %% Arguments:	#1 The key of the string
 %%				#2 The number of arguments
 %%				#3 The English text
-\cs_new_protected:Npn \__rpg_stringNew:nnn #1#2#3
+%%				#4 The English text in card mode
+\cs_new_protected:Npn \__rpg_stringNew:nnnn #1#2#3#4
 {
 	\str_set:Nn \__rpg_stringKey {#1}
 	\tl_const:cn {__rpg_StringArity/\__rpg_stringKey} {#2}
+	\tl_const:cn {__rpg_StringArity/\__rpg_stringKey/__card} {#2}
 	\seq_gput_right:NV \__rpg_StringKeys \__rpg_stringKey
 	\__rpg_stringStore:nnn {english} {#1} {#3}
+	\__rpg_stringStore:nnn {english} {#1/__card} {#4}
 	%% applied straight away, so that it can be used before any language is applied. Global, like the rest of the
 	%% declaration, so that a string declared inside a group can still be used after it: a new string has only English
-	%% text, so this is right at every level, and a language applied later still overrides it locally
+	%% text, so this is right at every level, and a language applied later still overrides it locally. (The second
+	%% store leaves \__rpg_stringKey set to the twin, so it is set again here)
+	\str_set:Nn \__rpg_stringKey {#1}
 	\cs_gset_eq:cc {__rpg_String_\__rpg_stringKey} {__rpg_String/english/\__rpg_stringKey}
+	\cs_gset_eq:cc {__rpg_String_\__rpg_stringKey/__card} {__rpg_String/english/\__rpg_stringKey/__card}
 }
 
 %% Stores a string in a language: its text becomes a global macro, \__rpg_String/<language>/<key>, and the language's
@@ -229,17 +265,41 @@
 	}
 }
 
-%% Removes every key's number of arguments, its active text and its text in each language, then empties every
-%% language's list and the list of keys
+%% Stores a string in a language, with its card form: #5, or a copy of #4 if it is not given; with the star, the
+%% card form is left as it is. The language is not applied (see \__rpg_languageUpdate:n)
+%% Arguments:	#1 The star (a boolean, from a document command's s argument)
+%%				#2 The language
+%%				#3 The key of the string
+%%				#4 The text
+%%				#5 The card text, or -NoValue- (from a document command's o argument)
+\cs_new_protected:Npn \__rpg_stringStoreWithCard:nnnnn #1#2#3#4#5
+{
+	\__rpg_stringStore:nnn {#2} {#3} {#4}
+	\IfBooleanTF {#1}
+	{
+		\IfNoValueF {#5} { \msg_error:nnn {rpg} {string-star-card} {#3} }
+	}
+	{
+		\IfNoValueTF {#5}
+		{ \__rpg_stringStore:nnn {#2} {#3/__card} {#4} }
+		{ \__rpg_stringStore:nnn {#2} {#3/__card} {#5} }
+	}
+}
+
+%% Removes every key's number of arguments, its active text and its text in each language (and the same for its card
+%% twin), then empties every language's list and the list of keys
 \cs_new_protected:Npn \__rpg_stringClearAll:
 {
 	\seq_map_inline:Nn \__rpg_StringKeys
 	{
 		\cs_undefine:c {__rpg_StringArity/##1}
+		\cs_undefine:c {__rpg_StringArity/##1/__card}
 		\cs_undefine:c {__rpg_String_##1}
+		\cs_undefine:c {__rpg_String_##1/__card}
 		\seq_map_inline:Nn \__rpg_Languages
 		{
 			\cs_undefine:c {__rpg_String/####1/##1}
+			\cs_undefine:c {__rpg_String/####1/##1/__card}
 		}
 	}
 	\seq_map_inline:Nn \__rpg_Languages
