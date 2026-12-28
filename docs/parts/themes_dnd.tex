@@ -261,13 +261,15 @@
 
 		The theme also provides two commands for the standard wording of D\&D spells:
 
-		\RpgFunction{RpgCantripScaling}{[<name>]\param{1st}\param{5th}\param{11th}\param{17th}}
+		\RpgFunction{RpgCantripScaling}{[<text>]\param{dice}\param{sides}\param{increase}}
 		{
-			Typesets the sentence `This cantrip improves with your character level', followed by a table of the values of the cantrip at levels 1, 5, 11 and 17. The \texttt{name} labels the row of the table, and is `Damage' (in the document's language) by default.
+			Typesets the `Cantrip Upgrade' paragraph of a cantrip whose damage increases at character levels 5, 11 and 17. The cantrip deals \texttt{dice} dice of \texttt{sides} sides, and gains \texttt{increase} more dice at each of those levels: \cmd{RpgCantripScaling}\texttt{\{1\}\{10\}\{1\}} gives `The damage increases by 1d10 when you reach levels 5 (2d10), 11 (3d10), and 17 (4d10).' The \texttt{text} replaces the start of the sentence, `The damage increases by 1d10', such as for a cantrip whose additional damage increases.
+
+			Cantrips which improve in other ways (such as by creating more beams) have no fixed wording: write their upgrade by hand, after \cmd*{subparagraph}\texttt{\{Cantrip Upgrade\}}.
 		}
 		\RpgFunction{RpgSpellUpcast}{[<text>]\param{increase}[<levels>]}
 		{
-			Typesets the `At higher levels' paragraph of a spell: the \texttt{text} (`The damage increases by', in the document's language, by default), followed by the \texttt{increase} for every \texttt{levels} spell levels (\texttt{1}, by default) above the level of the spell. Since it uses the level of the current spell, it should only be used within an \texttt{RpgSpell}:
+			Typesets the `Using a Higher-Level Spell Slot' paragraph of a spell (`Upcasting', on a card): the \texttt{text} (`The damage increases by', in the document's language, by default), followed by the \texttt{increase} for every \texttt{levels} spell levels (\texttt{1}, by default) above the level of the spell. Since it uses the level of the current spell, it should only be used within an \texttt{RpgSpell}:
 
 			\RpgGetExample{dnd-spell-upcast}
 		}

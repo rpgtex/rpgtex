@@ -17,9 +17,11 @@
 
 		Every string must be declared before it is used or translated. The declaration fixes the string's key and the number of arguments it takes, and gives its English text:
 
-		\RpgFunction{RpgStringDeclare}{\param{key}[<arguments>]\param{text}}
+		\RpgFunction{RpgStringDeclare}{\param{key}[<arguments>]\param{text}[<card text>]}
 		{
 			Declares the string \texttt{key}, taking \texttt{arguments} arguments (a number from 0 to 9; the default is 0), with the English \texttt{text}. Within the text, the arguments are written \texttt{\#1}, \texttt{\#2}, and so on, as in \cmd*{newcommand}. Every translation of the string takes the same number of arguments, but need not use all of them.
+
+			The \texttt{card text}, if given, is the English text used on cards, which may be shorter \RpgPage[p]{S:CardStrings}; without it, cards use the \texttt{text}.
 
 			Declaring a key which has already been declared is an error, so that two strings cannot accidentally share a name. Reloading a theme is nonetheless safe, since the strings are reset whenever a theme is loaded \RpgPage[p]{S:ClearStrings}.
 
@@ -68,20 +70,39 @@
 			\cmd{RpgString} is expandable, so a string may be used wherever text is expected: in headings, in bookmarks, and within commands such as \cmd*{MakeUppercase}. As a consequence, the text of a string may be fully expanded when it is used, and should only contain robust commands.
 		}
 
+		\subsection{Card Forms}\label{S:CardStrings}
+
+			Cards have far less room than a page, and their layout already says some of what the text would. Every string therefore has a second form, its \textit{card form}, which is used in place of its text within an \texttt{RpgCard} \RpgPage[p]{S:Card}. The dnd theme's spells, for example, head their upcasting paragraph `Using a Higher-Level Spell Slot' on the page, but `Upcasting' on a card, and leave the list of classes off the card altogether:
+			\begin{Code}
+				\cmd*{RpgStringDeclare}\{spell/higher-levels\}\{Using a Higher-Level Spell Slot\}[Upcasting]
+
+				\cmd*{RpgStringDeclare}\{spell/classes\}[1]\{\textasciitilde{}(\#1)\}[]
+			\end{Code}
+			A string which is not given a card form has its text on cards as well. An empty card form, \texttt{[]}, is not the same as a missing one: it prints nothing on a card. The card form takes the same arguments as the string, and is set alongside its text, in every language \RpgPage[p]{S:CardFormsTranslating}.
+
+			Within a card, \cmd{RpgString} gives the card form, so a theme's code needs nothing special to use it: the same code prints the long form on the page, and the short one on a card. The same can be done outside a card:
+
+			\RpgFunction{RpgStringUseCardMode}{\param{}}
+			{
+				Makes \cmd{RpgString} give the card form of every string, for the rest of the current group. Every \texttt{RpgCard} does this for its contents. Elsewhere, it is for text which should match the wording of the cards beside it.
+			}
+
 	\section{Translating Strings}
 
 		A translation gives a string's text in another language. Strings may be translated one at a time, or many at once:
 
 		\RpgFunction{RpgStringBlock}{\param{language}\param{definitions}}
 		{
-			Sets many strings in one \texttt{language}. Within the \texttt{definitions}, \cmd{set}\param{key}\param{text} sets the text of the string \texttt{key}, \cmd{plural}\param{rules}\param{default} sets the language's plural rule (as \cmd{RpgStringPluralRules}), and \cmd{grouping}\param{digits} its number grouping (as \cmd{RpgStringNumberGrouping}). These are only defined within the block, and any existing meanings of \cmd{set}, \cmd{plural} and \cmd{grouping} are restored afterwards. The block is a group, so any other definitions made within it (such as a helper macro) are also lost at its end. The language is applied once, at the end of the block, so a block is quicker than setting each string separately with \cmd{RpgStringSet}.
+			Sets many strings in one \texttt{language}. Within the \texttt{definitions}, \cmd{set}\param{key}\param{text}[<card text>] sets the text of the string \texttt{key} and its card form, as \cmd{RpgStringSet} does (and \cmd{set*} sets its text alone), \cmd{plural}\param{rules}\param{default} sets the language's plural rule (as \cmd{RpgStringPluralRules}), and \cmd{grouping}\param{digits} its number grouping (as \cmd{RpgStringNumberGrouping}). These are only defined within the block, and any existing meanings of \cmd{set}, \cmd{plural} and \cmd{grouping} are restored afterwards. The block is a group, so any other definitions made within it (such as a helper macro) are also lost at its end. The language is applied once, at the end of the block, so a block is quicker than setting each string separately with \cmd{RpgStringSet}.
 
 			\RpgGetExample{des-string-block}
 		}
 
-		\RpgFunction{RpgStringSet}{\param{language}\param{key}\param{text}}
+		\RpgFunction{RpgStringSet}{(*)\param{language}\param{key}\param{text}[<card text>]}
 		{
-			Sets the text of the string \texttt{key} in \texttt{language}. If the language is in use, the change takes effect straight away; otherwise it takes effect when the language is next applied.
+			Sets the text of the string \texttt{key} in \texttt{language}, and its card form \RpgPage[p]{S:CardStrings}: the \texttt{card text}, or, if none is given, the \texttt{text} again. If the language is in use, the change takes effect straight away; otherwise it takes effect when the language is next applied.
+
+			The starred form sets the text alone, and leaves the card form as it was. Giving a \texttt{card text} with the star is an error.
 		}
 
 		\RpgFunction{RpgStringPluralRules}{\param{language}\param{rules}\param{default}}
@@ -119,6 +140,11 @@
 		\begin{Code}
 			\cmd*{set}\{number/ordinal-suffix\}\{\cmd*{RpgByNumber}\{\#1\}\{ \{100\}\{11,12\}\{:e\} \{10\}\{1,2\}\{:a\} \}\{:e\}\}
 		\end{Code}
+
+		\subsection{Translating Card Forms}\label{S:CardFormsTranslating}
+
+			Setting a string sets its card form too \RpgPage[p]{S:CardStrings}. Without a \texttt{card text}, the card form is a copy of the \texttt{text}, so a translation which gives no card forms prints its own text on cards, rather than English's shorter one: this is always correct, if sometimes longer than it need be. Where the English string has a shorter card form, a translation should give its own, as \cmd{set}\{spell/higher-levels\}\param{text}[<card text>].
+			The starred forms, \cmd{RpgStringSet*} and \cmd{set*}, keep the card form which the string already has. They are for rewording a string's text while keeping its card form: in a dialect, which inherits its parent's card form, or in a document changing a theme's English text. \textbf{A translation should never use them}: in a new language, the card form a string already has is English's, which the star would keep.
 
 		\subsection{Optional Parts}\label{S:OptionalParts}
 

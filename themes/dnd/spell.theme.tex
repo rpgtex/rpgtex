@@ -9,21 +9,45 @@
 {
 	\subparagraph{\RpgString{spell/higher-levels}} \RpgString{spell/upcast}{#1}{#2}{#3}{\__rpg_dndSpellLevel}
 }
-\DeclareDocumentCommand\RpgCantripScaling{O{\RpgString{default/scaling-header}} m m m m}
-{
-\RpgString{spell/cantrip-scaling}
 
-\RpgIfSwitch{UseSpellCard}
+
+%% Prints a cantrip's dice at a character level (bare, as 2d10 + 3, with no average): the base number of dice, plus the
+%% increase for each tier the level has reached (levels 5, 11 and 17)
+%% Arguments:	#1 The character level
+%%				#2 The base number of dice
+%%				#3 The sides of each die
+%%				[#4] A modifier (whole number), added to the dice
+%%				#5 The number of dice added at each tier
+\DeclareDocumentCommand\RpgSpellCantripCalculate{m m m o m}
 {
-	\begin{RpgTable}{X c c c c }
-}{
-	\begin{RpgTable}{X Y Y Y Y }
-		}
-		{ \RpgString{spell/scaling-level} } & \RpgString{spell/scaling-column}{1} & \RpgString{spell/scaling-column}{5}
-		& \RpgString{spell/scaling-column}{11} & \RpgString{spell/scaling-column}{17}
-		\\
-		{\RpgFontTableHeader  #1} & #2 & #3 & #4 & #5
-	\end{RpgTable}
+	%% the tier is (level + 1) / 6, rounded down: 0 below level 5, 1 for 5-10, 2 for 11-16 and 3 from 17 (capped, so
+	%% that a level past 20 stays at the last tier)
+	\int_eval:n { #2 + #5 * \int_min:nn {3} { \int_div_truncate:nn {#1 + 1} {6} } }
+	\RpgString{dice-letter} #3
+	\IfValueT{#4}
+	{
+		%% a true minus sign for a negative modifier, as \RpgDice gives
+		\int_compare:nNnTF {#4} < {0}
+		{ ~\textminus \c_space_tl \int_abs:n {#4} }
+		{ ~+~ \int_eval:n {#4} }
+	}
+}
+
+%% The standard 2024 cantrip upgrade, for damage which increases at levels 5, 11 and 17: `The damage increases by 1d10
+%% when you reach levels 5 (2d10), 11 (3d10), and 17 (4d10).' Any other upgrade is written by hand, after
+%% \subparagraph{Cantrip Upgrade}
+%% Arguments:	[#1] The start of the sentence, in place of `The damage increases by 1d10'
+%%				#2 The base number of dice
+%%				#3 The sides of each die
+%%				#4 The number of dice added at each tier
+\DeclareDocumentCommand\RpgCantripScaling{o m m m}
+{
+	\subparagraph{\RpgString{spell/cantrip-scaling-label}}
+	\RpgString{spell/cantrip-scaling}
+	{ \IfValueTF{#1} {#1} { \RpgString{spell/cantrip-damage-increase}{#4}{#3} } }
+	{ \RpgSpellCantripCalculate{5}{#2}{#3}{#4} }
+	{ \RpgSpellCantripCalculate{11}{#2}{#3}{#4} }
+	{ \RpgSpellCantripCalculate{17}{#2}{#3}{#4} }
 }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%

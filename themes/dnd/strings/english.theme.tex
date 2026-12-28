@@ -23,7 +23,6 @@
 \RpgStringDeclare{default/recharge-time}{Day}
 \RpgStringDeclare{default/mythic-trait-name}{Second Phase}
 \RpgStringDeclare{default/upcast-lead}{The damage increases by}
-\RpgStringDeclare{default/scaling-header}{Damage}
 \RpgStringDeclare{default/casting-time}{Action}
 \RpgStringDeclare{default/spell-range}{Self}
 \RpgStringDeclare{default/components}{V,~S,~M}
@@ -180,7 +179,7 @@
 %% Spells (pages and cards). Levels are plain numbers, as in spellcasting
 \RpgStringDeclare{spell/cantrip-header}[1]{\RpgJoin{\ }{#1}{Cantrip}} % #1: the school (or empty)
 \RpgStringDeclare{spell/level-header}[2]{\RpgJoin{\ }{Level #1}{#2}} % #1: the level, #2: the school
-\RpgStringDeclare{spell/classes}[1]{~(#1)} % #1: the level, #2: the school
+\RpgStringDeclare{spell/classes}[1]{~(#1)}[]
 \RpgStringDeclare{spell/casting-time}{Casting Time}
 \RpgStringDeclare{spell/range}{Range}
 \RpgStringDeclare{spell/area}{Area of Effect}
@@ -190,9 +189,19 @@
 \RpgStringDeclare{spell/higher-levels}{Using a Higher-Level Spell Slot}[Upcasting]
 %% #1: the lead-in (default/upcast-lead), #2: the increase (1d6), #3: per how many levels, #4: the spell's level
 \RpgStringDeclare{spell/upcast}[4]{#1 #2 for \RpgPlural*[every #3 spell slot levels]{#3}{each spell slot level} above #4.}
-\RpgStringDeclare{spell/cantrip-scaling}{This cantrip improves with your character level:}
+\RpgStringDeclare{spell/cantrip-scaling-label}{Cantrip Upgrade}
+%% #1: the number of dice added at each tier, #2: the sides of each die
+\RpgStringDeclare{spell/cantrip-damage-increase}[2]{The damage increases by #1\RpgString{dice-letter}#2}
+%% #1: the start of the sentence (spell/cantrip-damage-increase), #2-#4: the dice at levels 5, 11 and 17
+\RpgStringDeclare{spell/cantrip-scaling}[4]{#1 when you reach levels 5 (#2), 11 (#3), and 17 (#4).}
+%% No longer used (the cantrip table is gone): kept only because the translations still set them, until they are
+%% removed in the translation pass
+\RpgStringDeclare{default/scaling-header}{Damage}
 \RpgStringDeclare{spell/scaling-level}{Level}
-\RpgStringDeclare{spell/scaling-column}[1]{\RpgOrdinal{#1}} % #1: the character level
+\RpgStringDeclare{spell/scaling-column}[1]{\RpgOrdinal{#1}}
+
+
+
 
 %% Items. The rarity, type and attunement are the author's text
 \RpgStringDeclare{item/rarity-type}[2]{\RpgJoin{\ }{#1}{#2}} % #1: the rarity, #2: the type (used when there is no description)

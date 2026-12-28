@@ -41,7 +41,8 @@
 	}
 }
 
-
+%% Replaces RpgString with RpgStringCard for the duration of the current group
+%% Useful for making both have identical strings in cases where you're mixing and matching
 \NewDocumentCommand{\RpgStringUseCardMode}{}
 {
 	\cs_set_eq:NN\RpgString\RpgStringCard
