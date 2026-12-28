@@ -1,5 +1,12 @@
 % Examples for the dnd theme chapter (themes_dnd.tex), which activates the dnd theme
 
+% example = dnd-dice
+% title = RpgDice: The Two Formats
+% highlight = RpgDice
+	\RpgDice{3d8 -5 +2}, \RpgDice{d8}
+
+	\RpgDice[mean]{3d8 -5 +2}, \RpgDice[mean]{d8}
+
 % example = dnd-feat-card
 % title = RpgFeat: Card Mode
 % highlight = RpgFeat, RpgSwitch
@@ -56,7 +63,7 @@
 		components = {V, S, M}\footnote{A small crystal or glass cone},
 		source = SRD 5.2.1,
 	]
-		You unleash a blast of cold air. Each creature in a 60-foot Cone originating from you makes a Constitution saving throw, taking 8d8 Cold damage on a failed save or half as much damage on a successful one.
+		You unleash a blast of cold air. Each creature in a 60-foot Cone originating from you makes a Constitution saving throw, taking \RpgDice{8d8} Cold damage on a failed save or half as much damage on a successful one.
 
 		\RpgSpellUpcast{1d8}
 	\end{RpgSpell}
@@ -73,7 +80,7 @@
 		components = {V, S},
 		source = SRD 5.2.1,
 	]
-		You hurl a mote of fire at a creature or an object within range. Make a ranged spell attack against the target. On a hit, the target takes 1d10 Fire damage.
+		You hurl a mote of fire at a creature or an object within range. Make a ranged spell attack against the target. On a hit, the target takes \RpgDice{1d10} Fire damage.
 
 		\RpgCantripScaling{1}{10}{1}
 	\end{RpgSpell}

@@ -28,9 +28,9 @@
 
 		The following commands control the elements which are not built from a \texttt{tcolorbox} style.
 
-		\RpgFunction{RpgThemeDiceFormat}{\param{code}}
+		\RpgFunction{RpgThemeDiceFormat}{[<name>]\param{code}}
 		{
-			Stores the code which typesets a dice expression, after it has been parsed by \cmdref{RpgDice}. The available arguments are:
+			Stores the code which typesets a dice expression, after it has been parsed by \cmdref{RpgDice}, as the format called \texttt{name} (\texttt{plain}, if none is given). \texttt{plain} always exists, and is the default for \cmd{RpgDice}; any other name adds a format, which a document chooses with \texttt{\textbackslash RpgDice[<name>]}, or makes the default with \cmdref{RpgDiceDefault}. A name should be a single word (hyphens may be used), since spaces are lost when it is given under \cmd*{ExplSyntaxOn}. The available arguments are:
 			\begin{RpgTable}{lX}
 				Argument & Value
 				\\

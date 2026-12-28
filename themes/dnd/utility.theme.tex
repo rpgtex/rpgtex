@@ -1,6 +1,26 @@
 \ExplSyntaxOn
 % \begin{noindent}
-\RpgThemeDiceFormat
+
+\RpgThemeDiceFormat[plain]
+{
+	\tl_if_blank:VTF {#1}
+	{
+		% CASE: called without a dice count (i.e. d8), equal to 1d8
+		\tl_set:Nn\__dnd_diceCount{1}
+	}
+	{
+		\tl_set:Nn \__dnd_diceCount{#1}
+	}\__dnd_diceCount \RpgString{dice-letter}#2
+	\fp_compare:nNnTF { #3 } = { 0 } {}
+	{
+		\nobreakspace \fp_compare:nNnTF { #3 } < { 0 } { \textminus } { + }
+		\nobreakspace \fp_eval:n { abs( #3 ) }
+	}
+
+}
+
+
+\RpgThemeDiceFormat[mean]
 {
 	% #1: Dice Number, #2: Dice Sides, #3: Modifier
 	\tl_if_blank:VTF {#1}
@@ -22,6 +42,10 @@
 		\nobreakspace \fp_eval:n { abs( #3 ) }
 	})
 }
+\RpgDiceDefault{plain}
+
+
+
 % \end{noindent}
 \ExplSyntaxOff
 

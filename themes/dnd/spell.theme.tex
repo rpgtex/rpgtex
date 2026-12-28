@@ -7,7 +7,7 @@
 
 \DeclareDocumentCommand\RpgSpellUpcast{O{\RpgString{default/upcast-lead}} m  O{1}}
 {
-	\subparagraph{\RpgString{spell/higher-levels}} \RpgString{spell/upcast}{#1}{#2}{#3}{\__rpg_dndSpellLevel}
+	\subparagraph{\RpgString{spell/higher-levels}} \RpgString{spell/upcast}{#1}{\RpgDice{#2}}{#3}{\__rpg_dndSpellLevel}
 }
 
 
@@ -22,14 +22,12 @@
 {
 	%% the tier is (level + 1) / 6, rounded down: 0 below level 5, 1 for 5-10, 2 for 11-16 and 3 from 17 (capped, so
 	%% that a level past 20 stays at the last tier)
-	\int_eval:n { #2 + #5 * \int_min:nn {3} { \int_div_truncate:nn {#1 + 1} {6} } }
-	\RpgString{dice-letter} #3
+	\exp_args:Ne\RpgDice{\int_eval:n { #2 + #5 * \int_min:nn {3} { \int_div_truncate:nn {#1 + 1} {6} } }
+	d#3
 	\IfValueT{#4}
 	{
-		%% a true minus sign for a negative modifier, as \RpgDice gives
-		\int_compare:nNnTF {#4} < {0}
-		{ ~\textminus \c_space_tl \int_abs:n {#4} }
-		{ ~+~ \int_eval:n {#4} }
+		+#4
+	}
 	}
 }
 

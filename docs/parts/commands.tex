@@ -173,9 +173,9 @@
 			\end{description}
 			This prevents excess contouring which can make text look blocky. However, since contoured text has strict non-linebreaking behavour, this means that changing the colours can have a structural difference on the text.
 		}
-		\RpgFunction{RpgDice}{\param{expression}}
+		\RpgFunction{RpgDice}{[<format>]\param{expression}}
 		{
-			Parses a dice expression of the form \texttt{<count>d<sides><modifier>} and typesets it in the format defined by the theme. The expression must satisfy the following rules:
+			Parses a dice expression of the form \texttt{<count>d<sides><modifier>} and typesets it in one of the theme's formats: the one named by \texttt{format}, or else the current default (set with \cmd{RpgDiceDefault}). Every theme has a \texttt{plain} format, which is the default; a theme may add others, such as the \texttt{dnd} theme's \texttt{mean} \RpgPage[p]{S:DndDice}. An unknown format is an error. The expression must satisfy the following rules:
 			\begin{itemize}
 				\item It contains a dice symbol, immediately followed by the number of sides. The symbol is \texttt{d}, or the dice letter of the current language (such as \texttt{W} in German), compared in a case-insensitive fashion. The dice symbol rendered may differ from the one typed.
 				\item The dice symbol may be preceded by the number of dice. If it is omitted, the theme determines how the expression is displayed.
@@ -186,6 +186,10 @@
 			The output always uses the language's dice letter: in German, both \texttt{2d6} and \texttt{2w6} are typeset as `2W6'. Since \texttt{d} is accepted in every language, it is the safest choice for text which may appear in more than one language.
 
 			\RpgGetExample{cmd-dice}
+		}
+		\RpgFunction{RpgDiceDefault}{\param{format}}
+		{
+			Sets the format \cmd{RpgDice} uses when none is given, until the end of the current group. A theme may change it within its own environments: the \texttt{dnd} theme's statblocks use \texttt{mean}, for example. The format must be one the theme has set \RpgPage[p]{Cmd:RpgThemeDiceFormat}, or it is an error.
 		}
 		\RpgFunction{RpgDropCap}{[<options>]\param{letter}\param{text}}
 		{

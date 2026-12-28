@@ -176,11 +176,16 @@
 
 			The table of contents is laid out as in the default theme \RpgPage[p]{Theme:Default}, but the entries for parts and chapters are set in small capitals, in \texttt{TitleRed}, and the rule beneath each part is in \texttt{TitleGold}.
 
-		\subsection{RpgDice}\index{RpgDice}
+		\subsection{RpgDice}\label{S:DndDice}\index{RpgDice}
 
-			Following the style of D\&D statblocks, \cmdref{RpgDice} shows the average of the roll, followed by the roll itself in brackets. A roll without a number of dice, such as \texttt{d8}, is shown as \texttt{1d8}. The letter is the language's own (\texttt{1W8} in German, for example), whichever letter the roll was typed with:
+			The \texttt{dnd} theme has two formats for \cmdref{RpgDice}, following the 2024 books:
+			\begin{description}
+				\item[\texttt{plain}] The roll alone, as in spells, magic items and other rules for players: `2d6 + 3'. This is the default.
+				\item[\texttt{mean}] The average of the roll, followed by the roll itself in brackets, as in statblocks: `10 (2d6 + 3)'. Statblocks use it by default, and \texttt{\textbackslash RpgDice[mean]} gives it elsewhere, such as for the damage of a trap.
+			\end{description}
+			In both, the modifier is spaced, with a true minus sign, and a roll without a number of dice, such as \texttt{d8}, is shown as \texttt{1d8}. The letter is the language's own (\texttt{1W8} in German, for example), whichever letter the roll was typed with:
 
-			\RpgGetExample{theme-dice}
+			\RpgGetExample{dnd-dice}
 
 
 	\section{RpgItems}\label{S:DndItem}

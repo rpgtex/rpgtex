@@ -163,6 +163,7 @@
 %% it, and a warning (once for each name) points to the long form, which always works
 \cs_set_protected_nopar:Npn\__dnd_remap_functions:
 {
+	\RpgDiceDefault{mean}
 	%% \section always exists, and is deliberately replaced
 	\RenewDocumentCommand{\section}{m}{\RpgStatSection{##1}}
 

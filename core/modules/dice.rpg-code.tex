@@ -9,26 +9,42 @@
 %% Parses input of the form { #d# | d# | #d# ± # | d# ± #}, where d may also be the language's dice letter (1W6 in German)
 %%Final argument (the ± term) can be arbitrary arithmetic statements
 %% Output format depends on the theme
-\DeclareDocumentCommand { \RpgDice } { m }
+\DeclareDocumentCommand { \RpgDice } { O{\__rpg_defaultDiceMode} m }
 {
 	%% invokes the general parsing function (below), which in turn invokes the theme-defined display format
-	\__rpg_DiceParse:n {#1}
+	\__rpg_DiceParse:nn {#1}{#2}
+}
+
+\DeclareDocumentCommand{\RpgDiceDefault}{m}
+{
+	\cs_if_exist:cTF{__rpg_#1DiceFormatter:nnn}
+	{
+		\tl_set:Nn{\__rpg_defaultDiceMode}{#1}
+	}
+	{
+		\msg_error:nnn {rpg} {dice-format} {#1}
+	}
 }
 
 %% Set the function used for formatting RpgDice
 %% Arguments: #1: Dice Number, #2: Dice Sides, #3: Modifier
-\DeclareDocumentCommand{ \RpgThemeDiceFormat} {m}
+\DeclareDocumentCommand{ \RpgThemeDiceFormat} {O{plain} m}
 {
-	\cs_set:Nn  \__rpg_DiceFormatter:nnn{#1}
+	\cs_set:cn{__rpg_#1DiceFormatter:nnn}{#2}
 }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Dice parsing
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\cs_new:Nn		\__rpg_DiceFormatter:nnn{#1\RpgString{dice-letter}#2#3}						 % This is where the RpgThemeDiceFormat is stored
+\cs_new:Nn		\__rpg_plainDiceFormatter:nnn{#1\RpgString{dice-letter}#2#3}						 % The default format; RpgThemeDiceFormat stores each format <name> as \__rpg_<name>DiceFormatter:nnn
+\tl_new:N \__rpg_defaultDiceMode
+\RpgDiceDefault{plain}
+
+\msg_new:nnn {rpg} {dice-format} {No~dice~format~called~'#1'~has~been~set}
 
 % Define the temporary values we store things in
+\tl_new:N		\__rpg_diceFormat
 \tl_new:N		\__rpg_diceNumber
 \tl_new:N		\__rpg_diceSides
 \tl_new:N		\__rpg_diceMod
@@ -42,7 +58,7 @@
 %% The dice letter is d, or the current language's (the dice-letter string, such as W in German), in either case; a
 %% language letter of more than one character is not accepted, so that only d works there. Reading in order (rather
 %% than with a regex) makes the accepted letters a plain list, and is faster
-\cs_new_protected:Npn \__rpg_DiceParse:n #1
+\cs_new_protected:Npn \__rpg_DiceParse:nn #1#2
 {
 	\group_begin:
 		\tl_clear:N \__rpg_diceNumber
@@ -53,20 +69,28 @@
 		{ d \int_compare:nNnT { \str_count:N \__rpg_diceLetter } = {1} { \__rpg_diceLetter } }
 
 		%% the parsing functions (below) leave the first of these if the input is a valid dice string, and the second if not
-		\__rpg_diceCount:w #1 \q_nil \q_stop
+		\__rpg_diceCount:w #2 \q_nil \q_stop
 		{
 			%% evaluate the dice mod using the standard floating point arithmetic parser (0 if there is none)
 			\fp_set:Nn \__rpg_diceModValue { \tl_if_blank:VTF \__rpg_diceMod {0} {\__rpg_diceMod} }
 
+			%% an unknown format is an error; carrying on past it uses the default plain format
+			\tl_set:Nn \__rpg_diceFormat {#1}
+			\cs_if_exist:cF { __rpg_#1DiceFormatter:nnn }
+			{
+				\msg_error:nnn {rpg} {dice-format} {#1}
+				\tl_set:Nn \__rpg_diceFormat {plain}
+			}
+
 			% --- Pass everything to the formatter ---
-			\__rpg_DiceFormatter:nnn
+			\use:c { __rpg_ \__rpg_diceFormat DiceFormatter:nnn }
 			{ \__rpg_diceNumber }	% #1: Number/Dice Count
 			{ \__rpg_diceSides }	% #2: Size of dice
 			{ \fp_compare:nNnF { \__rpg_diceModValue } < {0} {+} \fp_use:N \__rpg_diceModValue } % #3 final computed modifier (with + if positive)
 		}
 		{
 			%% If a bad string is passed, we do no formatting; just return the input string
-			#1
+			#2
 		}
 	\group_end:
 }
@@ -78,6 +102,8 @@
 %% of the two branches which follow \q_stop if the input was valid, or the second if not
 %% Taking a token skips any spaces before it, so a number ends wherever the rest begins with a space (1 2d6 is not
 %% read as 12d6, and 2d1 0 is not valid), and the sides must follow the dice letter directly
+
+
 
 %% The count: digits, until the dice letter
 \cs_new_protected:Npn \__rpg_diceCount:w #1 #2 \q_stop
