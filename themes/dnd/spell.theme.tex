@@ -39,13 +39,14 @@
 \RpgSpellAddProperty	{duration}		{\__rpg_dndSpellDuration}	{\RpgString{default/duration}}
 \RpgSpellAddProperty	{source}		{\__rpg_dndSpellSource} 	{}
 \RpgSpellAddProperty	{area}			{\__rpg_dndSpellArea}	 	{}
+\RpgSpellAddProperty	{class}[classes]{\__rpg_dndSpellClass}	 	{}
 
 %%%%%%%%%%%%%%%%%%%%
 %% Text Format
 %%%%%%%%%%%%%%%%%%%%
 
 \RpgThemeSpellFormat{
-	 
+
 	\subsubsection{#1}
 
 
@@ -76,11 +77,12 @@
 %% Formats `3rd level conjuration' or `Evocation cantrip'
 \cs_set_protected:Npn \__rpg_dnd_spell_header:
 {
-	%% GetKey doesn't expand very nicely, so call the macros by name 
+	%% GetKey doesn't expand very nicely, so call the macros by name
 	\ignorespaces
 	\str_compare:eNeTF{\__rpg_dndSpellLevel}{=}{0}
 	{ \RpgString{spell/cantrip-header}{\__rpg_dndSpellSchool} }
 	{ \RpgString{spell/level-header}{\__rpg_dndSpellLevel}{\__rpg_dndSpellSchool} }
+	\tl_if_blank:VF{\__rpg_dndSpellClass}{\RpgString{spell/classes}{\__rpg_dndSpellClass}}
 }
 
 \cs_set_protected:Npn \__rpg_dnd_makeRangeOrArea:n#1
@@ -122,7 +124,7 @@
 
 }
 
-%% Format the structured data as a 2x2 grid 
+%% Format the structured data as a 2x2 grid
 \DeclareDocumentCommand{\FormatSpellHeading}{m}
 {
 
@@ -159,7 +161,7 @@
 \DeclareDocumentCommand{\AddSpellSource}{}{
 	\tl_if_blank:eF {\__rpg_dndSpellSource}{
 		\vfill
-		\hfil{\it \RpgString{spell/source}\RpgString{label-separator}~\__rpg_dndSpellSource} \hfil
+		\hfil{\textit{ \RpgString{spell/source}\RpgString{label-separator}~\__rpg_dndSpellSource}} \hfil
 		%%For some reason \centering has no effect, so manually force centering via hfil
 	}
 }

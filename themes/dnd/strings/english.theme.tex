@@ -24,9 +24,9 @@
 \RpgStringDeclare{default/mythic-trait-name}{Second Phase}
 \RpgStringDeclare{default/upcast-lead}{The damage increases by}
 \RpgStringDeclare{default/scaling-header}{Damage}
-\RpgStringDeclare{default/casting-time}{1 action}
-\RpgStringDeclare{default/spell-range}{self}
-\RpgStringDeclare{default/components}{VSM}
+\RpgStringDeclare{default/casting-time}{Action}
+\RpgStringDeclare{default/spell-range}{Self}
+\RpgStringDeclare{default/components}{V,~S,~M}
 \RpgStringDeclare{default/duration}{Instantaneous}
 \RpgStringDeclare{default/mythic-trait}[1]{If #1 would be reduced to 0 Hit Points, it instead regains all its Hit Points and ends all conditions on itself.} % #1: the creature's name
 
@@ -179,16 +179,17 @@
 
 %% Spells (pages and cards). Levels are plain numbers, as in spellcasting
 \RpgStringDeclare{spell/cantrip-header}[1]{\RpgJoin{\ }{#1}{Cantrip}} % #1: the school (or empty)
-\RpgStringDeclare{spell/level-header}[2]{\RpgJoin{\ }{\RpgOrdinal{#1} level}{#2}} % #1: the level, #2: the school
-\RpgStringDeclare{spell/casting-time}{Casting time}
+\RpgStringDeclare{spell/level-header}[2]{\RpgJoin{\ }{Level #1}{#2}} % #1: the level, #2: the school
+\RpgStringDeclare{spell/classes}[1]{~(#1)} % #1: the level, #2: the school
+\RpgStringDeclare{spell/casting-time}{Casting Time}
 \RpgStringDeclare{spell/range}{Range}
 \RpgStringDeclare{spell/area}{Area of Effect}
 \RpgStringDeclare{spell/components}{Components}
 \RpgStringDeclare{spell/duration}{Duration}
 \RpgStringDeclare{spell/source}{Source}
-\RpgStringDeclare{spell/higher-levels}{At higher levels}
+\RpgStringDeclare{spell/higher-levels}{Using a Higher-Level Spell Slot}
 %% #1: the lead-in (default/upcast-lead), #2: the increase (1d6), #3: per how many levels, #4: the spell's level
-\RpgStringDeclare{spell/upcast}[4]{#1 #2 for every \RpgByNumber{#3}{ {=}{1}{spell level} }{\RpgPlural{#3}{spell level}} above \RpgOrdinal{#4} used to cast this spell.}
+\RpgStringDeclare{spell/upcast}[4]{#1 #2 for \RpgPlural*[every #3 spell slot levels]{#3}{each spell slot level} above #4.}
 \RpgStringDeclare{spell/cantrip-scaling}{This cantrip improves with your character level:}
 \RpgStringDeclare{spell/scaling-level}{Level}
 \RpgStringDeclare{spell/scaling-column}[1]{\RpgOrdinal{#1}} % #1: the character level

@@ -80,17 +80,17 @@
 	\exp_args:Nx \tcbset
 	{
 		rpgcard/.append~style={
-		\__rpg_card_unknownKeys, 
+		\__rpg_card_unknownKeys,
 		title={},
 		colback=\__rpg_card_color,
 		opacityback=\__rpg_card_opacity,
 		width=\__rpg_card_width,
 		height=\__rpg_card_height,
-		} 
+		}
 	}
 
 
-	%%% now set the text box size 
+	%%% now set the text box size
 
 	\dim_set:Nn \__rpg_card_textWidth{
 		\dim_eval:n { \__rpg_card_width - (\__rpg_card_hmargin * 2) }
