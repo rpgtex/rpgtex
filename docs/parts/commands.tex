@@ -267,6 +267,10 @@
 
 			\RpgGetExample{cmd-priority-separator}
 		}
+		\RpgFunction{RpgRule}{}
+		{
+			Draws the theme's decorative rule across the width of the current line (\cmd*{linewidth}). It does not begin or end a paragraph, so is normally given a line of its own: \texttt{\textbackslash noindent\textbackslash RpgRule\textbackslash par}. By default, it is a plain thin line; the \texttt{dnd} theme draws the faint rule which the 2024 books place above the names of spells, feats and magic items, and uses it in \cmdref{RpgRuledHeading}.
+		}
 		\RpgFunction{RpgSuperOrdinal}{\param{number}}
 		{
 			Equivalent to \cmd{RpgOrdinal}\texttt{[\textbackslash{}textsuperscript]}\param{number} \RpgPage[p]{Cmd:RpgOrdinal}.

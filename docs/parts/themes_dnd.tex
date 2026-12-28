@@ -55,6 +55,7 @@
 			\Swatch[cover contour (subtitle \& author outer)]{SubtitleOuter}
 			\Swatch[cover contour (subtitle \& author inner)]{SubtitleInner}
 			\Swatch[title rules]{TitleGold}
+			\Swatch[the rule above spells, feats \& items]{RulerColor}
 			\Swatch[contour outer]{ContourGray}
 			\Swatch[narration]{BrTan}
 			\Swatch[statblock rules]{StatblockRule}
@@ -172,6 +173,15 @@
 
 			\RpgGetExample{theme-section-headers}
 
+			The 2024 books draw a faint rule above the names of their spells, feats and magic items, and of the traits of each species, but not above other headings. The theme's rule (\cmdref{RpgRule}) is drawn in \texttt{RulerColor}, with a small hook at its left end and a notch near its right, and is placed above a heading by:
+
+			\RpgFunction{RpgRuledHeading}{[<skip>]\param{name}}
+			{
+				Typesets \texttt{name} as a \cmd*{subsubsection}, beneath the theme's rule. The rule and the heading are kept together: they are never split by a page or column break, and are never left at the bottom of a column without the text which follows them. The optional \texttt{skip} is the space between the rule and the heading (default: \texttt{2pt}).
+
+				Spells, feats and magic items use it in text mode; it may also be used for headings of the same kind, such as the traits of a species.
+			}
+
 		\subsection{Table of Contents}
 
 			The table of contents is laid out as in the default theme \RpgPage[p]{Theme:Default}, but the entries for parts and chapters are set in small capitals, in \texttt{TitleRed}, and the rule beneath each part is in \texttt{TitleGold}.
@@ -194,22 +204,22 @@
 		\begin{RpgTable}{lXl}
 			Property & Effect & Default
 			\\
-			\texttt{description} & A short summary of the item, shown in small capitals beneath its name in card mode, in place of its rarity and type. & \textit{(none)}
+			\texttt{description} & A short summary of the item, shown in place of its type and rarity (in small capitals above its name, in card mode). The 2024 books always give the type and rarity. & \textit{(none)}
 			\\
 			\texttt{image} & The path to an image of the item, shown beneath its name in card mode, at most 3cm tall. & \textit{(none)}
 			\\
 			\texttt{rarity} & The rarity of the item, such as \texttt{Rare}. & \textit{(none)}
 			\\
-			\texttt{requires-attunement} & Whether the item requires attunement. Given as a flag, it adds `Requires attunement'; given a value, such as \texttt{by a paladin}, the value is added after it. & \texttt{none}
+			\texttt{requires-attunement} & Whether the item requires attunement. Given as a flag, it adds `(Requires Attunement)' after the type and rarity; given a value, such as \texttt{by a Paladin}, the value is added within the brackets: `(Requires Attunement by a Paladin)'. In card mode, it is given on a line of its own, beneath the image, without brackets. & \texttt{none}
 			\\
-			\texttt{type} & The type of the item, such as \texttt{weapon (sword)} or \texttt{wondrous item}. & \textit{(none)}
+			\texttt{type} & The type of the item, such as \texttt{Weapon (Any Sword)} or \texttt{Wondrous Item}. & \textit{(none)}
 		\end{RpgTable}
 
-		In text mode, the name of the item is typeset as a \cmd{subsubsection}, followed by a line in italics giving its rarity, type and attunement (ending in a full stop), and then the body:
+		In text mode, the name of the item is typeset with \cmdref{RpgRuledHeading}, followed by a line in italics giving its type, rarity and attunement, as in the 2024 books (`Weapon (Longsword), Rare (Requires Attunement)'), and then the body:
 
 		\RpgGetExample{dnd-item-text}
 
-		In card mode, which is turned on with \cmd{RpgSwitch}\param{UseItemCard}\param{on} \RpgPage[p]{Cmd:RpgSwitch}, the name is placed on a ribbon, which shrinks the text if it would not otherwise fit. The description (or the rarity and type) is placed above it, and the image, attunement and body below:
+		In card mode, which is turned on with \cmd{RpgSwitch}\param{UseItemCard}\param{on} \RpgPage[p]{Cmd:RpgSwitch}, the name is placed on a ribbon, which shrinks the text if it would not otherwise fit. The description (or the type and rarity) is placed above it, and the image, attunement and body below:
 
 		\RpgGetExample{dnd-item-card}
 
@@ -224,7 +234,7 @@
 			\texttt{requires} & The same as \texttt{prerequisite}, for compatibility with the default theme \RpgPage[p]{S:DefaultFeat}. & \textit{(none)}
 		\end{RpgTable}
 
-		In text mode, the name of the feat is typeset as a \cmd{subsection}, followed by its prerequisites in italics, and the body:
+		In text mode, the name of the feat is typeset with \cmdref{RpgRuledHeading}, followed by its prerequisites in italics, and the body:
 
 		\RpgGetExample{dnd-feat-text}
 
@@ -258,7 +268,7 @@
 		\end{RpgTable}
 		Any of these may contain a \cmd{footnote}, although only a single footnote may be used on a card \RpgPage[p]{Env:RpgCard}.
 
-		In text mode, the name of the spell is typeset as a \cmd{subsubsection}, followed by its level, school and classes in italics (such as `Level 3 Evocation (Sorcerer, Wizard)', or `Evocation Cantrip'), a list of its components, and the body:
+		In text mode, the name of the spell is typeset with \cmdref{RpgRuledHeading}, followed by its level, school and classes in italics (such as `Level 3 Evocation (Sorcerer, Wizard)', or `Evocation Cantrip'), a list of its components, and the body:
 
 		\RpgGetExample{dnd-spell-text}
 
@@ -410,7 +420,7 @@
 				\\ \texttt{save/} & The sentences of a saving throw, and its areas. The difficulty class itself is \texttt{dc}.
 				\\ \texttt{spell/} & A statblock's spellcasting, and the headers, labels and standard sentences of spells.
 				\\ \texttt{legendary/}, \texttt{mythic/} & The legendary and mythic sections of a statblock \RpgPage[p]{S:Legendary}.
-				\\ \texttt{item/} & The rarity, type and attunement of an item.
+				\\ \texttt{item/} & The type, rarity and attunement of an item.
 				\\ \texttt{tactics/} & The labels of \texttt{RpgTactics}.
 			\end{RpgTable}
 			The prerequisite of a feat uses the core string \texttt{prerequisite}, shared with the default theme.

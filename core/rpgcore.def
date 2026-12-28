@@ -110,6 +110,7 @@
 \__rpg_InputModule:n {core/modules/	parts			.rpg-code.tex}
 \__rpg_InputModule:n {core/modules/	switch			.rpg-code.tex}
 \__rpg_InputModule:n {core/modules/	titles			.rpg-code.tex}
+\__rpg_InputModule:n {core/modules/	rule			.rpg-code.tex}
 
 \__rpg_InputModule:n {core/environments/	callouts		.rpg-code.tex}
 \__rpg_InputModule:n {core/environments/	filigree		.rpg-code.tex}

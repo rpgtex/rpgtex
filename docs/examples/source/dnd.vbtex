@@ -33,8 +33,8 @@
 	\RpgSwitch{UseItemCard}{on}
 	\begin{RpgItem}[width=5.5cm, height=8cm]{Joyeuse}[
 		rarity = Rare,
-		type = weapon (sword),
-		requires-attunement = {by a paladin},
+		type = Weapon (Longsword),
+		requires-attunement = {by a Paladin},
 		image = {img/joyeuse},
 	]
 		The sword of Charlemagne; this jewelled sword gives you +3 to heroism checks.
@@ -46,7 +46,7 @@
 % highlight = RpgItem
 	\begin{RpgItem}{Joyeuse}[
 		rarity = Rare,
-		type = weapon (sword),
+		type = Weapon (Longsword),
 		requires-attunement, %% a flag, with no value
 	]
 		The sword of Charlemagne; this jewelled sword gives you +3 to heroism checks.

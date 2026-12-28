@@ -68,6 +68,12 @@
 
 			\RpgGetExample{des-map-format}
 		}
+		\RpgFunction{RpgThemeRule}{\param{code}}
+		{
+			Stores the \texttt{tikz} code which draws the rule of \cmdref{RpgRule}, inside a \texttt{tikzpicture}. The rule should begin at \texttt{(0,0)} and span \cmd*{linewidth}. The default is a plain line, \texttt{\textbackslash draw (0,0)--++(\textbackslash linewidth,0);}.
+
+			Since a \texttt{tikzpicture} is slow to draw, the rule is drawn once and reused, and only drawn again when \cmd*{linewidth} changes (such as between a column and a card). The code should therefore depend on nothing else which may change within a document: a rule in the \texttt{ThemeColor}, for example, would keep the colour it was first drawn in, even after the colour changes.
+		}
 		\RpgFunction{RpgThemeSetFiligree}{\param{code}}
 		{
 			Stores the \texttt{tikz} code which draws the filigree frame \RpgPage[p]{S:Filigree}. It is drawn over the box, with \texttt{FiligreeColor} as the line colour, and may refer to the box's corners through the \texttt{frame} node (such as \texttt{frame.north west}). The size of the design should be scaled by \cmdref{RpgFiligreeSize}.

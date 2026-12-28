@@ -15,46 +15,40 @@
 
 
 \RpgThemeItemFormat{
-	\subsubsection{#1}
+	\RpgRuledHeading{#1}
 
-	
+
 
 	\__dnd_item_description:
 
+	%% the attunement follows on the same line, in brackets, and the line has no full stop:
+	%% Weapon (Any Sword), Rare (Requires Attunement by a Paladin)
 	\str_compare:eNeF{\RpgAttunement}{=}{none}
 	{
 		\tl_if_blank:eF { \text_purify:n { \RpgItemDescription } }
-		{
-			\__dnd_append_if_missing:nn {\RpgItemDescription} {.}
-			\tl_put_right:Nn \RpgItemDescription {~}
-		}
+		{ \tl_put_right:Nn \RpgItemDescription {~} }
 		\tl_put_right:Nn \RpgItemDescription { \RpgString{item/attunement}{\RpgAttunement} }
 	}
 	\tl_if_blank:eF { \text_purify:n { \RpgItemDescription } }
 	{
-		%% the line ends with a full stop (unless the author's description already has one)
-		\__dnd_append_if_missing:nn {\RpgItemDescription} {.}
-		{{\small \it \RpgItemDescription}}
+		{\small \itshape \RpgItemDescription}
 
 		\newline
-		% \vspace{-0.4cm}
 	}
 
 	#2
 }
 \RpgThemeItemCardFormat{
-	 
+
 	{\setlength\parindent{0pt} }
-	 
+
 	\__dnd_item_description:
 
 	%% check if its still blank....
 	\tl_if_blank:eF { \text_purify:n { \RpgItemDescription } }
 	{
 		{\hfil{} {\small\scshape \RpgItemDescription} \hfil{}}
-
-		\newline
-		\vspace{-0.3cm}
+		\par
 	}
 
 	{\setlength\topsep{0pt}\begin{center}
@@ -104,10 +98,10 @@
 	\RpgFontCardBody
 	\str_compare:eNeF{\RpgAttunement}{=}{none}
 	{
-		\textit{\RpgString{item/attunement}{\RpgAttunement}} \par \vspace{0.1cm}
+		\noindent \textit{\RpgString{item/attunement}{\RpgAttunement}} \par \vspace{0.1cm}
 	}
 
-	% \vfill{} 
+	% \vfill{}
 
 	#2
 	%    \vfill
@@ -117,7 +111,7 @@
 %% Helper Functions
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-%% Without a description, the item's rarity and type are used instead (Wondrous item, rare)
+%% Without a description, the item's type and rarity are used instead (Wondrous Item, Rare)
 \cs_set_protected:Npn \__dnd_item_description:
 {
 	\tl_if_blank:eT { \text_purify:n { \RpgItemDescription } }

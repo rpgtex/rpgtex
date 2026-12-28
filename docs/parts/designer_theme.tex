@@ -59,7 +59,7 @@
 
 			\RpgFunction{RpgThemeReset}{\param{}}
 			{
-				Resets the strings with \cmdref{RpgStringReset}. Every rule environment \RpgPage[p]{S:RuleProperties} then loses its properties, and its formats return to the plain fallback (the name as a subsection, followed by the body). The rule environments which a theme created (such as the \texttt{dnd} theme's \texttt{RpgTactics}) are removed entirely, so that using one after another theme is loaded is an error; the four standard environments, and any created by the document itself, remain.
+				Resets the strings with \cmdref{RpgStringReset}. Every rule environment \RpgPage[p]{S:RuleProperties} then loses its properties, and its formats return to the plain fallback (the name as a subsection, followed by the body). The rule environments which a theme created (such as the \texttt{dnd} theme's \texttt{RpgTactics}) are removed entirely, so that using one after another theme is loaded is an error; the four standard environments, and any created by the document itself, remain. Finally, \cmdref{RpgRule} returns to a plain line.
 			}
 
 			Commands, colors and layout settings which a theme defines are not undone, since nothing records them: the next theme overrides whichever of them it sets itself, and the rest remain. Since every theme builds on \texttt{default}, themes need not (and should not) call this command themselves; a theme which does not build on \texttt{default} may call it to start afresh.

@@ -1,0 +1,35 @@
+%%%%%%%%%%%%%%%%%%%%%%
+%% RpgRule
+%%%%%%%%%%%%%%%%%%%%%%
+
+\ExplSyntaxOn
+\dim_new:N	\__rpg_RuleRenderCache
+\box_new:N \__rpg_RuleBox
+\cs_new:Nn \__rpg_BoxDrawing:{}
+\dim_set:Nn\__rpg_RuleRenderCache{-1pt}
+\NewDocumentCommand\RpgRule{}
+{
+	\dim_compare:nNnF{\linewidth}{=}{\__rpg_RuleRenderCache}
+	{
+		\hbox_gset:Nn\__rpg_RuleBox{
+			\begin{tikzpicture}
+				\__rpg_BoxDrawing:
+			\end{tikzpicture}
+
+		}
+		\dim_gset_eq:NN\__rpg_RuleRenderCache\linewidth
+	}
+	\box_use:N \__rpg_RuleBox
+}
+
+\NewDocumentCommand\RpgThemeRule{+m}
+{
+	\dim_gset:Nn\__rpg_RuleRenderCache{-1pt}
+	\cs_set:Nn\__rpg_BoxDrawing:{#1}
+}
+\RpgThemeRule{
+	\draw (0,0)--++(\linewidth,0);
+}
+
+
+\ExplSyntaxOff

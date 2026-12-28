@@ -1,0 +1,18 @@
+%%%%%%%%%%%%%%%
+%% DnD Rulers
+%%%%%%%%%%%%%%%
+
+\RpgThemeRule{
+	\draw[color=RulerColor,line width=1pt,opacity=0.5, line join=round] (15pt,0) arc[start angle=90, end angle=180, x radius = 15pt, y radius = 5pt] -- (0,0)--++(\linewidth,0) arc[start angle=90, end angle = 180, x radius = 30pt, y radius = 5pt] arc[start angle=0, end angle = 90, y radius = 5pt, x radius = 10pt];
+}
+
+\ProvideDocumentCommand\RpgRuledHeading{O{2pt} m}
+{
+\par
+\addvspace{2ex plus .67ex minus .67ex} % the space a heading has above it, now above the rule
+\noindent\RpgRule\par
+\nobreak                                % no break between the rule and the heading
+\vskip #1\relax
+\csname @nobreaktrue\endcsname          % the heading then adds no break point, and no space of its own
+\subsubsection{#2}
+	}

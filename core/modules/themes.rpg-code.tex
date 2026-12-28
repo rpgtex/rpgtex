@@ -64,7 +64,8 @@
 
 %% Clears away as much of the previous themes as can be undone, so that a theme starts from a blank canvas: the strings
 %% are reset (see \RpgStringReset); every rule environment loses its properties, and its formats return to the plain
-%% fallback (the name as a subsection, then the body); and the rule environments which a theme created are removed.
+%% fallback (the name as a subsection, then the body); the rule environments which a theme created are removed; and
+%% \RpgRule returns to a plain line.
 %% Commands, colors and layout settings which a theme defines are not undone (nothing records them), but the next
 %% theme overrides whichever of them it sets
 %% default.cfg calls this, so that every theme (each of which builds on default) starts afresh
@@ -72,6 +73,7 @@
 {
 	\RpgStringReset
 	\__rpg_ruleEnvResetAll:
+	\RpgThemeRule{ \draw (0,0)--++(\linewidth,0); }
 }
 
 \msg_new:nnn {rpg} {theme-in-group}	{The~theme~'#1'~was~set~inside~a~group~or~environment:~most~of~it~would~be~

@@ -203,9 +203,9 @@
 
 
 
-%% Items. The rarity, type and attunement are the author's text
-\RpgStringDeclare{item/rarity-type}[2]{\RpgJoin{\ }{#1}{#2}} % #1: the rarity, #2: the type (used when there is no description)
-\RpgStringDeclare{item/attunement}[1]{\RpgJoin{\ }{Requires attunement}{#1}} % #1: by whom (such as `by a cleric'), or empty
+%% Items: `Weapon (Any Sword), Rare (Requires Attunement by a Paladin)'. The rarity, type and attunement are the author's text
+\RpgStringDeclare{item/rarity-type}[2]{\RpgJoin{, }{#2}{#1}} % #1: the rarity, #2: the type (used when there is no description)
+\RpgStringDeclare{item/attunement}[1]{(\RpgJoin{\ }{Requires Attunement}{#1})}[\RpgJoin{\ }{Requires Attunement}{#1}] % #1: by whom (such as `by a Cleric'), or empty; a card gives it on a line of its own, without brackets
 
 %% Tactics
 \RpgStringDeclare{tactics/spine}{Monster Tactics}
