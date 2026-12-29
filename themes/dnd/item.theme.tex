@@ -31,12 +31,12 @@
 	}
 	\__rpg_TextIfBlank:nF { \RpgItemDescription }
 	{
-		{\small \itshape \RpgItemDescription}
-
-		\newline
+		{\RpgFontEntrySubtitle \RpgItemDescription \par}
 	}
+	%% the same space above the body, and the same unindented first paragraph, as spells and feats
+	\vspace{\__dnd_EntrySkip}
 
-	#2
+	\noindent #2
 }
 \RpgThemeItemCardFormat{
 

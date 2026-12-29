@@ -82,7 +82,7 @@
 \RpgThemeCreateFont{\RpgFontAction}{action}
 \RpgThemeCreateFont{\RpgFontSpellHeader}{spell-header}
 \RpgThemeCreateFont{\RpgFontPartSubtitle}{part-subtitle}
-\RpgThemeCreateFont{\RpgFontFeatSubtitle}{feat-subtitle}
+\RpgThemeCreateFont{\RpgFontEntrySubtitle}{entry-subtitle}
 
 \RpgThemeFont{
 	main-body-family			={\libertinus},
@@ -141,9 +141,11 @@
 	%% Spell block
 	spell-header-family = {\gillius},
 	spell-header-style  = {},
-	%% Feats
-	feat-subtitle-family = {\normalfont},
-	feat-subtitle-style  = {\itshape\small},
+	%% The line beneath the name of a spell, magic item or feat. The books set it at the body's size, but their italic is
+	%% lighter and narrower than ours: a size smaller looks the same, and fits the same words to a line (the long
+	%% Fighting Style Feat (Prerequisite: Fighting Style Feature) on one)
+	entry-subtitle-family = {\normalfont},
+	entry-subtitle-style  = {\itshape\small},
 	%%Spell card
 	card-title-family = {\keplerserif},
 	card-title-style = { \color{TitleRed}\large\bfseries},

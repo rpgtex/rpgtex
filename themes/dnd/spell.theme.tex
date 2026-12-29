@@ -77,8 +77,8 @@
 	\vbox
 	{
 		%% the level and school, then the classes: `Level 3 Evocation (Sorcerer, Wizard)', or `Evocation Cantrip'
-		\textit{\__rpg_dnd_spell_header:}
-		\par \vspace{3pt} \noindent \ignorespaces
+		{\RpgFontEntrySubtitle \__rpg_dnd_spell_header: \par}
+		\vspace{\__dnd_EntrySkip} \noindent \ignorespaces
 
 		\__rpg_dnd_makeRangeOrArea:n{\ }
 		\begin{description}
@@ -98,10 +98,10 @@
 		\end{description}
 	}
 	%% outside the box, so that it is dropped if the column breaks here
-	\vspace{4pt plus 1pt minus 1pt}
+	\vspace{\__dnd_EntrySkip}
 
-	%% spell body
-	#2
+	%% spell body: its first paragraph is not indented, as for feats and magic items
+	\noindent #2
 }
 
 %% Formats the level and school, then the classes: `Level 3 Evocation (Sorcerer, Wizard)', or `Evocation Cantrip'.

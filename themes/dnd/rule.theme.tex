@@ -16,3 +16,10 @@
 \csname @nobreaktrue\endcsname          % the heading then adds no break point, and no space of its own
 \subsubsection{#2}
 	}
+
+\ExplSyntaxOn
+%% The space below the line beneath an entry's name (a spell's level, a magic item's type, a feat's category), and below
+%% a spell's casting grid: one value, so that spells, magic items and feats are spaced alike
+\skip_if_exist:NF \__dnd_EntrySkip { \skip_new:N \__dnd_EntrySkip }
+\skip_set:Nn \__dnd_EntrySkip { 4pt plus 1pt minus 1pt }
+\ExplSyntaxOff

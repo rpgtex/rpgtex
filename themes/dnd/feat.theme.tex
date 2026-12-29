@@ -16,7 +16,8 @@
 
 	\__dnd_featPresets:
 	\__dnd_featSubtitle:
-	\vspace{0.5em}
+	%% the same space above the body, and the same unindented first paragraph, as spells and magic items
+	\vspace{\__dnd_EntrySkip}
 
 	\noindent #2
 }
@@ -96,7 +97,7 @@
 
 \cs_set_protected:Npn\__dnd_featSubtitle:
 {
-	{\RpgFontFeatSubtitle
+	{\RpgFontEntrySubtitle
 		\hyphenpenalty=10000 %% stop words being broken up in the prerequisit
 			\__dnd_rpgfeat_category
 

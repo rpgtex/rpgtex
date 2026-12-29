@@ -28,7 +28,7 @@
 				{\keplerserif Kp Roman}, used in small capitals for headings, emphasis, card titles and the table of contents.
 			}
 
-			Drop capitals use the decorative {\Royal ROYAL} initials, from the \texttt{cfr-initials} package. The theme also creates five font elements of its own: \texttt{part-subtitle} (\cmd*{RpgFontPartSubtitle}), for the name of a part on its part page; \texttt{stat-block-note} (\cmd*{RpgFontStatBlockNote}), for a statblock's subtitle and the explanatory text of its legendary actions; \texttt{action} (\cmd*{RpgFontAction}), for the names of a statblock's traits and actions (upright for the attacks of a multiattack); \texttt{spell-header} (\cmd*{RpgFontSpellHeader}), for the casting time, range, components and duration of a spell; and \texttt{feat-subtitle} (\cmd*{RpgFontFeatSubtitle}), for the category and prerequisites of a feat.
+			Drop capitals use the decorative {\Royal ROYAL} initials, from the \texttt{cfr-initials} package. The theme also creates five font elements of its own: \texttt{part-subtitle} (\cmd*{RpgFontPartSubtitle}), for the name of a part on its part page; \texttt{stat-block-note} (\cmd*{RpgFontStatBlockNote}), for a statblock's subtitle and the explanatory text of its legendary actions; \texttt{action} (\cmd*{RpgFontAction}), for the names of a statblock's traits and actions (upright for the attacks of a multiattack); \texttt{spell-header} (\cmd*{RpgFontSpellHeader}), for the casting time, range, components and duration of a spell; and \texttt{entry-subtitle} (\cmd*{RpgFontEntrySubtitle}), for the line beneath the name of a spell (its level and school), a magic item (its type and rarity) or a feat (its category and prerequisites).
 
 			The values assigned to the font elements are as follows (note that \cmd{normalfont} is aliased to the value of \FontRef{Body}):
 
@@ -37,7 +37,7 @@
 			\FontTableElement{\RpgFontStatBlockNote}{stat-block-note}
 			\FontTableElement{\RpgFontAction}{action}
 			\FontTableElement{\RpgFontSpellHeader}{spell-header}
-			\FontTableElement{\RpgFontFeatSubtitle}{feat-subtitle}
+			\FontTableElement{\RpgFontEntrySubtitle}{entry-subtitle}
 			\InsertFontTable{}
 			\endgroup
 
@@ -237,7 +237,7 @@
 		\end{RpgTable}
 		A feat given neither a flag nor a \texttt{category} is a General feat. The categories of the flags are strings, so they follow the document's language; their values are always given in English (\texttt{general}, not \texttt{allgemein}), as are the choices of other properties.
 
-		In text mode, the name of the feat is typeset with \cmdref{RpgRuledHeading}, followed by the category line, in the \texttt{feat-subtitle} font element, and the body:
+		In text mode, the name of the feat is typeset with \cmdref{RpgRuledHeading}, followed by the category line, in the \texttt{entry-subtitle} font element, and the body:
 
 		\RpgGetExample{dnd-feat-text}
 
