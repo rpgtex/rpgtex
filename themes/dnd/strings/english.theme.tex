@@ -1,5 +1,9 @@
 %%%%%% Provides the baseline declaration of strings for the theme, and their English equivalents
 
+%% Core strings in the theme's own form: the running head as in the 2024 books (CHAPTER 7 | SPELLS). Set in English only,
+%% so that every language falls back to it, as the separator is not a matter of language
+\RpgStringSet{english}{running-head}{\RpgChapterLabel{#1}~|~#2}
+
 \RpgStringDeclare{ac-label}{AC}
 \RpgStringDeclare{hp-label}{HP}
 \RpgStringDeclare{speed-label}{Speed}
