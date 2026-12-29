@@ -264,8 +264,10 @@
 \cs_set_protected:Npn \__dnd_statRollLabel:nn #1#2
 {
 	\textit{#1}~#2
-	\str_set:Ne \__dnd_appendTail { \text_purify:n {#2} }
-	\__dnd_strTrimEnd:NV \__dnd_appendTail \c__dnd_Spaces
+	%% only the last character matters, and formatting commands come before the text they format (\textbf{5 ft.}), so
+	%% the text need only be expanded (purifying it is slow), and the closing braces and spaces after it skipped
+	\str_set:Ne \__dnd_appendTail {#2}
+	\__dnd_strTrimEnd:Ne \__dnd_appendTail { \c__dnd_Spaces \c_right_brace_str }
 	%% the space before the next sentence (Hit:), as a token: a ~ alone at the start of a line would be skipped
 	\str_if_eq:eeF { \str_item:Nn \__dnd_appendTail { -1 } } { . } { . }
 	\c_space_tl
@@ -667,7 +669,7 @@
 		}
 	}
 }
-\cs_generate_variant:Nn \__dnd_strTrimEnd:Nn {NV}
+\cs_generate_variant:Nn \__dnd_strTrimEnd:Nn {NV, Ne}
 
 %% Removes the character #2 from the end of the string #1, once, if the string ends with it
 \cs_set_protected:Npn \__dnd_strDropEnd:Nn #1#2
