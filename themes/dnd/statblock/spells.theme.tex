@@ -67,9 +67,13 @@
 	\tl_remove_all:Nn \l_tmpa_tl {\par}
 	\tl_if_blank:VF \l_tmpa_tl
 	{
+		%% as in print: a gap between the sentence and the lists (as between two actions), and each list flush with the
+		%% text, with its further lines indented
+		\bool_if:NT \__dnd_statSpellUseHeader { \par \skip_vertical:N \__dnd_statActionSkip }
 		\begin{description}[font = \normalfont\bfseries \RpgFontStatBlockBody,
 				labelsep = \__rpg_SpaceDim,
-				labelindent=1em,
+				labelindent = 0pt,
+				leftmargin = 1em,
 				noitemsep,
 				topsep = 0pt plus 2pt minus 2pt]
 			#2

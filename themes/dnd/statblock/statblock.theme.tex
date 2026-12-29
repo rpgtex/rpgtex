@@ -34,8 +34,9 @@
 	\__dnd_remap_functions:
 	\__stat_begin:
 	%% This is the main magic of the environment
+	%% the header block ends in the body font
 	\RpgHeaderBlock{#1}
-	{\RpgFontStatBlockBody \nopagebreak #2}
+	{#2}
 	\__stat_end:
 	\group_end:
 }
@@ -52,9 +53,10 @@
 	%%define functions remappings inside environment
 	\__dnd_remap_functions:
 
+	%% the header block ends in the body font
 	\RpgHeaderBlock{#1}
 
-	{\RpgFontStatBlockBody	#2}
+	{#2}
 
 	\group_end:
 

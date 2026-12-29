@@ -66,7 +66,7 @@
 	\RpgStatAction[#1]{#2}~
 	\tl_if_empty:NF\__dnd_statSaveText
 	{
-		\__dnd_append_if_missing:nn{\__dnd_statSaveText}{.}
+		\__dnd_end_sentence:N \__dnd_statSaveText
 		\__dnd_statSaveText\
 	}
 	%% Dexterity Saving Throw: DC 12, each creature in a 60-foot Cone.
@@ -82,7 +82,7 @@
 	\__dnd_statSaveOutcome:nN {save/on-success} \__dnd_statSaveSuccess
 	\__dnd_statSaveOutcome:nN {save/failure-or-success} \__dnd_statSaveEither
 	\tl_if_empty:NF{\__dnd_statSaveAfterText}{
-		\__dnd_append_if_missing:nn{\__dnd_statSaveAfterText}{.}
+		\__dnd_end_sentence:N \__dnd_statSaveAfterText
 		\__dnd_statSaveAfterText}
 	\group_end:
 }
@@ -93,7 +93,7 @@
 {
 	\tl_if_empty:NF #2
 	{
-		\__dnd_append_if_missing:nn{#2}{.}
+		\__dnd_end_sentence:N #2
 		\textit{\RpgString{#1}}~#2\
 	}
 }

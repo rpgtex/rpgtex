@@ -48,15 +48,22 @@
 }
 
 % An action whose body is a run of sub-actions (the attacks of a multiattack, a set of options, a roll table), indented
-% under a bar. #1 = the action's name, #2 = the text on its line, before the sub-actions
+% under a bar. #1 = the action's name, #2 = the text on its line, before the sub-actions (ended with a full stop, unless
+% it ends with other punctuation)
 % aliased in the environment by subactions, and by multiattack (with the name defaulting to Multiattack)
 %% A box (such as a tcolorbox) cannot be split, so in a twocolumn statblock the whole block would jump to the next
 %% column. Instead: typeset the body 10pt narrower, peel its lines off from the bottom up, give each its own piece of
 %% the bar, and put them back, so the block can break between any two lines
+\tl_clear_new:N \__dnd_statSubActionsText
 \DeclareDocumentEnvironment{RpgStatSubActions}{m m}
 {
 	\RpgStatAction{#1}
-	\tl_if_blank:nF{#2}{~#2}
+	\tl_if_blank:nF{#2}
+	{
+		\tl_set:Nn \__dnd_statSubActionsText {#2}
+		\__dnd_end_sentence:N \__dnd_statSubActionsText
+		\c_space_tl \__dnd_statSubActionsText
+	}
 	\__dnd_subactions_begin:
 }
 { \__dnd_subactions_end: }
@@ -146,7 +153,7 @@
 	\tl_if_blank:nF{#2}
 	{
 		\tl_set:Nn \__dnd_statReactionTrigger {#2}
-		\__dnd_append_if_missing:nn {\__dnd_statReactionTrigger} {.}
+		\__dnd_end_sentence:N \__dnd_statReactionTrigger
 		%% a ~ at the start of a line would be skipped
 		\c_space_tl \textit{\RpgString{reaction/trigger}}~\__dnd_statReactionTrigger
 		\ \textit{\RpgString{reaction/response}}\

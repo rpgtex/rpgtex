@@ -212,22 +212,20 @@
 		\int_abs:n {#1}
 	}
 
-	% If string 2 is not present in token list #1; append it
-	% Useful for ensuring, i.e. distances always end in 'ft'.
-	% Closing braces and spaces at the end are skipped before comparing, so text which
-	% ends inside a group (such as \textit{scorched.}) does not gain a second full stop.
-
 %% guarded, since a theme can be loaded more than once
 \str_if_exist:NF \__dnd_appendTail { \str_new:N \__dnd_appendTail }
 
-\cs_set_protected:Npn \__dnd_append_if_missing:nn #1#2
+%% Ends the sentence in the token list #1 with a full stop, unless it already ends with punctuation (. : ; ! or ?), so
+%% that text introducing a list (`one of the following options:') keeps its colon, and a question keeps its question
+%% mark. Closing braces and spaces at the end are skipped, so that text which ends inside a group (such as
+%% \textit{scorched.}) does not gain a second full stop
+\cs_set_protected:Npn \__dnd_end_sentence:N #1
 {
-        \str_set:Ne \__dnd_appendTail { \tl_to_str:N #1 }
-        \regex_replace_once:nnN { [\}\s]* \Z } { } \__dnd_appendTail
-        \str_if_eq:eeF
-                { \str_range:Nnn \__dnd_appendTail { - \str_count:n {#2} } { -1 } }
-                { \tl_to_str:n {#2} }
-                { \tl_put_right:Nn #1 {#2} }
+	\str_set:Ne \__dnd_appendTail { \tl_to_str:N #1 }
+	\regex_replace_once:nnN { [\}\s]* \Z } { } \__dnd_appendTail
+	\str_case_e:nnF { \str_item:Nn \__dnd_appendTail { -1 } }
+		{ {.}{} {:}{} {;}{} {!}{} {?}{} }
+		{ \tl_put_right:Nn #1 {.} }
 }
 
 %% Appends the distance unit (the distance-unit string) to the distance in #1, unless it already ends with it. Spaces
@@ -281,7 +279,7 @@
 	%% If no senses provided, just uses passive, otherwise put other senses first
 	\cs_set_protected_nopar:Npn \__dnd_construct_perception:
 	{
-		\RpgJoin{\RpgString{list-separator}~}{\__dnd_statSenses}{\RpgString{passive-perception}{\__dnd_statPP}}
+		\RpgJoin{\RpgString{list-separator}~}{\__dnd_statSenses}{\mbox{\RpgString{passive-perception}{\__dnd_statPP}}}
 	}
 
 	%% Computes the initiative bonus and score from the initiative property, a comma-separated list of:

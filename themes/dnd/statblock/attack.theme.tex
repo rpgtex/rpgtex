@@ -75,13 +75,13 @@
 	%% what happens when the attack misses
 	\tl_if_blank:VF \__dnd_attackMiss
 	{
-		\__dnd_append_if_missing:nn{\__dnd_attackMiss}{.}
+		\__dnd_end_sentence:N \__dnd_attackMiss
 		\textit { \RpgString{attack/on-miss} } ~ \__dnd_attackMiss \
 	}
 	%% what happens whether or not the attack hits
 	\tl_if_blank:VF \__dnd_attackHitOrMiss
 	{
-		\__dnd_append_if_missing:nn{\__dnd_attackHitOrMiss}{.}
+		\__dnd_end_sentence:N \__dnd_attackHitOrMiss
 		\textit { \RpgString{attack/hit-or-miss} } ~ \__dnd_attackHitOrMiss
 	}
 	\group_end:
@@ -134,7 +134,7 @@
 	}
 	\tl_if_empty:NF \l_tmpa_tl
 	{
-		\__dnd_append_if_missing:nn{\l_tmpa_tl}{.}
+		\__dnd_end_sentence:N \l_tmpa_tl
 		\tl_put_right:Nn \l_tmpa_tl {\ }
 	}
 }

@@ -340,7 +340,7 @@
 			The following commands are used to initiate the Legendary or Mythic actions section of a statblock -- in addition to the usual \cmd*{section} command, these insert the explanatory preambles. Their standard text is held in the \texttt{legendary/} and \texttt{mythic/} strings, which may be reworded or translated \RpgPage[p]{S:DndWording}.
 			\RpgFunction{RpgStatLegendarySection}{[<options>]}
 			{
-				Begins the `Legendary Actions' section, with the number of uses and the standard explanation of legendary actions: `\textit{Legendary Action Uses:} 3 (4 in Lair). Immediately after another creature's turn, \ldots'. The uses in the lair (one more) are shown if the statblock has the \texttt{lair} flag. The actions follow, each begun with \cmd*{action}. The \texttt{options} are:
+				Begins the `Legendary Actions' section, with the number of uses and the standard explanation of legendary actions: `\textit{Legendary Action Uses:} 3 (4 in Lair). Immediately after another creature's turn, \ldots'. The uses in the lair (one more) are shown if the statblock has the \texttt{lair} flag. The 2024 books set this whole introduction in plain italics; here the label and the number of uses are in bold italics, since the theme's note font is lighter than the books', and the number would otherwise be easy to miss. The actions follow, each begun with \cmd*{action}. The \texttt{options} are:
 				\begin{RpgTable}{lXl}
 					Option & Effect & Default
 					\statRow{uses}{The number of legendary action uses the creature has.}{\texttt{3}}

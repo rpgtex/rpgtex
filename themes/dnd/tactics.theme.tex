@@ -142,7 +142,7 @@
 {
 	%% the full stop is added only if missing, so \tactic{Opening.}{..} does not give a double one
 	\tl_set:Nn \l_tmpa_tl {#1}
-	\__dnd_append_if_missing:nn {\l_tmpa_tl} {.}
+	\__dnd_end_sentence:N \l_tmpa_tl
 	\par\addvspace{3pt}\noindent \textbf{\textit{\l_tmpa_tl}}~#2 \par
 }
 
