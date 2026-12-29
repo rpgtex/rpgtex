@@ -353,14 +353,14 @@
 					Color & Used for
 					\\ \texttt{StatblockRule} & The rule beneath the name. A pale shade of it is also used as the \texttt{ThemeColor} within the statblock, and so for its tables.
 					\\ \texttt{StatblockHeading} & The title, the section headings, and the text of the header block (from the armor class to the challenge rating).
-					\\ \texttt{StatblockFrame} & The frame, and the filigree of \texttt{filigree-match}.
+					\\ \texttt{StatblockFrame} & The frame (a double line, in grey, as in the 2024 books), and the filigree of \texttt{filigree-match}. The \texttt{color} property replaces it with a lighter shade of its own color.
 					\\ \texttt{StatblockBackground} & The background, unless the \texttt{bg} option is \texttt{print} or \texttt{none}, when it is white.
 					\\ \texttt{StatblockRibbon} & The borders at the top and bottom, in the legacy appearance \RpgPage[p]{S:DndStatLegacy}.
 					\\ \texttt{StatblockAbilityPhysical} & The cells of the ability table holding the name and score of Strength, Dexterity and Constitution (the top row of each of its three blocks).
 					\\ \texttt{StatblockAbilityPhysicalMod} & The cells holding their modifiers and saves.
 					\\ \texttt{StatblockAbilityMental} & The cells holding the name and score of Intelligence, Wisdom and Charisma (the bottom row).
 					\\ \texttt{StatblockAbilityMentalMod} & The cells holding their modifiers and saves.
-					\\ \texttt{StatblockAbilityLabel} & The `MOD' and `SAVE' labels above the ability table.
+					\\ \texttt{StatblockAbilityLabel} & The `MOD' and `SAVE' labels above the ability table. It is the same grey as the frame, but a color of its own, so it does not change with the frame.
 					\\ \texttt{StatblockSpellSymbol} & The star in front of a spell action, which shows the level of the spell. It is black, to match the text.
 					\\ \texttt{StatblockSpellSymbolText} & The spell level in the star (white).
 				\end{RpgTable}
@@ -425,7 +425,7 @@
 				\begin{center}
 					\cmd*{tcbset}\{rpgstatbox/.append style=\{sharp corners\}\}
 				\end{center}
-				removes the rounded corners of every statblock which follows. \cmdref{RpgStatLegacyMode} replaces the style with the legacy appearance, so any changes should be made after it is called.
+				removes the rounded corners of every statblock which follows. The double line of the frame is drawn by two \texttt{borderline} options, inside a frame of the background color; \texttt{rpgstatbox/.append style=\{borderline=\{0.6pt\}\{2.6pt\}\{StatblockFrame\}\}} would add a third line, for example. \cmdref{RpgStatLegacyMode} replaces the style with the legacy appearance, so any changes should be made after it is called.
 
 			\subsubsection{Rules}
 
