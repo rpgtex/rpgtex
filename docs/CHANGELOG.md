@@ -87,6 +87,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 * The default theme's sans-serif text (the titles and headers of tables, the titles of tips and sidebars, and statblock sections) uses its own family, `\lrsans` (Latin Modern Sans, as before), rather than `\sffamily`, so that it follows the script
 
 ### Bugfixes
+* A statblock's filigree replaces its frame, rather than being drawn around it, and the box's corners are sharp within the filigree's notched corners
 * `\perDay`, `\atWill` and `\level` in a dnd `RpgStatSpells` warn when the name is already taken, as the other statblock short names do, rather than silently keeping the other meaning
 * The text of a dnd `multiattack` (or `subactions`) ends with a full stop, unless it already ends with punctuation (such as the colon of `one of the following options:`)
 * The space between a dnd statblock's header and its first section heading is the same as above the other headings, rather than about half a line more (the header's space was not merged with the heading's)

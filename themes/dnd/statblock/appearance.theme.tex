@@ -5,9 +5,11 @@
 
 %% The appearance of the box which wraps each statblock
 %% \RpgStatLegacyMode replaces it with the legacy appearance
+%% For speed, the background is drawn as the frame alone, rather than as tcolorbox's usual frame and interior
 \tcbset{rpgstatbox/.style={
-		enhanced jigsaw,
-		opacityback= 0.8,
+		enhanced,
+		frame engine     = standard,
+		opacityframe     = 0.8,
 		before skip      = 6pt plus 3pt minus 3pt,
 		boxrule          = 2pt,
 		parbox           = false,
@@ -24,10 +26,14 @@
 		colbacktitle     = StatblockBackground,
 		fontupper        = \RpgFontStatBlockBody,
 		fontlower        = \RpgFontStatBlockBody,
-		colframe   = StatblockBackground, % the solid frame disappears into the background
+		colframe   = StatblockBackground, % the frame is the background
+		interior code    = {},
 		borderline = {0.6pt}{0pt}{StatblockFrame},
 		borderline = {0.6pt}{1.3pt}{StatblockFrame},
 	}}
+
+%% The filigree replaces the statblock's frame
+\tcbset{rpgstatfiligree/.style={rpgfiligree, sharp corners, no borderline}}
 
 %% The optional argument is used by the statblock to add the filigree frame
 \DeclareTColorBox {RpgStatBox} { O{}} {rpgstatbox, #1}
@@ -86,12 +92,12 @@
 	\bool_if:NTF{\__dnd_statFiligreeOutline}
 	{
 		\colorlet{FiligreeColor}{StatblockFrame}
-		\tl_set:Ne\__dnd_statBoxOptions{rpgfiligree}
+		\tl_set:Nn\__dnd_statBoxOptions{rpgstatfiligree}
 	}
 	{
 		\bool_if:NT{\__dnd_statFiligree}
 		{
-			\tl_set:Ne\__dnd_statBoxOptions{rpgfiligree}
+			\tl_set:Nn\__dnd_statBoxOptions{rpgstatfiligree}
 		}
 	}
 }
@@ -300,8 +306,7 @@
 %% and SAVE labels are a line of their own above it, in boxes as wide as its columns (a row of the table would be as tall
 %% as the others, and a table's rows are sized differently by XeLaTeX and LuaLaTeX). The rows are built before the table
 %% is opened, as a mapping cannot span the cells of a table
-%% The columns have fixed widths, so the table is a plain tabular: a tabularx would typeset every cell several times,
-%% in trial runs, to find the widths which are already known (a third of the time of a statblock)
+%% The column widths are fixed, so the table is a plain tabular, which is quicker than a tabularx
 \tl_clear_new:N \__dnd_statAbilityRows
 \dim_zero_new:N \__dnd_statAbilityNumberWd
 \cs_set_protected:Npn \__dnd_statAbilityBlock:nn #1#2
