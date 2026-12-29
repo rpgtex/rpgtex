@@ -28,7 +28,7 @@
 				{\keplerserif Kp Roman}, used in small capitals for headings, emphasis, card titles and the table of contents.
 			}
 
-			Drop capitals use the decorative {\Royal ROYAL} initials, from the \texttt{cfr-initials} package. The theme also creates three font elements of its own: \texttt{part-subtitle} (\cmd*{RpgFontPartSubtitle}), for the name of a part on its part page; \texttt{stat-block-note} (\cmd*{RpgFontStatBlockNote}), for a statblock's subtitle and the explanatory text of its legendary actions; and \texttt{action} (\cmd*{RpgFontAction}), for the names of a statblock's traits and actions (upright for the attacks of a multiattack).
+			Drop capitals use the decorative {\Royal ROYAL} initials, from the \texttt{cfr-initials} package. The theme also creates five font elements of its own: \texttt{part-subtitle} (\cmd*{RpgFontPartSubtitle}), for the name of a part on its part page; \texttt{stat-block-note} (\cmd*{RpgFontStatBlockNote}), for a statblock's subtitle and the explanatory text of its legendary actions; \texttt{action} (\cmd*{RpgFontAction}), for the names of a statblock's traits and actions (upright for the attacks of a multiattack); \texttt{spell-header} (\cmd*{RpgFontSpellHeader}), for the casting time, range, components and duration of a spell; and \texttt{feat-subtitle} (\cmd*{RpgFontFeatSubtitle}), for the category and prerequisites of a feat.
 
 			The values assigned to the font elements are as follows (note that \cmd{normalfont} is aliased to the value of \FontRef{Body}):
 
@@ -36,6 +36,8 @@
 			\FontTableElement{\RpgFontPartSubtitle}{part-subtitle}
 			\FontTableElement{\RpgFontStatBlockNote}{stat-block-note}
 			\FontTableElement{\RpgFontAction}{action}
+			\FontTableElement{\RpgFontSpellHeader}{spell-header}
+			\FontTableElement{\RpgFontFeatSubtitle}{feat-subtitle}
 			\InsertFontTable{}
 			\endgroup
 
@@ -221,20 +223,25 @@
 
 	\section{RpgFeats}\label{S:DndFeat}
 
-		The \texttt{dnd} theme gives \texttt{RpgFeat} \RpgPage[p]{S:RuleEnvs} the following properties:
+		Beneath its name, each feat has a line giving its category and prerequisites, as in the 2024 books: `General Feat (Prerequisite: Level 4+, Strength or Dexterity 13+)'. The \texttt{dnd} theme gives \texttt{RpgFeat} \RpgPage[p]{S:RuleEnvs} the following properties:
 		\begin{RpgTable}{lXl}
 			Property & Effect & Default
 			\\
-			\texttt{prerequisite} & The prerequisites for gaining the feat, shown as `Prerequisite: \ldots'. & \textit{(none)}
+			\texttt{origin}, \texttt{general}, \texttt{fighting-style}, \texttt{epic} & Flags, which give one of the four categories of the 2024 rules, with its standard prerequisite: `Origin Feat' (none), `General Feat' (`Level 4+'), `Fighting Style Feat' (`Fighting Style Feature') or `Epic Boon Feat' (`Level 19+'). At most one may be given. & \textit{(general)}
+			\\
+			\texttt{category} & A category of the author's own, printed as written, such as \texttt{Dragonmark Feat}. Given with one of the flags, it replaces the flag's category, but keeps its standard prerequisite. & \textit{(none)}
+			\\
+			\texttt{prerequisite} & The feat's own prerequisites. They follow the category's standard prerequisite, if it has one: \texttt{general, prerequisite=\{Dexterity 13+\}} gives `(Prerequisite: Level 4+, Dexterity 13+)'. & \textit{(none)}
 			\\
 			\texttt{requires} & The same as \texttt{prerequisite}, for compatibility with the default theme \RpgPage[p]{S:DefaultFeat}. & \textit{(none)}
 		\end{RpgTable}
+		A feat given neither a flag nor a \texttt{category} is a General feat. The categories of the flags are strings, so they follow the document's language; their values are always given in English (\texttt{general}, not \texttt{allgemein}), as are the choices of other properties.
 
-		In text mode, the name of the feat is typeset with \cmdref{RpgRuledHeading}, followed by its prerequisites in italics, and the body:
+		In text mode, the name of the feat is typeset with \cmdref{RpgRuledHeading}, followed by the category line, in the \texttt{feat-subtitle} font element, and the body:
 
 		\RpgGetExample{dnd-feat-text}
 
-		In card mode, which is turned on with \cmd{RpgSwitch}\param{UseFeatCard}\param{on} \RpgPage[p]{Cmd:RpgSwitch}, the prerequisites are centred at the bottom of the card instead:
+		In card mode, which is turned on with \cmd{RpgSwitch}\param{UseFeatCard}\param{on} \RpgPage[p]{Cmd:RpgSwitch}, the category line is centred at the bottom of the card instead:
 
 		\RpgGetExample{dnd-feat-card}
 
@@ -471,6 +478,7 @@
 				\\ \texttt{legendary/}, \texttt{mythic/} & The legendary and mythic sections of a statblock \RpgPage[p]{S:Legendary}.
 				\\ \texttt{item/} & The type, rarity and attunement of an item.
 				\\ \texttt{tactics/} & The labels of \texttt{RpgTactics}.
+				\\ \texttt{feat/} & The categories of a feat, and their standard prerequisites.
 			\end{RpgTable}
 			The prerequisite of a feat uses the core string \texttt{prerequisite}, shared with the default theme.
 

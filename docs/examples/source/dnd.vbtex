@@ -11,20 +11,23 @@
 % title = RpgFeat: Card Mode
 % highlight = RpgFeat, RpgSwitch
 	\RpgSwitch{UseFeatCard}{on}
-	\begin{RpgFeat}[width=5.5cm, height=7.5cm, color=DmgCoral]{Grappler}[prerequisite={Strength 13 or higher}]
-		You've developed the skills necessary to hold your own in close-quarters grappling. You have advantage on attack rolls against a creature you are grappling.
+	\begin{RpgFeat}[width=5.5cm, height=7.5cm, color=DmgCoral]{Grappler}[general, prerequisite={Strength or Dexterity 13+}]
+		You've developed the skills necessary to hold your own in close-quarters grappling. You have Advantage on attack rolls against a creature you are grappling.
 	\end{RpgFeat}
 	\RpgSwitch{UseFeatCard}{off}
 
 % example = dnd-feat-text
 % title = RpgFeat: Text Mode
 % highlight = RpgFeat
-	\begin{RpgFeat}{Grappler}[requires={Strength 13 or higher}]
+	\begin{RpgFeat}{Grappler}[general, prerequisite={Strength or Dexterity 13+}]
 		You've developed the skills necessary to hold your own in close-quarters grappling. You gain the following benefits:
 		\begin{itemize}
-			\item You have advantage on attack rolls against a creature you are grappling.
+			\item You have Advantage on attack rolls against a creature you are grappling.
 			\item You can use your action to try to pin a creature grappled by you.
 		\end{itemize}
+	\end{RpgFeat}
+	\begin{RpgFeat}{Mark of Shadow}[category={Dragonmark Feat}, prerequisite={Elf}]
+		A dragonmark of the author's own setting, with a category of its own.
 	\end{RpgFeat}
 
 % example = dnd-item-card
