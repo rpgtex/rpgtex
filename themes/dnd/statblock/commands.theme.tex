@@ -155,11 +155,14 @@
 		\__dnd_end_sentence:N \__dnd_statReactionTrigger
 		%% a ~ at the start of a line would be skipped
 		\c_space_tl \textit{\RpgString{reaction/trigger}}~\__dnd_statReactionTrigger
-
-		\ \textit{\IfBooleanTF{#1}
-		{  \RpgString{reaction/response-save}
-		}{ \RpgString{reaction/response}\ }}
-	}}
+		\c_space_tl
+		%% the star (a save as the response) joins the save with a dash; otherwise the response follows after one space,
+		%% whether or not the author leaves one after the trigger's closing brace (\ignorespaces skips theirs)
+		\IfBooleanTF{#1}
+			{ \textit{\RpgString{reaction/response-save}} }
+			{ \textit{\RpgString{reaction/response}} \c_space_tl \ignorespaces }
+	}
+}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Interface for internal values

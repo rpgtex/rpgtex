@@ -1,8 +1,39 @@
 \ExplSyntaxOn
 % \begin{noindent}
 
+%% The dnd headings are all set here, rather than inherited from the default theme (which was copied from them), so that
+%% changes to the default theme do not change the look of the dnd one. Only the contents entries are inherited
 \RpgIfSections{
 
+	%% unnumbered headings
+	\setcounter{secnumdepth}{0}
+
+	% Chapter
+	%% Adds a contour (of the default ContourColor) around the chapter
+	\titleformat {\chapter}
+		{ \RpgFontChapter } % format
+		{ \RpgContour{\RpgChapterLabel{\thechapter}\RpgString{label-separator}} } % label
+		{ \wordsep } % sep
+		{ \RpgContour} % before-code
+
+	\titlespacing* {\chapter}
+		{ 0pt }  % left
+		{ .3ex }  % before-sep
+		{ 2.8ex } % after-sep
+
+	% Section
+	\titleformat {\section}
+		{ \RpgFontSection } % format
+		{ \thesection } % label
+		{ 1em } % sep
+		{ \nopagebreak } % before-code
+
+	\titlespacing* { \section }
+		{ 0pt } % left
+		{ 3ex plus .43ex minus .43ex } % before-sep
+		{ 1ex plus .43ex minus .43ex } % after-sep
+
+	% Subsection
 	%% Adds the gold underline for subsections
 	\titleformat {\subsection}
 		{ \RpgFontSubsection } % format
@@ -11,16 +42,51 @@
 		{ \nopagebreak } % before-code
 		[ \vspace{-.3ex} \RpgThemeTitleLine{ \color{TitleGold} \titlerule[1pt] } ] % after-code
 
-	%% Adds a contour (of the default ContourColor) around the chapter
-	\titleformat {\chapter}
-		{ \RpgFontChapter } % format
-		{ \RpgContour{\RpgChapterLabel{\thechapter}\RpgString{label-separator}} } % label
-		{ \wordsep } % sep
-		{ \RpgContour} % before-code
+	\titlespacing* { \subsection }
+		{ 0pt } % left
+		{ 1.4ex plus .47ex minus .47ex } % before-sep
+		{ 1.2ex } % after-sep
+
+	% Subsubsection
+	\titleformat {\subsubsection}
+		{ \RpgFontSubsubsection } % format
+		{ \thesubsubsection } % label
+		{ 1em } % sep
+		{ \nopagebreak } % before-code
+
+	\titlespacing* { \subsubsection }
+		{ 0pt } % left
+		{ 2ex plus .67ex minus .67ex } % before-sep
+		{ .2ex } % after-sep
+
+	% Paragraph
+	\titleformat {\paragraph} [runin]
+		{ \RpgFontParagraph } % format
+		{ \theparagraph \quad } % label
+		{ 0pt } % sep
+		{ } % before-code
+		[.] % after-code
+
+	\titlespacing* {\paragraph}
+		{ 0pt } % left
+		{ \the\dimexpr\parskip+5pt\relax } % before-sep
+		{ \wordsep } % after-sep
+
+	% Subparagraph
+	%% Run-in paragraph headings (such as a spell's Using a Higher-Level Spell Slot.) start an ordinary paragraph, with
+	%% no extra space above, as in the published books
+	\titleformat {\subparagraph} [runin]
+		{ \RpgFontSubparagraph } % format
+		{ \thesubparagraph \quad } % label
+		{ 0pt } % sep
+		{ } % before-code
+		[.] % after-code
+
+	\titlespacing* {\subparagraph}
+		{ \parindent } % left
+		{ 0pt } % before-sep
+		{ \wordsep } % after-sep
 }
-
-
-
 
 % \end{noindent}
 \ExplSyntaxOff

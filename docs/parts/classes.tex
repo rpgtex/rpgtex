@@ -44,6 +44,8 @@
 
 			Text is left-aligned (`ragged right'), unless the \texttt{justified} option is given \RpgPage[p]{S:PackageOptions}. In a justified document, a paragraph which cannot be broken well has its spaces stretched instead, so lines may be loosely spaced, but never run into the margin. The same applies inside \texttt{multicols}, whose own settings are replaced to match.
 
+			Columns and pages end where their text does (\cmd*{raggedbottom}), rather than being stretched to reach the bottom of the page, so the two columns of a page may end at different heights, as they do in the published books. Stretching them would leave large gaps around boxes which cannot be broken, such as statblocks. \cmd*{flushbottom}, anywhere after \cmd*{documentclass}, stretches them again.
+
 		\subsection{Font Sizes}\label{S:ClassSizes}
 
 			The \texttt{size} option sets the base font size, which must be one of the sizes accepted by the underlying class:

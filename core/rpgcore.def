@@ -62,6 +62,10 @@
 	\hyphenpenalty    = 300
 	\hbadness         = 10000
 
+	% Columns and pages end where their text does, rather than being stretched to the bottom of the page (which leaves
+	% large gaps around unbreakable boxes, such as statblocks): the published books let column bottoms differ
+	\raggedbottom
+
 	% Set left justification if not justified
 	\bool_if:NTF \__rpg_IsJustified
 	{

@@ -23,10 +23,22 @@
 		fontlower        = \RpgFontSidebarBody,
 		sharp corners,
 		parbox           = false,
-		borderline north = {1pt} {-0.5pt} {black},
-		borderline south = {1pt} {-0.5pt} {black},
 		coltitle         = black,
 		fuzzy shadow     = {0mm} {-3.5pt} {-0.5pt} {0.4mm} {black!60!white},
+		%% the rules above and below, each with a small triangle rising from both ends. Each is a single filled outline (the
+		%% 1pt rule just inside the edge, and the triangles on it), rather than lines drawn separately, so that there are no
+		%% joins between the pieces
+		overlay          =
+		{
+			\fill [black]
+			(frame.north west) -- ([yshift=-1pt]frame.north west) -- ([yshift=-1pt]frame.north east) -- (frame.north east)
+			-- ([xshift=-7pt, yshift=3pt]frame.north east) -- ([xshift=-7pt]frame.north east)
+			-- ([xshift=7pt]frame.north west) -- ([xshift=7pt, yshift=3pt]frame.north west) -- cycle;
+			\fill [black]
+			(frame.south west) -- ([yshift=1pt]frame.south west) -- ([yshift=1pt]frame.south east) -- (frame.south east)
+			-- ([xshift=-7pt, yshift=-3pt]frame.south east) -- ([xshift=-7pt]frame.south east)
+			-- ([xshift=7pt]frame.south west) -- ([xshift=7pt, yshift=-3pt]frame.south west) -- cycle;
+		},
 		after skip       = 14pt plus 4pt minus 4pt,
 	}
 }
