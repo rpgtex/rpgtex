@@ -18,6 +18,12 @@
 	\setlength{\textfloatsep}{11pt plus 4pt minus 4pt}
 	\setlength{\intextsep}{11pt plus 4pt minus 4pt}
 	\setlength{\dbltextfloatsep}{11pt plus 4pt minus 4pt}
+	%% a float alone on a page of its own (too tall for the top or bottom of a text page) sits at the top, as in the books,
+	%% rather than in the middle
+	\skip_set:cn { @fptop }    { 0pt }
+	\skip_set:cn { @fpbot }    { 0pt plus 1fil }
+	\skip_set:cn { @dblfptop } { 0pt }
+	\skip_set:cn { @dblfpbot } { 0pt plus 1fil }
 }
 % \end{noindent}
 \ExplSyntaxOff
