@@ -84,7 +84,7 @@
 				\statRow{passive-perception}{The passive Perception, used as it is written.}{\textit{(computed)}}[If it is not given, it is 10 plus the Wisdom (Perception) bonus.]
 				\statRow{senses}{Any special senses, shown before the passive Perception.}{\textit{(none)}}
 				\statRow{skills, skill, proficient}{A comma-separated list of the skills in which the creature is proficient.}{\textit{(none)}}[Each of the eighteen D\&D skills is given its bonus automatically, and shown in the language of the document; anything else, such as \texttt{Acrobatics +9}, is shown as it is written. The skills may be typed in English or in the language of the document (\texttt{Athlétisme} in French).]
-				\statRow{skills-expertise, expert, expertise}{A comma-separated list of the skills in which the creature has expertise.}{\textit{(none)}}[These skills are listed before the others, with twice the proficiency bonus. A D\&D skill given more than once (in both lists, or twice in one) is listed only once, with expertise taking priority.]
+				\statRow{skills-expertise, expert, expertise}{A comma-separated list of the skills in which the creature has expertise.}{\textit{(none)}}[These skills have twice the proficiency bonus. A D\&D skill given more than once (in both lists, or twice in one) is listed only once, with expertise taking priority.]
 				\statRow{experience, xp, XP}{The experience points for defeating the creature.}{\textit{(computed)}}[If it is not given, it is computed from the challenge rating.]
 			\end{RpgTable}
 
@@ -121,6 +121,7 @@
 					      \item If the name matches (case-insensitive, in English or in the language of the document) one of the 18 D\&D skills, the value is typeset with a bonus computed from the associated ability modifier plus the PB (or twice the PB for expertise). The associated ability is hardcoded (so Intimidation always uses the Charisma bonus).
 					      \item If the name does not match, it is typeset exactly. Custom bonuses can be given this way, as ``Athletics +18'' would not match ``Athletics''.
 				      \end{enumerate}
+				      The skills are listed in alphabetical order of their printed names, as in the 2024 books, whatever order they are given in, and with those in which the creature has expertise among the rest. Accents are ignored in the ordering (\textit{Überzeugen} is listed among the U's), which is right for most languages, but only close to alphabetical in those whose alphabets place some accented letters after the plain ones, such as Swedish.
 				\item The passive Perception is $10$ plus the Wisdom (Perception) bonus, taking into account the assigned proficiency.
 			\end{itemize}
 		\subsubsection{Names \& Values}

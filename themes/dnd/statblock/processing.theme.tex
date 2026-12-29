@@ -516,7 +516,8 @@
 	%% Adds a skill to the list, with #2 times the proficiency bonus. Each of the D&D skills is only listed once, the first
 	%% time it is seen (so expertise, which is processed first, wins over proficiency, and a skill given twice in the same
 	%% list appears once); anything else (such as a manual override) is always listed, as written. Perception also adds
-	%% to the passive Perception, unless one was given
+	%% to the passive Perception, unless one was given.
+	%% Each item is a pair, {sort key}{what is printed}: the key is the name as it is printed, so the list can be sorted
 	\cs_set_protected:Npn \__dnd_statAddSkill:nn #1 #2
 	{
 		\__dnd_statParseSkill:n {#1}
@@ -526,7 +527,10 @@
 			{
 				\seq_put_right:NV \__dnd_statSkillsSeen \__dnd_statSkillKey
 				\seq_put_right:Ne \__dnd_statSkillHolder
-				{ \exp_not:N \__dnd_statComputeBonuses:nn { \__dnd_statSkillKey } {#2} }
+				{
+					{ \__dnd_statSortKey:n { \exp_args:Ne \RpgString { skill/\__dnd_statSkillKey } } } %% \RpgString needs its name written out
+					{ \exp_not:N \__dnd_statComputeBonuses:nn { \__dnd_statSkillKey } {#2} }
+				}
 				\bool_if:NT \__dnd_searchPerception
 				{
 					\str_if_eq:VnT \__dnd_statSkillKey {perception}
@@ -537,7 +541,8 @@
 			}
 		}
 		{
-			\seq_put_right:Nn \__dnd_statSkillHolder { \text_titlecase_all:n {#1} }
+			\seq_put_right:Ne \__dnd_statSkillHolder
+				{ { \__dnd_statSortKey:n {#1} } { \exp_not:n { \text_titlecase_all:n {#1} } } }
 		}
 	}
 
@@ -574,6 +579,13 @@
 		%%then normal skills (1x prof)
 		\exp_args:NV \clist_map_inline:nn \__dnd_statRawSkills { \__dnd_statAddSkill:nn {##1} {1} }
 
+		%% sorted alphabetically by their printed names, as in the 2024 books (expertise among the rest), then the sort keys
+		%% are dropped (\exp_not:o takes the second item of the pair and expands nothing more). The sort is stable, so equal
+		%% keys keep their order
+		\seq_sort:Nn \__dnd_statSkillHolder
+			{ \str_compare:eNeTF { \use_i:nn ##1 } > { \use_i:nn ##2 } \sort_return_swapped: \sort_return_same: }
+		\seq_set_map_e:NNn \__dnd_statSkillHolder \__dnd_statSkillHolder { \exp_not:o { \use_ii:nn ##1 } }
+
 		%%save the sequence as a string; use seq to automatically format the list delimiters
 		\tl_set:Nn{\__dnd_statProcessedSkills }{\seq_use:Nn{\__dnd_statSkillHolder}{,~}}
 	}
@@ -581,6 +593,20 @@
 %%%%%%%%%%%%%%%%%%%%
 %% Helpers
 %%%%%%%%%%%%%%%%%%%%
+
+%% A sort key for #1: purified, lowercased, and with the accents removed (Ü gives u), so that accented letters sort with
+%% their base letter. Right for most languages; in those whose alphabets put some accented letters after the base letter
+%% (Swedish å, ä, ö after z), the list is close to, but not exactly, alphabetical. Spaces are dropped
+\cs_set:Npn \__dnd_statSortKey:n #1
+	{ \exp_args:Ne \str_map_function:nN { \text_lowercase:n { \text_purify:n {#1} } } \__dnd_statSortChar:N }
+
+%% The base letter of the character #1 (the first character of its decomposed form); combining accents (U+0300 to
+%% U+036F, such as the dot which lowercasing İ leaves after the i) are dropped
+\cs_set:Npn \__dnd_statSortChar:N #1
+{
+	\bool_lazy_and:nnF { \int_compare_p:nNn { `#1 } > { "02FF } } { \int_compare_p:nNn { `#1 } < { "0370 } }
+		{ \exp_args:Ne \tl_head:n { \codepoint_to_nfd:n { `#1 } } }
+}
 
 \seq_if_exist:NF \__dnd_StatShortWarned { \seq_new:N \__dnd_StatShortWarned }	%% the short names already warned about
 \msg_set:nnn {rpg} {stat-short-name} {#1~is~already~defined,~so~it~keeps~that~meaning~in~statblocks:~use~#2~instead.}
