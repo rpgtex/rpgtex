@@ -71,27 +71,34 @@
 
 	\RpgRuledHeading{#1}
 
+	%% the level line and the casting grid are boxed, so that they are never split across columns (the heading already
+	%% stays with what follows it). The heading stays outside the box, so that the space above it can still be dropped
+	%% at the top of a column
+	\vbox
+	{
+		%% the level and school, then the classes: `Level 3 Evocation (Sorcerer, Wizard)', or `Evocation Cantrip'
+		\textit{\__rpg_dnd_spell_header:}
+		\par \vspace{3pt} \noindent \ignorespaces
 
-	%% the level and school, then the classes: `Level 3 Evocation (Sorcerer, Wizard)', or `Evocation Cantrip'
-	\textit{\__rpg_dnd_spell_header:}
-	\par \vspace{3pt} \noindent \ignorespaces
+		\__rpg_dnd_makeRangeOrArea:n{\ }
+		\begin{description}
+			[
+				nosep,
+				labelsep = \__rpg_SpaceDim,
+				font     = {\RpgFontSpellHeader\bfseries}
+			]
+			\RpgFontSpellHeader
+			\item [ \RpgString{spell/casting-time}\RpgString{label-separator} ] \RpgGetKey{casting-time}
+			\item [ \__rpg_dndSpellTmpTitle\RpgString{label-separator} ] \__rpg_dndSpellTmp
+			\item [ \RpgString{spell/components}\RpgString{label-separator} ] \RpgGetKey{components}
+			\item [ \RpgString{spell/duration}\RpgString{label-separator} ] \RpgGetKey{duration}
 
-	\__rpg_dnd_makeRangeOrArea:n{\ }
-	\begin{description}
-		[
-			nosep,
-			labelsep = \__rpg_SpaceDim,
-			after    = { \vspace{4pt plus 1pt minus 1pt} },font={\RpgFontSpellHeader\bfseries}
-		]
-		\RpgFontSpellHeader
-		\item [ \RpgString{spell/casting-time}\RpgString{label-separator} ] \RpgGetKey{casting-time}
-		\item [ \__rpg_dndSpellTmpTitle\RpgString{label-separator} ] \__rpg_dndSpellTmp
-		\item [ \RpgString{spell/components}\RpgString{label-separator} ] \RpgGetKey{components}
-		\item [ \RpgString{spell/duration}\RpgString{label-separator} ] \RpgGetKey{duration}
-
-		%% add the source element if present
-		\tl_if_blank:eF {\__rpg_dndSpellSource}{\item [ \RpgString{spell/source}\RpgString{label-separator} ] \textit{\RpgGetKey{source}} }
-	\end{description}
+			%% add the source element if present
+			\tl_if_blank:eF {\__rpg_dndSpellSource}{\item [ \RpgString{spell/source}\RpgString{label-separator} ] \textit{\RpgGetKey{source}} }
+		\end{description}
+	}
+	%% outside the box, so that it is dropped if the column breaks here
+	\vspace{4pt plus 1pt minus 1pt}
 
 	%% spell body
 	#2
