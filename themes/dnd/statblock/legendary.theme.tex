@@ -13,7 +13,7 @@
 \DeclareDocumentCommand{\RpgStatLegendarySection}{O{}}
 {
 	\keys_set:nn{rpg/stat/legendary}{#1}
-	\bool_gset_true:N \__dnd_inLegendary
+	\bool_set_true:N \__dnd_inLegendary
 	\RpgStatSection{\RpgString{legendary/title}}
 	\noindent
 	\group_begin:
@@ -47,7 +47,7 @@
 	\c_space_tl \RpgString{legendary/resistance}{\RpgStatName*{}}
 }
 
-
+\bool_if_exist:NF{\__dnd_inLegendary}{\bool_new:N \__dnd_inLegendary}
 %%%%%%%%%%%%%%%%%%%%%%%%%5
 %% Mythic Section
 %%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -64,9 +64,11 @@
 
 
 
-\DeclareDocumentCommand{\RpgStatMythicSection}{+O{}}{
-\RpgStatSection{\RpgString{mythic/title}}
+\DeclareDocumentCommand{\RpgStatMythicSection}{+O{}}
+{
+	\RpgStatSection{\RpgString{mythic/title}}
 
+	\bool_set_true:N \__dnd_inLegendary
 \keys_set:nn{rpg/stat/mythic}{#1}
 
 \RpgStatAction[]{\__dnd_statMythicTraitName}~\__dnd_statMythicTrait \par

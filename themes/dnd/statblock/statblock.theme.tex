@@ -16,15 +16,12 @@
 \statInclude{saves.theme.tex}
 \statInclude{legendary.theme.tex}
 \statInclude{appearance_classic.theme.tex}
-% \statInclude{appearance_classic.sty}
 
 \ExplSyntaxOn
 % \begin{noindent}
 
 \RpgThemeStatFormat{
 	\group_begin:
-	%% Set legendary mode to false
-	\bool_set_false:N \__dnd_inLegendary
 	%%initial value processing
 	\__dnd_statPreprocessing:
 	\__dnd_checkNickname:n{#1}

@@ -7,6 +7,7 @@
 
 \RpgThemeKeys{ rpg/stat/save}
 {
+	\RpgThemeTLKey{trigger}				{\__dnd_statSaveTrigger}{}
 	\RpgThemeTLKey{before-text}			{\__dnd_statSaveText}	{}
 	\RpgThemeTLKey{after-text}			{\__dnd_statSaveAfterText}	{}
 	\RpgThemeTLKey{dc}	{\__dnd_statSaveDC}	{10}
@@ -31,29 +32,6 @@
 	\RpgThemeTLKey{failure-or-success}	{\__dnd_statSaveEither}{}
 }
 
-%% DEPRECATED: `text' is the original name for before-text, and `custom-origin' and `custom-shape' for custom-target.
-%% They are kept so that existing documents still compile, but warn when used. Remove them at the next major release.
-\msg_set:nnn {rpg} {deprecated-save-key}
-{The~'#1'~option~of~\token_to_str:N \RpgStatSaveEffect \c_space_tl is~deprecated:~use~'#2'~instead.}
-\keys_define:nn {rpg/stat/save}
-{
-	text .code:n = {
-			\msg_warning:nnnn {rpg} {deprecated-save-key} {text} {before-text}
-			\tl_set:Nn \__dnd_statSaveText {#1}
-		},
-	text .value_required:n = true,
-	custom-origin .code:n = {
-			\msg_warning:nnnn {rpg} {deprecated-save-key} {custom-origin} {custom-target}
-			\tl_set:Nn \__dnd_statSaveCustomTarget {#1}
-		},
-	custom-origin .value_required:n = true,
-	custom-shape .code:n = {
-			\msg_warning:nnnn {rpg} {deprecated-save-key} {custom-shape} {custom-target}
-			\tl_set:Nn \__dnd_statSaveCustomTarget {#1}
-		},
-	custom-shape .value_required:n = true,
-}
-
 \DeclareDocumentCommand{\RpgStatSaveEffect}{O{} m O{}}
 {
 	\group_begin:
@@ -63,7 +41,14 @@
 	%% the DC, as text (DC 12)
 	\tl_set:Ne \__dnd_statSaveDC { \exp_not:N \RpgString{dc}{ \exp_not:V \__dnd_statSaveDC } }
 
-	\RpgStatAction[#1]{#2}~
+	\tl_if_empty:NTF{\__dnd_statSaveTrigger}
+	{
+		\RpgStatAction[#1]{#2}~
+	}
+	{
+		%% the trigger is passed as its contents (not the variable), so that its full stop is only added if missing
+		\exp_args:NNnV \RpgStatReaction * {#2} \__dnd_statSaveTrigger
+	}
 	\tl_if_empty:NF\__dnd_statSaveText
 	{
 		\__dnd_end_sentence:N \__dnd_statSaveText

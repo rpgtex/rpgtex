@@ -242,8 +242,8 @@
 				\begin{RpgTable}{lXl}
 					Option & Effect & Default
 					\statRow{after-text}{Text placed after the effects of the save.}{\textit{(none)}}[A full stop is added if missing.]
-					\statRow{before-text}{Text placed before the saving throw.}{\textit{(none)}}[A full stop is added if missing. The deprecated name \texttt{text} still works, with a warning.]
-					\statRow{custom-target}{Who must make the save, as it is written, such as \texttt{one creature the basilisk can see within 30 feet}.}{\textit{(none)}}[Replaces the text made from the \texttt{target}, \texttt{shape}, \texttt{size} and \texttt{origin}. It replaces \texttt{custom-origin} and \texttt{custom-shape}, which still work, with a warning.]
+					\statRow{before-text}{Text placed before the saving throw.}{\textit{(none)}}[A full stop is added if missing.]
+					\statRow{custom-target}{Who must make the save, as it is written, such as \texttt{one creature the basilisk can see within 30 feet}.}{\textit{(none)}}[Replaces the text made from the \texttt{target}, \texttt{shape}, \texttt{size} and \texttt{origin}.]
 					\statRow{dc}{The difficulty class of the save.}{\texttt{10}}
 					\statRow{failure, fail}{The effect on a failed save, after `\textit{Failure:}'.}{\textit{(none)}}[Left out if it is empty. A full stop is added if missing.]
 					\statRow{failure-or-success}{The effect whether the save fails or succeeds, after `\textit{Failure or Success:}'.}{\textit{(none)}}[Left out if it is empty. A full stop is added if missing.]
@@ -254,6 +254,7 @@
 					\statRow{size}{The range, or the size of the area: the length of a \texttt{cone}, \texttt{cube}, \texttt{emanation} or \texttt{line}, or the radius of a \texttt{sphere} or \texttt{cylinder}.}{\texttt{60}}[A number: the language's strings add the unit (`60-foot Cone'). A unit given here is removed.]
 					\statRow{success, succeed}{The effect on a successful save, after `\textit{Success:}'.}{\textit{(none)}}[Left out if it is empty. A full stop is added if missing.]
 					\statRow{target}{\texttt{creature} or \texttt{enemy}.}{\texttt{creature}}
+					\statRow{trigger}{Makes the save a reaction, with this trigger.}{\textit{(none)}}[The save follows the trigger as the reaction's response, as in the 2024 books: `Unnerving Mask. \textit{Trigger:} A creature the devil can see starts its turn within 30 feet of it. \textit{Response---}Wisdom Saving Throw: DC 15, the triggering creature. \textit{Failure:} \ldots'. A full stop is added to the trigger if missing. Any legendary cost is ignored, as reactions have none.]
 					\statRow{width}{The width of a \texttt{line}.}{\texttt{5}}
 				\end{RpgTable}
 			}

@@ -63,7 +63,7 @@
 	\seq_clear_new:N \__dnd_statSkillHolder %% the skills, as they will be listed
 	\seq_clear_new:N \__dnd_statSkillsSeen %% the (lowercase) D&D skills already listed, so that none is listed twice
 	\str_clear_new:N \__dnd_statSkillKey
-	\tl_clear_new:N \__dnd_boxOptions
+	\tl_clear_new:N \__dnd_statBoxOptions %% the extra options of the statblock's box (the filigree)
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Environment Options
@@ -480,25 +480,6 @@
 		{ }
 	}
 	\cs_generate_variant:Nn \__dnd_statTableXP:n { e }
-
-	%%Executes the code in the True block if any of the save bools are true
-	\cs_set_protected_nopar:Npn \__dnd_if_any_saves:T#1
-	{
-		\bool_set_false:N\l_tmpa_bool
-
-		\seq_map_inline:Nn{\__dnd_Stats}
-		{
-			\bool_if:cT{__dnd_Is##1SaveProficient}
-			{
-				\bool_set_true:N\l_tmpa_bool
-			}
-		}
-		\bool_if:nT{\l_tmpa_bool}
-		{
-			#1
-		}
-	}
-
 
 	%%%%%%%%%%%%%%%%%%%%%%%
 	% Compute Skills
