@@ -67,10 +67,6 @@
 			\Swatch[ability table (Str, Dex, Con modifiers)]{StatblockAbilityPhysicalMod}
 			\Swatch[ability table (Int, Wis, Cha)]{StatblockAbilityMental}
 			\Swatch[ability table (Int, Wis, Cha modifiers)]{StatblockAbilityMentalMod}
-			\Swatch[ability table, print (Str, Dex, Con)]{StatblockAbilityPhysicalPrint}
-			\Swatch[ability table, print (Str, Dex, Con modifiers)]{StatblockAbilityPhysicalModPrint}
-			\Swatch[ability table, print (Int, Wis, Cha)]{StatblockAbilityMentalPrint}
-			\Swatch[ability table, print (Int, Wis, Cha modifiers)]{StatblockAbilityMentalModPrint}
 			\Swatch[ability table labels]{StatblockAbilityLabel}
 			\Swatch[statblock spell symbol]{StatblockSpellSymbol}
 			\Swatch[statblock spell symbol text]{StatblockSpellSymbolText}
@@ -360,16 +356,68 @@
 					\\ \texttt{StatblockFrame} & The frame, and the filigree of \texttt{filigree-match}.
 					\\ \texttt{StatblockBackground} & The background, unless the \texttt{bg} option is \texttt{print} or \texttt{none}, when it is white.
 					\\ \texttt{StatblockRibbon} & The borders at the top and bottom, in the legacy appearance \RpgPage[p]{S:DndStatLegacy}.
-					\\ \texttt{StatblockAbilityPhysical} & The cells of the ability table holding the name and score of Strength, Dexterity and Constitution.
+					\\ \texttt{StatblockAbilityPhysical} & The cells of the ability table holding the name and score of Strength, Dexterity and Constitution (the top row of each of its three blocks).
 					\\ \texttt{StatblockAbilityPhysicalMod} & The cells holding their modifiers and saves.
-					\\ \texttt{StatblockAbilityMental} & The cells holding the name and score of Intelligence, Wisdom and Charisma.
+					\\ \texttt{StatblockAbilityMental} & The cells holding the name and score of Intelligence, Wisdom and Charisma (the bottom row).
 					\\ \texttt{StatblockAbilityMentalMod} & The cells holding their modifiers and saves.
-					\\ \texttt{StatblockAbility...Print} & The same four, used in their place with \texttt{bg=print} or \texttt{bg=none}, when the background is white (they are paler and cooler): \texttt{StatblockAbilityPhysicalPrint}, \texttt{StatblockAbilityPhysicalModPrint}, \texttt{StatblockAbilityMentalPrint} and \texttt{StatblockAbilityMentalModPrint}. The lines between the rows of the table are in \texttt{StatblockBackground}.
 					\\ \texttt{StatblockAbilityLabel} & The `MOD' and `SAVE' labels above the ability table.
 					\\ \texttt{StatblockSpellSymbol} & The star in front of a spell action, which shows the level of the spell. It is black, to match the text.
 					\\ \texttt{StatblockSpellSymbolText} & The spell level in the star (white).
 				\end{RpgTable}
 				Since \cmd*{colorlet} copies a color at the moment it is used, a color defined in terms of another (such as \texttt{StatblockHeading}, which is a dark shade of \texttt{StatblockRule}) does not change when the other is redefined: each must be redefined separately. The \texttt{color} and \texttt{frame-color} properties \RpgPage[p]{S:DndStatAppearance} override these colors within a single statblock.
+
+			\subsubsection{Ability Table Styles}\label{S:DndAbilityStyles}
+
+				The colors of each row of the ability table are chosen by the current ability style, which is selected with \cmdref{RpgStatAbilityStyle}. The \texttt{default} style uses the four \texttt{StatblockAbility...} colors above. A style is a piece of code, run once for each row, which sets the row's colors and the style of its save with the following two commands. Both are reset before each row: a style which does not use \cmd{RpgThemeAbilitySaveStyle} leaves the save as it is.
+
+				\RpgFunction{RpgThemeAbilityRowColors}{\param{name}\param{modifier}}
+				{
+					Gives the current row's ability and score the color \texttt{name}, and its modifier and save the color \texttt{modifier}. Each may be any \texttt{xcolor} color, such as \texttt{StatblockAbilityPhysical} or \texttt{red!30}.
+				}
+
+				\RpgFunction{RpgThemeAbilitySaveStyle}{\param{code}}
+				{
+					Places \texttt{code} before the current row's save, such as \texttt{\textbackslash color\{gray\}}. Its effect ends with the cell.
+				}
+
+				\RpgFunction{RpgThemeStatAbilityStyle}{[<name>]\param{code}}
+				{
+					Defines the ability style called \texttt{name} (by default, \texttt{default}, which replaces the theme's own). Within the \texttt{code}, \texttt{\#1} is the ability (\texttt{str}, \texttt{dex}, \texttt{con}, \texttt{int}, \texttt{wis} or \texttt{cha}), \texttt{\#2} its modifier, and \texttt{\#3} its save, which is the modifier if the creature is not proficient. The modifier and save are given as code which gives a whole number, to be used in a numerical expression (such as \cmd*{ifnum} or \cmd*{numexpr}), rather than typeset. For example, the following style colors only the abilities in which the creature is proficient:
+					\begin{center}
+						\begin{minipage}{0.9\linewidth}
+							\ttfamily
+							\textbackslash RpgThemeStatAbilityStyle[proficient]\{\%\\
+							\hspace*{2em}\textbackslash ifnum\textbackslash numexpr\#3\textbackslash relax=\textbackslash numexpr\#2\textbackslash relax\\
+							\hspace*{4em}\textbackslash RpgThemeAbilityRowColors\{white\}\{white\}\%\\
+							\hspace*{2em}\textbackslash else\\
+							\hspace*{4em}\textbackslash RpgThemeAbilityRowColors\{TitleRed!20\}\{TitleRed!30\}\%\\
+							\hspace*{2em}\textbackslash fi\\
+							\}
+						\end{minipage}
+					\end{center}
+				}
+
+				\RpgFunction{RpgThemeStatAbilityScale}{[<name>]\param{below}\param{zero}\param{above}[<options>]}
+				{
+					Defines the ability style called \texttt{name} (by default, \texttt{scale}) which colors each row by its modifier, as the theme's \texttt{scale} style does. \texttt{zero} is the color of a modifier of 0, and \texttt{below} and \texttt{above} are lists of colors, separated by commas, from the mildest to the most extreme: a modifier moves along its side's colors quickly near 0, and then more slowly, approaching the last color without reaching it. The sides may have different numbers of colors. Each color is either a hexadecimal code, such as \texttt{E6DAC6}, or any \texttt{xcolor} color. The \texttt{options} are:
+					\begin{RpgTable}[width=0.8\linewidth]{lXl}
+						Option & Effect & Default
+						\statRow{half-bad}{How far below 0 a modifier is halfway along the colors below.}{\texttt{1.3}}[Smaller values move along the colors faster.]
+						\statRow{half-good}{How far above 0 a modifier is halfway along the colors above.}{\texttt{2.9}}
+						\statRow{save-fade}{How far, as a percentage, a save in which the creature is not proficient fades from the text color into the color of its cell.}{\texttt{45}}[\texttt{0} leaves every save as it is.]
+					\end{RpgTable}
+					The theme's \texttt{scale} style is:
+					\begin{center}
+						\begin{minipage}{0.9\linewidth}
+							\ttfamily
+							\textbackslash RpgThemeStatAbilityScale[scale]\\
+							\hspace*{2em}\{F1E4C4, E1C993, CB9C5B, A77A42\}\\
+							\hspace*{2em}\{E6DAC6\}\\
+							\hspace*{2em}\{D0E4B9, A3D2BF, 8BC6C5, 82AFC0\}
+						\end{minipage}
+					\end{center}
+					Each color is only worked out the first time it is needed, so a document with many statblocks is not slowed down.
+				}
 
 			\subsubsection{The Frame}
 

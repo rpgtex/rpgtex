@@ -64,10 +64,6 @@
 	\bool_if:NF{\__rpg_ShowBackground}
 	{
 		\colorlet{StatblockBackground}{white}
-		\colorlet{StatblockAbilityPhysical}{StatblockAbilityPhysicalPrint}
-		\colorlet{StatblockAbilityPhysicalMod}{StatblockAbilityPhysicalModPrint}
-		\colorlet{StatblockAbilityMental}{StatblockAbilityMentalPrint}
-		\colorlet{StatblockAbilityMentalMod}{StatblockAbilityMentalModPrint}
 	}
 
 	%% the theme's Statblock... colors are the defaults; these changes are local to this statblock
@@ -157,8 +153,8 @@
 	\vspace{8pt}
 }
 
-%% BASIC BLOCK -- AC and HP on the left, initiative on the right (lined up with the mental abilities' block below), then
-%% speed across the line
+%% BASIC BLOCK -- AC and HP on the left, initiative on the right (from the middle of the line), then speed across the
+%% line
 \cs_set_protected_nopar:Npn \__dnd_stat_basics:
 {
 	\group_begin:
@@ -190,8 +186,9 @@
 	\end {description}
 }
 
-%% ABILITY SCORE BLOCK -- two blocks side by side, of the physical abilities (Str, Dex, Con) and the mental ones (Int,
-%% Wis, Cha). Each row is an ability, its score, its modifier and its save; every row is always shown
+%% ABILITY SCORE BLOCK -- three blocks side by side, as in the printed 2024 books, each of a physical ability above a
+%% mental one (Str and Int, Dex and Wis, Con and Cha). Each row is an ability, its score, its modifier and its save;
+%% every row is always shown
 \cs_set_protected_nopar:Npn \__dnd_stat_ability_scores:
 {
 	\group_begin:
@@ -200,9 +197,11 @@
 	\vspace{3pt}
 	\noindent
 	\color{StatblockHeading}
-	\__dnd_statAbilityBlock:nnn { str, dex, con } { StatblockAbilityPhysical } { StatblockAbilityPhysicalMod }
+	\__dnd_statAbilityBlock:nn { str } { int }
 	\hfill
-	\__dnd_statAbilityBlock:nnn { int, wis, cha } { StatblockAbilityMental } { StatblockAbilityMentalMod }
+	\__dnd_statAbilityBlock:nn { dex } { wis }
+	\hfill
+	\__dnd_statAbilityBlock:nn { con } { cha }
 	\par
 	\group_end:
 }
@@ -258,8 +257,8 @@
 	}
 }
 
-%% A column of the header of width #1, holding #2: both are as wide as the blocks of the ability table, 1em apart, so
-%% that the initiative lines up with the mental abilities. Text too long for its column wraps within it
+%% A column of the header of width #1, holding #2: the two columns are half the line, 1em apart. Text too long for its
+%% column wraps within it
 \cs_set_protected:Npn \__dnd_statHalf:nn #1#2
 {
 	\parbox [t] { \dim_eval:n {#1} } { \RaggedRight #2 \strut }
@@ -272,39 +271,27 @@
 	\textbf{\RpgString{#1}} \hspace{\__rpg_SpaceDim} #2
 }
 
-%% One block of the ability table: the abilities #1 (a comma-separated list), with the ability and score in cells of
-%% color #2, and the modifier and save in cells of color #3 (and lines between the rows in the background color, so that
-%% they show as gaps). The columns are of equal width, and the two blocks are separated by 1em. The MOD and SAVE labels
-%% are a line of their own above it, in boxes as wide as its columns (a row of the table would be as tall as the others,
-%% and a table's rows are sized differently by XeLaTeX and LuaLaTeX). The rows are built
-%% before the table is opened, as a mapping cannot span the cells of a table
+%% One block of the ability table: the physical ability #1 above the mental ability #2, with the ability and score in
+%% cells of the physical (or mental) color, and the modifier and save in cells of its Mod color (and lines between the
+%% rows in the background color, so that they show as gaps). As in print, the ability's column is wider than the three
+%% columns of numbers (1.3 : 0.9 : 0.9 : 0.9), and the three blocks are separated by 1em. The MOD and SAVE labels are a line of their own above it, in boxes as wide as its columns (a row of
+%% the table would be as tall as the others, and a table's rows are sized differently by XeLaTeX and LuaLaTeX). The rows
+%% are built before the table is opened, as a mapping cannot span the cells of a table
 \tl_clear_new:N \__dnd_statAbilityRows
-\cs_set_protected:Npn \__dnd_statAbilityBlock:nnn #1#2#3
+\cs_set_protected:Npn \__dnd_statAbilityBlock:nn #1#2
 {
 	\tl_clear:N \__dnd_statAbilityRows
-	\clist_map_inline:nn {#1}
-	{
-		\tl_put_right:Ne \__dnd_statAbilityRows
-		{
-			\exp_not:N \cellcolor{#2} \exp_not:N \textbf { \exp_not:N \RpgString{ability/##1} }
-			& \exp_not:N \cellcolor{#2} \tl_use:c { __dnd_##1Score }
-			& \exp_not:N \cellcolor{#3} \__dnd_format_signed_integer:N { \int_use:c { __dnd_##1Mod } }
-			%% a save without proficiency is the modifier
-			& \exp_not:N \cellcolor{#3}
-			\tl_if_empty:cTF { __##1Save }
-			{ \__dnd_format_signed_integer:N { \int_use:c { __dnd_##1Mod } } }
-			{ \tl_use:c { __##1Save } }
-			\exp_not:N \\ \exp_not:N \hline
-		}
-	}
+	\__dnd_statAbilityRow:n {#1}
+	\__dnd_statAbilityRow:n {#2}
 	\dim_set:Nn \tabcolsep { 1pt }
-	\begin{minipage}[t]{ \dim_eval:n { 0.5\linewidth - 0.5em } }
-		%% the columns are (\linewidth - 6\tabcolsep) / 4 wide, with 2\tabcolsep between them
-		\dim_set:Nn \l_tmpa_dim { ( \linewidth - 6\tabcolsep ) / 4 }
+	\begin{minipage}[t]{ \dim_eval:n { ( \linewidth - 2em ) / 3 } }
+		%% the columns share \linewidth - 6\tabcolsep in those proportions, with 2\tabcolsep between them: a column of
+		%% numbers is \l_tmpa_dim wide
+		\dim_set:Nn \l_tmpa_dim { ( \linewidth - 6\tabcolsep ) * 9 / 40 }
 		\noindent
 		\hbox_to_wd:nn { \linewidth }
 		{
-			\skip_horizontal:n { 2\l_tmpa_dim + 4\tabcolsep }
+			\skip_horizontal:n { \linewidth - 2\l_tmpa_dim - 2\tabcolsep }
 			\hbox_to_wd:nn { \l_tmpa_dim } { \hss \__dnd_statAbilityLabel:n { \RpgString{modifier-abbreviated} } \hss }
 			\skip_horizontal:n { 2\tabcolsep }
 			\hbox_to_wd:nn { \l_tmpa_dim } { \hss \__dnd_statAbilityLabel:n { \RpgString{save-label} } \hss }
@@ -315,11 +302,42 @@
 		\cs_set:Npn \arraystretch { 1.3 }
 		\dim_set:Nn \arrayrulewidth { 0.8pt }
 		\arrayrulecolor{StatblockBackground} %% the lines between the rows are gaps, in the color of the background
-		\begin{tabularx}{ \linewidth }{ @{} *{4}{ >{\centering\arraybackslash}X } @{} }
+		\begin{tabularx}{ \linewidth }
+			{ @{} >{\hsize=1.3\hsize\centering\arraybackslash}X *{3}{ >{\hsize=0.9\hsize\centering\arraybackslash}X } @{} }
 			\hline
 			\__dnd_statAbilityRows
 		\end{tabularx}
 	\end{minipage}
+}
+
+%% Adds the row of the ability #1 to \__dnd_statAbilityRows: the ability and score in cells of the name color, and the
+%% modifier and save in cells of the modifier color, with the save style around the save. These are set by the current
+%% ability style (see abilitystyles.theme.tex), which is given the ability, its modifier and its save
+\cs_set_protected:Npn \__dnd_statAbilityRow:n #1
+{
+	%% cleared first, so that a style which leaves one unset does not inherit the previous row's
+	\tl_clear:N \__dnd_statNameCell
+	\tl_clear:N \__dnd_statModCell
+	\tl_clear:N \__dnd_statSaveStyle
+	\use:c { __dnd_stat_ \__dnd_statAbilityStyle AbilityStyle:nnn }
+		{#1}
+		{ \int_use:c { __dnd_#1Mod } }
+		{ \bool_if:cTF { __dnd_Is#1SaveProficient } { \int_eval:n { \int_use:c { __dnd_#1Mod } + \__dnd_statPB } } { \int_use:c { __dnd_#1Mod } } }
+	\tl_put_right:Ne \__dnd_statAbilityRows
+	{
+		\exp_not:N \cellcolor{\__dnd_statNameCell} \exp_not:N \textbf { \exp_not:N \RpgString{ability/#1} }
+		& \exp_not:N \cellcolor{\__dnd_statNameCell} \tl_use:c { __dnd_#1Score }
+		& \exp_not:N \cellcolor{\__dnd_statModCell} \__dnd_format_signed_integer:N { \int_use:c { __dnd_#1Mod } }
+		& \exp_not:N \cellcolor{\__dnd_statModCell}
+		{
+			%% the line is started first: a style like \color at the start of a cell would otherwise put the save below it
+			\exp_not:N \mode_leave_vertical:
+			\exp_not:o \__dnd_statSaveStyle
+			%% a save without proficiency is the modifier
+			\tl_if_empty:cTF { __#1Save } { \__dnd_format_signed_integer:N { \int_use:c { __dnd_#1Mod } } } { \tl_use:c { __#1Save } }
+		}
+		\exp_not:N \\ \exp_not:N \hline
+	}
 }
 
 %% A label above the modifier and save columns of the ability table

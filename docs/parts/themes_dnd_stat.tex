@@ -398,6 +398,19 @@
 			Accepts flexible-glue style arguments i.e. `5pt plus 2pt minus 2pt'. Default value is 0.5em.
 		}
 
+	\subsection{Ability Table Styles}\label{S:DndStatAbilityStyles}
+
+		The colors of the ability table are set by an \textit{ability style}. The theme provides two:
+		\begin{description}
+			\item[\texttt{default}] The table of the 2024 books: the physical abilities (Strength, Dexterity and Constitution) in one pair of colors, and the mental abilities in another, with the modifiers and saves in a darker shade of each.
+			\item[\texttt{scale}] Each row is colored by its modifier, from brown for the worst, through a neutral beige at +0, to green and then blue for the best, so that a creature's strengths and weaknesses can be seen at a glance. The colors change quickly near +0 and more slowly further out, so that +2 and +4 are easy to tell apart, while +8 and +10 are both simply `high'. A save in which the creature is not proficient, and which therefore repeats the modifier, is faded into its cell, so that the proficient saves stand out. This style is not used in the official books.
+		\end{description}
+
+		\RpgFunction{RpgStatAbilityStyle}{\param{name}}
+		{
+			Gives subsequent statblocks the ability style called \texttt{name}, until the end of the current group. Themes may define further styles \RpgPage[p]{S:DndAbilityStyles}.
+		}
+
 	\subsection{Card Mode}
 
 		In card mode, which is turned on with \cmd{RpgSwitch}\param{UseStatCard}\param{on} \RpgPage[p]{Cmd:RpgSwitch}, the statblock is typeset on a card, without its frame and background. The abilities, and the commands which create them, are the same.
