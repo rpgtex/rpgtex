@@ -230,7 +230,7 @@
 		}
 		\RpgFunction{footnote}{\param{text}}
 		{
-			Within an \texttt{RpgCard}, \cmd{footnote} is redefined so that its text appears at the end of the card's contents, below a horizontal rule. \textbf{Only one footnote may appear in each card}: if more than one is used, only the last is shown. Card footnotes do not affect the document's footnote numbering.
+			Within an \texttt{RpgCard}, \cmd{footnote} is redefined so that its text appears at the end of the card's contents, below a horizontal rule. A card may have any number of footnotes: they are marked with the card's \texttt{footnote} symbol, repeated once for each (`*', `**', `***'), and listed in order. The same text given twice shares a mark. Card footnotes do not affect the document's footnote numbering.
 		}
 		\RpgEnvironment{RpgCard}{[<options>]}
 		{
@@ -242,7 +242,7 @@
 				\\
 				\texttt{color} & The colour of the card's background. & \texttt{white}
 				\\
-				\texttt{footnote} & The symbol used to mark the card's footnote. & \texttt{*}
+				\texttt{footnote} & The symbol used to mark the card's footnotes, repeated for the second and later ones. & \texttt{*}
 				\\
 				\texttt{height} & The outer height of each card. & \texttt{9.7cm}
 				\\
