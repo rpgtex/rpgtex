@@ -1,8 +1,34 @@
 \ExplSyntaxOn
 % \begin{noindent}
 
-%% Duplicate the filigree seen around class tables in the PHB
+%% Duplicate the filigree seen around class tables in the PHB: two outlines, each drawn wide and pale, and then narrow
+%% and dark over it. The outlines are made once (see \__dnd_filigreeSavePaths:) and drawn four times
 \RpgThemeSetFiligree{
+	\__dnd_filigreeSavePaths:
+	\pgfprocessround \__dnd_FiligreeInner \__dnd_FiligreeInner
+	\pgfprocessround \__dnd_FiligreeOuter \__dnd_FiligreeOuter
+	\draw[FiligreeColor, line~width=3pt, use~path=\__dnd_FiligreeInner];
+	\draw[FiligreeColor, line~width=3pt, use~path=\__dnd_FiligreeOuter];
+	\draw[FiligreeColor!30!black, line~width=1.1pt, use~path=\__dnd_FiligreeInner];
+	\draw[FiligreeColor!30!black, line~width=1.1pt, use~path=\__dnd_FiligreeOuter];
+}
+
+%%overwrite existing filigree defaults
+\tcbset{
+	rpg filigree/.style={
+			overlay = { \rpg_Filigree: },
+			frame~hidden,
+		}
+}
+
+%%%%%%%%%%%%%%%%%%%%
+%% Helpers
+%%%%%%%%%%%%%%%%%%%%
+
+%% Saves the filigree's two outlines, without drawing them, as \__dnd_FiligreeInner (the frame, with an outcrop at each
+%% corner) and \__dnd_FiligreeOuter (the notched border around it)
+\cs_set_protected:Npn \__dnd_filigreeSavePaths:
+{
 	\coordinate (jp-tl) at ($(frame.north~west)+(\RpgFiligreeSize,0)$);
 	\coordinate (jp-tr) at ($(frame.north~east)+(-\RpgFiligreeSize,0)$);
 	\coordinate (jp-bl) at ($(frame.south~west)+(\RpgFiligreeSize,0)$);
@@ -11,7 +37,7 @@
 	\def\offset{{round(5*\RpgFiligreeSize)/10}}
 
 	%%simple line
-	\draw[rounded~corners=1pt] (jp-tl)--(jp-tr) %%top border
+	\path[rounded~corners=1pt, save~path=\__dnd_FiligreeInner] (jp-tl)--(jp-tr) %%top border
 	--++(0,\offset)--++(\RpgFiligreeSize,0)      %%top right outcrop
 	--($(frame.south~east)+(0,-\offset)$)       %%right border
 	--++(-\RpgFiligreeSize,0)--(jp-br)           %%bottom right outcrop
@@ -25,23 +51,8 @@
 	\def\outcrop{2.5pt}
 	\def\vjump{{round(12*\RpgFiligreeSize)/10}}
 
-	\draw[rounded~corners=1pt] (jp-tl)--++(0,\offset)--($(jp-tr)+(0,\offset)$)--(jp-tr)--($(frame.north~east)+(\outcrop,0)$)--++(-\outcrop,-\vjump)--($(frame.south~east)+(0,\vjump)$)--++(\outcrop,-\vjump)--(jp-br)--++(0,-\offset)--($(jp-bl)+(0,-\offset)$)--(jp-bl)--($(frame.south~west)+(-\outcrop,0)$)--++(\outcrop,\vjump)--($(frame.north~west)+(0,-\vjump)$)--++(-\outcrop,\vjump)
+	\path[rounded~corners=1pt, save~path=\__dnd_FiligreeOuter] (jp-tl)--++(0,\offset)--($(jp-tr)+(0,\offset)$)--(jp-tr)--($(frame.north~east)+(\outcrop,0)$)--++(-\outcrop,-\vjump)--($(frame.south~east)+(0,\vjump)$)--++(\outcrop,-\vjump)--(jp-br)--++(0,-\offset)--($(jp-bl)+(0,-\offset)$)--(jp-bl)--($(frame.south~west)+(-\outcrop,0)$)--++(\outcrop,\vjump)--($(frame.north~west)+(0,-\vjump)$)--++(-\outcrop,\vjump)
 	--cycle;
-}
-
-%%overwrite existing filigree defaults
-\tcbset{
-	rpg filigree/.style={
-			overlay = {
-					\begin{scope}[draw=FiligreeColor,line~width=3pt]
-						\rpg_Filigree:
-					\end{scope}
-					\begin{scope}[draw=FiligreeColor!30!black,line~width=1.1pt]
-						\rpg_Filigree:
-					\end{scope}
-				},
-			frame~hidden,
-		}
 }
 
 % \end{noindent}
