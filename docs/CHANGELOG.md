@@ -88,6 +88,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 * A dnd reaction's response follows `Response:` after a single space, rather than two (and after one, if the author leaves none after the trigger)
 * In the dnd theme, `\subparagraph` (the run-in heading of a spell's `Using a Higher-Level Spell Slot.` and `Cantrip Upgrade.`) starts an ordinary paragraph, with no extra space above it, as in the published books
 * The dnd theme's sidebar has its small triangles at each corner again, as in the published books (they were lost when the default sidebar was made plain)
+* `\RpgRule` (and the dnd theme's ruled headings) no longer give an overfull line: the rule's picture was wider than the line by the width of its pen
 * In a dnd attack, an `extra` text which begins with punctuation (`, and the target has the Paralyzed condition`) no longer has a space before it
 * A dnd statblock's passive Perception is computed with its other values, before anything is printed. Proficiency in Perception was previously added while the skills were being printed, so the passive Perception was only right where it followed the skills line, and wrong anywhere else (such as in the body of the statblock)
 * A dnd statblock short name (such as `\name`, `\spell` or `choices`) which the document or a package has already defined keeps that meaning, as before, but now gives a warning, once for each name, naming the long form to use instead (such as `\RpgStatName`). Previously the statblock silently used the document's command

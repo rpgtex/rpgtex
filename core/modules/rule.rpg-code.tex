@@ -12,7 +12,9 @@
 	\dim_compare:nNnF{\linewidth}{=}{\__rpg_RuleRenderCache}
 	{
 		\hbox_gset:Nn\__rpg_RuleBox{
-			\begin{tikzpicture}
+			%% the picture is exactly as wide as the line, from x = 0 to \linewidth: the pen's half-width beyond each end
+			%% of a line drawn across it would otherwise make the box wider than the line (an overfull box)
+			\begin{tikzpicture}[trim~left=0pt, trim~right=\linewidth]
 				\__rpg_BoxDrawing:
 			\end{tikzpicture}
 
