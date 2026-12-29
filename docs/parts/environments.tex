@@ -114,7 +114,7 @@
 		{
 			Typesets a short, centred summary block, such as the introduction to an adventure. The \texttt{title} (default: `Abstract') is typeset in the \FontRef{AbstractTitle} font element, and the body in \FontRef{AbstractBody}. The block has the given \texttt{width} (default: \texttt{0.7\textbackslash{}linewidth}), with a vertical \texttt{gap} above and below it (default: \texttt{15pt}).
 
-			In two-column mode, the block spans both columns. The standard \texttt{abstract} environment is redefined to be identical to \texttt{RpgAbstract}.
+			In two-column mode, the block spans both columns, using the \texttt{strip} environment of the \texttt{cuted} package. It is meant for the top of a page, such as straight after \cmd*{maketitle} or \cmd*{clearpage} (in two columns, \cmd*{newpage} starts only a new column), and gives a warning anywhere else: below other material on a page, the columns above it are rebalanced, and boxes which cannot be split (such as statblocks) may be overlapped or pushed off the page. The standard \texttt{abstract} environment is redefined to be identical to \texttt{RpgAbstract}.
 		}
 		\RpgEnvironment{summary}{[<title>][<width>][<gap>]}
 		{

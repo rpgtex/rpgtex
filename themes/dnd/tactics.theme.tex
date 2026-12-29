@@ -18,6 +18,7 @@
 \RpgTacticsAddProperty	{label-color}	{\__dnd_tactics_labelColor}{StatblockBackground}
 \RpgTacticsAddBoolean	{no-separator}	{\__dnd_tactics_noSeparator} %% a rule between the header and the body, unless the body opens with its own \section
 \RpgTacticsAddBoolean	{twocolumn}		{\__dnd_tactics_twoColumns}
+\RpgTacticsAddProperty	{float}			{\__dnd_tactics_float}{} %% a float placement, as for RpgStat
 
 
 %% DEFINE THE ENVIRONMENT
@@ -28,20 +29,12 @@
 }
 
 %% DEFINE THE ENVIRONMENT
-%% The starred version spans the full page width, as RpgStat* does: in a two-column page it is placed in a strip
-%% (rather than squeezing two columns into one). Like RpgStat*, it cannot break across pages, since multicols
-%% cannot split inside a box.
+%% The starred version spans the full page width, as RpgStat* does, and is placed in the same way (see
+%% \__dnd_tactics_format:nn). Like RpgStat*, it cannot break across pages, since multicols cannot split inside a box.
 \DeclareDocumentEnvironment{RpgTactics*}{ m O{} +b }
 {
-	\str_if_eq:VnTF \__rpg_PageColumns {twocolumn}
-	{
-		\begin{strip}
-			\begin{RpgTactics}{#1}[#2,twocolumn] #3 \end{RpgTactics}
-		\end{strip}
-	}
-	{
-		\begin{RpgTactics}{#1}[#2,twocolumn] #3 \end{RpgTactics}
-	}
+	\bool_set_true:N \__dnd_tactics_isWide
+	\begin{RpgTactics}{#1}[#2,twocolumn] #3 \end{RpgTactics}
 }
 {}
 
@@ -51,6 +44,8 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \dim_if_exist:NF \__dnd_tactics_labelWidth { \dim_new:N \__dnd_tactics_labelWidth }
+\bool_if_exist:NF \__dnd_tactics_isWide { \bool_new:N \__dnd_tactics_isWide }
+\tl_if_exist:NF \__dnd_tactics_floatType { \tl_new:N \__dnd_tactics_floatType }
 \tl_if_exist:NF \__dnd_tactics_body { \tl_new:N \__dnd_tactics_body }
 \dim_if_exist:NF \__dnd_tactics_minHeight { \dim_new:N \__dnd_tactics_minHeight }
 
@@ -70,9 +65,38 @@
 		}
 }
 
+%% Places the box: as RpgStat does, a wide box (RpgTactics*) on a two-column page floats to the top or bottom of a page
+%% unless placed otherwise, and float=h places it here instead, in a cuted strip, which fails if the columns above it
+%% hold unbreakable boxes (such as statblocks). Otherwise, the box floats only if given a placement
 \cs_set_protected:Npn \__dnd_tactics_format:nn #1 #2
 {
 	\par
+	\tl_set:Nn \__dnd_tactics_floatType {figure}
+	\bool_if:NT \__dnd_tactics_isWide
+	{
+		\tl_set:Nn \__dnd_tactics_floatType {figure*}
+		\str_if_eq:VnT \__rpg_PageColumns {twocolumn}
+		{
+			\tl_if_blank:VT \__dnd_tactics_float { \tl_set:Nn \__dnd_tactics_float {tb} }
+			\str_if_eq:VnT \__dnd_tactics_float {h} { \tl_set:Nn \__dnd_tactics_floatType {strip} }
+		}
+	}
+	\tl_if_blank:VTF \__dnd_tactics_float
+	{ \__dnd_tactics_box:nn {#1} {#2} }
+	{
+		\str_if_eq:VnTF \__dnd_tactics_floatType {strip}
+		{ \begin{strip} \__dnd_tactics_box:nn {#1} {#2} \end{strip} }
+		{
+			\use:e { \exp_not:N \begin { \__dnd_tactics_floatType } [ \__dnd_tactics_float ] }
+				\__dnd_tactics_box:nn {#1} {#2}
+			\exp_args:NV \end \__dnd_tactics_floatType
+		}
+	}
+}
+
+%% The box itself
+\cs_set_protected:Npn \__dnd_tactics_box:nn #1 #2
+{
 	%% the box is at least as tall as the label on its spine (plus a margin), so that the label never overhangs it
 	\settowidth \__dnd_tactics_minHeight { \__dnd_tactics_spine_label: }
 	\dim_add:Nn \__dnd_tactics_minHeight { 8pt }

@@ -301,7 +301,7 @@
 		}
 		\RpgEnvironment{RpgTactics*}{\param{name}[<properties>]}
 		{
-			The same as \texttt{RpgTactics}, but sets the \texttt{twocolumn} property. In a two-column document, the box spans the width of the page, using the \texttt{strip} environment of the \texttt{cuted} package. As with \texttt{RpgStat*}, the box cannot break across pages, and is fragile: placed straight after a box which has broken across a column, the two may overlap.
+			The same as \texttt{RpgTactics}, but sets the \texttt{twocolumn} property, and spans the width of the page. It is placed as \texttt{RpgStat*} is \RpgPage[p]{S:DndWideStat}: in a two-column document, it floats with the placement \texttt{tb} unless \texttt{float} is given, and \texttt{float=h} places it where it appears, in a \texttt{strip}, which fails if the columns above it hold boxes which cannot be split (such as statblocks). As with \texttt{RpgStat*}, the box cannot break across pages.
 		}
 
 		The following properties may be given:
@@ -310,6 +310,7 @@
 			\statRow{article}{The word placed before the name in the title, capitalised.}{\textit{(the language's)}}[By default, the language's definite article (`The' in English). Set it to \texttt{a} for `A Swarm of Rats', or leave it empty (\texttt{article=}) for a name such as `Tiamat'.]
 			\statRow{color}{The color of the spine and the rules.}{\texttt{StatblockRule}}
 			\statRow{engages}{When and how the monster joins a fight.}{\textit{(none)}}
+			\statRow{float}{If given, places the box in a float, with this placement (such as \texttt{t} or \texttt{h}).}{\textit{(none)}}[A \texttt{figure}, or a \texttt{figure*} for \texttt{RpgTactics*}, which has its own default in a two-column document.]
 			\statRow{header-color}{The color of the title, the summary and the labels of the header.}{\textit{(from \texttt{color})}}[By default, a darker shade of \texttt{color}.]
 			\statRow{label-color}{The color of the `Monster Tactics' label on the spine.}{\texttt{StatblockBackground}}
 			\statRow{no-separator}{A flag, which leaves out the rule between the header and the body.}{\textit{(off)}}[Useful when the body opens with a \cmd{section}, which has a rule of its own. The rule is left out anyway if the body is empty.]
