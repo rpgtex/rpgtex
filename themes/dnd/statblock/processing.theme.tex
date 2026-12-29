@@ -380,7 +380,7 @@
 	%% appear in the table
 	\cs_set_protected_nopar:Npn \__dnd_storeSaveModifier:n#1
 	{
-		\bool_if:cT{__dnd_Is#1SaveProficient}
+		\bool_if:cTF{__dnd_Is#1SaveProficient}
 		{
 			\tl_set:ce{__#1Save}{\__dnd_format_signed_integer:N{\int_eval:n{\int_use:c{__dnd_#1Mod} + \__dnd_statPB}}}
 		}
