@@ -300,7 +300,10 @@
 %% and SAVE labels are a line of their own above it, in boxes as wide as its columns (a row of the table would be as tall
 %% as the others, and a table's rows are sized differently by XeLaTeX and LuaLaTeX). The rows are built before the table
 %% is opened, as a mapping cannot span the cells of a table
+%% The columns have fixed widths, so the table is a plain tabular: a tabularx would typeset every cell several times,
+%% in trial runs, to find the widths which are already known (a third of the time of a statblock)
 \tl_clear_new:N \__dnd_statAbilityRows
+\dim_zero_new:N \__dnd_statAbilityNumberWd
 \cs_set_protected:Npn \__dnd_statAbilityBlock:nn #1#2
 {
 	\tl_clear:N \__dnd_statAbilityRows
@@ -308,15 +311,16 @@
 	\dim_set:Nn \tabcolsep { 1pt }
 	\begin{minipage}[t]{ \dim_eval:n { ( \linewidth - 1em * ( #1 - 1 ) ) / #1 } }
 		%% the columns share \linewidth - 4\tabcolsep in those proportions, with 2\tabcolsep between them: a column of
-		%% numbers is \l_tmpa_dim wide
-		\dim_set:Nn \l_tmpa_dim { ( \linewidth - 4\tabcolsep ) / 4 }
+		%% numbers is \__dnd_statAbilityNumberWd wide, and the first column twice that
+		\dim_set:Nn \__dnd_statAbilityNumberWd { ( \linewidth - 4\tabcolsep ) / 4 }
 		\noindent
 		\hbox_to_wd:nn { \linewidth }
 		{
-			\skip_horizontal:n { \linewidth - 2\l_tmpa_dim - 2\tabcolsep }
-			\hbox_to_wd:nn { \l_tmpa_dim } { \hss \__dnd_statAbilityLabel:n { \RpgString{modifier-abbreviated} } \hss }
+			\skip_horizontal:n { \linewidth - 2\__dnd_statAbilityNumberWd - 2\tabcolsep }
+			\hbox_to_wd:nn { \__dnd_statAbilityNumberWd }
+				{ \hss \__dnd_statAbilityLabel:n { \RpgString{modifier-abbreviated} } \hss }
 			\skip_horizontal:n { 2\tabcolsep }
-			\hbox_to_wd:nn { \l_tmpa_dim } { \hss \__dnd_statAbilityLabel:n { \RpgString{save-label} } \hss }
+			\hbox_to_wd:nn { \__dnd_statAbilityNumberWd } { \hss \__dnd_statAbilityLabel:n { \RpgString{save-label} } \hss }
 			\hss
 		}
 		\par \nointerlineskip
@@ -324,11 +328,14 @@
 		\cs_set:Npn \arraystretch { 1.3 }
 		\dim_set:Nn \arrayrulewidth { 0.8pt }
 		\arrayrulecolor{StatblockBackground} %% the lines between the rows are gaps, in the color of the background
-		\begin{tabularx}{ \linewidth }
-			{ @{} >{\hsize=1.5\hsize\raggedright\arraybackslash}X *{2}{ >{\hsize=0.75\hsize\centering\arraybackslash}X } @{} }
+		\begin{tabular}
+			{
+				@{} >{\raggedright\arraybackslash} p{ 2\__dnd_statAbilityNumberWd }
+				*{2}{ >{\centering\arraybackslash} p{ \__dnd_statAbilityNumberWd } } @{}
+			}
 			\hline
 			\__dnd_statAbilityRows
-		\end{tabularx}
+		\end{tabular}
 	\end{minipage}
 }
 

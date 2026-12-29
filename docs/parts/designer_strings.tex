@@ -44,7 +44,7 @@
 
 			A few strings are used by \rpgtex{} itself, whatever the theme: \texttt{page-reference}, for example, gives the text of a page reference (``page~12''). These \textit{core strings} are always declared, along with their translations, and may be used (or translated, or reworded in English) by any theme.
 
-			The core strings are declared in \texttt{core/modules/strings/core/english.strings.tex}, and translated in a file for each language in the same folder. A translation of them into a new language is a file containing a single \cmdref{RpgStringBlock}, along with the language's name in the list at the top of \texttt{core\_strings.rpg-code.tex}.
+			The core strings are declared in \texttt{core/modules/strings/core/english.strings.tex}, and translated in a file for each language in the same folder, which is registered with \cmdref{RpgStringRegisterFile}, so that only the languages a document uses are read. A translation of them into a new language is a file containing a single \cmdref{RpgStringBlock}, along with the language's name in the list at the top of \texttt{core\_strings.rpg-code.tex}.
 
 		\subsection{Resetting Strings}\label{S:ClearStrings}
 
@@ -52,7 +52,7 @@
 
 			\RpgFunction{RpgStringReset}{\param{}}
 			{
-				Removes every string: its key, its number of arguments, and its text in every language, so that all of them may be declared again. The core strings are then loaded again, with their translations, exactly as they were when \rpgtex{} was loaded. The languages, dialects and aliases themselves stay declared. The reset is global: it is not undone at the end of a group.
+				Removes every string: its key, its number of arguments, and its text in every language, so that all of them may be declared again. The core strings are then loaded again, exactly as they were when \rpgtex{} was loaded (their English text is read, and their translations registered), and the translation files which were registered but not yet read are forgotten \RpgPage[p]{S:TranslationFiles}. The languages, dialects and aliases themselves stay declared. The reset is global: it is not undone at the end of a group.
 			}
 
 			Resetting removes translations as well as the theme's own text, so any translations (and any changes to the English text, including of the core strings) must be set again after a theme which resets the strings is loaded.
@@ -141,6 +141,26 @@
 			\cmd*{set}\{number/ordinal-suffix\}\{\cmd*{RpgByNumber}\{\#1\}\{ \{100\}\{11,12\}\{:e\} \{10\}\{1,2\}\{:a\} \}\{:e\}\}
 		\end{Code}
 
+		\subsection{Translation Files}\label{S:TranslationFiles}
+
+			A theme with many translations usually keeps each language in a file of its own. Reading every file takes time, though most documents use only one or two languages, so the files can instead be registered, to be read only when they are needed:
+
+			\RpgFunction{RpgStringRegisterFile}{\param{language}\param{file}}
+			{
+				Registers a \texttt{file} of translations into \texttt{language}, to be read the first time it is needed, rather than straight away. The file is read in normal syntax, as with \cmd*{input}, and should set strings only in its own language, usually with a single \cmd{RpgStringBlock}. It is needed when its language (or a dialect of it) is first applied, when anything is set in its language, or when \cmdref{RpgStringReport} reports on its language. A file registered for a language which is already in use is read straight away.
+
+				The files registered for a language are read in the order they were registered, and before anything else is set in the language. Strings therefore end up exactly as if each file had been read where it was registered: a translation set after the theme still overrides the theme's own. The \texttt{file} is expanded when it is registered, so \cmd*{CurrentFilePath} gives the folder of the file which registers it. \cmdref{RpgStringReset} forgets the files which have not yet been read.
+
+				Since a file is only read when it is needed, a mistake in it (such as a misspelt key) is only reported in a document which uses its language. To check every file, report on each language with \cmdref{RpgStringReport}.
+			}
+
+			The dnd theme, for example, reads its English strings straight away, since they declare the strings, and registers each of its translations:
+			\begin{Code}
+				\cmd*{input}\{\cmd*{CurrentFilePath}/strings/english.theme.tex\}
+
+				\cmd*{RpgStringRegisterFile}\{french\}\{\cmd*{CurrentFilePath}/strings/french.theme.tex\}
+			\end{Code}
+
 		\subsection{Translating Card Forms}\label{S:CardFormsTranslating}
 
 			Setting a string sets its card form too \RpgPage[p]{S:CardStrings}. Without a \texttt{card text}, the card form is a copy of the \texttt{text}, so a translation which gives no card forms prints its own text on cards, rather than English's shorter one: this is always correct, if sometimes longer than it need be. Where the English string has a shorter card form, a translation should give its own, as \cmd{set}\{spell/higher-levels\}\param{text}[<card text>].
@@ -201,7 +221,7 @@
 
 		\RpgFunction{RpgStringReport}{\param{language}}
 		{
-			Lists the strings which have no translation in \texttt{language} (for a dialect, counting those its parents provide), and which are therefore shown in English. A language with strings missing gives a warning; a complete one gives a note. An alias is reported as the language it names, and an undeclared language is an error.
+			Lists the strings which have no translation in \texttt{language} (for a dialect, counting those its parents provide), and which are therefore shown in English. Any translation files registered for these languages and not yet read \RpgPage[p]{S:TranslationFiles} are read first, so a language can be checked even if the document never uses it. A language with strings missing gives a warning; a complete one gives a note. An alias is reported as the language it names, and an undeclared language is an error.
 		}
 
 		For example, if a theme declares \texttt{hit-points}, \texttt{armor-class} and \texttt{speed}, but its German translation only sets the first two, \cmd{RpgStringReport}\param{german} gives:
