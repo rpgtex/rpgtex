@@ -11,6 +11,8 @@
 ##     and Ľ is an apostrophe beside the stem, as usual. Each new letter is kerned as its base letter is;
 ##   - Gillius's required ligatures (rlig, which every engine applies) are removed: they turn ae, oe, AE and OE into
 ##     æ, œ, Æ and Œ, so that "Faerie" printed as "Færie";
+##   - the minus is redrawn as the plus's crossbar, at the plus's width: Gillius's is a copy of its hyphen, narrower
+##     and lower than the plus, so that −1 and +0 did not line up in the ability table;
 ##   - the bold is Lato Heavy, scaled by 95% so that its capitals match Gillius's, and cut down to the characters of the
 ##     regular faces. Lato's Cyrillic and Greek are left out: in those scripts the theme falls back to another family.
 ##   - the small caps are EB Garamond's (as the theme used before), cut down in the same way. It is bundled so that
@@ -43,8 +45,8 @@ from fontTools.ttLib.scaleUpem import scale_upem
 FAMILY = 'GilliusRpg'
 BOLD_SCALE = 0.95
 MODIFIED = (' Modified for rpgtex as GilliusRpg: letters added (composed from the font\'s own letters and accents)'
-			' to the regular and italic, from Gillius ADF No2; the bold and bold italic scaled and cut down, from Lato'
-			' Heavy; the small caps cut down, from EB Garamond.')
+			' to the regular and italic, and the minus redrawn, from Gillius ADF No2; the bold and bold italic scaled and'
+			' cut down, from Lato Heavy; the small caps cut down, from EB Garamond.')
 
 ## the accents which combine with a letter, by their combining character, and the font's own (spacing) accent
 ACCENTS = {
@@ -182,6 +184,7 @@ class Gillius:
 
 	def extend(self):
 		self.dropRequiredLigatures()
+		self.redrawMinus()
 		self.makeDotlessJ()
 		self.measureAccents()
 		for codepoint in range(0x0100, 0x0180):
@@ -213,6 +216,23 @@ class Gillius:
 				system.FeatureCount = len(system.FeatureIndex)
 				if system.ReqFeatureIndex != 0xFFFF:
 					system.ReqFeatureIndex = renumber.get(system.ReqFeatureIndex, 0xFFFF)
+
+	def redrawMinus(self):
+		## the minus as the plus's crossbar (a rectangle, as the bar has upright ends in both faces), with the plus's width
+		## and side bearings, so that a minus and a plus take the same room and sit at the same height
+		minus = self.name('\u2212')
+		points = self.points('plus')
+		left, right = min(x for x, y in points), max(x for x, y in points)
+		bar = sorted(y for x, y in points if x == left)
+		bottom, top = bar[0], bar[-1]
+		pen = T2CharStringPen(self.width('plus'), self.glyphSet())
+		pen.moveTo((left, bottom))
+		pen.lineTo((right, bottom))
+		pen.lineTo((right, top))
+		pen.lineTo((left, top))
+		pen.closePath()
+		self.top.CharStrings[minus] = pen.getCharString(private=self.top.Private, globalSubrs=self.cff.GlobalSubrs)
+		self.font['hmtx'][minus] = self.font['hmtx']['plus']
 
 	def makeDotlessJ(self):
 		## j without its dot (for ĵ): its outline without the contour above the x-height
