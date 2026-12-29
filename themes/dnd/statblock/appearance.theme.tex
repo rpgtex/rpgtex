@@ -378,13 +378,13 @@
 \cs_set_protected:Npn \__dnd_statAbilityName:n #1
 {
 	\hspace*{0.3em}
-	{ \kepler \bfseries \scshape \text_titlecase_first:n { \text_lowercase:n { \RpgString{ability/#1} } } }
+	{ \kepler \bfseries \scshape \__dnd_statCaseCached:nn {title} { \RpgString{ability/#1} } }
 }
 
 %% A label above the modifier and save columns of the ability table
 \cs_set_protected:Npn \__dnd_statAbilityLabel:n #1
 {
-	\scriptsize \color{StatblockAbilityLabel} \MakeUppercase{#1}
+	\scriptsize \color{StatblockAbilityLabel} \__dnd_statCaseCached:nn {upper} {#1}
 }
 
 %% Opens the columns of a twocolumn statblock (closed by \__dnd_statColumnsEnd:)
@@ -419,6 +419,38 @@
 	\par
 	\vspace{1pt}
 }
+
+%%%%%%%%%%%%%%%%%%%%
+%% Helpers
+%%%%%%%%%%%%%%%%%%%%
+
+%% The ability table changes the case of the same few words in every statblock, and l3text's language-aware case
+%% changing costs most of a millisecond a call: so each result is kept, keyed by the text, the kind of change and the
+%% casing rules in force (as \MakeUppercase reads them), so that a change of language gives fresh results
+%% Arguments:	#1 upper (as \MakeUppercase) or title (lowercase, with a capital first letter)
+%%				#2 The text
+\cs_set_protected:Npn \__dnd_statCaseCached:nn #1#2
+{
+	\str_set:Ne \__dnd_statCaseLocale { \BCPdata { casing } }
+	\str_if_empty:NT \__dnd_statCaseLocale { \str_set:Ne \__dnd_statCaseLocale { \BCPdata { language } } }
+	\str_set:Ne \__dnd_statCaseKey { #1 / \__dnd_statCaseLocale / #2 }
+	\tl_if_exist:cF { __dnd_StatCase / \__dnd_statCaseKey }
+	{
+		\str_if_eq:nnTF {#1} {upper}
+		{
+			%% as \MakeUppercase, which has \oe give the capital ligature
+			\group_begin:
+			\cs_set_eq:NN \oe \OE
+			\tl_gset:ce { __dnd_StatCase / \__dnd_statCaseKey }
+				{ \exp_args:NV \text_uppercase:nn \__dnd_statCaseLocale {#2} }
+			\group_end:
+		}
+		{ \tl_gset:ce { __dnd_StatCase / \__dnd_statCaseKey } { \text_titlecase_first:n { \text_lowercase:n {#2} } } }
+	}
+	\tl_use:c { __dnd_StatCase / \__dnd_statCaseKey }
+}
+\str_if_exist:NF \__dnd_statCaseLocale { \str_new:N \__dnd_statCaseLocale }
+\str_if_exist:NF \__dnd_statCaseKey { \str_new:N \__dnd_statCaseKey }
 
 % \end{noindent}
 \ExplSyntaxOff
