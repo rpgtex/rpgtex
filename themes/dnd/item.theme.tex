@@ -25,11 +25,11 @@
 	%% Weapon (Any Sword), Rare (Requires Attunement by a Paladin)
 	\str_compare:eNeF{\RpgAttunement}{=}{none}
 	{
-		\tl_if_blank:eF { \text_purify:n { \RpgItemDescription } }
+		\__rpg_TextIfBlank:nF { \RpgItemDescription }
 		{ \tl_put_right:Nn \RpgItemDescription {~} }
 		\tl_put_right:Nn \RpgItemDescription { \RpgString{item/attunement}{\RpgAttunement} }
 	}
-	\tl_if_blank:eF { \text_purify:n { \RpgItemDescription } }
+	\__rpg_TextIfBlank:nF { \RpgItemDescription }
 	{
 		{\small \itshape \RpgItemDescription}
 
@@ -45,7 +45,7 @@
 	\__dnd_item_description:
 
 	%% check if its still blank....
-	\tl_if_blank:eF { \text_purify:n { \RpgItemDescription } }
+	\__rpg_TextIfBlank:nF { \RpgItemDescription }
 	{
 		{\hfil{} {\small\scshape \RpgItemDescription} \hfil{}}
 		\par
@@ -114,7 +114,7 @@
 %% Without a description, the item's type and rarity are used instead (Wondrous Item, Rare)
 \cs_set_protected:Npn \__dnd_item_description:
 {
-	\tl_if_blank:eT { \text_purify:n { \RpgItemDescription } }
+	\__rpg_TextIfBlank:nT { \RpgItemDescription }
 	{
 		\tl_set:Nn \RpgItemDescription { \RpgString{item/rarity-type}{\RpgItemRarity}{\RpgItemType} }
 	}

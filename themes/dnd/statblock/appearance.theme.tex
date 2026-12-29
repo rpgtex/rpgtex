@@ -132,8 +132,8 @@
 	%% not e-expanded: the parts are typed by the author, and fragile commands break when stored expanded
 	\tl_set:Nn \__dnd_statSubtitle { \RpgString{subtitle}{\__dnd_statSize}{\__dnd_statType}{\__dnd_statAlignment} }
 
-	%% purified: the string holds \RpgJoin, which is only blank once evaluated
-	\tl_if_blank:eF { \text_purify:n { \__dnd_statSubtitle } }
+	%% the string holds \RpgJoin, so it is only blank once evaluated
+	\__rpg_TextIfBlank:nF { \__dnd_statSubtitle }
 	{
 		\begin {hangingpar}
 		%% \strut: so that the space below the subtitle does not depend on the letters of its last line (one without

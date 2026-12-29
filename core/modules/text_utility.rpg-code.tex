@@ -51,9 +51,9 @@
 %% \RpgJoin{, }{Large}{neutral} = Large, neutral; \RpgJoin{, }{Large}{} = Large
 \NewExpandableDocumentCommand{\RpgJoin}{m m m}
 {
-	\tl_if_blank:eTF { \text_purify:n {#2} }
+	\__rpg_TextIfBlank:nTF {#2}
 	{ \exp_not:n {#3} }
-	{ \tl_if_blank:eTF { \text_purify:n {#3} } { \exp_not:n {#2} } { \exp_not:n {#2#1#3} } }
+	{ \__rpg_TextIfBlank:nTF {#3} { \exp_not:n {#2} } { \exp_not:n {#2#1#3} } }
 }
 
 % Take an integer and output the ordinal text
@@ -164,5 +164,38 @@
 }
 
 \RpgPrioritySetSeparator{;~}
+
+%%%%%%%%%%%%%%%%%%%%
+%% Helpers
+%%%%%%%%%%%%%%%%%%%%
+
+%% Whether the text #1 is blank once evaluated, so that \textit{} and a string whose \RpgJoin pieces are all blank count
+%% as blank. \text_purify:n alone gives the answer, but it is slow (milliseconds for nested joins), and most text is
+%% plain words, which can never be blank: so it is only used for text which still holds commands once expanded
+\prg_new_conditional:Npnn \__rpg_TextIfBlank:n #1 {TF, T, F}
+{
+	\tl_if_blank:eTF { \__rpg_textExpand:n {#1} }
+	{ \prg_return_true: }
+	{
+		\tl_if_blank:eTF { \exp_args:Ne \tl_map_function:nN { \__rpg_textExpand:n {#1} } \__rpg_textComplex:n }
+		{ \prg_return_false: }
+		{ \tl_if_blank:eTF { \text_purify:n {#1} } { \prg_return_true: } { \prg_return_false: } }
+	}
+}
+
+%% Four expansions, because \RpgJoin keeps its pieces from expanding (with \exp_not:n), so each expansion only reaches
+%% one join deeper: four reach the author's text in the most deeply nested string (the statblock subtitle). Deeper
+%% text still gets the right answer, only slower, as its leftover commands send it to \text_purify:n
+\cs_new:Npn \__rpg_textExpand:n #1
+	{ \exp_args:Ne \use:n { \exp_args:Ne \use:n { \exp_args:Ne \use:n {#1} } } }
+
+%% Leaves x for anything which might typeset nothing (a command, an active character such as ~, or a braced group).
+%% A plain character always prints, so text with no x cannot be blank
+\cs_new:Npn \__rpg_textComplex:n #1
+{
+	\tl_if_single_token:nTF {#1}
+	{ \bool_lazy_or:nnT { \token_if_cs_p:N #1 } { \token_if_active_p:N #1 } { x } }
+	{ x }
+}
 % \end{noindent}
 \ExplSyntaxOff
