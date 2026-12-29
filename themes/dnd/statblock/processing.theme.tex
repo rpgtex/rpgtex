@@ -222,7 +222,7 @@
 \cs_set_protected:Npn \__dnd_end_sentence:N #1
 {
 	\str_set:Ne \__dnd_appendTail { \tl_to_str:N #1 }
-	\regex_replace_once:nnN { [\}\s]* \Z } { } \__dnd_appendTail
+	\__dnd_strTrimEnd:Nn \__dnd_appendTail { \} ~ }
 	\str_case_e:nnF { \str_item:Nn \__dnd_appendTail { -1 } }
 		{ {.}{} {:}{} {;}{} {!}{} {?}{} }
 		{ \tl_put_right:Nn #1 {.} }
@@ -233,13 +233,11 @@
 %% and so is a final full stop, so that 5ft and 5 ft both end with the English ~ft.
 \cs_set_protected:Npn \__dnd_append_unit:N #1
 {
+	\__dnd_distanceUnit:
 	\str_set:Ne \__dnd_appendTail { \text_purify:n {#1} }
-	\str_set:Ne \l_tmpa_str { \text_purify:n { \RpgString{distance-unit} } }
-	\regex_replace_all:nnN { [\s\x{A0}\x{2009}\x{202F}] } { } \__dnd_appendTail
-	\regex_replace_all:nnN { [\s\x{A0}\x{2009}\x{202F}] } { } \l_tmpa_str
-	\regex_replace_once:nnN { \.\Z } { } \__dnd_appendTail
-	\regex_replace_once:nnN { \.\Z } { } \l_tmpa_str
-	\str_if_eq:eeF { \str_range:Nnn \__dnd_appendTail { - \str_count:N \l_tmpa_str } { -1 } } { \l_tmpa_str }
+	\__dnd_strRemoveSpaces:N \__dnd_appendTail
+	\__dnd_strDropEnd:Nn \__dnd_appendTail {.}
+	\__dnd_strIfEndsWithUnit:NF \__dnd_appendTail
 	{ \tl_put_right:Nn #1 { \RpgString{distance-unit} } }
 }
 
@@ -247,12 +245,18 @@
 %% for \__dnd_append_unit:N), for strings which add their own (60-foot Cone)
 \cs_set_protected:Npn \__dnd_strip_unit:N #1
 {
-	\str_set:Ne \l_tmpa_str { \text_purify:n { \RpgString{distance-unit} } }
-	\regex_replace_all:nnN { [\s\x{A0}\x{2009}\x{202F}] } { } \l_tmpa_str
-	\regex_replace_once:nnN { \.\Z } { } \l_tmpa_str
+	\__dnd_distanceUnit:
 	\str_set:Ne \__dnd_appendTail { \text_purify:n {#1} }
-	\regex_replace_once:nnNT { [\s\x{A0}\x{2009}\x{202F}]* \u{l_tmpa_str} \.? [\s\x{A0}\x{2009}\x{202F}]* \Z } { } \__dnd_appendTail
-	{ \tl_set_eq:NN #1 \__dnd_appendTail }
+	\__dnd_strTrimEnd:NV \__dnd_appendTail \c__dnd_Spaces
+	\__dnd_strDropEnd:Nn \__dnd_appendTail {.}
+	\__dnd_strTrimEnd:NV \__dnd_appendTail \c__dnd_Spaces
+	\__dnd_strIfEndsWithUnit:NT \__dnd_appendTail
+	{
+		%% the distance without the unit, and without the spaces before it
+		\str_set:Ne \__dnd_appendTail { \str_range:Nnn \__dnd_appendTail { 1 } { -1 - \str_count:N \__dnd_DistanceUnit } }
+		\__dnd_strTrimEnd:NV \__dnd_appendTail \c__dnd_Spaces
+		\tl_set_eq:NN #1 \__dnd_appendTail
+	}
 }
 
 %% Typesets the label of a roll (in italics: Melee Attack Roll:, Dexterity Saving Throw:) and what follows it (#2: +5,
@@ -261,7 +265,7 @@
 {
 	\textit{#1}~#2
 	\str_set:Ne \__dnd_appendTail { \text_purify:n {#2} }
-	\regex_replace_once:nnN { [\s\x{A0}]* \Z } { } \__dnd_appendTail
+	\__dnd_strTrimEnd:NV \__dnd_appendTail \c__dnd_Spaces
 	%% the space before the next sentence (Hit:), as a token: a ~ alone at the start of a line would be skipped
 	\str_if_eq:eeF { \str_item:Nn \__dnd_appendTail { -1 } } { . } { . }
 	\c_space_tl
@@ -637,6 +641,65 @@
 	}
 }
 \cs_generate_variant:Nn \__dnd_statShortWarn:nn {ee}
+
+%% The spaces which distances may contain: the space, and the non-breaking, thin and narrow non-breaking spaces
+\str_if_exist:NF \c__dnd_Spaces
+{
+	\str_const:Ne \c__dnd_Spaces
+		{ \c_space_tl \char_generate:nn {"A0} {12} \char_generate:nn {"2009} {12} \char_generate:nn {"202F} {12} }
+}
+
+%% Removes every space in \c__dnd_Spaces from the string #1
+\cs_set_protected:Npn \__dnd_strRemoveSpaces:N #1
+{
+	\str_map_inline:Nn \c__dnd_Spaces { \str_remove_all:Nn #1 {##1} }
+}
+
+%% Removes characters from the end of the string #1 for as long as the last one is in the string #2
+\cs_set_protected:Npn \__dnd_strTrimEnd:Nn #1#2
+{
+	\str_if_empty:NF #1
+	{
+		\exp_args:Nne \str_if_in:nnT {#2} { \str_item:Nn #1 { -1 } }
+		{
+			\str_set:Ne #1 { \str_range:Nnn #1 { 1 } { -2 } }
+			\__dnd_strTrimEnd:Nn #1 {#2}
+		}
+	}
+}
+\cs_generate_variant:Nn \__dnd_strTrimEnd:Nn {NV}
+
+%% Removes the character #2 from the end of the string #1, once, if the string ends with it
+\cs_set_protected:Npn \__dnd_strDropEnd:Nn #1#2
+{
+	\str_if_eq:eeT { \str_item:Nn #1 { -1 } } {#2}
+	{ \str_set:Ne #1 { \str_range:Nnn #1 { 1 } { -2 } } }
+}
+
+\str_if_exist:NF \__dnd_DistanceUnit { \str_new:N \__dnd_DistanceUnit }		%% the unit, ready for comparing
+\str_if_exist:NF \__dnd_DistanceUnitRaw { \str_new:N \__dnd_DistanceUnitRaw }	%% the distance-unit string it was made from
+
+%% Sets \__dnd_DistanceUnit to the distance unit (the distance-unit string) in the form distances are compared with it:
+%% purified, without spaces, and without a final full stop (ft. gives ft). It is only made again when the string
+%% changes (such as with the language), as making it is slow
+\cs_set_protected:Npn \__dnd_distanceUnit:
+{
+	\str_set:Ne \l_tmpa_str { \RpgString{distance-unit} }
+	\str_if_eq:NNF \l_tmpa_str \__dnd_DistanceUnitRaw
+	{
+		\str_set_eq:NN \__dnd_DistanceUnitRaw \l_tmpa_str
+		\str_set:Ne \__dnd_DistanceUnit { \text_purify:n { \RpgString{distance-unit} } }
+		\__dnd_strRemoveSpaces:N \__dnd_DistanceUnit
+		\__dnd_strDropEnd:Nn \__dnd_DistanceUnit {.}
+	}
+}
+
+%% Whether the string #1 ends with the distance unit (as set by \__dnd_distanceUnit:)
+\prg_set_protected_conditional:Npnn \__dnd_strIfEndsWithUnit:N #1 {T, F}
+{
+	\str_if_eq:eeTF { \str_range:Nnn #1 { - \str_count:N \__dnd_DistanceUnit } { -1 } } { \__dnd_DistanceUnit }
+	{ \prg_return_true: } { \prg_return_false: }
+}
 
 % \end{noindent}
 \ExplSyntaxOff

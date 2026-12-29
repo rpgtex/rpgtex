@@ -108,8 +108,12 @@
 	\str_if_eq:eeT{\__dnd_statSaveShape}{self} { \tl_set:Nn \__dnd_statSaveShape {emanation} }
 	\str_if_eq:eeT{\__dnd_statSaveShape}{emanation}
 	{ \tl_if_empty:NT \__dnd_statSaveOrigin { \tl_set:Nn \__dnd_statSaveOrigin { \RpgStatName*{} } } }
-	\__dnd_strip_unit:N \__dnd_statSaveWidth
-	\__dnd_strip_unit:N \__dnd_statSaveHeight
+	%% only lines print a width, and only cylinders a height
+	\str_case:en {\__dnd_statSaveShape}
+	{
+		{cylinder}{ \__dnd_strip_unit:N \__dnd_statSaveHeight }
+		{line}{ \__dnd_strip_unit:N \__dnd_statSaveWidth }
+	}
 	\RpgJoin{~}
 	{
 		\str_case:en{\__dnd_statSaveShape}
