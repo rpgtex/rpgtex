@@ -5,11 +5,13 @@
 
 %% The appearance of the box which wraps each statblock
 %% \RpgStatLegacyMode replaces it with the legacy appearance
-%% For speed, the background is drawn as the frame alone, rather than as tcolorbox's usual frame and interior
+%% NONSTANDARD, purely for speed: tcolorbox does not draw the background or the frame's lines (its usual keys for them,
+%% arc, rounded corners, colframe and borderline, are not used). \__dnd_statFrame:n draws them all in one pass instead
+%% (see the end of this file), which is about twice as quick, and holds their shape and sizes: change them there.
+%% boxrule stays, as it sets how far the text is from the edge
 \tcbset{rpgstatbox/.style={
 		enhanced,
-		frame engine     = standard,
-		opacityframe     = 0.8,
+		frame code       = { \csname __dnd_statFrame:n\endcsname {1} },
 		before skip      = 6pt plus 3pt minus 3pt,
 		boxrule          = 2pt,
 		parbox           = false,
@@ -19,21 +21,16 @@
 		left             = 2pt,
 		right            = 2pt,
 		bottom           = 7pt,
-		rounded corners,
-		arc=1.2mm,
 		% oversize         = 0pt,
 		colback          = StatblockBackground,
 		colbacktitle     = StatblockBackground,
 		fontupper        = \RpgFontStatBlockBody,
 		fontlower        = \RpgFontStatBlockBody,
-		colframe   = StatblockBackground, % the frame is the background
 		interior code    = {},
-		borderline = {0.6pt}{0pt}{StatblockFrame},
-		borderline = {0.6pt}{1.3pt}{StatblockFrame},
 	}}
 
-%% The filigree replaces the statblock's frame
-\tcbset{rpgstatfiligree/.style={rpgfiligree, sharp corners, no borderline}}
+%% The filigree replaces the statblock's frame: only the background is drawn, with square corners (see above)
+\tcbset{rpgstatfiligree/.style={rpgfiligree, frame code = { \csname __dnd_statFrame:n\endcsname {0} } }}
 
 %% The optional argument is used by the statblock to add the filigree frame
 \DeclareTColorBox {RpgStatBox} { O{}} {rpgstatbox, #1}
@@ -451,6 +448,85 @@
 }
 \str_if_exist:NF \__dnd_statCaseLocale { \str_new:N \__dnd_statCaseLocale }
 \str_if_exist:NF \__dnd_statCaseKey { \str_new:N \__dnd_statCaseKey }
+
+%% NONSTANDARD, purely for speed: the statblock's background and frame, drawn here rather than by tcolorbox (see the
+%% rpgstatbox style). tcolorbox would draw the background and each of the two lines as separate TikZ paths, which takes
+%% about twice as long as building them directly with pgf's basic layer. The sizes match what tcolorbox's own keys
+%% gave (arc=1.2mm with boxrule=2pt, so corners of radius 1.2mm + 2pt; borderlines of 0.6pt at 0pt and 1.3pt in from
+%% the edge), so this is the one place to change them
+%% Arguments:	#1 1 for the full frame; 0 for the background alone, with square corners (the filigree replaces the rest)
+\cs_set_protected:Npn \__dnd_statFrame:n #1
+{
+	\pgfpointanchor {frame} {south~west}
+	\dim_set_eq:Nc \__dnd_statFrameWest {pgf@x}
+	\dim_set_eq:Nc \__dnd_statFrameSouth {pgf@y}
+	\pgfpointanchor {frame} {north~east}
+	\dim_set_eq:Nc \__dnd_statFrameEast {pgf@x}
+	\dim_set_eq:Nc \__dnd_statFrameNorth {pgf@y}
+	\begin{pgfscope}
+		\pgfsetfillopacity {0.8}
+		\pgfsetfillcolor {StatblockBackground}
+		\int_compare:nNnTF {#1} = {0}
+			{ \__dnd_statFrameRect:nn {0pt} {0pt} }
+			{ \__dnd_statFrameRect:nn {0pt} {1.2mm + 2pt} }
+		\pgfusepath {fill}
+	\end{pgfscope}
+	\int_compare:nNnF {#1} = {0}
+	{
+		%% each line is stroked on its own: stroking both in one path loses one of them
+		\pgfsetlinewidth {0.6pt}
+		\pgfsetstrokecolor {StatblockFrame}
+		\__dnd_statFrameRect:nn {0.3pt} {1.2mm + 2pt - 0.3pt}
+		\pgfusepath {stroke}
+		\__dnd_statFrameRect:nn {1.6pt} {1.2mm + 2pt - 1.6pt}
+		\pgfusepath {stroke}
+	}
+}
+
+%% Builds the path of a rectangle #1 inside the frame (as read by \__dnd_statFrame:n), with corners of radius #2. Each
+%% corner is one Bézier curve whose control points are 0.4477 of the radius from the corner, as pgf draws its own
+%% rounded corners, so the result matches tcolorbox's
+\cs_set_protected:Npn \__dnd_statFrameRect:nn #1#2
+{
+	\dim_set:Nn \__dnd_statRectRadius {#2}
+	\dim_set:Nn \__dnd_statRectControl { 0.44771525 \__dnd_statRectRadius }
+	\dim_set:Nn \__dnd_statRectLeft { \__dnd_statFrameWest + (#1) }
+	\dim_set:Nn \__dnd_statRectBottom { \__dnd_statFrameSouth + (#1) }
+	\dim_set:Nn \__dnd_statRectRight { \__dnd_statFrameEast - (#1) }
+	\dim_set:Nn \__dnd_statRectTop { \__dnd_statFrameNorth - (#1) }
+	\pgfpathqmoveto { \dim_eval:n { \__dnd_statRectLeft + \__dnd_statRectRadius } } { \__dnd_statRectBottom }
+	\pgfpathqlineto { \dim_eval:n { \__dnd_statRectRight - \__dnd_statRectRadius } } { \__dnd_statRectBottom }
+	\pgfpathqcurveto
+		{ \dim_eval:n { \__dnd_statRectRight - \__dnd_statRectControl } } { \__dnd_statRectBottom }
+		{ \__dnd_statRectRight } { \dim_eval:n { \__dnd_statRectBottom + \__dnd_statRectControl } }
+		{ \__dnd_statRectRight } { \dim_eval:n { \__dnd_statRectBottom + \__dnd_statRectRadius } }
+	\pgfpathqlineto { \__dnd_statRectRight } { \dim_eval:n { \__dnd_statRectTop - \__dnd_statRectRadius } }
+	\pgfpathqcurveto
+		{ \__dnd_statRectRight } { \dim_eval:n { \__dnd_statRectTop - \__dnd_statRectControl } }
+		{ \dim_eval:n { \__dnd_statRectRight - \__dnd_statRectControl } } { \__dnd_statRectTop }
+		{ \dim_eval:n { \__dnd_statRectRight - \__dnd_statRectRadius } } { \__dnd_statRectTop }
+	\pgfpathqlineto { \dim_eval:n { \__dnd_statRectLeft + \__dnd_statRectRadius } } { \__dnd_statRectTop }
+	\pgfpathqcurveto
+		{ \dim_eval:n { \__dnd_statRectLeft + \__dnd_statRectControl } } { \__dnd_statRectTop }
+		{ \__dnd_statRectLeft } { \dim_eval:n { \__dnd_statRectTop - \__dnd_statRectControl } }
+		{ \__dnd_statRectLeft } { \dim_eval:n { \__dnd_statRectTop - \__dnd_statRectRadius } }
+	\pgfpathqlineto { \__dnd_statRectLeft } { \dim_eval:n { \__dnd_statRectBottom + \__dnd_statRectRadius } }
+	\pgfpathqcurveto
+		{ \__dnd_statRectLeft } { \dim_eval:n { \__dnd_statRectBottom + \__dnd_statRectControl } }
+		{ \dim_eval:n { \__dnd_statRectLeft + \__dnd_statRectControl } } { \__dnd_statRectBottom }
+		{ \dim_eval:n { \__dnd_statRectLeft + \__dnd_statRectRadius } } { \__dnd_statRectBottom }
+	\pgfpathclose
+}
+\dim_zero_new:N \__dnd_statFrameWest
+\dim_zero_new:N \__dnd_statFrameSouth
+\dim_zero_new:N \__dnd_statFrameEast
+\dim_zero_new:N \__dnd_statFrameNorth
+\dim_zero_new:N \__dnd_statRectLeft
+\dim_zero_new:N \__dnd_statRectBottom
+\dim_zero_new:N \__dnd_statRectRight
+\dim_zero_new:N \__dnd_statRectTop
+\dim_zero_new:N \__dnd_statRectRadius
+\dim_zero_new:N \__dnd_statRectControl
 
 % \end{noindent}
 \ExplSyntaxOff
