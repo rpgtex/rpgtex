@@ -89,5 +89,21 @@
 		{ \wordsep } % after-sep
 }
 
+%% Description lists are set as the books' lists of what players do (Make a Character. Team Up. ...): each name in
+%% semibold, with a full stop, flush left and run into its text, the rest of the item hanging beneath it; no space
+%% between the items, and a little around the list
+\setlist [description]
+{
+	font		= \__dnd_descriptionLabel:n,
+	leftmargin	= 0.7em,
+	labelindent	= 0pt,
+	labelsep	= \__rpg_SpaceDim,
+	topsep		= 5pt plus 1pt minus 1pt,
+	partopsep	= 0pt,
+	itemsep		= 0pt,
+	parsep		= 0pt,
+}
+\cs_set_protected:Npn \__dnd_descriptionLabel:n #1 { \RpgFontParagraph #1. }
+
 % \end{noindent}
 \ExplSyntaxOff

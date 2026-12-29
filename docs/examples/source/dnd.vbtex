@@ -7,6 +7,16 @@
 
 	\RpgDice[mean]{3d8 -5 +2}, \RpgDice[mean]{d8}
 
+% example = dnd-description
+% title = Description Lists
+% highlight = description
+	Here's what players do:
+	\begin{description}
+		\item[Make a Character] Your character is your alter ego in the fantasy world of the game.
+		\item[Team Up] Your character joins the other players' characters to form an adventuring party.
+	\end{description}
+	The text after the list continues here.
+
 % example = dnd-feat-card
 % title = RpgFeat: Card Mode
 % highlight = RpgFeat, RpgSwitch
