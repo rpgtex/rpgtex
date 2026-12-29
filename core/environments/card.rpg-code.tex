@@ -45,7 +45,6 @@
 	\RpgThemeBoolKey{vcenter}{\__rpg_card_vcentre}
 	%% appearance
 	\RpgThemeTLKey{color}{\__rpg_card_color}{}
-	\RpgThemeTLKey{opacity}{\__rpg_card_opacity}{}
 }
 
 \NewDocumentCommand\RpgCardReset{}
@@ -58,7 +57,6 @@
 		vmargin=0.2cm,
 		color=white,
 		cardsep=5pt,
-		opacity=1,
 	}
 }
 \tcbset{rpgcard/.style={
@@ -68,7 +66,8 @@
 			size=tight,
 			arc=1mm,
 			auto~outer~arc,
-			enhanced~jigsaw,
+			%% not enhanced jigsaw, which is only needed for a see-through background, and is slow: cards are opaque
+			enhanced,
 		}}
 
 \NewDocumentCommand\RpgCardSet{+m}
@@ -84,7 +83,6 @@
 		\__rpg_card_unknownKeys,
 		title={},
 		colback=\__rpg_card_color,
-		opacityback=\__rpg_card_opacity,
 		width=\__rpg_card_width,
 		height=\__rpg_card_height,
 		}

@@ -222,7 +222,7 @@
 \cs_set_protected:Npn \__dnd_end_sentence:N #1
 {
 	\str_set:Ne \__dnd_appendTail { \tl_to_str:N #1 }
-	\__dnd_strTrimEnd:Nn \__dnd_appendTail { \} ~ }
+	\__dnd_strTrimEnd:Ne \__dnd_appendTail { \c_right_brace_str \c_space_tl }
 	\str_case_e:nnF { \str_item:Nn \__dnd_appendTail { -1 } }
 		{ {.}{} {:}{} {;}{} {!}{} {?}{} }
 		{ \tl_put_right:Nn #1 {.} }
