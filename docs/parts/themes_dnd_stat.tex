@@ -94,7 +94,7 @@
 				\statRow{color}{The color of the statblock's rules.}{\textit{(theme)}}[The headings are set in a darker shade of it, the frame in a lighter shade (in place of the theme's grey), and the tables in a pale shade. If it is not given, the theme's colors are used \RpgPage[p]{S:DndDesigners}.]
 				\statRow{filigree}{A flag, which decorates the statblock with the filigree frame \RpgPage[p]{S:DndFiligree}.}{\textit{(off)}}
 				\statRow{filigree-match}{A flag, which decorates the statblock with the filigree frame, in the color of its frame.}{\textit{(off)}}
-				\statRow{float}{If given, places the statblock in a float, with this placement (such as \texttt{t} or \texttt{h}).}{\textit{(none)}}
+				\statRow{float}{If given, places the statblock in a float, with this placement (such as \texttt{t} or \texttt{h}). For \texttt{RpgStat*} in a two-column document, see \RpgPage[p]{S:DndWideStat}.}{\textit{(none)}}
 				\statRow{float-type}{The kind of float used, such as \texttt{figure*} for a statblock spanning both columns of a two-column document.}{\texttt{figure}}
 				\statRow{frame-color, outline-color}{The color of the frame, and of the filigree of \texttt{filigree-match}.}{\textit{(grey, or from \texttt{color})}}
 				\statRow{twocolumn}{A flag, which sets the contents of the statblock in two columns, for statblocks which span the width of the page.}{\textit{(off)}}
@@ -368,11 +368,15 @@
 			\RpgGetExample{dnd-stat-legendary}
 
 
-	\subsection{Full-Width Statblocks}
+	\subsection{Full-Width Statblocks}\label{S:DndWideStat}
 
 		\RpgEnvironment{RpgStat*}{[<card-options>]\param{name}[<properties>]}
 		{
-			The same as \texttt{RpgStat}, but sets the \texttt{twocolumn} property, and places the statblock in a \texttt{figure*} float. In a two-column document, this gives a statblock spanning the width of the page, which is useful for large creatures. If no \texttt{float} placement is given, the statblock is placed where it appears in the text, using the \texttt{strip} environment of the \texttt{cuted} package; this is fragile, and may fail near other floats, or with too little text around it.
+			The same as \texttt{RpgStat}, but sets the \texttt{twocolumn} property, and uses a \texttt{figure*} float. In a two-column document, this gives a statblock spanning the width of the page, which is useful for large creatures.
+
+			In a two-column document, the statblock floats with the placement \texttt{tb} unless \texttt{float} is given: it goes at the top or bottom of the page it appears on, or the top of the next page. A wide float can only stay on its own page if it appears in the left column: once the left column is full, there is no room left across the page. \texttt{float=h} places it where it appears instead, using the \texttt{strip} environment of the \texttt{cuted} package, which rebalances the columns above it. This is fragile: it fails if the columns above hold boxes which cannot be split, such as other statblocks, either running off the page or drawing over them.
+
+			In a one-column document, the statblock is placed where it appears unless \texttt{float} is given.
 		}
 
 		The example of legendary and mythic actions \RpgPage[p]{S:Legendary} uses \texttt{RpgStat*}: since this manual is in one column, the statblock is placed where it appears, with its contents in two columns.

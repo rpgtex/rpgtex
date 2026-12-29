@@ -93,22 +93,26 @@
 
 \cs_set_protected_nopar:Npn \__stat_begin:
 {
-
-	\tl_if_blank:eTF{\__dnd_statFloat}
+	%% A wide statblock on a two-column page floats to the top or bottom of a page unless placed otherwise. float=h
+	%% places it here instead, in a cuted strip: that rebalances the columns above it, which fails (silently, or by
+	%% overflowing the page) if they hold unbreakable boxes such as other statblocks.
+	\bool_if:NT \__dnd_statIsBig
 	{
-		\bool_if:NT \__dnd_statIsBig
+		\str_if_eq:VnT \__rpg_PageColumns {twocolumn}
 		{
-			\str_compare:eNeT{\__rpg_PageColumns}{=}{twocolumn}
-			{
-				\tl_set:Ne{\__dnd_statFloat}{-}
-				\tl_set:Ne{\__dnd_statFloatType}{strip}
-				\begin{strip}
-			}
+			\tl_if_blank:eT {\__dnd_statFloat} { \tl_set:Nn \__dnd_statFloat {tb} }
+			\str_if_eq:VnT \__dnd_statFloat {h} { \tl_set:Nn \__dnd_statFloatType {strip} }
 		}
 	}
+
+	\tl_if_blank:eF{\__dnd_statFloat}
 	{
-		\edef\floatbegin{\noexpand\begin{\__dnd_statFloatType}[\__dnd_statFloat]}%
-		\floatbegin
+		\str_if_eq:VnTF \__dnd_statFloatType {strip}
+		{ \begin{strip} }
+		{
+			\edef\floatbegin{\noexpand\begin{\__dnd_statFloatType}[\__dnd_statFloat]}%
+			\floatbegin
+		}
 	}
 
 	\begin{RpgStatBox}[\__dnd_statBoxOptions]
