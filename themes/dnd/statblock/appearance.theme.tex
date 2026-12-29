@@ -205,11 +205,20 @@
 	\vspace{3pt}
 	\noindent
 	\color{StatblockHeading}
-	\__dnd_statAbilityBlock:nn { str } { int }
-	\hfill
-	\__dnd_statAbilityBlock:nn { dex } { wis }
-	\hfill
-	\__dnd_statAbilityBlock:nn { con } { cha }
+	%% narrow statblocks (and cards) have two blocks of three: the physical abilities beside the mental ones
+	\RpgIfSwitch{UseNarrowStats}
+	{
+		\__dnd_statAbilityBlock:nn {2} { str, dex, con }
+		\hfill
+		\__dnd_statAbilityBlock:nn {2} { int, wis, cha }
+	}
+	{
+		\__dnd_statAbilityBlock:nn {3} { str, int }
+		\hfill
+		\__dnd_statAbilityBlock:nn {3} { dex, wis }
+		\hfill
+		\__dnd_statAbilityBlock:nn {3} { con, cha }
+	}
 	\par
 	\group_end:
 }
@@ -283,10 +292,11 @@
 	\textbf{\RpgString{#1}} \hspace{\__rpg_SpaceDim} #2
 }
 
-%% One block of the ability table: the physical ability #1 above the mental ability #2, with the ability and score in
-%% cells of the physical (or mental) color, and the modifier and save in cells of its Mod color (and lines between the
-%% rows in the background color, so that they show as gaps). As in print, the ability and its score share a cell, as
-%% wide as the two columns of numbers together (1.5 : 0.75 : 0.75), and the three blocks are separated by 1em. The MOD
+%% One block of the ability table, one of #1 across the line: the abilities in the list #2, one row each, with the
+%% ability and score in cells of the physical (or mental) color, and the modifier and save in cells of its Mod color
+%% (and lines between the rows in the background color, so that they show as gaps). As in print, the ability and its
+%% score share a cell, as wide as the two columns of numbers together (1.5 : 0.75 : 0.75), and the blocks are separated
+%% by 1em. The MOD
 %% and SAVE labels are a line of their own above it, in boxes as wide as its columns (a row of the table would be as tall
 %% as the others, and a table's rows are sized differently by XeLaTeX and LuaLaTeX). The rows are built before the table
 %% is opened, as a mapping cannot span the cells of a table
@@ -294,10 +304,9 @@
 \cs_set_protected:Npn \__dnd_statAbilityBlock:nn #1#2
 {
 	\tl_clear:N \__dnd_statAbilityRows
-	\__dnd_statAbilityRow:n {#1}
-	\__dnd_statAbilityRow:n {#2}
+	\clist_map_function:nN {#2} \__dnd_statAbilityRow:n
 	\dim_set:Nn \tabcolsep { 1pt }
-	\begin{minipage}[t]{ \dim_eval:n { ( \linewidth - 2em ) / 3 } }
+	\begin{minipage}[t]{ \dim_eval:n { ( \linewidth - 1em * ( #1 - 1 ) ) / #1 } }
 		%% the columns share \linewidth - 4\tabcolsep in those proportions, with 2\tabcolsep between them: a column of
 		%% numbers is \l_tmpa_dim wide
 		\dim_set:Nn \l_tmpa_dim { ( \linewidth - 4\tabcolsep ) / 4 }

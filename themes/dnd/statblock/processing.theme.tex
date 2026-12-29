@@ -510,7 +510,7 @@
 	{
 		\tl_set:Ne \l_tmpa_tl {\prop_item:Nn \__dnd_Skills {#1}}
 		\tl_set:Ne\l_tmpa_tl{\__dnd_format_signed_integer:N{\fp_eval:n{\l_tmpa_tl + +#2*\__dnd_statPB}}}
-		\RpgString{skill/#1}~\l_tmpa_tl
+		\RpgString{skill/#1} \nobreakspace \l_tmpa_tl
 	}
 
 	%% Adds a skill to the list, with #2 times the proficiency bonus. Each of the D&D skills is only listed once, the first

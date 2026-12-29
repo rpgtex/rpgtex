@@ -39,10 +39,7 @@
 	}{}
 
 	%% Keep an existing switch (and its value) if the environment is being created again
-	\prop_if_in:NnF \__rpg_SwitchList {#3}
-	{
-		\RpgNewSwitch{#3}
-	}
+	\RpgProvideSwitch{#3}
 
 	\DeclareDocumentEnvironment{#1#2}{O{#4} m O{#5} +b}
 	{

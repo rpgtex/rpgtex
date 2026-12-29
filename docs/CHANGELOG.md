@@ -57,6 +57,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### New Features
 * `\RpgDice` takes an optional format, from those the theme provides (`\RpgDice[mean]{2d6}`), and `\RpgDiceDefault{format}` sets the format used when none is given, until the end of the current group. Every theme has `plain`; the dnd theme adds `mean`, which its statblocks use by default
+* dnd statblocks can use a narrow ability table, of two blocks of three rows (Strength, Dexterity and Constitution beside Intelligence, Wisdom and Charisma), with the new `UseNarrowStats` switch. Statblock cards always use it, as the printed table does not fit on a card
+* Added `\RpgProvideSwitch{name}[value]`, which creates a switch only if it does not already exist, leaving an existing one (and its value) as it is
 * Added `\RpgRule`, which draws the theme's decorative rule across the line (a plain line, by default). The dnd theme draws the faint rule of the 2024 books, in the new color `RulerColor`, and adds `\RpgRuledHeading[skip]{name}`, which places it above a `\subsubsection`, as for the traits of a species
 * dnd statblocks have ability styles, which set the colors of the ability table, chosen with `\RpgStatAbilityStyle{name}` until the end of the current group. `default` is the table of the 2024 books; `scale`, which the official books do not use, colors each row by its modifier (brown below +0, through beige, to green and blue above), so that a creature's strengths and weaknesses stand out, and fades the saves in which the creature is not proficient
 * dnd spellcasting has a `no-components` key, for the three 2024 phrasings (`material`: `requiring no Material components`; `somatic-material`; and `all`), and `no-save` and `no-attack` flags
@@ -79,7 +81,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 * `\perDay`, `\atWill` and `\level` in a dnd `RpgStatSpells` warn when the name is already taken, as the other statblock short names do, rather than silently keeping the other meaning
 * The text of a dnd `multiattack` (or `subactions`) ends with a full stop, unless it already ends with punctuation (such as the colon of `one of the following options:`)
 * The space between a dnd statblock's header and its first section heading is the same as above the other headings, rather than about half a line more (the header's space was not merged with the heading's)
-* A dnd statblock's passive Perception is never split from its number at the end of a line
+* A dnd statblock's passive Perception is never split from its number at the end of a line, and nor is a skill from its bonus
+* A dnd statblock card's header (the size, type and alignment, and the lines from AC to the challenge rating) is set in the statblock font, rather than the document's serif font
 * In a dnd attack, an `extra` text which begins with punctuation (`, and the target has the Paralyzed condition`) no longer has a space before it
 * A dnd statblock's passive Perception is computed with its other values, before anything is printed. Proficiency in Perception was previously added while the skills were being printed, so the passive Perception was only right where it followed the skills line, and wrong anywhere else (such as in the body of the statblock)
 * A dnd statblock short name (such as `\name`, `\spell` or `choices`) which the document or a package has already defined keeps that meaning, as before, but now gives a warning, once for each name, naming the long form to use instead (such as `\RpgStatName`). Previously the statblock silently used the document's command

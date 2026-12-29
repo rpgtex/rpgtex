@@ -41,9 +41,22 @@
 	\group_end:
 }
 %
+%% Narrow statblocks set the ability table as two blocks of three, rather than three of two, for widths too narrow for
+%% the printed table. Cards are always narrow: if the switch is off, the card turns it on, and back off at its end, so
+%% the switch stays the one record of the layout
+\RpgProvideSwitch{UseNarrowStats}
+\bool_if_exist:NF \__dnd_statCardNarrowed { \bool_new:N \__dnd_statCardNarrowed }
+
 \RpgThemeStatCardFormat{
 
 	\group_begin:
+	\RpgFontStatBlockBody %% cards do not use rpgstatbox, whose fontupper sets the body font
+	\bool_set_false:N \__dnd_statCardNarrowed
+	\RpgIfSwitch{UseNarrowStats}{}
+	{
+		\RpgSwitch{UseNarrowStats}{on}
+		\bool_set_true:N \__dnd_statCardNarrowed
+	}
 
 	%%initial value processing
 	\__dnd_statPreprocessing:
@@ -58,6 +71,7 @@
 
 	{#2}
 
+	\bool_if:NT \__dnd_statCardNarrowed { \RpgSwitch{UseNarrowStats}{off} }
 	\group_end:
 
 }

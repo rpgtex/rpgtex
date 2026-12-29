@@ -314,6 +314,10 @@
 		{
 			Creates a new switch called \texttt{name}, with an initial \texttt{value} (default: \texttt{false}). An error is raised if the switch already exists.
 		}
+		\RpgFunction{RpgProvideSwitch}{\param{name}[<value>]}
+		{
+			As \cmd{RpgNewSwitch}, but does nothing if the switch already exists: neither an error is raised, nor is its value changed. This is useful in themes, which may be loaded more than once.
+		}
 		\RpgFunction{RpgSwitch}{\param{name}\param{value}}
 		{
 			Sets an existing switch to the chosen value. Accepted input strings are:
