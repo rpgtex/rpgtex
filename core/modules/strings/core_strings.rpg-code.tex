@@ -16,7 +16,7 @@
 	catalan, turkish, latin, russian, ukrainian, greek
 }
 
-%% Loads the core strings: the English, then each translation
+%% Loads the core strings: reads the English, and registers each translation, to be read when it is first used
 %% The files are read in normal (not expl3) syntax, wherever this is called from. This is done in a group, so that the
 %% syntax is restored afterwards: the strings themselves are global, so the group does not undo them (and a language in
 %% use is reapplied after the group, see \__rpg_languageUpdate:n)
@@ -27,7 +27,7 @@
 	\input{core/modules/strings/core/english.strings.tex}
 	\clist_map_inline:Nn \__rpg_CoreStringLanguages
 	{
-		\input{core/modules/strings/core/##1.strings.tex}
+		\RpgStringRegisterFile {##1} {core/modules/strings/core/##1.strings.tex}
 	}
 	\group_end:
 }

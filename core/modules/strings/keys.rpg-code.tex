@@ -115,6 +115,34 @@
 	}
 }
 
+%% Registers a file of strings in a language, to be read the first time the language is used (or a string is stored
+%% in it), rather than straight away: a document then reads only the translations it uses. The file is read in normal
+%% syntax, as with \input, and should set strings only in this language (with \RpgStringBlock). Files registered for
+%% a language are read in the order they were registered, and before any string is stored in it later, so the strings
+%% end up as if each file had been read straight away. A file registered for a language in use is read straight away
+%% \RpgStringReset forgets the files which have not been read
+%% Arguments:	#1 The language
+%%				#2 The file, as for \input. It is expanded here, so \CurrentFilePath gives the folder of the file this is in
+\NewDocumentCommand\RpgStringRegisterFile{m m}
+{
+	\__rpg_languageIfExist:nTF {#1}
+	{
+		\tl_set:Ne \__rpg_stringLanguage { \__rpg_languageName:n {#1} }
+		\tl_if_exist:cF {__rpg_LanguageFiles_\__rpg_stringLanguage}
+		{
+			\tl_new:c {__rpg_LanguageFiles_\__rpg_stringLanguage}
+		}
+		\tl_gput_right:ce {__rpg_LanguageFiles_\__rpg_stringLanguage} { \exp_not:N \input {#2} }
+		\prop_if_in:NVT \__rpg_languageChain \__rpg_stringLanguage
+		{
+			\__rpg_stringReadFiles:V \__rpg_stringLanguage
+		}
+	}
+	{
+		\msg_error:nnn {rpg} {string-language-unknown} {#1}
+	}
+}
+
 %% Sets the plural rule of a language: which form of a word follows a number (1 for the singular, 2 for the first plural
 %% form, and so on), for \RpgPlural. Not a string (it gives a number, not text): it is added to the language's code
 %% Arguments:	#1 The language
@@ -245,8 +273,11 @@
 %%				#3 The text
 \cs_new_protected:Npn \__rpg_stringStore:nnn #1#2#3
 {
-	\str_set:Nn \__rpg_stringKey {#2}
 	\tl_set:Ne \__rpg_stringLanguage { \__rpg_languageName:n {#1} }
+	%% the language's registered files come first, as if they had been read when they were registered (they store
+	%% strings too, so this comes before the working variables are set)
+	\__rpg_stringReadFiles:V \__rpg_stringLanguage
+	\str_set:Nn \__rpg_stringKey {#2}
 	\cs_if_exist:cTF {__rpg_StringArity/\__rpg_stringKey}
 	{
 		%% a key already set in this language is already in its list: only the macro changes
@@ -306,9 +337,35 @@
 	\seq_map_inline:Nn \__rpg_Languages
 	{
 		\tl_gclear:c {__rpg_Language_##1}
+		\tl_if_exist:cT {__rpg_LanguageFiles_##1} { \tl_gclear:c {__rpg_LanguageFiles_##1} }
 	}
 	\seq_gclear:N \__rpg_StringKeys
 }
+
+%% Reads the files registered for a language (see \RpgStringRegisterFile) which have not been read yet. The list is
+%% emptied first, since the files store strings, which comes back here. They are read in a box which is thrown away,
+%% so that their spaces are never typeset (a language may first be used in a paragraph), and in normal syntax; what
+%% they store is global, so it outlasts the box
+%% Arguments:	#1 The language (never an alias)
+\cs_new_protected:Npn \__rpg_stringReadFiles:n #1
+{
+	\tl_if_exist:cT {__rpg_LanguageFiles_#1}
+	{
+		\tl_if_empty:cF {__rpg_LanguageFiles_#1}
+		{
+			\tl_set_eq:Nc \__rpg_stringFiles {__rpg_LanguageFiles_#1}
+			\tl_gclear:c {__rpg_LanguageFiles_#1}
+			\hbox_set:Nn \__rpg_stringReadBox
+			{
+				\ExplSyntaxOff
+				\__rpg_stringFiles
+			}
+		}
+	}
+}
+\cs_generate_variant:Nn \__rpg_stringReadFiles:n {V, e}
+\tl_new:N \__rpg_stringFiles		%% working variable: the files being read
+\box_new:N \__rpg_stringReadBox		%% the box the files are read in, which is thrown away
 
 % \end{noindent}
 \ExplSyntaxOff
