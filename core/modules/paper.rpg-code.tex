@@ -30,19 +30,11 @@
 }
 
 
-%% Sets the specified image as a paper-sized background image on each subsequent page
+%% Sets the specified image as a paper-sized background image (empty: none), from the current page on: the paper is
+%% read as each page is shipped out
 \NewDocumentCommand\RpgThemePaperImage{ m }
 {
-	\bool_if:NT\__rpg_ShowBackground
-	{
-		\ClearShipoutPictureBG
-		\tl_if_empty:nF{#1}
-		{
-			%% in a \put, so that the image does not move eso-pic's current point (which would push anything else in the
-			%% background layer, such as \AddToShipoutPictureBG* content, a page-width to the right)
-			\AddToShipoutPictureBG{\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{#1}}}
-		}
-	}
+	\bool_if:NT\__rpg_ShowBackground { \tl_gset:Nn \__rpg_PaperImage {#1} }
 }
 
 %% Adds the page number to the background shipout at the coordinates (#1,#2) from the bottom left
@@ -87,6 +79,19 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Helpers
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%% The paper has a slot of its own in eso-pic's background layer, which draws whatever image is set: eso-pic cannot
+%% remove one item from a layer, only clear the whole of it, which would take with it anything a user or theme has put
+%% there (a watermark, say). It is the first every-page item, as it is added when rpgtex loads, so it is drawn beneath
+%% everything else in the layer: eso-pic draws a layer's every-page items in the order they were added, and then its
+%% single-page (starred) items, whenever those were added. In a \put, so that the image does not move eso-pic's current
+%% point (which would push the rest of the layer a page-width to the right)
+\tl_new:N \__rpg_PaperImage
+\AddToShipoutPictureBG
+{
+	\tl_if_empty:NF \__rpg_PaperImage
+		{ \put(0,0) { \includegraphics[width=\paperwidth, height=\paperheight]{ \__rpg_PaperImage } } }
+}
 
 \cs_new_protected:Npn \__rpg_DecorationSet:nn #1#2
 {
