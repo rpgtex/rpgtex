@@ -33,7 +33,9 @@
 	{
 		{\RpgFontEntrySubtitle \RpgItemDescription \par}
 	}
-	%% the same space above the body, and the same unindented first paragraph, as spells and feats
+	%% the same space above the body, and the same unindented first paragraph, as spells and feats. No break here: the
+	%% heading is kept with the line beneath it, which must be kept with the body in turn
+	\nopagebreak
 	\vspace{\__dnd_EntrySkip}
 
 	\noindent #2

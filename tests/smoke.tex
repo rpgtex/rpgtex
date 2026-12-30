@@ -152,13 +152,13 @@
 %% The values a dnd statblock computes. Non-default scores, and multi-word skills (in mixed case, with stray spaces, and
 %% one given twice), so that a silent lookup failure shows
 \SmokeIfDnd{
-	%% modifiers, saves (only proficient ones), skills (expertise first, each listed once), passive Perception with
+	%% modifiers, saves (only proficient ones), skills (in alphabetical order, with expertise among them, each listed once), passive Perception with
 	%% proficiency, initiative with proficiency and advantage, and the XP of CR 5, and in its lair (that of CR 6)
 	\begin{RpgStat}{A Tested Creature}[str=18, dex=14, con=9, int=7, wis=13, cha=10, dex-save, wis-save, cr=5, lair,
 			skills={sleight of hand, Animal Handling , perception, stealth}, expertise={stealth}, initiative={proficient, advantage}]
 		\SmokeCheck{\SmokeMod{str} \SmokeMod{dex} \SmokeMod{con} \SmokeMod{int} \SmokeMod{wis} \SmokeMod{cha}}{4 2 -1 -2 1 0}
 		\SmokeSignedCheck{[\SmokeSave{str}] [\SmokeSave{dex}] [\SmokeSave{wis}]}{[] [+5] [+4]}
-		\SmokeCheck{\SmokeSkills}{stealth=2,sleight of hand=1,animal handling=1,perception=1,}
+		\SmokeCheck{\SmokeSkills}{animal handling=1,perception=1,sleight of hand=1,stealth=2,}
 		\SmokeCheck{\SmokeStat{PB} \SmokeStat{PP}}{3 14}
 		\SmokeSignedCheck{\SmokeStat{InitiativeBonus} \SmokeStat{InitiativeScore}}{+5 20}
 		\SmokeCheck{\SmokeStat{XP} \SmokeStat{LairXP}}{1800 2300}
