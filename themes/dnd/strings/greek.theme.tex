@@ -6,17 +6,26 @@
 %% TRANSLATED WITH AI, AND NOT YET CHECKED BY A HUMAN. If you speak this language, please check these translations,
 %% correct them, and then delete this notice.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% There is no complete official Greek translation of the 5th edition: the terms are those common among Greek players
-%% (ΚΠ, ΠΖ, ΔΥΝ/ΕΠΙ/ΑΝΤ/ΕΥΦ/ΣΟΦ/ΧΑΡ, ΔΔ, ρίψη διάσωσης, τέχνασμα, θέση ξορκιού)
+%% There is no official Greek translation of the 5th edition (2014 or 2024): the terms are those common among Greek
+%% players (ΚΠ, ΠΖ, ΔΥΝ/ΕΠΙ/ΑΝΤ/ΕΥΦ/ΣΟΦ/ΧΑΡ, ΔΔ, ρίψη διάσωσης, ρίψη επίθεσης, τέχνασμα, θέση ξορκιού), laid out as the
+%% 2024 statblocks are (Ρίψη διάσωσης Επιδεξιότητας: ΔΔ 12, ...)
 %% The creature's name is given without an article (default/article is empty), since a Greek article must agree with
-%% the name's gender and case; the sentences are written with the name as their subject, in the nominative
+%% the name's gender and case; the sentences are written with the name as their subject, in the nominative, and with
+%% no pronoun or possessive that would need its gender
 %% The core ordinal suffix is the masculine -ος, but επίπεδο (level) is neuter, so levels are written as Επίπεδο 3
 %% (level 3), rather than with an ordinal
+%% Distances are in metres (1,5 μ. for 5 feet), so the default sizes are given in metres too
 %% Check: the default size and alignment are neuter (Μεσαίο, ουδέτερο), to agree with the default type (πλάσμα)
 %% Check: the damage line, written as the damage, then ζημιά and the type in the genitive (7 (1d8+3) ζημιά κρούσης)
 
 \RpgStringBlock{greek}
 {
+	%% Top block
+	\set{ac-label}{ΚΠ}
+	\set{hp-label}{ΠΖ}
+	\set{speed-label}{Ταχύτητα}
+	\set{initiative-label}{Πρωτοβουλία}
+
 	%% Defaults
 	\set{default/size}{Μεσαίο}
 	\set{default/type}{πλάσμα}
@@ -26,27 +35,22 @@
 	\set{default/multiattack}{Πολλαπλή επίθεση}
 	\set{default/reach}{1,5}
 	\set{default/range}{6/18}
+	%% damage types are genitives, as they follow ζημιά
 	\set{default/damage-type}{κρούσης}
 	\set{default/plus-type}{κοπής}
 	\set{default/save-size}{18}
 	\set{default/line-width}{1,5}
 	\set{default/cylinder-height}{12}
 	\set{default/spellcasting}{Χρήση ξορκιών}
+	%% lower case, as it follows a slash (1/ημέρα)
 	\set{default/recharge-time}{ημέρα}
 	\set{default/mythic-trait-name}{Δεύτερη φάση}
 	\set{default/upcast-lead}{Η ζημιά αυξάνεται κατά}
-	\set{default/scaling-header}{Ζημιά}
-	\set{default/casting-time}{1 ενέργεια}
-	\set{default/spell-range}{εαυτός}
-	\set{default/components}{Λ, Σ, Υ}
-	\set{default/duration}{στιγμιαία}
-	\set{default/mythic-trait}{Όταν πέσει στους 0~ΠΖ, #1 ανακτά όλους τους πόντους ζωής και απαλλάσσεται από όλες τις αρνητικές επιδράσεις.}
-
-	%% Top block
-	\set{ac-label}{ΚΠ}
-	\set{hp-label}{ΠΖ}
-	\set{speed-label}{Ταχύτητα}
-	\set{initiative-label}{Πρωτοβουλία}
+	\set{default/casting-time}{Ενέργεια}
+	\set{default/spell-range}{Εαυτός}
+	\set{default/components}{Λ,~Σ,~Υ}
+	\set{default/duration}{Στιγμιαία}
+	\set{default/mythic-trait}{Αν #1 επρόκειτο να πέσει στους 0 πόντους ζωής, αντ' αυτού ανακτά όλους τους πόντους ζωής και απαλλάσσεται από όλες τις καταστάσεις.}
 
 	%% Abilities
 	\set{ability/str}{ΔΥΝ}
@@ -72,7 +76,8 @@
 	\set{skill/athletics}{Αθλητισμός}
 	\set{skill/acrobatics}{Ακροβατικά}
 	\set{skill/sleight of hand}{Ταχυδακτυλουργία}
-	\set{skill/stealth}{Κρυψίνοια}
+	%% κρυψίνοια is secretiveness, a trait of character, rather than moving unseen
+	\set{skill/stealth}{Απόκρυψη}
 	\set{skill/arcana}{Απόκρυφη γνώση}
 	\set{skill/history}{Ιστορία}
 	\set{skill/investigation}{Έρευνα}
@@ -89,21 +94,20 @@
 	\set{skill/persuasion}{Πειθώ}
 
 	%% Ability table and details
-	\set{modifier-abbreviated}{τροπ.}
-	\set{save-label}{διάσ.}
-	\set{score-and-modifier}{#1 (#2)}
+	%% only ever shown in capitals, which in Greek drop their accents
+	\set{modifier-abbreviated}{ΤΡΟΠ.}
+	\set{save-label}{ΔΙΑΣ.}
 	\set{book-origin}{Πηγή: #1}
 	\set{subtitle}{\RpgJoin{, }{\RpgJoin{ }{#1}{#2}}{#3}}
 	\set{skills}{Δεξιότητες}
-	\set{saving-throws}{Ρίψεις διάσωσης}
 	\set{damage-vuln}{Ευπάθειες}
 	\set{damage-resist}{Αντιστάσεις}
 	\set{damage-immune}{Ανοσίες}
-	\set{condition-immune}{Ανοσίες σε καταστάσεις}
 	\set{senses}{Αισθήσεις}
-	\set{passive-perception}{Παθητική Αντίληψη~#1}
+	\set{passive-perception}{παθητική Αντίληψη~#1}
 	\set{languages}{Γλώσσες}
 	\set{challenge}{Πρόκληση}
+	%% the ano teleia, not a semicolon, which Greek reads as a question mark
 	\set{challenge-text}{#1 (#2· μπόνους επάρκειας #3)}
 	\set{xp-text}{#1~ΠΕ}
 	\set{xp-in-lair}{#1~ΠΕ ή #2 στο άντρο}
@@ -112,25 +116,61 @@
 
 	%% Actions
 	\set{action-cost}{(\RpgPlural[ενέργειες]{#1}{ενέργεια})}
+	\set{reaction/trigger}{Έναυσμα:}
+	\set{reaction/response}{Απόκριση:}
+	\set{reaction/response-save}{Απόκριση---}
 
 	%% Attacks
 	\set{distance-unit}{~μ.}
 	\set{attack/type-weapon}{}
 	\set{attack/type-spell}{}
-	\set{attack/on-hit}{Επιτυχία:}
+	\set{attack/label-melee}{\RpgJoin{\ }{Ρίψη επίθεσης}{#1} σώμα με σώμα:}
+	\set{attack/label-ranged}{\RpgJoin{\ }{Ρίψη επίθεσης}{#1} εξ αποστάσεως:}
+	\set{attack/label-both}{\RpgJoin{\ }{Ρίψη επίθεσης}{#1} σώμα με σώμα ή εξ αποστάσεως:}
+	%% reach and range need different words, since εμβέλεια (range) alone would not say the attack is in melee
+	\set{attack/reach}{#1, απόσταση #2}
+	\set{attack/range}{#1, εμβέλεια #2}
+	\set{attack/reach-or-range}{#1, απόσταση #2 ή εμβέλεια #3}
+	%% χτύπημα, not επιτυχία, which is the success of a save
+	\set{attack/on-hit}{Χτύπημα:}
 	\set{attack/on-miss}{Αστοχία:}
-	\set{attack/hit-or-miss}{Επιτυχία ή αστοχία:}
+	\set{attack/hit-or-miss}{Χτύπημα ή αστοχία:}
 	\set{attack/damage}{#1 ζημιά #2}
 	\set{attack/damage-or}{, ή \RpgJoin{\ }{#1 ζημιά #2}{#3}}
-	\set{attack/damage-plus}{\ συν #1 ζημιά #2}
+	\set{attack/damage-plus}{\ συν \RpgJoin{\ }{#1 ζημιά #2}{#3}}
 
-	%% Saving throws
+	%% Saving throws. Who must save is in the nominative; the areas are in the accusative, after σε. The unit is written
+	%% out (μέτρων), which reads better after μήκους and ακτίνας, and leaves no abbreviation's full stop at the end
 	\set{dc}{ΔΔ~#1}
+	\set{save/label}{Ρίψη διάσωσης #2:}
+	\set{save/dc-target}{#1, #2}
+	\set{save/one-creature}{ένα πλάσμα σε απόσταση έως #1~μέτρων}
+	\set{save/one-enemy}{ένας εχθρός σε απόσταση έως #1~μέτρων}
+	\set{save/each-creature}{κάθε πλάσμα}
+	\set{save/each-enemy}{κάθε εχθρός}
+	\set{save/area}{#1 μέσα σε #2}
+	\set{save/cone}{κώνο μήκους #1~μέτρων}
+	\set{save/cube}{κύβο πλευράς #1~μέτρων}
+	\set{save/cylinder}{κύλινδρο ακτίνας #1~μέτρων και ύψους #2~μέτρων}
+	\set{save/emanation}{εκπόρευση #1~μέτρων}
+	\set{save/line}{γραμμή μήκους #1~μέτρων και πλάτους #2~μέτρων}
+	\set{save/sphere}{σφαίρα ακτίνας #1~μέτρων}
+	\set{save/centered-on}{με κέντρο #1}
+	\set{save/originating-from}{με αφετηρία #1}
 	\set{save/on-failure}{Αποτυχία:}
 	\set{save/on-success}{Επιτυχία:}
+	\set{save/failure-or-success}{Αποτυχία ή επιτυχία:}
 
-	%% Spellcasting
+	%% Spellcasting. The ability follows ικανότητα as a bare name (με ικανότητα χρήσης ξορκιών Ευφυΐα), since an
+	%% article would have to agree with it (την Ευφυΐα, το Χάρισμα)
+	\set{spell/intro}{\RpgJoin{\ }{#1 ρίχνει ένα από τα παρακάτω ξόρκια}{#2}, \RpgJoin{\ }{#3}{με ικανότητα χρήσης ξορκιών #4}#5:}
 	\set{spell/at-level}{σε επίπεδο #1}
+	\set{spell/no-material}{χωρίς υλικά συστατικά και}
+	\set{spell/no-somatic-material}{χωρίς σωματικά ή υλικά συστατικά και}
+	\set{spell/no-all}{χωρίς συστατικά ξορκιών και}
+	\set{spell/details}{\ (#1)}
+	\set{spell/save-dc}{ΔΔ διάσωσης ξορκιών~#1}
+	\set{spell/attack}{#1 στις επιθέσεις με ξόρκια}
 	\set{spell/cantrips}{Τεχνάσματα:}
 	\set{spell/slots}{Επίπεδο #1 (\RpgPlural[θέσεις]{#2}{θέση}):}
 	\set{spell/level-at-will}{Επίπεδο #1 (κατά βούληση):}
@@ -139,31 +179,47 @@
 	\set{spell/per-time-each}{#1/#2 το καθένα:}
 
 	%% Legendary and mythic
+	\set{legendary/title}{Θρυλικές ενέργειες}
+	\set{legendary/uses-label}{Χρήσεις θρυλικών ενεργειών:}
+	\set{legendary/uses-lair}{#1 (#2 στο άντρο)}
+	%% "each turn it plays", as "its turns" (της σειράς του) would need the creature's gender
+	\set{legendary/intro}{#1. Αμέσως μετά τη σειρά ενός άλλου πλάσματος, #2 μπορεί να ξοδέψει μία χρήση για να εκτελέσει μία από τις παρακάτω ενέργειες. #3 ανακτά όλες τις ξοδεμένες χρήσεις στην αρχή κάθε σειράς που παίζει.}[#1]
 	\set{legendary/resistance-name}{Θρυλική αντίσταση (#1/ημέρα)}
-	\set{legendary/resistance}{Όταν #1 αποτυγχάνει σε μια ρίψη διάσωσης, η αποτυχία μπορεί να γίνει επιτυχία.} %% no pronoun, which would need a gender
+	\set{legendary/resistance-name-lair}{Θρυλική αντίσταση (#1/ημέρα ή #2/ημέρα στο άντρο)}
+	\set{legendary/resistance}{Αν #1 αποτύχει σε ρίψη διάσωσης, μπορεί να επιλέξει να πετύχει.}
 	\set{mythic/title}{Μυθικό τέρας}
 	\set{mythic/narration-intro}{Όταν ενεργοποιείται το μυθικό χαρακτηριστικό, διαβάστε δυνατά τα εξής:}
-	\set{mythic/gains}{Όταν ενεργοποιείται το μυθικό χαρακτηριστικό, #1 αποκτά τα παρακάτω χαρακτηριστικά.}
-	\set{mythic/gains-actions}{Όταν ενεργοποιείται το μυθικό χαρακτηριστικό, #1 αποκτά τα παρακάτω χαρακτηριστικά και θρυλικές ενέργειες.}
+	\set{mythic/gains}{Όσο το μυθικό χαρακτηριστικό είναι ενεργό, #1 έχει τα παρακάτω χαρακτηριστικά.}
+	\set{mythic/gains-actions}{Όσο το μυθικό χαρακτηριστικό είναι ενεργό, #1 έχει τα παρακάτω χαρακτηριστικά και μπορεί να χρησιμοποιεί τις παρακάτω ενέργειες ως θρυλικές ενέργειες.}
 
 	%% Spells
 	\set{spell/cantrip-header}{\RpgJoin{,\ }{Τέχνασμα}{#1}}
 	\set{spell/level-header}{\RpgJoin{,\ }{Επίπεδο~#1}{#2}}
+	\set{spell/classes}{~(#1)}[]
 	\set{spell/casting-time}{Χρόνος ρίψης}
 	\set{spell/range}{Εμβέλεια}
 	\set{spell/area}{Περιοχή επίδρασης}
 	\set{spell/components}{Συστατικά}
 	\set{spell/duration}{Διάρκεια}
 	\set{spell/source}{Πηγή}
-	\set{spell/higher-levels}{Σε υψηλότερα επίπεδα}
-	\set{spell/upcast}{#1 #2 για \RpgByNumber{#3}{ {=}{1}{κάθε επίπεδο θέσης} }{κάθε #3 επίπεδα θέσης} πάνω από το επίπεδο~#4.}
-	\set{spell/cantrip-scaling}{Αυτό το τέχνασμα ενισχύεται με το επίπεδο του χαρακτήρα σας:}
-	\set{spell/scaling-level}{Επίπεδο}
-	\set{spell/scaling-column}{#1}
+	\set{spell/higher-levels}{Χρήση θέσης ξορκιού υψηλότερου επιπέδου}[Σε υψηλότερα επίπεδα]
+	\set{spell/upcast}{#1 #2 για \RpgPlural*[κάθε #3 επίπεδα θέσης ξορκιού]{#3}{κάθε επίπεδο θέσης ξορκιού} πάνω από το~#4.}
+	\set{spell/cantrip-scaling-label}{Ενίσχυση τεχνάσματος}
+	\set{spell/cantrip-damage-increase}{Η ζημιά αυξάνεται κατά #1\RpgString{dice-letter}#2}
+	\set{spell/cantrip-scaling}{#1 όταν φτάνετε στα επίπεδα 5 (#2), 11 (#3) και 17 (#4).}
+
+	%% Feats
+	\set{feat/origin}{Προσόν καταγωγής}
+	\set{feat/fighting-style}{Προσόν μαχητικού στιλ}
+	\set{feat/general}{Γενικό προσόν}
+	\set{feat/epic}{Προσόν επικής εύνοιας}
+	\set{feat/fighting-style-prereq}{Γνώρισμα μαχητικού στιλ}
+	\set{feat/general-prereq}{Επίπεδο 4+}
+	\set{feat/epic-prereq}{Επίπεδο 19+}
 
 	%% Items
 	\set{item/rarity-type}{\RpgJoin{,\ }{#2}{#1}}
-	\set{item/attunement}{\RpgJoin{\ }{Απαιτεί συντονισμό}{#1}}
+	\set{item/attunement}{(\RpgJoin{\ }{Απαιτεί συντονισμό}{#1})}[\RpgJoin{\ }{Απαιτεί συντονισμό}{#1}]
 
 	%% Tactics
 	\set{tactics/spine}{Τακτική τέρατος}

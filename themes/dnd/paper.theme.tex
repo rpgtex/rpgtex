@@ -48,6 +48,9 @@
 
 	\pagestyle{fancy}
 }
+
+%% The chapter mark as in the 2024 books (CHAPTER 7 | SPELLS), whatever the language: the bar is part of the design
+\RpgThemeSetChapterMark{ \RpgChapterLabel{#1} \nobreakspace | \nobreakspace #2 }
 % \end{noindent}
 \ExplSyntaxOff
 %% The 2024 footer, as drawn for an odd page (the starred \RpgThemePageDecoration mirrors it for an even one): two
@@ -85,10 +88,10 @@
 			%% Evince uses) fade fills but draw faded lines at full strength
 			\coordinate (numberCentre) at ({ \paperwidth - 36.75bp - 16bp * cos(-153) }, { \footRule - 16bp * sin(-153) });
 			\fill[ path fading = arcFade ] ([ shift = {({-153} : {16bp + \lineWidth/2})} ] numberCentre)
-				arc [ start angle = -153, end angle = -310, radius = 16bp + \lineWidth/2 ]
-				-- ([ shift = {({-310} : {16bp - \lineWidth/2})} ] numberCentre)
-				arc [ start angle = -310, end angle = -153, radius = 16bp - \lineWidth/2 ]
-				-- cycle;
+			arc [ start angle = -153, end angle = -310, radius = 16bp + \lineWidth/2 ]
+			-- ([ shift = {({-310} : {16bp - \lineWidth/2})} ] numberCentre)
+			arc [ start angle = -310, end angle = -153, radius = 16bp - \lineWidth/2 ]
+			-- cycle;
 		\end{scope}
 
 		%% Spine arcs
@@ -106,11 +109,11 @@
 		\begin{scope}
 			\clip (0, 0) rectangle (\paperwidth, {\footRule - \lineWidth/2});
 			\fill[ path fading = spineFade ] ({22bp},{\footRule-\spineGap + \spineWidth/2})
-				-- ([shift = {(\curlOuterAngle : \curlOuter pt)}] curlCentre)
-				arc [start angle = \curlOuterAngle, end angle = 90, radius = \curlOuter pt]
-				-- ([shift = {(90 : \curlInner pt)}] curlCentre)
-				arc [start angle = 90, end angle = \curlInnerAngle, radius = \curlInner pt]
-				--({20bp},{\footRule-\spineGap-\spineWidth/2})--cycle;
+			-- ([shift = {(\curlOuterAngle : \curlOuter pt)}] curlCentre)
+			arc [start angle = \curlOuterAngle, end angle = 90, radius = \curlOuter pt]
+			-- ([shift = {(90 : \curlInner pt)}] curlCentre)
+			arc [start angle = 90, end angle = \curlInnerAngle, radius = \curlInner pt]
+			--({20bp},{\footRule-\spineGap-\spineWidth/2})--cycle;
 		\end{scope}
 		\draw (9.5bp,-1bp) arc (152:90:36bp);
 

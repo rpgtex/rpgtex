@@ -1,9 +1,5 @@
 %%%%%% Provides the baseline declaration of strings for the theme, and their English equivalents
 
-%% Core strings in the theme's own form: the running head as in the 2024 books (CHAPTER 7 | SPELLS). Set in English only,
-%% so that every language falls back to it, as the separator is not a matter of language
-\RpgStringSet{english}{running-head}{\RpgChapterLabel{#1}~|~#2}
-
 \RpgStringDeclare{ac-label}{AC}
 \RpgStringDeclare{hp-label}{HP}
 \RpgStringDeclare{speed-label}{Speed}
@@ -79,15 +75,12 @@
 
 \RpgStringDeclare{modifier-abbreviated}{mod}
 \RpgStringDeclare{save-label}{save}
-\RpgStringDeclare{score-and-modifier}[2]{#1 (#2)}	%% unused since the legacy appearance was removed: declared only because the translations set it (remove from all with the translation pass)
 \RpgStringDeclare{book-origin}[1]{Source: #1}
 \RpgStringDeclare{subtitle}[3]{\RpgJoin{, }{\RpgJoin{ }{#1}{#2}}{#3}} % size, type, alignment: Medium Creature, Neutral
 \RpgStringDeclare{skills}{Skills}
-\RpgStringDeclare{saving-throws}{Saving Throws}
 \RpgStringDeclare{damage-vuln}{Vulnerabilities}
 \RpgStringDeclare{damage-resist}{Resistances}
 \RpgStringDeclare{damage-immune}{Immunities}%% damage, then condition, immunities
-\RpgStringDeclare{condition-immune}{Condition Immunities}%% unused since the legacy appearance was removed: declared only because the translations set it (remove from all with the translation pass)
 \RpgStringDeclare{senses}{Senses}
 \RpgStringDeclare{passive-perception}[1]{Passive Perception~#1}
 \RpgStringDeclare{languages}{Languages}
@@ -199,11 +192,6 @@
 \RpgStringDeclare{spell/cantrip-damage-increase}[2]{The damage increases by #1\RpgString{dice-letter}#2}
 %% #1: the start of the sentence (spell/cantrip-damage-increase), #2-#4: the dice at levels 5, 11 and 17
 \RpgStringDeclare{spell/cantrip-scaling}[4]{#1 when you reach levels 5 (#2), 11 (#3), and 17 (#4).}
-%% No longer used (the cantrip table is gone): kept only because the translations still set them, until they are
-%% removed in the translation pass
-\RpgStringDeclare{default/scaling-header}{Damage}
-\RpgStringDeclare{spell/scaling-level}{Level}
-\RpgStringDeclare{spell/scaling-column}[1]{\RpgOrdinal{#1}}
 
 %% Feats
 \RpgStringDeclare{feat/origin}{Origin Feat}

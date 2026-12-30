@@ -644,11 +644,15 @@
 }
 \cs_generate_variant:Nn \__dnd_statShortWarn:nn {ee}
 
-%% The spaces which distances may contain: the space, and the non-breaking, thin and narrow non-breaking spaces
+%% The spaces which distances may contain: the space, and the non-breaking, thin and narrow non-breaking spaces. An
+%% 8-bit engine (pdfTeX) cannot make the last two, which are beyond its character range
 \str_if_exist:NF \c__dnd_Spaces
 {
 	\str_const:Ne \c__dnd_Spaces
-		{ \c_space_tl \char_generate:nn {"A0} {12} \char_generate:nn {"2009} {12} \char_generate:nn {"202F} {12} }
+	{
+		\c_space_tl \char_generate:nn {"A0} {12}
+		\sys_if_engine_pdftex:F { \char_generate:nn {"2009} {12} \char_generate:nn {"202F} {12} }
+	}
 }
 
 %% Removes every space in \c__dnd_Spaces from the string #1

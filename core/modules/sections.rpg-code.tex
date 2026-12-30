@@ -51,11 +51,18 @@
 
 %% Overload '[x]mark' commands to store the names in the names as well 
 
-%% The chapter's mark (\leftmark, used in running headers and footers). Its wording is the running-head string
-%% (Chapter 3: Name), so that themes and languages can change it without touching their headers and footers; a
-%% chapter without a number (in the front matter, or with numbering off) gives its name alone. It keeps its case, so
-%% that each theme chooses its own: capitals with \MakeUppercase, or small capitals with \scshape (which capitals
-%% would defeat)
+%% Sets the wording of a numbered chapter's mark (\leftmark, used in running headers and footers), so that a theme can
+%% change it without touching its headers and footers: #1 is the chapter's number (or letter), #2 its name. A theming
+%% decision, so not a string: the words in it (the chapter label, the separator) are strings of their own, and follow
+%% the language
+\NewDocumentCommand \RpgThemeSetChapterMark { +m }
+{
+	\cs_set:Npn \__rpg_ChapterMarkText:nn ##1##2 {#1}
+}
+
+%% The chapter's mark. A chapter without a number (in the front matter, or with numbering off) gives its name alone.
+%% It keeps its case, so that each theme chooses its own: capitals with \MakeUppercase, or small capitals with \scshape
+%% (which capitals would defeat)
 \cs_new:Npn \__rpg_chaptermark #1
 {
 	\markboth
@@ -63,7 +70,7 @@
 		\bool_lazy_and:nnTF
 			{ \int_compare_p:nNn { \c@secnumdepth } > { -1 } }
 			{ \legacy_if_p:n { @mainmatter } }
-			{ \RpgString{running-head}{\thechapter}{#1} }
+			{ \__rpg_ChapterMarkText:nn {\thechapter} {#1} }
 			{ #1 }
 	}
 	{}
@@ -92,5 +99,13 @@
 	\leavevmode #1\endgraf         % \endgraf, not \par: wrapfig doesn't count this as a line
 	\endgroup
 	\hrule\@height\z@ \nobreak}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Helpers
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%% The default chapter mark (Chapter 3: Name), which \RpgThemeSetChapterMark replaces
+\cs_new:Npn \__rpg_ChapterMarkText:nn #1#2 { \RpgChapterLabel{#1}\RpgString{label-separator}\ #2 }
 % \end{noindent}
 \ExplSyntaxOff

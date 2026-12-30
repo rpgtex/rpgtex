@@ -6,22 +6,32 @@
 %% TRANSLATED WITH AI, AND NOT YET CHECKED BY A HUMAN. If you speak this language, please check these translations,
 %% correct them, and then delete this notice.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% Terms follow the Brazilian translation of the 5th edition, the only official one (CA, PV, CD, ND, XP, teste de
-%% resistência, truque, espaço de magia), in both varieties. The portuguese block is spelt and phrased as European
-%% Portuguese (bónus, livra-se, num), as the core strings are; the brazilian block, at the end, sets the strings which
-%% differ in Brazilian Portuguese (bônus, se livra, em um)
+%% Terms follow the Brazilian translation of the 5th edition (2014), the only official one, in both varieties (CA, PV,
+%% CD, ND, XP, teste de resistência, truque, espaço de magia, talento), as no Portuguese translation of the 2024 rules
+%% exists. Its 2024 terms (Jogada de Ataque, Emanação, Gatilho, Usos de Ação Lendária, Dádiva Épica) are coined in the
+%% same style. Labels and names are in title case, as in the Brazilian books; game terms within sentences are not.
+%% The portuguese block is spelt and phrased as European Portuguese (num, numa), as the core strings are; the
+%% brazilian block, at the end, sets the strings which differ in Brazilian Portuguese (em um, em uma)
 %% Check: the subtitle puts the type before the size (`Criatura Média, neutro')
-%% Check: the article (o, a: set by the author) is never contracted, so `de' and `a' never stand before the name
+%% Check: the article (o, a: set by the author) is never contracted, so `de', `em' and `a' never stand before the name
+%% or an area's origin (which may be the name): hence `tendo ... como origem'. Nor does any word agree in gender with
+%% the name (`ter sucesso', not `ser bem-sucedido')
 
 \RpgStringBlock{portuguese}
 {
+	%% Top block
+	\set{ac-label}{CA}
+	\set{hp-label}{PV}
+	\set{speed-label}{Deslocamento}
+	\set{initiative-label}{Iniciativa}
+
 	%% Defaults
 	\set{default/size}{Média}
 	\set{default/type}{Criatura}
 	\set{default/alignment}{neutro}
 	\set{default/speed}{9~m}
 	\set{default/article}{o}
-	\set{default/multiattack}{Ataques múltiplos}
+	\set{default/multiattack}{Ataques Múltiplos}
 	\set{default/reach}{1,5}
 	\set{default/range}{6/18}
 	\set{default/damage-type}{de concussão}
@@ -30,21 +40,14 @@
 	\set{default/line-width}{1,5}
 	\set{default/cylinder-height}{12}
 	\set{default/spellcasting}{Conjuração}
-	\set{default/recharge-time}{dia}
-	\set{default/mythic-trait-name}{Segunda fase}
+	\set{default/recharge-time}{Dia}
+	\set{default/mythic-trait-name}{Segunda Fase}
 	\set{default/upcast-lead}{O dano aumenta em}
-	\set{default/scaling-header}{Dano}
-	\set{default/casting-time}{1 ação}
-	\set{default/spell-range}{pessoal}
-	\set{default/components}{V, S, M}
-	\set{default/duration}{instantânea}
-	\set{default/mythic-trait}{Ao cair para 0~PV, #1 recupera todos os pontos de vida e livra-se de todos os efeitos negativos.}
-
-	%% Top block
-	\set{ac-label}{CA}
-	\set{hp-label}{PV}
-	\set{speed-label}{Deslocamento}
-	\set{initiative-label}{Iniciativa}
+	\set{default/casting-time}{Ação}
+	\set{default/spell-range}{Pessoal}
+	\set{default/components}{V,~S,~M}
+	\set{default/duration}{Instantânea}
+	\set{default/mythic-trait}{Se #1 estiver prestes a cair para 0~pontos de vida, em vez disso recupera todos os seus pontos de vida e põe fim a todas as suas condições.}
 
 	%% Abilities
 	\set{ability/str}{FOR}
@@ -76,7 +79,7 @@
 	\set{skill/investigation}{Investigação}
 	\set{skill/nature}{Natureza}
 	\set{skill/religion}{Religião}
-	\set{skill/animal handling}{Adestrar animais}
+	\set{skill/animal handling}{Adestrar Animais}
 	\set{skill/insight}{Intuição}
 	\set{skill/medicine}{Medicina}
 	\set{skill/perception}{Percepção}
@@ -89,82 +92,129 @@
 	%% Ability table and details
 	\set{modifier-abbreviated}{mod}
 	\set{save-label}{res}
-	\set{score-and-modifier}{#1 (#2)}
 	\set{book-origin}{Fonte: #1}
 	\set{subtitle}{\RpgJoin{, }{\RpgJoin{ }{#2}{#1}}{#3}}
 	\set{skills}{Perícias}
-	\set{saving-throws}{Testes de resistência}
 	\set{damage-vuln}{Vulnerabilidades}
 	\set{damage-resist}{Resistências}
 	\set{damage-immune}{Imunidades}
-	\set{condition-immune}{Imunidades a condição}
 	\set{senses}{Sentidos}
-	\set{passive-perception}{Percepção passiva~#1}
+	\set{passive-perception}{Percepção Passiva~#1}
 	\set{languages}{Idiomas}
 	\set{challenge}{ND}
-	\set{challenge-text}{#1 (#2; bónus de proficiência #3)}
-	\set{xp-text}{#1~XP}
-	\set{xp-in-lair}{#1~XP, ou #2 no covil}
+	%% BP (bónus/bônus de proficiência), as the English PB: the full term wraps the line in a column
+	\set{challenge-text}{#1 (#2; BP~#3)}
+	\set{xp-text}{XP~#1}
+	\set{xp-in-lair}{XP~#1, ou #2 no covil}
 	\set{languages-none}{Nenhum}
 	\set{gear}{Equipamento}
 
 	%% Actions
 	\set{action-cost}{(\RpgPlural[ações]{#1}{ação})}
+	\set{reaction/trigger}{Gatilho:}
+	\set{reaction/response}{Resposta:}
+	\set{reaction/response-save}{Resposta---}
 
-	%% Attacks
+	%% Attacks. The type goes last, as Portuguese puts it after the noun (com Magia)
 	\set{distance-unit}{~m}
 	\set{attack/type-weapon}{}
 	\set{attack/type-spell}{}
+	\set{attack/label-melee}{\RpgJoin{\ }{Jogada de Ataque Corpo a Corpo}{#1}:}
+	\set{attack/label-ranged}{\RpgJoin{\ }{Jogada de Ataque à Distância}{#1}:}
+	\set{attack/label-both}{\RpgJoin{\ }{Jogada de Ataque Corpo a Corpo ou à Distância}{#1}:}
+	%% the Brazilian books give reach as `alcance' and range as `distância'
+	\set{attack/reach}{#1, alcance #2}
+	\set{attack/range}{#1, distância #2}
+	\set{attack/reach-or-range}{#1, alcance #2 ou distância #3}
 	\set{attack/on-hit}{Acerto:}
 	\set{attack/on-miss}{Erro:}
-	\set{attack/hit-or-miss}{Acerto ou erro:}
+	\set{attack/hit-or-miss}{Acerto ou Erro:}
 	\set{attack/damage}{#1 de dano #2}
 	\set{attack/damage-or}{, ou \RpgJoin{\ }{#1 de dano #2}{#3}}
-	\set{attack/damage-plus}{\ mais #1 de dano #2}
+	\set{attack/damage-plus}{\ mais \RpgJoin{\ }{#1 de dano #2}{#3}}
 
 	%% Saving throws
 	\set{dc}{CD~#1}
+	\set{save/label}{Teste de Resistência #2:}
+	\set{save/dc-target}{#1, #2}
+	\set{save/one-creature}{uma criatura a até #1~m}
+	\set{save/one-enemy}{um inimigo a até #1~m}
+	\set{save/each-creature}{cada criatura}
+	\set{save/each-enemy}{cada inimigo}
+	%% the areas carry their own `num'/`numa', which agrees with the shape's gender
+	\set{save/area}{#1 #2}
+	\set{save/cone}{num cone de #1~m}
+	\set{save/cube}{num cubo de #1~m}
+	\set{save/cylinder}{num cilindro com #1~m de raio e #2~m de altura}
+	\set{save/emanation}{numa emanação de #1~m}
+	\set{save/line}{numa linha com #1~m de comprimento e #2~m de largura}
+	\set{save/sphere}{numa esfera com #1~m de raio}
+	\set{save/centered-on}{tendo #1 como centro}
+	\set{save/originating-from}{tendo #1 como origem}
 	\set{save/on-failure}{Falha:}
 	\set{save/on-success}{Sucesso:}
+	\set{save/failure-or-success}{Falha ou Sucesso:}
 
 	%% Spellcasting
-	\set{spell/at-level}{no \RpgOrdinal{#1}~nível}
+	\set{spell/intro}{\RpgJoin{\ }{#1 conjura uma das seguintes magias}{#2}, \RpgJoin{\ }{#3}{usando #4 como atributo de conjuração}#5:}
+	\set{spell/at-level}{no nível~#1}
+	\set{spell/no-material}{sem precisar de componentes materiais e}
+	\set{spell/no-somatic-material}{sem precisar de componentes somáticos nem materiais e}
+	\set{spell/no-all}{sem precisar de componentes e}
+	\set{spell/details}{\ (#1)}
+	\set{spell/save-dc}{CD de resistência de magia~#1}
+	\set{spell/attack}{#1 para atingir com ataques de magia}
 	\set{spell/cantrips}{Truques:}
-	\set{spell/slots}{\RpgOrdinal{#1}~nível (\RpgPlural{#2}{espaço}):}
-	\set{spell/level-at-will}{\RpgOrdinal{#1}~nível (à vontade):}
+	\set{spell/slots}{Nível~#1 (\RpgPlural{#2}{espaço}):}
+	\set{spell/level-at-will}{Nível~#1 (à vontade):}
 	\set{spell/at-will}{À vontade:}
 	\set{spell/per-time}{#1/#2:}
 	\set{spell/per-time-each}{#1/#2 cada:}
 
 	%% Legendary and mythic
-	\set{legendary/resistance-name}{Resistência lendária (#1/dia)}
-	\set{legendary/resistance}{Se #1 falhar num teste de resistência, pode escolher ser bem-sucedido em vez disso.}
-	\set{mythic/title}{Monstro mítico}
+	\set{legendary/title}{Ações Lendárias}
+	\set{legendary/uses-label}{Usos de Ação Lendária:}
+	\set{legendary/uses-lair}{#1 (#2 no covil)}
+	\set{legendary/intro}{#1. Imediatamente após o turno de outra criatura, #2 pode gastar um uso para realizar uma das seguintes ações. #3 recupera todos os usos gastos no início de cada um dos seus turnos.}[#1]
+	\set{legendary/resistance-name}{Resistência Lendária (#1/Dia)}
+	\set{legendary/resistance-name-lair}{Resistência Lendária (#1/Dia, ou #2/Dia no covil)}
+	\set{legendary/resistance}{Se #1 falhar num teste de resistência, pode escolher ter sucesso em vez disso.}
+	\set{mythic/title}{Monstro Mítico}
 	\set{mythic/narration-intro}{Quando o traço mítico é ativado, leia o seguinte em voz alta:}
-	\set{mythic/gains}{Quando o traço mítico é ativado, #1 ganha os seguintes traços.}
-	\set{mythic/gains-actions}{Quando o traço mítico é ativado, #1 ganha os seguintes traços e ações lendárias.}
+	\set{mythic/gains}{Enquanto o traço mítico estiver ativo, #1 tem os seguintes traços.}
+	\set{mythic/gains-actions}{Enquanto o traço mítico estiver ativo, #1 tem os seguintes traços e pode usar as seguintes ações como Ações Lendárias.}
 
-	%% Spells
+	%% Spells. The headers keep the Brazilian books' order (Truque, evocação)
 	\set{spell/cantrip-header}{\RpgJoin{,\ }{Truque}{#1}}
-	\set{spell/level-header}{\RpgJoin{,\ }{\RpgOrdinal{#1}~nível}{#2}}
-	\set{spell/casting-time}{Tempo de conjuração}
+	\set{spell/level-header}{\RpgJoin{,\ }{Nível~#1}{#2}}
+	\set{spell/classes}{~(#1)}[]
+	\set{spell/casting-time}{Tempo de Conjuração}[Conjuração]
 	\set{spell/range}{Alcance}
-	\set{spell/area}{Área de efeito}
+	\set{spell/area}{Área de Efeito}
 	\set{spell/components}{Componentes}
 	\set{spell/duration}{Duração}
 	\set{spell/source}{Fonte}
-	\set{spell/higher-levels}{Em níveis superiores}
-	\set{spell/upcast}{#1 #2 \RpgByNumber{#3}{ {=}{1}{para cada nível de espaço} }{para cada #3 níveis de espaço} acima do \RpgOrdinal{#4}.}
-	\set{spell/cantrip-scaling}{Este truque melhora com o nível do seu personagem:}
-	\set{spell/scaling-level}{Nível}
-	\set{spell/scaling-column}{\RpgOrdinal{#1}}
+	\set{spell/higher-levels}{Com um Espaço de Magia de Nível Superior}[Níveis Superiores]
+	\set{spell/upcast}{#1 #2 \RpgPlural*[a cada #3 níveis de espaço de magia]{#3}{para cada nível de espaço de magia} acima de~#4.}
+	\set{spell/cantrip-scaling-label}{Melhoria de Truque}
+	\set{spell/cantrip-damage-increase}{O dano aumenta em #1\RpgString{dice-letter}#2}
+	\set{spell/cantrip-scaling}{#1 ao atingir os níveis 5 (#2), 11 (#3) e 17 (#4).}
+
+	%% Feats
+	\set{feat/origin}{Talento de Origem}
+	\set{feat/fighting-style}{Talento de Estilo de Luta}
+	\set{feat/general}{Talento Geral}
+	\set{feat/epic}{Talento de Dádiva Épica}
+	\set{feat/fighting-style-prereq}{Característica Estilo de Luta}
+	\set{feat/general-prereq}{Nível 4+}
+	\set{feat/epic-prereq}{Nível 19+}
 
 	%% Items
 	\set{item/rarity-type}{\RpgJoin{,\ }{#2}{#1}}
-	\set{item/attunement}{\RpgJoin{\ }{Requer sintonização}{#1}}
+	\set{item/attunement}{(\RpgJoin{\ }{Requer sintonização}{#1})}[\RpgJoin{\ }{Requer sintonização}{#1}]
 
 	%% Tactics
-	\set{tactics/spine}{Táticas do monstro}
+	\set{tactics/spine}{Táticas do Monstro}
 	\set{tactics/engages}{Combate}
 	\set{tactics/targets}{Alvos}
 	\set{tactics/retreats}{Recuo}
@@ -173,7 +223,11 @@
 %% Brazilian Portuguese: the strings whose spelling or phrasing differs from the European (the rest fall back to them)
 \RpgStringBlock{brazilian}
 {
-	\set{default/mythic-trait}{Ao cair para 0~PV, #1 recupera todos os pontos de vida e se livra de todos os efeitos negativos.}
-	\set{challenge-text}{#1 (#2; bônus de proficiência #3)}
-	\set{legendary/resistance}{Se #1 falhar em um teste de resistência, pode escolher ser bem-sucedido em vez disso.}
+	\set{save/cone}{em um cone de #1~m}
+	\set{save/cube}{em um cubo de #1~m}
+	\set{save/cylinder}{em um cilindro com #1~m de raio e #2~m de altura}
+	\set{save/emanation}{em uma emanação de #1~m}
+	\set{save/line}{em uma linha com #1~m de comprimento e #2~m de largura}
+	\set{save/sphere}{em uma esfera com #1~m de raio}
+	\set{legendary/resistance}{Se #1 falhar em um teste de resistência, pode escolher ter sucesso em vez disso.}
 }

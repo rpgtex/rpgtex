@@ -40,6 +40,12 @@
 	\tl_set:Ne \__dnd_statSaveAbility { \prop_item:Ne{\__dnd_StatNames}{\__dnd_statSaveMod} }
 	%% the DC, as text (DC 12)
 	\tl_set:Ne \__dnd_statSaveDC { \exp_not:N \RpgString{dc}{ \exp_not:V \__dnd_statSaveDC } }
+	%% the roll label ends its sentence itself, so a full stop ending the author's target (within 30 ft.) is never
+	%% needed; it is dropped here, since the label cannot see into the target text to check for one
+	\tl_if_eq:eeT { \tl_item:Nn \__dnd_statSaveCustomTarget { -1 } } { . }
+	{
+		\tl_set:Ne \__dnd_statSaveCustomTarget { \tl_range:Nnn \__dnd_statSaveCustomTarget { 1 } { -2 } }
+	}
 
 	\tl_if_empty:NTF{\__dnd_statSaveTrigger}
 	{
