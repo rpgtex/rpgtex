@@ -25,17 +25,11 @@
 
 % Set page geometry
 \RequirePackage {geometry}
-\geometry
-{
-	hmargin   = .65in, % Left and right margins
-	top       = .4in, % Top of text area to top of page
-	bottom    = .75in,  % Bottom of text area to bottom of page
-	footskip  = .3in, % Bottom of text area to bottom of footer text
-	columnsep = .25in, % Space between columns
-}
-% Set paragraph and line spacing
-\setlength {\parindent}            {1em}
-\setlength {\RaggedRightRightskip} {0pt plus 1em}
+%% The page's margins and column gap, as the theme sets them (see \RpgThemeLengths)
+\exp_args:NV \geometry \__rpg_Geometry
+%% Paragraph and line spacing, likewise
+\setlength {\parindent}            {\__rpg_ParIndent}
+\setlength {\RaggedRightRightskip} {\__rpg_RaggedRight}
 \setlength {\RaggedRightParindent} {\parindent}
 
 % \end{noindent}

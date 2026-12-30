@@ -5,7 +5,7 @@
 \ExplSyntaxOn
 % \begin{noindent}
 %% Inserts a new boolean key into the chosen keylist
-%% Arguments:	#1: Starred? Unstarred default to false, become true. Starred defaults ot true, becomes false	
+%% Arguments:	#1: Starred? Unstarred default to false, become true. Starred defaults ot true, becomes false
 %%				#2: keylist name
 %%				#3 key name
 %%				#4 variable to assign to
@@ -119,7 +119,12 @@
 			},
 		#2 .initial:n = #5
 	}
-
+}
+\NewDocumentCommand\RpgThemeNewCodeKey{m m m}
+{
+	\exp_args:Ne\keys_define:nn{#1}{
+		#2 .code:n = {#3},
+	}
 }
 
 %% Used to define a bunch of keys at once without needing to repeat the first argument
@@ -154,6 +159,10 @@
 	{
 		\RpgThemeNewCodeMapKey{#1}{##1}{##2}{##3}{##4}
 	}
+	\DeclareDocumentCommand\RpgThemeCodeKey{m m }
+	{
+		\RpgThemeNewCodeKey{#1}{##1}{##2}
+	}
 
 
 	#2
@@ -173,6 +182,9 @@
 	\cs_undefine:N \RpgThemeCodeMapKey
 	\cs_undefine:c {RpgThemeCodeMapKey~code}
 	\cs_undefine:c {RpgThemeCodeMapKey~defaults}
+	\cs_undefine:N \RpgThemeCodeKey
+	\cs_undefine:c {RpgThemeCodeKey~code}
+	\cs_undefine:c {RpgThemeCodeKey~defaults}
 
 }
 % \end{noindent}
