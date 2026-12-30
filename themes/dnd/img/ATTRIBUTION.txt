@@ -1,5 +1,5 @@
-paper.jpg, footerscroll.svg, footerscroll.pdf
-=============================================
+paper.jpg, footerscroll.svg
+===========================
 
 Taken from the D&D 5e LaTeX Template by Evan Bergeron and the rpgtex project
 (https://github.com/rpgtex/DND-5e-LaTeX-Template), from which rpgtex is

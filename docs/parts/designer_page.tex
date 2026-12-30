@@ -1,33 +1,47 @@
 % !TEX root = ../documentation.tex
 \chapter{Page Design}\label{C:PageDesign}
 
-	This chapter describes the commands which define the overall design of a theme's pages: their backgrounds and footers, and the title and part pages.
+	This chapter describes the commands which define the overall design of a theme's pages: their backgrounds, headers and footers, and the title and part pages.
 
-	\section{Backgrounds \& Footers}\label{S:PageAppearance}
+	\section{Backgrounds, Headers \& Footers}\label{S:PageAppearance}
 
-		These commands control the page background and footer. Their effects depend on the \texttt{bg} option \RpgPage[p]{S:PackageOptions}: the paper colour and image are only shown when it is \texttt{full}, and the footer decorations unless it is \texttt{none}. The paper and footer commands have no effect unless the \texttt{background} option is active.
+		These commands control the page background, and the decorations drawn in the header and footer. Their effects depend on the \texttt{bg} option \RpgPage[p]{S:PackageOptions}: the paper color and image are only shown when it is \texttt{full}, and the decorations unless it is \texttt{none}. None of them has any effect unless the \texttt{background} option is active.
 
-		The footer commands draw on the page using the \texttt{eso-pic} package. Positions are measured from the bottom-left corner of the page, and further content may be placed with \cmdref{RpgPut}.
+		The decorations are \texttt{tikz} code, drawn in the coordinates of the page: the origin is at its bottom-left corner, and its top-right corner is at (\cmd*{paperwidth}, \cmd*{paperheight}). They are placed on the page with the \texttt{eso-pic} package, as is anything else a page needs there, such as the page number or the running head (with \cmd{RpgThemePageNumberAt} or \cmdref{RpgPut}).
 
-		\RpgFunction{RpgThemeFooterDecoration}{(*)\param{height}\param{path/to/image}\param{overlay}}
+		Since a \texttt{tikzpicture} is slow to draw, each decoration is drawn only once, into a form which is stored once in the PDF and reused on every page. A decoration should therefore draw only what every page shares: anything which differs between pages, such as the page number, belongs in the overlay of \cmd{RpgThemePageDecoration}. It also keeps the colors it was first drawn in, until \cmd{RpgRedrawDecorations} is used.
+
+		A shape with a \texttt{path fading} should be filled rather than drawn (a thin filled band, in place of a thick line), as some PDF viewers, such as Evince, draw a faded line at full strength.
+
+		\RpgFunction{RpgRedrawDecorations}{\param{}}
 		{
-			Draws an image across the full width of the bottom of the current page, with the given \texttt{height} (which may be ``!" to use the aspect-ratio height), and then draws the \texttt{overlay} (such as \cmd{RpgPut} or \cmd{RpgThemePageNumberAt} commands) on top of it.
+			Discards the stored drawings of the header and footer decorations, and of the rule of \cmdref{RpgRule}, so that each is drawn again the next time it is used. It is only needed after changing something those drawings use, such as a color; pages which have already been set keep the drawings they were given.
+		}
+		\RpgFunction{RpgThemePageDecoration}{(*)\param{overlay}}
+		{
+			Places the header and footer decorations on the current page, followed by the \texttt{overlay}: further \texttt{eso-pic} content, such as \cmd{RpgThemePageNumberAt} or \cmdref{RpgPut}, drawn on top of them. It is normally called in a page footer, so that only the pages with that page style are decorated.
 
-			The decoration is only drawn on the page on which the command is called, and so it is normally placed within the definition of a page footer. The starred form mirrors the image horizontally, and the unstarred form draws it as it is, allowing a single image to be used on both left- and right-hand pages:
+			The decorations are drawn as they were set, which is normally for an odd (right-hand) page; the starred form mirrors them about the middle of the page, for an even one. The overlay is not mirrored, so the position of the page number is given for each side:
 
 			\RpgGetExample{des-footer}
 		}
 		\RpgFunction{RpgThemePageNumberAt}{\param{x}\param{y}}
 		{
-			Typesets the page number, in the \FontRef{PageNumber} font element, at the position (\texttt{x}, \texttt{y}), with the alignment set to \texttt{b} (centred, with the baseline at height \texttt{y}). It may only be used within a page overlay, such as the final argument of \cmd{RpgThemeFooterDecoration}.
+			Typesets the page number, in the \FontRef{PageNumber} font element, centred at the position (\texttt{x}, \texttt{y}), with its baseline at the height \texttt{y}. It may only be used within a page overlay, such as the argument of \cmd{RpgThemePageDecoration}.
 		}
-		\RpgFunction{RpgThemePaperColor}{\param{colour}}
+		\RpgFunction{RpgThemePaperColor}{\param{color}}
 		{
-			Sets the background colour of every page, and updates \texttt{PaperColor} to match \RpgPage[p]{S:Colors}.
+			Sets the background color of every page, and updates \texttt{PaperColor} to match \RpgPage[p]{S:Colors}.
 		}
 		\RpgFunction{RpgThemePaperImage}{\param{path/to/image}}
 		{
 			Sets an image, stretched to fill the page, as the background of every subsequent page. This is typically a paper texture. An empty path removes any existing background image.
+		}
+		\RpgFunction{RpgThemeSetPageFooter}[RpgThemeSetPageHeader]{\param{code}}
+		{
+			Sets the \texttt{tikz} code which draws the footer (or the header) decoration, replacing any previous one; empty code removes it. The two are set separately, but drawn alike, and placed together by \cmd{RpgThemePageDecoration}: the names only say what each is for, and either may draw anywhere on the page. The code is drawn inside a \texttt{tikzpicture} the size of the page, and should be drawn for an odd page.
+
+			The code is not drawn until the first page which uses it is completed, so it may use colors, fadings and shadings which are declared after it.
 		}
 
 	\section{Title \& Part Pages}\label{S:ThemeTitles}

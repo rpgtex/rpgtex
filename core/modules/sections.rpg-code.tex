@@ -51,21 +51,20 @@
 
 %% Overload '[x]mark' commands to store the names in the names as well 
 
-%% The chapter's mark (\leftmark, used in running headers and footers), in capitals. Its wording is the running-head
-%% string (CHAPTER 3: NAME), so that themes and languages can change it without touching their headers and footers; a
-%% chapter without a number (in the front matter, or with numbering off) gives its name alone
+%% The chapter's mark (\leftmark, used in running headers and footers). Its wording is the running-head string
+%% (Chapter 3: Name), so that themes and languages can change it without touching their headers and footers; a
+%% chapter without a number (in the front matter, or with numbering off) gives its name alone. It keeps its case, so
+%% that each theme chooses its own: capitals with \MakeUppercase, or small capitals with \scshape (which capitals
+%% would defeat)
 \cs_new:Npn \__rpg_chaptermark #1
 {
 	\markboth
 	{
-		\MakeUppercase
-		{
-			\bool_lazy_and:nnTF
-				{ \int_compare_p:nNn { \c@secnumdepth } > { -1 } }
-				{ \legacy_if_p:n { @mainmatter } }
-				{ \RpgString{running-head}{\thechapter}{#1} }
-				{ #1 }
-		}
+		\bool_lazy_and:nnTF
+			{ \int_compare_p:nNn { \c@secnumdepth } > { -1 } }
+			{ \legacy_if_p:n { @mainmatter } }
+			{ \RpgString{running-head}{\thechapter}{#1} }
+			{ #1 }
 	}
 	{}
 }
