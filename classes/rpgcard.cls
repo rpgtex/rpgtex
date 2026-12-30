@@ -20,7 +20,8 @@
 \ExplSyntaxOn %% rpgoptions.clo turns expl3 syntax off at its end, which also turns it off here
 
 %% The base class depends on the bg option, which is only known once the options have been read.
-%% rpgoptions.clo has passed its options to standalone, so pass the font size on to article when it is used instead.
+%% rpgoptions.clo has passed its options to standalone, so pass the font and paper sizes on to article when it is used
+%% instead.
 \bool_if:NTF \__rpg_ShowBackground
 {
 	\RequirePackage[pass]{geometry}
@@ -29,7 +30,8 @@
 {
 	\tl_set:Nn \__rpg_BaseClass { article }
 	\PassOptionsToClass { \__rpg_FontSize } { article }
-	\LoadClass[a4paper] { article }
+	\PassOptionsToClass { \__rpg_PaperSize } { article }
+	\LoadClass { article }
 	\RequirePackage[left=5pt,right=5pt,top=5pt,bottom=5pt]{geometry}
 }
 
