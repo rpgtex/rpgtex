@@ -53,7 +53,8 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \ExplSyntaxOn
 
-\RpgSpellAddProperty	{school}		{\__rpg_dndSpellSchool} 	{}
+%% not given (rather than empty) by default, so that a missing school can be told apart from one deliberately left empty
+\RpgSpellAddProperty	{school}		{\__rpg_dndSpellSchool} 	{\c_novalue_tl}
 \RpgSpellAddProperty	{level}			{\__rpg_dndSpellLevel}		{0}
 \RpgSpellAddProperty	{casting-time}	{\__rpg_dndSpellCastingTime}{\RpgString{default/casting-time}}
 \RpgSpellAddProperty	{range}			{\__rpg_dndSpellRange } 	{\RpgString{default/spell-range}}
@@ -77,7 +78,7 @@
 	\vbox
 	{
 		%% the level and school, then the classes: `Level 3 Evocation (Sorcerer, Wizard)', or `Evocation Cantrip'
-		{\RpgFontEntrySubtitle \__rpg_dnd_spell_header: \par}
+		{\RpgFontEntrySubtitle \__rpg_dnd_spell_header:n {#1} \par}
 		\vspace{\__dnd_EntrySkip} \noindent \ignorespaces
 
 		\__rpg_dnd_makeRangeOrArea:n{\ }
@@ -107,9 +108,15 @@
 }
 
 %% Formats the level and school, then the classes: `Level 3 Evocation (Sorcerer, Wizard)', or `Evocation Cantrip'.
-%% The classes are left out on a card (spell/classes has an empty card form)
-\cs_set_protected:Npn \__rpg_dnd_spell_header:
+%% The classes are left out on a card (spell/classes has an empty card form). Every spell in the books has a school, so
+%% a missing one is warned about; school={} is taken as deliberate. #1 is the spell's name, for the warning
+\cs_set_protected:Npn \__rpg_dnd_spell_header:n #1
 {
+	\tl_if_novalue:eT { \__rpg_dndSpellSchool }
+	{
+		\msg_warning:nnn {rpg} {spell-no-school} {#1}
+		\tl_set:Nn \__rpg_dndSpellSchool {}
+	}
 	%% GetKey doesn't expand very nicely, so call the macros by name
 	\ignorespaces
 	\str_compare:eNeTF{\__rpg_dndSpellLevel}{=}{0}
@@ -165,7 +172,7 @@
 
 			{
 				\RpgFontCardHeader\scriptsize
-				\__rpg_dnd_spell_header:
+				\__rpg_dnd_spell_header:n {#1}
 			}
 			{\\\RpgFontCardTitle\color{TitleRed}\mbox{#1}}
 
@@ -199,5 +206,12 @@
 	}
 }
 
+
+%%%%%%%%%%%%%%%%%%%
+%% Helpers
+%%%%%%%%%%%%%%%%%%%
+
+\prg_generate_conditional_variant:Nnn \tl_if_novalue:n {e} {T}
+\msg_set:nnn {rpg} {spell-no-school} {The~spell~'#1'~has~no~school:~give~one~with~school=,~or~write~school={}~to~leave~it~out.}
 % \end{noindent}
 \ExplSyntaxOff
