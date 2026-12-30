@@ -157,18 +157,6 @@
 			\end{multiattack}
 	\end{RpgStat}
 
-% example = dnd-stat-legacy
-% title = The 2014 Appearance
-% highlight = RpgStatLegacyMode
-	{
-		\RpgStatLegacyMode{}
-		\begin{RpgStat}{Commoner}[type=Humanoid, languages=Common]
-			\section{Actions}
-				\melee{Club}[dmg=1d4, dmg-type=Bludgeoning]
-		\end{RpgStat}
-	}
-	% outside the braces, the 2024 appearance returns
-
 % example = dnd-stat-legendary
 % title = Legendary \& Mythic Actions, in a Full-Width Statblock
 % options = listing above text

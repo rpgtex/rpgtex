@@ -423,13 +423,3 @@
 
 		A card is too narrow for the printed ability table, of three blocks side by side, so cards always use the narrow table: two blocks of three rows, with Strength, Dexterity and Constitution beside Intelligence, Wisdom and Charisma. Other statblocks use it when the \texttt{UseNarrowStats} switch is on, with \cmd{RpgSwitch}\param{UseNarrowStats}\param{on}, which may suit statblocks in narrow columns. A card turns the switch on only for its own statblock, and leaves it as it was afterwards.
 
-	\subsection{Legacy Appearance}\label{S:DndStatLegacy}
-
-		The appearance of the statblock follows the 2024 rules. The appearance of the 2014 rules is also available:
-
-		\RpgFunction{RpgStatLegacyMode}{\param{}}
-		{
-			Gives subsequent statblocks the 2014 appearance, until the end of the current group. Only the appearance changes: the statistics are computed in the same way.
-		}
-
-		\RpgGetExample{dnd-stat-legacy}
