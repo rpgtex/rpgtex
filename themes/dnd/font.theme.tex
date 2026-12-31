@@ -12,6 +12,7 @@
 	BoldItalicFont=*-BoldItalic,
 ]
 
+%% Its semibold is the weight of the 2024 books' chapter headings, whose label and name are heavier than the regular
 \RpgThemeCreateFamily{\keplerserif}{KpRoman}
 [
 	Extension = .otf,
@@ -19,6 +20,8 @@
 	BoldFont= *-Bold,
 	ItalicFont=*-Italic,
 	BoldItalicFont=*-BoldItalic,
+	FontFace = {sb}{n}{*-Semibold},
+	FontFace = {sb}{sc}{ Font = *-Semibold, Letters = SmallCaps },
 ]
 
 %% GilliusRpg, bundled with the theme: Gillius ADF No2 with the letters it lacks added (such as č, ą, ğ and ő), Lato
@@ -79,6 +82,7 @@
 %This is to prevent white text being used everywhere else!
 
 \RpgThemeCreateFont{\RpgFontStatBlockNote}{stat-block-note}
+\RpgThemeCreateFont{\RpgFontChapterLabel}{chapter-label}
 \RpgThemeCreateFont{\RpgFontAction}{action}
 \RpgThemeCreateFont{\RpgFontSpellHeader}{spell-header}
 \RpgThemeCreateFont{\RpgFontPartSubtitle}{part-subtitle}
@@ -95,7 +99,11 @@
 	part-style			= {\color{TitleRed}\bfseries\fontsize{41.7}{30}\selectfont}, % 50pt, before the body font's scale
 	part-subtitle-family= {\kepler},
 	part-subtitle-style	= {\color{TitleRed}\Large\bfseries},
-	chapter-style		= {\titlemode\fontsize{30}{50}\selectfont},
+	%% the chapter heading as in the 2024 books, sized against their cap heights; the semibold is wider than the books'
+	%% letters, so the name is set a little tighter (not as tight as their width, at which its letters would collide)
+	chapter-style		= {\titlemode \fontseries{sb} \fontsize{40}{40}\selectfont \addfontfeature{LetterSpace=-4}},
+	chapter-label-family	= {\keplerserif},
+	chapter-label-style	= {\color{TitleRed} \fontseries{sb} \fontsize{16}{16}\selectfont \addfontfeature{LetterSpace=4}},
 	%% sizes measured against the 2024 books (the widths of their headings), finer than \Large, \huge and \Huge allow
 	section-style		= {\titlemode \fontsize{21}{25}\selectfont},
 	subsection-style	= {\titlemode \fontsize{16}{19}\selectfont},

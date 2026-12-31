@@ -1,3 +1,8 @@
+%% The fadings of the footer (and of the title page's glow). Loaded before expl3 syntax is turned on, since the library
+%% is read with the catcodes in force: under expl3 syntax its spaces would be ignored, and its own fadings declared
+%% under the wrong names (circlewithfuzzyedge15percent)
+\RpgIfPreamble{\usetikzlibrary{fadings}}
+
 %% expl3 syntax, for the theme folder (\__dnd_ThemeDir, set in dnd.cfg)
 \ExplSyntaxOn
 % \begin{noindent}
@@ -7,10 +12,6 @@
 	\RpgThemePaperImage{\__dnd_ThemeDir/img/paper}
 }
 
-
-\RpgIfPreamble{
-	\usetikzlibrary{ fadings }
-}
 
 %% only load this if the paper option was set, since we're altering primitives here
 \RpgIfPaper{
