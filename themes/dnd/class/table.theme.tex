@@ -1,0 +1,256 @@
+%% A class's features table, as in the 2024 Player's Handbook
+\ExplSyntaxOn
+% \begin{noindent}
+
+\msg_set:nnn {rpg} {class-feature-level}
+	{The~feature~`#2'~has~the~level~`#1',~which~isn't~a~level~from~1~to~20,~so~it~is~left~out~of~the~features~table}
+\msg_set:nnn {rpg} {class-column-count}
+	{The~features~table's~column~`#1'~has~#2~values,~not~one~for~each~of~the~20~levels}
+\msg_set:nnn {rpg} {class-spell-slots}
+	{The~spell~slots~`#1'~are~unknown:~they~may~be~full~or~half.~The~features~table~has~none}
+
+%%%%%%%%% Helpers
+%% created only once, as the theme can be loaded again in the same document
+\int_if_exist:NF \__dnd_classScanState { \int_new:N \__dnd_classScanState }
+\int_if_exist:NF \__dnd_classSlotCount { \int_new:N \__dnd_classSlotCount }
+\seq_if_exist:NF \__dnd_classColumns { \seq_new:N \__dnd_classColumns }
+%% each feature the reading found, as {level}{name}
+\seq_if_exist:NF \__dnd_classScanned { \seq_new:N \__dnd_classScanned }
+\tl_clear_new:N \__dnd_classScanArg
+\tl_clear_new:N \__dnd_classTableHead
+\tl_clear_new:N \__dnd_classTableRows
+\tl_clear_new:N \__dnd_classTableFloat
+\tl_clear_new:N \__dnd_classTableSpec
+\tl_clear_new:N \__dnd_classTableCell
+\tl_clear_new:N \__dnd_classSlots
+\dim_if_exist:NF \__dnd_classSlotColumn { \dim_new:N \__dnd_classSlotColumn } %% the slot columns' width, in this table
+\dim_if_exist:NF \__dnd_ClassTableLevelWidth { \dim_new:N \__dnd_ClassTableLevelWidth }
+\dim_set:Nn \__dnd_ClassTableLevelWidth { 36pt } %% the Level column
+\dim_if_exist:NF \__dnd_ClassTableBonusWidth { \dim_new:N \__dnd_ClassTableBonusWidth }
+\dim_set:Nn \__dnd_ClassTableBonusWidth { 56pt } %% the Proficiency Bonus column (Proficiency on a line)
+\dim_if_exist:NF \__dnd_ClassTableColumnWidth { \dim_new:N \__dnd_ClassTableColumnWidth }
+\dim_set:Nn \__dnd_ClassTableColumnWidth { 48pt } %% each of the class's own columns
+%% the spell slots at each level, from 1 to 20: each level's are its slots of each spell level, from the first
+\tl_clear_new:N \__dnd_ClassSlotsFull
+\tl_set:Nn \__dnd_ClassSlotsFull
+{
+	{2} {3} {4,2} {4,3} {4,3,2} {4,3,3} {4,3,3,1} {4,3,3,2} {4,3,3,3,1} {4,3,3,3,2}
+	{4,3,3,3,2,1} {4,3,3,3,2,1} {4,3,3,3,2,1,1} {4,3,3,3,2,1,1} {4,3,3,3,2,1,1,1} {4,3,3,3,2,1,1,1}
+	{4,3,3,3,2,1,1,1,1} {4,3,3,3,3,1,1,1,1} {4,3,3,3,3,2,1,1,1} {4,3,3,3,3,2,2,1,1}
+}
+\tl_clear_new:N \__dnd_ClassSlotsHalf
+\tl_set:Nn \__dnd_ClassSlotsHalf
+{
+	{2} {2} {3} {3} {4,2} {4,2} {4,3} {4,3} {4,3,2} {4,3,2}
+	{4,3,3} {4,3,3} {4,3,3,1} {4,3,3,1} {4,3,3,2} {4,3,3,2} {4,3,3,3,1} {4,3,3,3,1} {4,3,3,3,2} {4,3,3,3,2}
+}
+
+%% The features table: read from the body (#1), then placed at the top of the next page, across both columns, as in the
+%% books: this page is closed to floats across its top, which the core's stfloats would otherwise allow, setting the
+%% table above the core traits. Levels 1 to 20, each with its proficiency bonus, its features (joined by commas, in the
+%% order written), its value in each of the class's own columns, and its spell slots. The data columns are top-aligned,
+%% and the header's cells bottom-aligned, as in the books
+%% Arguments: #1 the body
+\cs_set_protected:Npn \__dnd_classTable:n #1
+{
+	\int_step_inline:nn { 20 } { \seq_clear_new:c { __dnd_classLevel_##1 } }
+	\seq_clear:N \__dnd_classColumns
+	\seq_clear:N \__dnd_classScanned
+	\int_zero:N \__dnd_classScanState
+	\__dnd_classScan:n {#1}
+	\keyval_parse:nnV \__dnd_classColumnName:n \__dnd_classColumn:nn \__dnd_classColumnsKey
+	%% the slot columns are as wide as the label over them needs (Spell Slots per Spell Level, with a short rule at
+	%% each side)
+	\int_zero:N \__dnd_classSlotCount
+	\str_case:VnF \__dnd_classSpellSlots
+	{
+		{ } { }
+		{ full }
+		{
+			\int_set:Nn \__dnd_classSlotCount { 9 }
+			\tl_set_eq:NN \__dnd_classSlots \__dnd_ClassSlotsFull
+			\dim_set:Nn \__dnd_classSlotColumn { 11pt }
+		}
+		{ half }
+		{
+			\int_set:Nn \__dnd_classSlotCount { 5 }
+			\tl_set_eq:NN \__dnd_classSlots \__dnd_ClassSlotsHalf
+			\dim_set:Nn \__dnd_classSlotColumn { 26pt }
+		}
+	}
+	{ \msg_warning:nnV {rpg} {class-spell-slots} \__dnd_classSpellSlots }
+	\tl_set:Ne \__dnd_classTableHead
+	{
+		\__dnd_classTableHeadCell:nn { \__dnd_ClassTableLevelWidth } { \RpgString{class/table-level} }
+		& \__dnd_classTableHeadCell:nn { \__dnd_ClassTableBonusWidth } { \RpgString{class/table-proficiency} }
+		& \exp_not:n { \RpgString{class/table-features} }
+		\seq_map_function:NN \__dnd_classColumns \__dnd_classTableColumnHead:n
+		\int_compare:nT { \__dnd_classSlotCount > 0 }
+		{
+			& \__dnd_classTableHeadCell:nn { \__dnd_classSlotColumn }
+				{ \__dnd_classSlotsLabel:n { \int_use:N \__dnd_classSlotCount } 1 }
+			\int_step_function:nnN { 2 } { \__dnd_classSlotCount } \__dnd_classTableSlotHead:n
+		}
+		\exp_not:N \\
+	}
+	\tl_clear:N \__dnd_classTableRows
+	\int_step_inline:nn { 20 } { \__dnd_classTableRow:n {##1} }
+	\legacy_if:nTF { @twocolumn }
+		{ \tl_set:Nn \__dnd_classTableFloat { figure* } }
+		{ \tl_set:Nn \__dnd_classTableFloat { figure } }
+	\int_gzero:c { @dbltopnum } %% LaTeX's count of the wide floats this page may still take at its top
+	\begin{\__dnd_classTableFloat}[t]
+		\setlength \tabcolsep { 4pt } %% as the core traits', and the books'
+		%% the column specification is written out first, for RpgTable reads it as given
+		\tl_set:Ne \__dnd_classTableSpec
+		{
+			\exp_not:n
+			{
+				>{\centering\arraybackslash} p{\__dnd_ClassTableLevelWidth}
+				>{\centering\arraybackslash} p{\__dnd_ClassTableBonusWidth}
+				>{\raggedright\arraybackslash} X
+			}
+			\prg_replicate:nn { \seq_count:N \__dnd_classColumns }
+				{ \exp_not:n { >{\centering\arraybackslash} p{\__dnd_ClassTableColumnWidth} } }
+			\prg_replicate:nn { \__dnd_classSlotCount }
+				{ \exp_not:n { >{\centering\arraybackslash} p{\__dnd_classSlotColumn} } }
+		}
+		\use:e
+		{
+			\exp_not:N \begin{RpgTable}
+				[ \exp_not:n { title = \RpgString{class/features-table}{\__dnd_className}, vskip = 0pt } ]
+				{ \exp_not:V \__dnd_classTableSpec }
+		}
+			\__dnd_classTableHead
+			\__dnd_classTableRows
+		\end{RpgTable}
+	\end{\__dnd_classTableFloat}
+}
+
+%% Adds a row to the features table: the level, its proficiency bonus, its features (a dash, if none), its value in
+%% each of the class's own columns, and its spell slots (a dash for each level of slot it has none of). The features
+%% and values are not expanded
+%% Arguments: #1 the level
+\cs_set_protected:Npn \__dnd_classTableRow:n #1
+{
+	\tl_put_right:Ne \__dnd_classTableRows { #1 & + \int_eval:n { 2 + \int_div_truncate:nn { #1 - 1 } { 4 } } & }
+	\seq_if_empty:cTF { __dnd_classLevel_#1 }
+		{ \tl_put_right:Nn \__dnd_classTableRows { \RpgString{class/table-none} } }
+		{ \tl_put_right:Ne \__dnd_classTableRows { \seq_use:cn { __dnd_classLevel_#1 } { ,~ } } }
+	\int_step_inline:nn { \seq_count:N \__dnd_classColumns }
+		{ \tl_put_right:Ne \__dnd_classTableRows { & \clist_item:cn { __dnd_classColumn_##1 } {#1} } }
+	\int_step_inline:nn { \__dnd_classSlotCount }
+	{
+		\tl_set:Ne \__dnd_classTableCell { \clist_item:en { \tl_item:Nn \__dnd_classSlots {#1} } {##1} }
+		\tl_if_empty:NTF \__dnd_classTableCell
+			{ \tl_put_right:Nn \__dnd_classTableRows { & \RpgString{class/table-none} } }
+			{ \tl_put_right:Ne \__dnd_classTableRows { & \__dnd_classTableCell } }
+	}
+	\tl_put_right:Nn \__dnd_classTableRows { \\ }
+}
+\cs_generate_variant:Nn \clist_item:nn { e }
+
+%% A header cell, bottom-aligned (the data columns are top-aligned), and centred. Expandable, for \tl_set:Ne
+%% Arguments: #1 the column's width; #2 the cell
+\cs_set:Npn \__dnd_classTableHeadCell:nn #1 #2
+	{ \exp_not:n { \multicolumn{1}{>{\centering\arraybackslash} b{#1}} } { \exp_not:n {#2} } }
+\cs_set:Npn \__dnd_classTableColumnHead:n #1
+	{ & \__dnd_classTableHeadCell:nn { \__dnd_ClassTableColumnWidth } {#1} }
+\cs_set:Npn \__dnd_classTableSlotHead:n #1 { & \__dnd_classTableHeadCell:nn { \__dnd_classSlotColumn } {#1} }
+
+%% The label over the spell slots' columns (Spell Slots per Spell Level, between rules), on a line of its own in the
+%% first slot column's header, reaching across all of them
+%% Arguments: #1 the number of slot columns
+\cs_set_protected:Npn \__dnd_classSlotsLabel:n #1
+{
+	\makebox [\linewidth] [l]
+	{
+		\rlap
+		{
+			\makebox [ \dim_eval:n { #1 \linewidth + 2 \tabcolsep * ( #1 - 1 ) } ]
+			{
+				\leaders \hrule height .6ex depth -.5ex \hfill
+				\enspace \RpgString{class/table-slots} \enspace
+				\leaders \hrule height .6ex depth -.5ex \hfill
+			}
+		}
+	}
+	\par
+}
+
+%% A column of the class's own, from the columns key: its name, and its value at each level. Warns unless it has a
+%% value for each of the 20 levels (a name given no values has none)
+%% Arguments: #1 the name; #2 the values
+\cs_set_protected:Npn \__dnd_classColumn:nn #1 #2
+{
+	\seq_put_right:Nn \__dnd_classColumns {#1}
+	\clist_set:cn { __dnd_classColumn_ \seq_count:N \__dnd_classColumns } {#2}
+	\int_compare:nF { \clist_count:c { __dnd_classColumn_ \seq_count:N \__dnd_classColumns } = 20 }
+	{
+		\msg_warning:nnne {rpg} {class-column-count} {#1}
+			{ \clist_count:c { __dnd_classColumn_ \seq_count:N \__dnd_classColumns } }
+	}
+}
+\cs_set_protected:Npn \__dnd_classColumnName:n #1 { \__dnd_classColumn:nn {#1} {} }
+\cs_generate_variant:Nn \keyval_parse:nnn { nnV }
+
+%% Reads the body for \feature, item by item (a braced group is one item, and is read in turn unless it is an
+%% argument): a small machine, its state the part of the command it expects next. A subclass within the body is
+%% passed over, from \begin{RpgSubclass} to \end{RpgSubclass}, as its features are not the class's
+%% Arguments: #1 the tokens to read
+\cs_set_protected:Npn \__dnd_classScan:n #1 { \tl_map_function:nN {#1} \__dnd_classScanItem:n }
+\cs_set_protected:Npn \__dnd_classScanItem:n #1
+{
+	\int_case:nn { \__dnd_classScanState }
+	{
+		{ 0 } %% the text
+		{
+			\tl_if_eq:nnTF {#1} { \feature } { \int_set:Nn \__dnd_classScanState { 1 } }
+			{
+				\tl_if_eq:nnTF {#1} { \begin } { \int_set:Nn \__dnd_classScanState { 3 } }
+					{ \tl_if_single:nF {#1} { \__dnd_classScan:n {#1} } }
+			}
+		}
+		{ 1 } %% \feature's star, or its level
+		{
+			\tl_if_eq:nnF {#1} { * }
+				{ \tl_set:Nn \__dnd_classScanArg {#1} \int_set:Nn \__dnd_classScanState { 2 } }
+		}
+		{ 2 } %% \feature's name
+		{
+			\seq_put_right:Ne \__dnd_classScanned { { \exp_not:V \__dnd_classScanArg } { \exp_not:n {#1} } }
+			\__dnd_classTableFeature:Vn \__dnd_classScanArg {#1}
+			\int_zero:N \__dnd_classScanState
+		}
+		{ 3 } %% an environment's name, after \begin: a subclass is passed over
+		{
+			\tl_if_eq:nnTF {#1} { RpgSubclass }
+				{ \int_set:Nn \__dnd_classScanState { 4 } }
+				{ \int_zero:N \__dnd_classScanState }
+		}
+		{ 4 } %% within a subclass
+			{ \tl_if_eq:nnT {#1} { \end } { \int_set:Nn \__dnd_classScanState { 5 } } }
+		{ 5 } %% an environment's name, after \end within a subclass: the subclass's own ends it
+		{
+			\tl_if_eq:nnTF {#1} { RpgSubclass }
+				{ \int_zero:N \__dnd_classScanState }
+				{ \int_set:Nn \__dnd_classScanState { 4 } }
+		}
+	}
+}
+
+%% Records a feature at its level, unless the level isn't a whole number from 1 to 20
+%% Arguments: #1 the level; #2 the name
+\cs_set_protected:Npn \__dnd_classTableFeature:nn #1 #2
+{
+	\regex_match:nnTF { \A \s* \d+ \s* \Z } {#1}
+	{
+		\int_compare:nTF { 1 <= #1 <= 20 }
+			{ \seq_put_right:cn { __dnd_classLevel_ \int_eval:n {#1} } {#2} }
+			{ \msg_warning:nnnn {rpg} {class-feature-level} {#1} {#2} }
+	}
+	{ \msg_warning:nnnn {rpg} {class-feature-level} {#1} {#2} }
+}
+\cs_generate_variant:Nn \__dnd_classTableFeature:nn { V }
+% \end{noindent}
+\ExplSyntaxOff

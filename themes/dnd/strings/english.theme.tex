@@ -30,6 +30,7 @@
 \RpgStringDeclare{default/species-type}{Humanoid}
 \RpgStringDeclare{default/species-speed}{30 feet}
 \RpgStringDeclare{default/species-article}{a} % before the species' name in species/intro: `an' for an Elf
+\RpgStringDeclare{default/class-article}{a} % before the class's name in class/becoming and class/features-intro: `an' for an Artificer
 \RpgStringDeclare{default/mythic-trait}[1]{If #1 would be reduced to 0 Hit Points, it instead regains all its Hit Points and ends all conditions on itself.} % #1: the creature's name
 
 
@@ -211,6 +212,33 @@
 \RpgStringDeclare{species/size}{Size}
 \RpgStringDeclare{species/speed}{Speed}
 \RpgStringDeclare{species/intro}[2]{As #1 #2, you have these special traits.} % #1: the article (default/species-article), #2: the species' name
+
+%% Classes and subclasses. #1 is the class's name, unless said otherwise
+\RpgStringDeclare{class/core-traits}[1]{Core #1 Traits}
+\RpgStringDeclare{class/primary-ability}{Primary Ability}
+\RpgStringDeclare{class/hit-die}{Hit Point Die}
+\RpgStringDeclare{class/hit-die-value}[2]{D#1 per #2 level}
+\RpgStringDeclare{class/saves}{Saving Throw Proficiencies}
+\RpgStringDeclare{class/skills}{Skill Proficiencies}
+\RpgStringDeclare{class/weapons}{Weapon Proficiencies}
+\RpgStringDeclare{class/tools}{Tool Proficiencies}
+\RpgStringDeclare{class/armor}{Armor Training}
+\RpgStringDeclare{class/equipment}{Starting Equipment}
+\RpgStringDeclare{class/becoming}[2]{Becoming #1 #2~\ldots} % #1: the article, #2: the class
+\RpgStringDeclare{class/as-level-one}{As a Level 1 Character}
+\RpgStringDeclare{class/as-multiclass}{As a Multiclass Character}
+\RpgStringDeclare{class/features-table}[1]{#1 Features} % #1: the class (the title of its features table)
+\RpgStringDeclare{class/level-one-traits}[1]{Gain all the traits in the \RpgString{class/core-traits}{#1} table.}
+\RpgStringDeclare{class/level-one-features}[1]{Gain the #1's level 1 features, which are listed in the \RpgString{class/features-table}{#1} table.}
+\RpgStringDeclare{class/multiclass-traits}[2]{Gain the following traits from the \RpgString{class/core-traits}{#1} table: #2.} % #2: the traits (the multiclass key)
+\RpgStringDeclare{class/features-heading}[1]{#1 Class Features}
+\RpgStringDeclare{class/features-intro}[2]{As #1 #2, you gain the following class features when you reach the specified #2 levels. These features are listed in the \RpgString{class/features-table}{#2} table.}
+\RpgStringDeclare{class/feature-heading}[2]{Level~#1: #2} % #1: the level, #2: the feature
+\RpgStringDeclare{class/table-level}{Level}
+\RpgStringDeclare{class/table-proficiency}{Proficiency Bonus}
+\RpgStringDeclare{class/table-features}{Class Features}
+\RpgStringDeclare{class/table-none}{---} % a level with no features, or no slots of a spell level
+\RpgStringDeclare{class/table-slots}{Spell Slots per Spell Level}
 
 
 %% Items: `Weapon (Any Sword), Rare (Requires Attunement by a Paladin)'. The rarity, type and attunement are the author's text

@@ -1,0 +1,41 @@
+%% A subclass, as in the 2024 Player's Handbook
+\ExplSyntaxOn
+% \begin{noindent}
+
+%% A subclass, as in the 2024 books: its name, its subtitle, then its body (its introduction and its features), within
+%% a class or not. \feature prints a feature's heading as in a class, but its features aren't the class's, so are not in
+%% its features table (the class's reading of its body passes over the subclass)
+\RpgThemeNewRuleEnv{Subclass}
+\RpgSubclassAddProperty	{subtitle}	{\__dnd_subclassSubtitle}	{} %% beneath the name (Channel Rage into Violent Fury)
+
+\RpgThemeSubclassFormat
+{
+	\subsection{#1}
+	\tl_if_empty:NF \__dnd_subclassSubtitle
+	{
+		\noindent \textit{ \__dnd_subclassSubtitle } \par
+		\vspace{\__dnd_EntrySkip}
+		\use:c { @afterindentfalse } \use:c { @afterheading } %% the introduction is not indented, as after a heading
+	}
+	\cs_set_eq:NN \feature \__dnd_subclassFeature	%% only within the environment
+	#2
+}
+
+\msg_set:nnn {rpg} {subclass-feature-star}
+	{
+		The~subclass~feature~`#2'~(level~#1)~is~starred,~so~has~no~heading,~but~a~subclass~has~no~features~table:~the~
+		feature~prints~nothing
+	}
+
+%%%%%%%%% Helpers
+%% \feature within a subclass: the heading of a feature (Level 3: Frenzy). The starred form, a feature for the class's
+%% table only, means nothing here, so warns
+%% Arguments: #1 the star; #2 the level; #3 the name
+\DeclareDocumentCommand \__dnd_subclassFeature { s m m }
+{
+	\IfBooleanTF {#1}
+		{ \msg_warning:nnnn {rpg} {subclass-feature-star} {#2} {#3} }
+		{ \subsubsection{ \RpgString{class/feature-heading}{#2}{#3} } }
+}
+% \end{noindent}
+\ExplSyntaxOff
