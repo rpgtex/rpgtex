@@ -49,6 +49,10 @@
 		\end{Code}
 		Neither \cmd{RpgThemeCreateFamily} nor \cmdref{RpgThemeFont} need to be placed within \cmdref{RpgIfFont}: both do nothing to the fonts unless the \texttt{font} option is active.
 
+		\begin{RpgSidebar}{Fonts and Compile Time}
+			Loading a font is one of the slower things a document does, and a theme's choices decide how many are loaded. Each family created with \cmd{RpgThemeCreateFamily} loads its font straight away, whether or not the document uses it. Each further weight or shape (bold, italic, small capitals) is a font of its own, loaded the first time it is used, and so is each combination of features: a style which adds a feature with \cmd*{addfontfeature} (such as \texttt{LetterSpace}) loads the font again with that feature. A theme compiles faster if it creates only the families it needs, and keeps its styles to the weights, shapes and features those families already use.
+		\end{RpgSidebar}
+
 		Few families cover scripts other than the Latin alphabet, so each family has a \textit{fallback}: the font which replaces it in a language written in another script, such as Russian (in the Cyrillic script) or Greek. The script of each language is part of its declaration \RpgPage[p]{S:DeclaringLanguages}. The fallbacks follow the language, even within a paragraph (as in \cmd*{foreignlanguage}), and are only loaded the first time they are needed, so a document in a Latin-script language never loads them. A family with no fallback for a script uses Libertinus Serif, which covers the Latin, Cyrillic and Greek scripts; the bundled themes give their sans-serif families Libertinus Sans instead. Only the families created with \cmd{RpgThemeCreateFamily} follow the script, so a theme's styles should use them, rather than \LaTeX{}'s own families (\cmd*{rmfamily}, \cmd*{sffamily} and \cmd*{ttfamily}).
 
 		\RpgFunction{RpgThemeCreateFamily}{\param{command}\param{font}[<options>]}

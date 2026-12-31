@@ -31,6 +31,19 @@ It is helpful to enforce some consistent styling rules to be used throughout thi
 * Code comes in cascade order, both within a file and across a module's files: the order in which things are declared, set, used and reported (in `strings/`, for example, languages come before the strings set in them)
 * A module which outgrows one file becomes a folder, with a header file of the same name (such as `fonts/fonts.rpg-code.tex`). The header holds the module's overview and the state its parts share, and inputs the parts; each part declares the variables and messages only it uses
 
+### Drawings
+
+A theme keeps its TikZ drawings apart from its logic, in a `drawings/` folder (such as `themes/dnd/drawings/`), so that a picture can be found and changed without reading the code that places it, and the code without wading through coordinates.
+
+* What goes in `drawings/`:
+	* Each picture which a file places, wrapped in a macro of its own, `\__<theme>_draw<Name>:` (such as `\__dnd_drawChapterRule:`), with arguments if it needs them (`\__dnd_drawItemBanner:n`)
+	* Each picture registered with a core setter, which core places, together with the setter call (`\RpgThemeSetPageFooter`, `\RpgThemeSetFiligree`, `\RpgThemeRule`)
+	* TikZ `pic` definitions (such as the dnd statblock's `spell star`)
+	* The fadings and shadings a picture uses, in the same file as the picture
+* A drawing does not place itself: the file which uses it positions it (the `\RpgPut`, the box around it, the space either side). Drawings which belong together, though drawn separately, may share a file (the chapter heading's hooks and rule)
+* What stays with its box: decorations written as tcolorbox options in a box's definition (an `overlay`, `borderline` or shadow), which describe the box rather than draw something placed in it
+* The theme's `.cfg` file inputs the drawings after the files they depend on (such as colours), and loads the TikZ libraries they need, outside expl3 syntax (see below)
+
 ## Comments
 
 * Comments use `%%`, including inside code (indented with the code) and after a declaration on the same line. A single `%` is reserved for the `noindent` markers (see below) and for code which has been commented out.
@@ -53,6 +66,8 @@ It is helpful to enforce some consistent styling rules to be used throughout thi
 * Every file containing expl3 code turns expl3 syntax on itself (`\ExplSyntaxOn`) and off at its end (`\ExplSyntaxOff`). Never rely on the file that loaded it, or a file loaded before it, to have left the syntax on.
 * expl3 syntax does not nest: the `\ExplSyntaxOff` at the end of an input file also turns it off in the file that loaded it. So after an `\input`, turn expl3 syntax back on before any expl3 code that follows (in `rpgcore.def`, `\__rpg_InputModule:n` does this for each module).
 * Theme `.cfg` files are always read in normal syntax by `\RpgSetTheme`, wherever it is called from.
+* Load TikZ libraries (`\usetikzlibrary`) outside expl3 syntax: a library is read with the catcodes in force, so under expl3 syntax its spaces are ignored, and what it declares gets the wrong names (the `fadings` library's `circle with fuzzy edge 15 percent` becomes `circlewithfuzzyedge15percent`).
+* TikZ code written in expl3 syntax must avoid TikZ's colon syntax, since `:` is a letter there: polar coordinates `(30:1cm)` and arcs `arc (0:90:1cm)` fail. Use the key forms instead (`arc[start angle=0, end angle=90, radius=1cm]`, with `~` for the spaces in the keys).
 
 ## Automatic Formatting (latexindent)
 
