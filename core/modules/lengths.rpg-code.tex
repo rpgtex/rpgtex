@@ -49,6 +49,8 @@
 	\RpgThemeTLKey		{par-indent}	{\__rpg_ParIndent}	{1em}
 	%% how far short of the right margin a ragged line may end
 	\RpgThemeTLKey		{ragged-right}	{\__rpg_RaggedRight}	{0pt plus 1em}
+	%% the distance between lines, as a multiple of the font size's own (as \linespread takes it)
+	\RpgThemeTLKey		{line-spread}	{\__rpg_LineSpread}	{1}
 
 	\RpgThemeCodeKey	{hmargin}		{ \tl_put_right:Nn \__rpg_Geometry { hmargin = {#1}, } }
 	\RpgThemeCodeKey	{top}			{ \tl_put_right:Nn \__rpg_Geometry { top = {#1}, } }

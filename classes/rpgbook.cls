@@ -31,5 +31,6 @@
 \setlength {\parindent}            {\__rpg_ParIndent}
 \setlength {\RaggedRightRightskip} {\__rpg_RaggedRight}
 \setlength {\RaggedRightParindent} {\parindent}
+\exp_args:NV \linespread \__rpg_LineSpread
 % \end{noindent}
 \ExplSyntaxOff
