@@ -52,7 +52,7 @@
 		{ \thesubsection } % label
 		{ 1em } % sep
 		{ \nopagebreak } % before-code
-		[ \vspace{-.3ex} \RpgThemeTitleLine{ \color{TitleGold} \titlerule[1pt] } ] % after-code
+		[ \vspace{-.3ex} \RpgThemeTitleLine{ \color{TitleGold} \titlerule[1.5pt] } ] % after-code
 
 	\titlespacing* { \subsection }
 		{ 0pt } % left
@@ -115,6 +115,18 @@
 	parsep		= 0pt,
 }
 \cs_set_protected:Npn \__dnd_descriptionLabel:n #1 { \RpgFontParagraph #1. }
+
+%% Numbered lists as the books': numbers as 1:, in the run-ins' weight, and no space between items (bulleted lists are
+%% already tight, from the core). One \setlist, as each replaces the keys of the last for the same list
+\setlist [enumerate]
+{
+	label		= \RpgFontParagraph \arabic*:,
+	ref			= \arabic*,
+	topsep		= 5pt plus 1pt minus 1pt,
+	partopsep	= 0pt,
+	itemsep		= 0pt,
+	parsep		= 0pt,
+}
 
 %%%%%%%%%%%%%%%%%%%%
 %% Helpers
