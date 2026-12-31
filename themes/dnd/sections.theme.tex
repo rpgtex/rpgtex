@@ -114,107 +114,21 @@
 
 %% The chapter's label, with a hook either side, in boxes of no width so that the label stays centred. A hook stands
 %% 14bp clear of the label, its point 2bp below the baseline, as in the books; the left one is the right one reflected
-%% (which mirrors its fadings too)
+%% (which mirrors its fadings too). The hook is drawn in drawings/chapter.theme.tex
 \cs_set_protected:Npn \__dnd_chapterLabel:n #1
 {
-	\makebox [0pt] [r] { \reflectbox { \__dnd_chapterHook: } \hspace{14bp} }
+	\makebox [0pt] [r] { \reflectbox { \__dnd_drawChapterHook: } \hspace{14bp} }
 	#1
-	\makebox [0pt] [l] { \hspace{14bp} \__dnd_chapterHook: }
+	\makebox [0pt] [l] { \hspace{14bp} \__dnd_drawChapterHook: }
 }
 
-%% The right-hand hook, traced from a reference image (in its pixels, 0.18bp each), with its origin at the point: a
-%% spike curving up and back over the label's end, fading out as it rises, and a line along the label, fading out away
-%% from it, joined to the point by a curve
-\cs_set_protected:Npn \__dnd_chapterHook:
-{
-	\begin{tikzpicture} [ overlay, baseline = 2bp, x = .18bp, y = .18bp, color = FooterLine ]
-		\draw [ line~width = .72bp, path~fading = __dnd_chapterSpikeFade ]
-			(0, 0) arc [ start~angle = -2.03, end~angle = 41.7, radius = 161.3 ];
-		\fill [ path~fading = __dnd_chapterHookLineFade ] (-2.5, 33.5) rectangle (369.5, 38.5);
-		\draw [ line~width = .9bp ] (0, 0) arc [ start~angle = 164.9, end~angle = 90, radius = 49.8 ];
-	\end{tikzpicture}
-}
-
-%% The rule beneath the chapter's name, traced from a reference image (in its pixels, 0.22bp each) with its origin at
-%% the middle of the upper line: the upper line, as thick as the footer's lines and as wide as the books' (narrower than
-%% the text), fading at both ends; a thinner line below it on each side, fading in from the outside; between them, a
-%% cup hanging from the upper line, with a stepped shoulder each side, and a curve from each lower line up into the upper
-%% one. The picture takes no space of its own, so the space after the heading is all in its \titlespacing
+%% The rule beneath the chapter's name, its upper line 2bp below the name's last line, centred. The picture takes no
+%% space of its own, so the space after the heading is all in its \titlespacing. The rule is drawn in
+%% drawings/chapter.theme.tex
 \cs_set_protected:Npn \__dnd_chapterRule:
 {
 	\par \nointerlineskip \vspace{2bp}
-	\hbox_to_wd:nn { \linewidth }
-	{
-		\hfil
-		\begin{tikzpicture} [ overlay, x = .22bp, y = .22bp, color = FooterLine ]
-			\fill [ path~fading = __dnd_chapterRuleFade ] (-185bp, .9bp) rectangle (185bp, -.9bp);
-			\fill [ path~fading = __dnd_chapterLowerFadeLeft ] (-685, -18) rectangle (-86, -23);
-			\fill [ path~fading = __dnd_chapterLowerFadeRight ] (86, -18) rectangle (685, -23);
-			%% the curves from the lower lines up into the upper one, each of two arcs, so as to leave and meet the lines
-			%% level
-			\draw [ line~width = .9bp ]
-				(-275.5, -20.5) arc [ start~angle = -90, end~angle = -74.43, radius = 279.5 ]
-				arc [ start~angle = 105.57, end~angle = 90, radius = 279.5 ];
-			\draw [ line~width = .9bp ]
-				(275.5, -20.5) arc [ start~angle = -90, end~angle = -105.57, radius = 279.5 ]
-				arc [ start~angle = 74.43, end~angle = 90, radius = 279.5 ];
-			%% the shoulders, and their steps in to the cup
-			\draw [ line~width = 1.1bp ] (-125.5, .5) arc [ start~angle = 90, end~angle = 0, radius = 48 ];
-			\draw [ line~width = 1.1bp ] (125.5, .5) arc [ start~angle = 90, end~angle = 180, radius = 48 ];
-			\draw [ line~width = 1.1bp ] (-77.5, -48) -- (-50.3, -48);
-			\draw [ line~width = 1.1bp ] (77.5, -48) -- (50.3, -48);
-			\draw [ line~width = 1.3bp ] (-69.5, 0) arc [ start~angle = 180, end~angle = 360, radius = 69.5 ];
-		\end{tikzpicture}
-		\hfil
-	}
+	\hbox_to_wd:nn { \linewidth } { \hfil \__dnd_drawChapterRule: \hfil }
 }
-
-%% The chapter heading's fadings, measured from the reference images. As with the footer's, a fading is stretched so
-%% that the path's bounding box covers only the middle half of its 100bp, so a point p% of the way across the path is at
-%% 25 + p/2 bp in the shading
-%% the rule's upper line: fading in over its outer quarter at each end
-\pgfdeclarehorizontalshading { __dnd_chapterRuleShade } { 100bp }
-{
-	color(0bp) = (transparent!100); color(25bp) = (transparent!100); color(27bp) = (transparent!89);
-	color(28.75bp) = (transparent!75); color(30.6bp) = (transparent!59); color(32.5bp) = (transparent!40);
-	color(34.4bp) = (transparent!21); color(36.2bp) = (transparent!4); color(38bp) = (transparent!0);
-	color(62bp) = (transparent!0); color(63.8bp) = (transparent!4); color(65.6bp) = (transparent!21);
-	color(67.5bp) = (transparent!40); color(69.4bp) = (transparent!59); color(71.25bp) = (transparent!75);
-	color(73bp) = (transparent!89); color(75bp) = (transparent!100); color(100bp) = (transparent!100)
-}
-\pgfdeclarefading { __dnd_chapterRuleFade } { \pgfuseshading { __dnd_chapterRuleShade } }
-%% the rule's lower lines: fading in over the outer half (the left one, then the right one, mirrored)
-\pgfdeclarehorizontalshading { __dnd_chapterLowerShadeLeft } { 100bp }
-{
-	color(0bp) = (transparent!100); color(25bp) = (transparent!100); color(29.2bp) = (transparent!89);
-	color(37.5bp) = (transparent!59); color(45.8bp) = (transparent!21); color(54.2bp) = (transparent!6);
-	color(62.5bp) = (transparent!0); color(100bp) = (transparent!0)
-}
-\pgfdeclarefading { __dnd_chapterLowerFadeLeft } { \pgfuseshading { __dnd_chapterLowerShadeLeft } }
-\pgfdeclarehorizontalshading { __dnd_chapterLowerShadeRight } { 100bp }
-{
-	color(0bp) = (transparent!0); color(37.5bp) = (transparent!0); color(45.8bp) = (transparent!6);
-	color(54.2bp) = (transparent!21); color(62.5bp) = (transparent!59); color(70.8bp) = (transparent!89);
-	color(75bp) = (transparent!100); color(100bp) = (transparent!100)
-}
-\pgfdeclarefading { __dnd_chapterLowerFadeRight } { \pgfuseshading { __dnd_chapterLowerShadeRight } }
-%% the hook's spike, from its point upwards: opaque up to the line, then fading out quickly, as the books show little
-%% more of it than a tick
-\pgfdeclareverticalshading { __dnd_chapterSpikeShade } { 100bp }
-{
-	color(0bp) = (transparent!0); color(41bp) = (transparent!0); color(45bp) = (transparent!30);
-	color(49bp) = (transparent!60); color(53bp) = (transparent!85); color(56bp) = (transparent!95);
-	color(60bp) = (transparent!100); color(100bp) = (transparent!100)
-}
-\pgfdeclarefading { __dnd_chapterSpikeFade } { \pgfuseshading { __dnd_chapterSpikeShade } }
-%% the hook's line: opaque for its first third, then fading out away from the label
-\pgfdeclarehorizontalshading { __dnd_chapterHookLineShade } { 100bp }
-{
-	color(0bp) = (transparent!0); color(40.2bp) = (transparent!0); color(45.6bp) = (transparent!11);
-	color(50.9bp) = (transparent!28); color(56.3bp) = (transparent!44); color(61.7bp) = (transparent!64);
-	color(67bp) = (transparent!82); color(72.4bp) = (transparent!93); color(75bp) = (transparent!100);
-	color(100bp) = (transparent!100)
-}
-\pgfdeclarefading { __dnd_chapterHookLineFade } { \pgfuseshading { __dnd_chapterHookLineShade } }
 % \end{noindent}
 \ExplSyntaxOff

@@ -108,18 +108,8 @@
 	      ]
 	\RpgEmphSpellString{#2}
 }
-\tikzset{
-spell~star/pinch/.initial=0.15,
-pics/spell~star/.style={code={
-		\def\p{\pgfkeysvalueof{/tikz/spell~star/pinch}}
-		\path[pic~actions]
-		(0,1)  .. controls (\p,\p)   .. (1,0)
-		.. controls (\p,-\p)  .. (0,-1)
-		.. controls (-\p,-\p) .. (-1,0)
-		.. controls (-\p,\p)  .. cycle;
-	}},
-}
-%% The star which marks a spell, with the spell's level (#1) in it; a cantrip (level 0) is just the star
+%% The star which marks a spell, with the spell's level (#1) in it; a cantrip (level 0) is just the star. The star is
+%% drawn in drawings/spell-star.theme.tex
 \cs_set_protected:Npn \__dnd_spell_symbol:n #1
 {
 	%% the star is taller than a line: \smash stops it pushing the line away from the one above

@@ -1,0 +1,18 @@
+%% The four-pointed star which marks a spell in a statblock (placed by statblock/spells.theme.tex): four curves between
+%% its points, each pulled in towards the centre (pinch: how far the curves' control points sit from the centre, as a
+%% fraction of the star's radius, so the smaller, the thinner the points)
+\ExplSyntaxOn
+% \begin{noindent}
+\tikzset{
+spell~star/pinch/.initial=0.15,
+pics/spell~star/.style={code={
+		\def\p{\pgfkeysvalueof{/tikz/spell~star/pinch}}
+		\path[pic~actions]
+		(0,1)  .. controls (\p,\p)   .. (1,0)
+		.. controls (\p,-\p)  .. (0,-1)
+		.. controls (-\p,-\p) .. (-1,0)
+		.. controls (-\p,\p)  .. cycle;
+	}},
+}
+% \end{noindent}
+\ExplSyntaxOff

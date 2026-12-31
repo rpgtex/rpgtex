@@ -1,0 +1,5 @@
+%% The rule (\RpgRule), registered with \RpgThemeRule, which core draws across the line: a faint line, curling up at its
+%% left end, and down and back at its right end
+\RpgThemeRule{
+	\draw[color=RulerColor,line width=1pt,opacity=0.5, line join=round] (15pt,0) arc[start angle=90, end angle=180, x radius = 15pt, y radius = 5pt] -- (0,0)--++(\linewidth,0) arc[start angle=90, end angle = 180, x radius = 30pt, y radius = 5pt] arc[start angle=0, end angle = 90, y radius = 5pt, x radius = 10pt];
+}

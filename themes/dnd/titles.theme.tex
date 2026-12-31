@@ -10,37 +10,19 @@
 }
 
 % Part
+%% The part page's badge, which differs between the books (drawn in drawings/titles.theme.tex)
+\ExplSyntaxOn
+% \begin{noindent}
 \DeclareDocumentCommand\RpgThemeSetPHBParts{}
 {
-	\DeclareDocumentCommand\RpgThemePartPageTikz{}
-	{
-		\def\radius{0.18\paperwidth}
-		\def\overset{7}
-		\begin{tikzpicture}
-			\draw[line width=3pt,TitleGold,fill=BrTan] (0,0) ++ ({-\radius*cos(\overset)},{8pt}) arc ({180-\overset}:{360+\overset}:\radius)--cycle;
-		\end{tikzpicture}
-	}
+	\DeclareDocumentCommand\RpgThemePartPageTikz{} { \__dnd_drawPartBadgePHB: }
 }
 \DeclareDocumentCommand\RpgThemeSetDMGParts{}
 {
-	\DeclareDocumentCommand\RpgThemePartPageTikz{}
-	{
-		\def\w{0.18\paperwidth}
-		\def\h{0.12\paperwidth}
-		\def\p{0.08\paperwidth}
-		\def\f{0.3}
-		\begin{tikzpicture}
-			\draw[line width=3pt,ContourGray!30!black,fill=BrTan] (-\w,0)--(\w,0)--(\w,-\h)--(0,{-(\h + \p)})--(-\w,-\h)--cycle;
-
-			\node (A) at ({-\w+\f*\w},{-\h - \f*\p}){};
-			\node (B) at ({\w-\f*\w},{-\h - \f*\p}){};
-			\draw[line width=3pt,ContourGray!30!black] (A) to[out=-20,in=-160] (B);
-			\draw[line width=2.1pt,ContourGray] (A) to[out=-20,in=-160] (B);
-
-			\draw[line width=2.1pt,ContourGray] (-\w,0)--(\w,0)--(\w,-\h)--(0,{-(\h + \p)})--(-\w,-\h)--cycle;
-		\end{tikzpicture}
-	}
+	\DeclareDocumentCommand\RpgThemePartPageTikz{} { \__dnd_drawPartBadgeDMG: }
 }
+% \end{noindent}
+\ExplSyntaxOff
 
 \RpgThemeSetPHBParts{}
 \RpgThemePartPage
@@ -58,20 +40,15 @@
 }
 
 
-\usetikzlibrary {shadows}
 \ExplSyntaxOn
 % \begin{noindent}
 
 \RpgThemeTitleCover
 {
-	\def\w{0.3\paperwidth}
-	\def\h{0.005\paperwidth}
 	\RpgPut[0.9\paperwidth](t){0.5 \paperwidth}{\paperheight-3cm}{ \RpgContourIfDifferent[inner=TitleInner,outer=TitleOuter,style=\RpgFontTitle]{\RpgGetTitle*}
-		% %%fancy red diamond
+		%% the red diamond beneath the title (drawn in drawings/titles.theme.tex)
 		\begin{center}
-			\begin{tikzpicture}
-				\fill[red,circular~ glow={fill=black!80!red}] (0,0)--++(\w,-\h)--++(-\w,-\h)--++(-\w,\h)--cycle;
-			\end{tikzpicture}
+			\__dnd_drawTitleDiamond:
 		\end{center}
 	}
 

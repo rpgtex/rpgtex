@@ -100,3 +100,17 @@
 		rounded corners,
 	}
 }
+
+%% The filigree box's style, replaced rather than added to, so as to drop the default theme's 2pt of padding inside the
+%% frame, which dnd's boxes do not have (the filigree itself is drawn in drawings/filigree.theme.tex). In expl3 syntax
+%% for the core's \rpg_Filigree:
+\ExplSyntaxOn
+% \begin{noindent}
+\tcbset{
+	rpgfiligree/.style={
+		overlay = { \rpg_Filigree: },
+		frame~hidden,
+	}
+}
+% \end{noindent}
+\ExplSyntaxOff
