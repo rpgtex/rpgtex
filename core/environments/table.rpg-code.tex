@@ -191,10 +191,11 @@
 	\use:e { \exp_not:N \begin{#1} {\exp_not:V \__rpg_tableWidth} {\exp_not:V \__rpg_tablePreamble} }
 }
 
-%% The body font, and the row colours
+%% The body font, the rows' height (the table-row-stretch length), and the row colours
 \cs_new_protected:Npn \__rpg_tableBodyStyle:
 {
 	\RpgFontTableBody
+	\exp_args:NNV \renewcommand \arraystretch \__rpg_TableRowStretch
 	\exp_args:NNee \rowcolors {1} {\__rpg_tableOddColor} {\__rpg_tableEvenColor}
 }
 

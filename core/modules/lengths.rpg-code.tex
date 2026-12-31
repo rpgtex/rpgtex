@@ -59,6 +59,8 @@
 	\RpgThemeTLKey		{ragged-right}	{\__rpg_RaggedRight}	{}
 	%% as \linespread takes it
 	\RpgThemeTLKey		{line-spread}	{\__rpg_LineSpread}	{}
+	%% the height of RpgTable's rows, as \arraystretch takes it (a multiple of the table text's leading)
+	\RpgThemeTLKey		{table-row-stretch}	{\__rpg_TableRowStretch}	{1}
 
 	\RpgThemeCodeKey	{hmargin}		{ \tl_put_right:Nn \__rpg_Geometry { hmargin = {#1}, } }
 	\RpgThemeCodeKey	{top}			{ \tl_put_right:Nn \__rpg_Geometry { top = {#1}, } }
@@ -106,6 +108,7 @@
 		par-skip     = 0pt plus 1pt,	% LaTeX's own
 		ragged-right = 0pt plus 1em,
 		line-spread  = 1,
+		table-row-stretch = 1,
 		hmargin      = .65in,	% left and right margins
 		top          = .4in,	% top of the page to the top of the text
 		bottom       = .75in,	% bottom of the text to the bottom of the page
