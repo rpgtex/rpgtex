@@ -1,0 +1,68 @@
+\ExplSyntaxOn
+% \begin{noindent}
+
+%% A species as in the 2024 books: its name as a subsection, its description, then its traits. The traits begin with
+%% \traits[keys], which prints their header: the ruled heading (Dwarf Traits), the creature type, size and speed in the
+%% spell grid's style, and the line introducing the traits. The traits follow, as \subparagraph run-ins. The keys are
+%% given to \traits (they describe what it prints); the environment's own options set them too, but aren't documented
+\RpgThemeNewRuleEnv{Species}
+\RpgSpeciesAddProperty	{type}		{\__dnd_speciesType}	{\RpgString{default/species-type}}
+\RpgSpeciesAddProperty	{size}		{\__dnd_speciesSize}	{\RpgString{default/size}}
+\RpgSpeciesAddProperty	{speed}		{\__dnd_speciesSpeed}	{\RpgString{default/species-speed}}
+\RpgSpeciesAddProperty	{article}	{\__dnd_speciesArticle}	{\RpgString{default/species-article}} %% `an' for an Elf
+\RpgSpeciesAddProperty	{intro}		{\__dnd_speciesIntro}	{} %% replaces the line introducing the traits
+
+\RpgThemeSpeciesFormat
+{
+	\subsection{#1}
+	\tl_set:Nn \__dnd_speciesName {#1}
+	\bool_set_false:N \__dnd_speciesTraitsSeen
+	\cs_set_eq:NN \traits \__dnd_speciesTraits	%% only within the environment
+	#2
+	\bool_if:NF \__dnd_speciesTraitsSeen { \msg_warning:nnn {rpg} {species-no-traits} {#1} }
+}
+
+
+%%%%%%%%% Helpers
+%% created only once, as the theme can be loaded again in the same document
+\tl_clear_new:N \__dnd_speciesName
+\bool_if_exist:NF \__dnd_speciesTraitsSeen { \bool_new:N \__dnd_speciesTraitsSeen }
+
+%% \traits within a species: sets the keys it is given, then prints the traits' header
+%% Arguments: #1 the keys
+\DeclareDocumentCommand \__dnd_speciesTraits { O{} }
+{
+	\keys_set:nn { rpg/rule/RpgSpecies } {#1}
+	\bool_set_true:N \__dnd_speciesTraitsSeen
+	\RpgRuledHeading{ \RpgString{species/traits-heading}{\__dnd_speciesName} }
+
+	%% boxed, as the spell grid is, so that it is never split across columns
+	\vbox
+	{
+		\begin{description}
+			[
+				nosep,
+				labelsep	= \__rpg_SpaceDim,
+				font		= {\RpgFontSpellHeader\bfseries},
+				leftmargin	= 1em
+			]
+			\RpgFontSpellHeader
+			\item [ \RpgString{species/type}\RpgString{label-separator} ] \__dnd_speciesType
+			\item [ \RpgString{species/size}\RpgString{label-separator} ] \__dnd_speciesSize
+			\item [ \RpgString{species/speed}\RpgString{label-separator} ] \__dnd_speciesSpeed
+		\end{description}
+	}
+	\vspace{\__dnd_EntrySkip}
+
+	\noindent
+	\tl_if_empty:NTF \__dnd_speciesIntro
+		{ \RpgString{species/intro}{\__dnd_speciesArticle}{\__dnd_speciesName} }
+		{ \__dnd_speciesIntro }
+	\par
+}
+
+\msg_set:nnn {rpg} {species-no-traits}
+	{The~species~`#1'~has~no~\iow_char:N\\traits,~so~no~traits~header~was~printed}
+
+% \end{noindent}
+\ExplSyntaxOff

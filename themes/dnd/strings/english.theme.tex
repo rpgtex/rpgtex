@@ -27,6 +27,9 @@
 \RpgStringDeclare{default/spell-range}{Self}
 \RpgStringDeclare{default/components}{V,~S,~M}
 \RpgStringDeclare{default/duration}{Instantaneous}
+\RpgStringDeclare{default/species-type}{Humanoid}
+\RpgStringDeclare{default/species-speed}{30 feet}
+\RpgStringDeclare{default/species-article}{a} % before the species' name in species/intro: `an' for an Elf
 \RpgStringDeclare{default/mythic-trait}[1]{If #1 would be reduced to 0 Hit Points, it instead regains all its Hit Points and ends all conditions on itself.} % #1: the creature's name
 
 
@@ -201,6 +204,13 @@
 \RpgStringDeclare{feat/fighting-style-prereq}{Fighting Style Feature}
 \RpgStringDeclare{feat/general-prereq}{Level 4+}
 \RpgStringDeclare{feat/epic-prereq}{Level 19+}
+
+%% Species
+\RpgStringDeclare{species/traits-heading}[1]{#1 Traits} % #1: the species' name
+\RpgStringDeclare{species/type}{Creature Type}
+\RpgStringDeclare{species/size}{Size}
+\RpgStringDeclare{species/speed}{Speed}
+\RpgStringDeclare{species/intro}[2]{As #1 #2, you have these special traits.} % #1: the article (default/species-article), #2: the species' name
 
 
 %% Items: `Weapon (Any Sword), Rare (Requires Attunement by a Paladin)'. The rarity, type and attunement are the author's text
