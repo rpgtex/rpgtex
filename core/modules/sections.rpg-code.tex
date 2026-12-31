@@ -109,5 +109,30 @@
 \cs_new:Npn \__rpg_ChapterMarkText:nn #1#2 { \RpgChapterLabel{#1}\RpgString{label-separator}\ #2 }
 %% for \RpgThemeReset
 \cs_new_eq:NN \__rpg_DefaultChapterMarkText:nn \__rpg_ChapterMarkText:nn
+
+%% In one column, the chapter head is boxed as \@topnewpage boxes it in two, and the text below it starts as a column
+%% does, so that a chapter sits at the same height either way (unboxed, it gains \topskip and an interline gap).
+%% titlesec's \ttl@mkchap is wrapped, since it rebuilds \@makechapterhead at every \titleformat{\chapter}. It is an
+%% internal, so if a titlesec update removes it, chapters are left unboxed, with a warning
+\msg_new:nnn { rpg } { no-ttl-mkchap } {titlesec~no~longer~defines~\iow_char:N\\ttl@mkchap,~so~in~one~column~chapter~
+	headings~sit~lower~than~in~two.}
+\cs_if_exist:cTF { ttl@mkchap }
+{
+	\cs_new_eq:Nc \__rpg_makeChapterHead:nnnnnnn { ttl@mkchap }
+	\cs_set_protected:cpn { ttl@mkchap } #1#2#3#4#5#6#7
+	{
+		\legacy_if:nTF { @twocolumn }
+			{ \__rpg_makeChapterHead:nnnnnnn {#1} {#2} {#3} {#4} {#5} {#6} {#7} }
+			{ \__rpg_boxChapterHead:n { \__rpg_makeChapterHead:nnnnnnn {#1} {#2} {#3} {#4} {#5} {#6} {#7} } }
+	}
+}
+{
+	\msg_warning:nn { rpg } { no-ttl-mkchap }
+}
+\cs_new_protected:Npn \__rpg_boxChapterHead:n #1
+{
+	\vbox { \hsize \textwidth \use:c { @parboxrestore } #1 }
+	\tex_prevdepth:D \dim_eval:n { \baselineskip - \topskip }
+}
 % \end{noindent}
 \ExplSyntaxOff

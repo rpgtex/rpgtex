@@ -19,6 +19,14 @@
 		{ \RpgFontChapter } % before-code
 		[ \__dnd_chapterRule: ] % after-code
 
+	%% an empty label line, so that the name sits where a numbered chapter's does, as in the books' index
+	\titleformat {name = \chapter, numberless} [display]
+		{ \centering } % format
+		{ \RpgFontChapterLabel \strut } % label
+		{ 2.6bp } % sep
+		{ \RpgFontChapter } % before-code
+		[ \__dnd_chapterRule: ] % after-code
+
 	\titlespacing* {\chapter}
 		{ 0pt }  % left
 		{ 0pt }  % before-sep
