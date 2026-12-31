@@ -2,9 +2,10 @@
 % \begin{noindent}
 
 %% A species as in the 2024 books: its name as a subsection, its description, then its traits. The traits begin with
-%% \traits[keys], which prints their header: the ruled heading (Dwarf Traits), the creature type, size and speed in the
-%% spell grid's style, and the line introducing the traits. The traits follow, as \subparagraph run-ins. The keys are
-%% given to \traits (they describe what it prints); the environment's own options set them too, but aren't documented
+%% \speciestraits[keys], which prints their header: the ruled heading (Dwarf Traits), the creature type, size and speed
+%% in the spell grid's style, and the line introducing the traits. The traits follow, as \subparagraph run-ins. The keys
+%% are given to \speciestraits (they describe what it prints); the environment's own options set them too, but aren't
+%% documented
 \RpgThemeNewRuleEnv{Species}
 \RpgSpeciesAddProperty	{type}		{\__dnd_speciesType}	{\RpgString{default/species-type}}
 \RpgSpeciesAddProperty	{size}		{\__dnd_speciesSize}	{\RpgString{default/size}}
@@ -17,7 +18,7 @@
 	\subsection{#1}
 	\tl_set:Nn \__dnd_speciesName {#1}
 	\bool_set_false:N \__dnd_speciesTraitsSeen
-	\cs_set_eq:NN \traits \__dnd_speciesTraits	%% only within the environment
+	\cs_set_eq:NN \speciestraits \__dnd_speciesTraits	%% only within the environment
 	#2
 	\bool_if:NF \__dnd_speciesTraitsSeen { \msg_warning:nnn {rpg} {species-no-traits} {#1} }
 }
@@ -28,7 +29,7 @@
 \tl_clear_new:N \__dnd_speciesName
 \bool_if_exist:NF \__dnd_speciesTraitsSeen { \bool_new:N \__dnd_speciesTraitsSeen }
 
-%% \traits within a species: sets the keys it is given, then prints the traits' header
+%% \speciestraits within a species: sets the keys it is given, then prints the traits' header
 %% Arguments: #1 the keys
 \DeclareDocumentCommand \__dnd_speciesTraits { O{} }
 {
@@ -62,7 +63,7 @@
 }
 
 \msg_set:nnn {rpg} {species-no-traits}
-	{The~species~`#1'~has~no~\iow_char:N\\traits,~so~no~traits~header~was~printed}
+	{The~species~`#1'~has~no~\iow_char:N\\speciestraits,~so~no~traits~header~was~printed}
 
 % \end{noindent}
 \ExplSyntaxOff
