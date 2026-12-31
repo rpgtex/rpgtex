@@ -5,21 +5,26 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 %% Individual colours can be modified by the usual \colorlet syntax
-%% We also provide a basic interface to bulk-change the 'coupled colours'
 
-\colorlet {ThemeColor}	{white!60!black}	% A general colour which many elements inherit from.
-\colorlet {TipColor}	{ThemeColor}		% Tip background
-\colorlet {SidebarColor}{ThemeColor}		% Sidebar background
-\colorlet {TableColor}  {ThemeColor}		% Table even row background
+\colorlet {ThemeColor}	{white!60!black}	%% the colour which the theme's linked colours follow
+\colorlet {TipColor}	{white!60!black}	%% Tip background
+\colorlet {SidebarColor}{white!60!black}	%% Sidebar background
+\colorlet {TableColor}  {white!60!black}	%% Table even row background
 
-% Assign a new value to all the co-varying elements
-%%If you don't want to co-vary all elements at once, manually use colorlet on the elements to change color
+%% Sets ThemeColor, and every colour the theme links to it
+%% Arguments:	#1 The colour
 \NewDocumentCommand {\RpgSetThemeColor} { m }
 {
-	\colorlet {ThemeColor}  {#1}
-	\colorlet {TipColor}	{#1}
-	\colorlet {SidebarColor}{#1}
-	\colorlet {TableColor}  {#1}
+	\colorlet {ThemeColor} {#1}
+	\clist_if_empty:NT \__rpg_LinkedColors { \msg_warning:nn { rpg } { no-linked-colors } }
+	\clist_map_inline:Nn \__rpg_LinkedColors { \colorlet {##1} {ThemeColor} }
+}
+
+%% Sets which colours follow ThemeColor (see \RpgSetThemeColor), replacing the theme's previous list
+%% Arguments:	#1 Comma-separated list of colour names
+\NewDocumentCommand {\RpgThemeSetLinkedColors} { m }
+{
+	\clist_gset:Nn \__rpg_LinkedColors {#1}
 }
 
 \colorlet	{PaperColor}		{white}
@@ -29,5 +34,12 @@
 \colorlet	{ContourOuterColor} {white!50!black} % Colour of the outer layer of a contoured text
 \colorlet	{ContourInnerColor} {black}			 % Colour of the inner core of a contoured text
 \colorlet	{SecretColor}		{black!30!white}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Helpers
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\clist_new:N \__rpg_LinkedColors	%% cleared by \RpgThemeReset
+\msg_new:nnn { rpg } { no-linked-colors } {The~theme~links~no~colours~to~ThemeColor,~so~\iow_char:N\\RpgSetThemeColor~
+	changes~nothing~else:~set~colours~such~as~SidebarColor~directly~with~\iow_char:N\\colorlet.}
 % \end{noindent}
 \ExplSyntaxOff

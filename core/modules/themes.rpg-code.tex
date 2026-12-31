@@ -49,7 +49,7 @@
 %% Clears away as much of the previous themes as can be undone, so that a theme starts from a blank canvas: the strings
 %% are reset (see \RpgStringReset); every rule environment loses its properties, and its formats return to the plain
 %% fallback (the name as a subsection, then the body); the rule environments which a theme created are removed;
-%% \RpgRule, the theme's lengths and the chapter mark return to their defaults.
+%% \RpgRule, the theme's lengths and the chapter mark return to their defaults; no colours are linked to ThemeColor.
 %% Commands and colors a theme defines are not undone (nothing records them), but the next theme overrides those it sets
 %% default.cfg calls this, so that every theme (each of which builds on default) starts afresh
 \NewDocumentCommand\RpgThemeReset{}
@@ -58,6 +58,7 @@
 	\__rpg_ruleEnvResetAll:
 	\RpgThemeRule{ \draw (0,0)--++(\linewidth,0); }
 	\__rpg_lengthsReset:
+	\clist_gclear:N \__rpg_LinkedColors
 	\cs_set_eq:NN \__rpg_ChapterMarkText:nn \__rpg_DefaultChapterMarkText:nn
 }
 
