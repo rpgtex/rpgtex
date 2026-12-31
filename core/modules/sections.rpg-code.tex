@@ -107,5 +107,7 @@
 
 %% The default chapter mark (Chapter 3: Name), which \RpgThemeSetChapterMark replaces
 \cs_new:Npn \__rpg_ChapterMarkText:nn #1#2 { \RpgChapterLabel{#1}\RpgString{label-separator}\ #2 }
+%% for \RpgThemeReset
+\cs_new_eq:NN \__rpg_DefaultChapterMarkText:nn \__rpg_ChapterMarkText:nn
 % \end{noindent}
 \ExplSyntaxOff

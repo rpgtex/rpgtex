@@ -6,15 +6,13 @@
 %% The function used to switch themes. Immediately loads in the new overloads, overloading any previous definitions
 %% A theme's .cfg is always read in normal (not expl3) syntax, wherever \RpgSetTheme is called from, and expl3 syntax
 %% is left off afterwards
-%% In the document body, the author may only set a theme named in the preamble (set there, or declared with
-%% \RpgDeclareTheme), since a theme cannot undo everything the one before it did (see \RpgThemeReset), and only the
-%% preamble can load the packages a theme needs. A theme building on another (as dnd builds on default) may always call
-%% it, since it is then called while a theme is being read
+%% In the body, only themes named in the preamble may be set, since only the preamble can load their packages
+%% Arguments:	#1 The theme's name, or the path to its .cfg
 \NewDocumentCommand\RpgSetTheme { m }
 {
 	\bool_if:NTF \__rpg_ThemeScan
 	{
-		%% a theme building on another, while declaring: its preamble part is read, and nothing else is changed
+		%% declaring: read the parent's preamble part, without changing the current theme
 		\int_gincr:N \__rpg_ThemeDepth
 		\__rpg_loadThemeFile:n{#1}
 		\int_gdecr:N \__rpg_ThemeDepth
@@ -29,13 +27,13 @@
 		\__rpg_loadThemeFile:n{#1}
 
 		\int_gdecr:N \__rpg_ThemeDepth
+		\__rpg_applyLengths:
 		\RpgThemePaperColor{PaperColor}
 	}
 }
 
-%% Names themes (a comma-separated list) which the document will switch to in its body, and readies them: the preamble
-%% part of each (and of the themes it builds on) is read, so that the packages it needs are loaded, but the theme
-%% itself is not set
+%% Allows themes to be set in the body, loading their packages without setting them
+%% Arguments:	#1 Comma-separated list of themes
 
 \NewDocumentCommand\RpgDeclareTheme{ m }
 {
@@ -50,16 +48,17 @@
 
 %% Clears away as much of the previous themes as can be undone, so that a theme starts from a blank canvas: the strings
 %% are reset (see \RpgStringReset); every rule environment loses its properties, and its formats return to the plain
-%% fallback (the name as a subsection, then the body); the rule environments which a theme created are removed; and
-%% \RpgRule returns to a plain line.
-%% Commands, colors and layout settings which a theme defines are not undone (nothing records them), but the next
-%% theme overrides whichever of them it sets
+%% fallback (the name as a subsection, then the body); the rule environments which a theme created are removed;
+%% \RpgRule, the theme's lengths and the chapter mark return to their defaults.
+%% Commands and colors a theme defines are not undone (nothing records them), but the next theme overrides those it sets
 %% default.cfg calls this, so that every theme (each of which builds on default) starts afresh
 \NewDocumentCommand\RpgThemeReset{}
 {
 	\RpgStringReset
 	\__rpg_ruleEnvResetAll:
 	\RpgThemeRule{ \draw (0,0)--++(\linewidth,0); }
+	\__rpg_lengthsReset:
+	\cs_set_eq:NN \__rpg_ChapterMarkText:nn \__rpg_DefaultChapterMarkText:nn
 }
 
 \NewDocumentCommand\RpgSetThemePath { m }
@@ -67,9 +66,7 @@
 	\tl_set:Nn \__rpg_ThemePath {#1}
 }
 
-%% Ends a theme's preamble part, in its .cfg: what comes before it (the theme it builds on, and the packages and TikZ
-%% libraries it loads, in \RpgIfPreamble) is read when the theme is declared as well as when it is set, so must be
-%% harmless to read twice; the rest of the theme comes after it, and is not read when the theme is declared
+%% Ends a .cfg's preamble part, which is all \RpgDeclareTheme reads; what comes before it must be safe to read twice
 \cs_new_protected:Npn \RpgThemeBody
 {
 	\int_compare:nNnT { \__rpg_ThemeDepth } = { 1 } { \bool_gset_true:N \__rpg_ThemeBodyFound }
@@ -95,11 +92,11 @@
 
 \int_new:N \__rpg_ThemeDepth	%% the number of theme files being read: above 0, \RpgSetTheme is called by a theme
 
-%% the themes named in the preamble (set there, or declared), which the document body may switch to
+%% the themes the body may switch to
 \clist_new:N \__rpg_NamedThemes
 \tl_new:N \__rpg_themeName
-\bool_new:N \__rpg_ThemeScan			%% true while declaring: \RpgThemeBody then ends the .cfg being read
-\bool_new:N \__rpg_ThemeBodyFound	%% whether the declared theme's own .cfg reached its \RpgThemeBody
+\bool_new:N \__rpg_ThemeScan			%% true while declaring
+\bool_new:N \__rpg_ThemeBodyFound	%% for the missing-marker warning
 
 \cs_new_protected:Npn \__rpg_checkThemeSwitchAllowed:n#1
 {
@@ -109,7 +106,7 @@
 	{
 		\msg_error:nnn {rpg} {theme-in-group} {#1}
 	}
-	%% the name expanded, since the class gives the theme as a variable (\RpgSetTheme{\__rpg_Theme})
+	%% expanded, since the class passes the name as a variable
 	\tl_set:Ne \__rpg_themeName {#1}
 	\int_compare:nNnT { \__rpg_ThemeDepth } = { 0 }
 	{
@@ -157,11 +154,10 @@
 
 \cs_new_protected:Npn\__rpg_declareTheme:n#1
 {
-	%% a theme already named (set, or declared before) is ready already
 	\clist_if_in:NnF \__rpg_NamedThemes {#1}
 	{
 		\clist_gput_right:Nn \__rpg_NamedThemes {#1}
-		%% read at depth 1, so that the themes it builds on are read as a theme's, not named by the author
+		%% depth 1, so that its parents are not named too
 		\bool_gset_true:N \__rpg_ThemeScan
 		\bool_gset_false:N \__rpg_ThemeBodyFound
 		\int_gincr:N \__rpg_ThemeDepth

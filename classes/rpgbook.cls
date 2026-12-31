@@ -25,12 +25,8 @@
 %
 % % Set page geometry.
 \RequirePackage {geometry}
-%% The page's margins and column gap, as the theme sets them (see \RpgThemeLengths)
-\exp_args:NV \geometry \__rpg_Geometry
-%% Paragraph and line spacing, likewise
-\setlength {\parindent}            {\__rpg_ParIndent}
-\setlength {\RaggedRightRightskip} {\__rpg_RaggedRight}
-\setlength {\RaggedRightParindent} {\parindent}
-\exp_args:NV \linespread \__rpg_LineSpread
+%% from here on, lengths are applied whenever a theme is set (see \RpgThemeLengths)
+\bool_gset_true:N \__rpg_LengthsActive
+\__rpg_applyLengths:
 % \end{noindent}
 \ExplSyntaxOff

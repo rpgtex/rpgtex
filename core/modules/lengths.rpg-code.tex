@@ -13,15 +13,21 @@
 
 \renewcommand{\headrulewidth}{0pt}
 
-%% Sets the lengths which the classes give a document's page and text, as keys (par-indent = 9.5bp, top = 1cm). The
-%% classes apply them where they set up the page, before the document's own preamble, so an author's \setlength or
-%% \geometry still wins. The page keys and the geometry key, which passes its contents to \geometry as they are, build
-%% one list, in the order written: as with \geometry, the last setting of a length wins, so a theme overrides the
-%% defaults, and a theme built on another adds to its settings. Values are kept as text, and read only when applied,
-%% so that an em is taken from the body font
+%% Sets the page and text lengths. The author's lengths are applied over every theme's, so that they survive a change
+%% of theme; lengths set with \setlength or \geometry do not, so a new theme looks as it would on its own
+%% Arguments:	#1 Key-value list (par-indent = 9.5bp, top = 1cm, clear)
 \NewDocumentCommand \RpgThemeLengths { m }
 {
-	\keys_set:nn { rpg/lengths } {#1}
+	\int_compare:nNnTF { \__rpg_ThemeDepth } = { 0 }
+	{
+		%% user applied lengths
+		\keyval_parse:nnn { \__rpg_recordAuthorKey:n } { \__rpg_recordAuthorKey:nn } {#1}
+		\__rpg_applyLengths:
+	}
+	{
+		%% Theme applied lengths
+		\tl_gput_right:Nn \__rpg_ThemeLengths { #1, }
+	}
 }
 
 % Set spacing around floats
@@ -42,15 +48,17 @@
 %% Helpers
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-%% The keys of \RpgThemeLengths. The page keys add to \__rpg_Geometry, which the classes give to \geometry
+%% The keys of \RpgThemeLengths. The page keys build \__rpg_Geometry in order, so the last setting wins, as in \geometry
 \tl_new:N \__rpg_Geometry
 \RpgThemeKeys{rpg/lengths}
 {
-	\RpgThemeTLKey		{par-indent}	{\__rpg_ParIndent}	{1em}
+	\RpgThemeTLKey		{par-indent}	{\__rpg_ParIndent}	{}
+	%% the space between paragraphs
+	\RpgThemeTLKey		{par-skip}		{\__rpg_ParSkip}		{}
 	%% how far short of the right margin a ragged line may end
-	\RpgThemeTLKey		{ragged-right}	{\__rpg_RaggedRight}	{0pt plus 1em}
-	%% the distance between lines, as a multiple of the font size's own (as \linespread takes it)
-	\RpgThemeTLKey		{line-spread}	{\__rpg_LineSpread}	{1}
+	\RpgThemeTLKey		{ragged-right}	{\__rpg_RaggedRight}	{}
+	%% as \linespread takes it
+	\RpgThemeTLKey		{line-spread}	{\__rpg_LineSpread}	{}
 
 	\RpgThemeCodeKey	{hmargin}		{ \tl_put_right:Nn \__rpg_Geometry { hmargin = {#1}, } }
 	\RpgThemeCodeKey	{top}			{ \tl_put_right:Nn \__rpg_Geometry { top = {#1}, } }
@@ -58,16 +66,72 @@
 	\RpgThemeCodeKey	{footskip}		{ \tl_put_right:Nn \__rpg_Geometry { footskip = {#1}, } }
 	\RpgThemeCodeKey	{column-sep}	{ \tl_put_right:Nn \__rpg_Geometry { columnsep = {#1}, } }
 	\RpgThemeCodeKey	{geometry}		{ \tl_put_right:Nn \__rpg_Geometry { #1, } }
+	%% handled when the author's keys are recorded
+	\RpgThemeCodeKey	{clear}			{ }
 }
 
-%% The page's defaults, which the classes always had (code keys have none of their own)
-\RpgThemeLengths
+%% Kept as key lists rather than values, so that clear can restore the theme's
+\tl_new:N \__rpg_ThemeLengths
+\tl_new:N \__rpg_AuthorLengths
+%% set by the classes once geometry is loaded, since the first theme is set before then
+\bool_new:N \__rpg_LengthsActive
+
+%% Drops the theme's lengths, so that the next theme starts from the defaults
+\cs_new_protected:Npn \__rpg_lengthsReset:
 {
-	hmargin      = .65in,	% left and right margins
-	top          = .4in,	% top of the page to the top of the text
-	bottom       = .75in,	% bottom of the text to the bottom of the page
-	footskip     = .3in,	% bottom of the text to the bottom of the footer's text
-	column-sep   = .25in,	% between columns
+	\tl_gclear:N \__rpg_ThemeLengths
+}
+
+%% Records an author's key; clear drops only the keys before it
+%% Arguments:	#1 The key
+%%				[#2] Its value
+\cs_new_protected:Npn \__rpg_recordAuthorKey:n #1
+{
+	\str_if_eq:nnTF {#1} {clear}
+		{ \tl_gclear:N \__rpg_AuthorLengths }
+		{ \tl_gput_right:Nn \__rpg_AuthorLengths { #1, } }
+}
+\cs_new_protected:Npn \__rpg_recordAuthorKey:nn #1#2
+{
+	\tl_gput_right:Nn \__rpg_AuthorLengths { #1 = {#2}, }
+}
+
+%% Sets the defaults
+\cs_new_protected:Npn \__rpg_lengthsDefaults:
+{
+	\tl_clear:N \__rpg_Geometry
+	\keys_set:nn { rpg/lengths }
+	{
+		par-indent   = 1em,
+		par-skip     = 0pt plus 1pt,	% LaTeX's own
+		ragged-right = 0pt plus 1em,
+		line-spread  = 1,
+		hmargin      = .65in,	% left and right margins
+		top          = .4in,	% top of the page to the top of the text
+		bottom       = .75in,	% bottom of the text to the bottom of the page
+		footskip     = .3in,	% bottom of the text to the bottom of the footer's text
+		column-sep   = .25in,	% between columns
+	}
+}
+
+%% Applies the defaults, then the theme's lengths, then the author's. In the body, \newgeometry starts a new page
+\cs_new_protected:Npn \__rpg_applyLengths:
+{
+	\bool_if:NT \__rpg_LengthsActive
+	{
+		\__rpg_lengthsDefaults:
+		\keys_set:nV { rpg/lengths } \__rpg_ThemeLengths
+		\keys_set:nV { rpg/lengths } \__rpg_AuthorLengths
+		\RpgIfPreambleTF
+			{ \exp_args:NV \geometry \__rpg_Geometry }
+			{ \exp_args:NV \newgeometry \__rpg_Geometry }
+		\setlength {\parindent}            {\__rpg_ParIndent}
+		\setlength {\parskip}              {\__rpg_ParSkip}
+		\setlength {\RaggedRightRightskip} {\__rpg_RaggedRight}
+		\setlength {\RaggedRightParindent} {\parindent}
+		\exp_args:NV \linespread \__rpg_LineSpread
+		\RpgIfPreambleTF {} { \selectfont }
+	}
 }
 % \end{noindent}
 \ExplSyntaxOff
