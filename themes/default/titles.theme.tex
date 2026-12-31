@@ -125,6 +125,13 @@
 		{ \wordsep } % sep
 		{  } % before-code
 
+		%% the same without the label, set explicitly so that a numberless format from an earlier theme doesn't remain
+		\titleformat {name = \chapter, numberless}
+		{ \RpgFontChapter } % format
+		{} % label
+		{ 0pt } % sep
+		{} % before-code
+
 		\titlespacing* {\chapter}
 		{ 0pt }  % left
 		{ .3ex }  % before-sep

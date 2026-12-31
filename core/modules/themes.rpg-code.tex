@@ -51,7 +51,7 @@
 %% fallback (the name as a subsection, then the body); the rule environments which a theme created are removed;
 %% \RpgRule, the theme's lengths and the chapter mark return to their defaults; no colours are linked to ThemeColor;
 %% numbered and description lists lose the theme's settings (each \setlist replaces the last for its list, so an empty
-%% one clears them; bulleted lists keep the core's).
+%% one clears them; bulleted lists keep the core's); \tableofcontents is the class's again, in multitoc's two columns.
 %% Commands and colors a theme defines are not undone (nothing records them), but the next theme overrides those it sets
 %% default.cfg calls this, so that every theme (each of which builds on default) starts afresh
 \NewDocumentCommand\RpgThemeReset{}
@@ -64,6 +64,8 @@
 	\cs_set_eq:NN \__rpg_ChapterMarkText:nn \__rpg_DefaultChapterMarkText:nn
 	\setlist [enumerate] {}
 	\setlist [description] {}
+	\cs_set_eq:NN \tableofcontents \__rpg_DefaultTableOfContents
+	\cs_if_exist:NT \multicolumntoc { \renewcommand \multicolumntoc {2} }
 }
 
 \NewDocumentCommand\RpgSetThemePath { m }
@@ -96,6 +98,8 @@
 										with~\iow_char:N\\RpgThemeBody.}
 
 \int_new:N \__rpg_ThemeDepth	%% the number of theme files being read: above 0, \RpgSetTheme is called by a theme
+
+\cs_new_eq:NN \__rpg_DefaultTableOfContents \tableofcontents	%% the class's, which \RpgThemeReset restores
 
 %% the themes the body may switch to
 \clist_new:N \__rpg_NamedThemes
