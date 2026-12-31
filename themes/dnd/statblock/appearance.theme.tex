@@ -4,10 +4,13 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 %% The appearance of the box which wraps each statblock
-%% \RpgStatLegacyMode replaces it with the legacy appearance
+%% NONSTANDARD, purely for speed: tcolorbox does not draw the background or the frame's lines (its usual keys for them,
+%% arc, rounded corners, colframe and borderline, are not used). \__dnd_statFrame:n draws them all in one pass instead
+%% (see the end of this file), which is about twice as quick, and holds their shape and sizes: change them there.
+%% boxrule stays, as it sets how far the text is from the edge
 \tcbset{rpgstatbox/.style={
-		enhanced jigsaw,
-		opacityback= 0.8,
+		enhanced,
+		frame code       = { \csname __dnd_statFrame:n\endcsname {1} },
 		before skip      = 6pt plus 3pt minus 3pt,
 		boxrule          = 2pt,
 		parbox           = false,
@@ -17,15 +20,16 @@
 		left             = 2pt,
 		right            = 2pt,
 		bottom           = 7pt,
-		rounded corners,
-		arc=2mm,
 		% oversize         = 0pt,
 		colback          = StatblockBackground,
 		colbacktitle     = StatblockBackground,
-		colframe         = StatblockFrame,
 		fontupper        = \RpgFontStatBlockBody,
 		fontlower        = \RpgFontStatBlockBody,
+		interior code    = {},
 	}}
+
+%% The filigree replaces the statblock's frame: only the background is drawn, with square corners (see above)
+\tcbset{rpgstatfiligree/.style={rpgfiligree, frame code = { \csname __dnd_statFrame:n\endcsname {0} } }}
 
 %% The optional argument is used by the statblock to add the filigree frame
 \DeclareTColorBox {RpgStatBox} { O{}} {rpgstatbox, #1}
@@ -77,19 +81,19 @@
 	{
 		\colorlet{StatblockFrame}{\tl_use:N \__dnd_statFrameColor}
 	}
-	\RpgSetThemeColor{StatblockRule!25!white}
+	\colorlet{TableColor}{StatblockRule!25!white}
 
 	% change filigree color to
 	\tl_clear:N\__dnd_statBoxOptions
 	\bool_if:NTF{\__dnd_statFiligreeOutline}
 	{
 		\colorlet{FiligreeColor}{StatblockFrame}
-		\tl_set:Ne\__dnd_statBoxOptions{rpgfiligree}
+		\tl_set:Nn\__dnd_statBoxOptions{rpgstatfiligree}
 	}
 	{
 		\bool_if:NT{\__dnd_statFiligree}
 		{
-			\tl_set:Ne\__dnd_statBoxOptions{rpgfiligree}
+			\tl_set:Nn\__dnd_statBoxOptions{rpgstatfiligree}
 		}
 	}
 }
@@ -97,41 +101,41 @@
 
 %%Core stat environments
 
-% Title and Italicized text appearing immediately afterwards
-\dim_if_exist:NF \__dnd_statSourceWidth { \dim_new:N \__dnd_statSourceWidth }
+% Title (with the source, if any, at the right of its line), the rule, and the italic subtitle
 \DeclareDocumentCommand {\RpgStatTitle} {m}
 {
 	\vspace{3pt}
-	\ignorespaces\noindent	{\RpgFontStatBlockTitle #1}
+	\group_begin:
+	%% the title font holds to the end of the paragraph, so that a name too long for one line is spaced for its size
+	\RpgFontStatBlockTitle
+	%% a name too long for one line is ragged, not justified
+	\skip_set:Nn \rightskip { 0pt plus 1fil }
+	\ignorespaces\noindent #1
+	\tl_if_empty:eF{\__dnd_statSource}
+	{
+		%% the source sits at the right of the name's line if it fits there (at least 1em from the name), and otherwise at
+		%% the right of a line of its own below (the TeXbook's trick for a signature at the end of a paragraph). The \hfill
+		%% glue outstretches the ragged \rightskip, so the source is flush right; it is boxed, so it is never split
+		\unskip \nobreak \hfill \penalty 50 \hskip 1em \hbox{} \nobreak \hfill
+		\hbox:n { \normalfont \RpgFontStatBlockBody \textit{\RpgString{book-origin}{\__dnd_statSource}} }
+		\skip_zero:N \parfillskip
+		\int_zero:N \finalhyphendemerits
+	}
+	\par
+	\group_end:
+	\RpgStatLine
 
 	%% not e-expanded: the parts are typed by the author, and fragile commands break when stored expanded
 	\tl_set:Nn \__dnd_statSubtitle { \RpgString{subtitle}{\__dnd_statSize}{\__dnd_statType}{\__dnd_statAlignment} }
 
-
-	\tl_if_empty:eF{\__dnd_statSource}
+	%% the string holds \RpgJoin, so it is only blank once evaluated
+	\__rpg_TextIfBlank:nF { \__dnd_statSubtitle }
 	{
-		%% the source takes its natural width (at most half the line), and the subtitle the rest, less a gap between them
-		\hbox_set:Nn \l_tmpa_box { \textit{\RpgString{book-origin}{\__dnd_statSource}} }
-		\dim_set:Nn \__dnd_statSourceWidth { \dim_min:nn { \box_wd:N \l_tmpa_box } { 0.5\linewidth } }
-		\par \noindent\begin{minipage}[t]{ \dim_eval:n { \linewidth - \__dnd_statSourceWidth - 1em } }
-			}
-			%% purified: the string holds \RpgJoin, which is only blank once evaluated
-			\tl_if_blank:eF { \text_purify:n { \__dnd_statSubtitle } }
-			{
-				\begin {hangingpar}
-				%% \strut: the rule below is pulled up into the depth of the last line, so that depth must not depend on the
-				%% letters (a last line without descenders, such as `neutre', ran into the rule). After \textit, so that it is on the
-				%% last line, and keeps the italic correction
-				\RaggedRight \textit {\__dnd_statSubtitle} \strut
-				\end {hangingpar}
-			}
-			\tl_if_empty:eF{\__dnd_statSource}
-			{
-		\end{minipage}
-		\hfill
-		\begin{minipage}[t]{\__dnd_statSourceWidth}
-			\raggedleft \textit{\RpgString{book-origin}{\__dnd_statSource}} \strut %% \strut: as for the subtitle
-		\end{minipage}
+		\begin {hangingpar}
+		%% \strut: so that the space below the subtitle does not depend on the letters of its last line (one without
+		%% descenders, such as `neutre', sat closer to what follows). After the subtitle, so that it is on the last line
+		\RaggedRight \RpgFontStatBlockNote {\__dnd_statSubtitle} \strut
+		\end {hangingpar}
 	}
 }
 
@@ -141,114 +145,399 @@
 	%% the statblock's \parskip is for its body text: the header is spaced by hand
 	\skip_zero:N \parskip
 	\RpgStatTitle{#1}
-	\RpgStatLine
-	\__dnd_stat_basics:
-	\RpgStatLine
-	\__dnd_stat_ability_scores:
-	\RpgStatLine
-	\__dnd_stat_details:
-	\RpgStatLine
-	\skip_set_eq:NN \parskip \__dnd_statParSkip
+	\par
 	\vspace{4pt}
+	%% a twocolumn statblock splits into columns here, below the title, the rule and the subtitle
+	\__dnd_statColumnsBegin:
+	\__dnd_stat_basics:
+	\__dnd_stat_ability_scores:
+	\vspace{6.25pt}
+	\__dnd_stat_details:
+	\skip_set_eq:NN \parskip \__dnd_statParSkip
+	%% the space below the header is an \addvspace (\vspace ends with an empty skip, so that it is never merged), and
+	%% comes last: the header switches to the body font (whose \color would come between them) and forbids a page break
+	%% here first. Then \RpgStatSection's \addvspace merges with it, and the first heading is as far below the header as
+	%% the others are below the text
+	\RpgFontStatBlockBody
+	\nopagebreak
+	\addvspace{6pt}
 }
 
-%% BASIC BLOCK -- HP / AC / etc.
+%% BASIC BLOCK -- AC and HP on the left, initiative on the right (from the middle of the line), then speed across the
+%% line
 \cs_set_protected_nopar:Npn \__dnd_stat_basics:
 {
+	\group_begin:
+	\noindent
+	\color{StatblockHeading}
+	\__dnd_statHalf:nn { 0.5\linewidth - 0.5em }
 	{
-			\color{StatblockHeading}
-			\noindent
-			\begin{tabularx}{\linewidth}{lXlX}
-				\textbf{\RpgString{ac-label}}       & \RaggedRight\noindent \__dnd_statAC
-													&
-				\textbf{\RpgString{speed-label}}	& \RaggedRight\noindent \__dnd_statSpeed
-				\\
-				\textbf{\RpgString{hp-label}}		& \RaggedRight\noindent \exp_args:Ne\RpgDice{\__dnd_statHP}
-													&
-				\textbf{\RpgString{initiative-label}}	& \RaggedRight\noindent \__dnd_statInitiativeBonus
-			\end{tabularx}
+		\__dnd_statEntry:nn { ac-label } { \__dnd_statAC }
+		\par
+		\__dnd_statEntry:nn { hp-label } { \exp_args:Ne \RpgDice{\__dnd_statHP} }
+	}
+	\hfill
+	\__dnd_statHalf:nn { 0.5\linewidth - 0.5em }
+	{
+		\__dnd_statEntry:nn { initiative-label }
+		{
+			\__dnd_statInitiativeBonus
+			\tl_if_empty:NF \__dnd_statInitiativeScore { \c_space_tl ( \__dnd_statInitiativeScore ) }
 		}
-}
-%% ABILITY SCORE BLOCK
-%%Formatters for ability table
-
-\cs_set:Npn \__dnd_format_mod_labels:n #1
-{
-	\rotatebox[origin=c]{90}{\RpgFontStatBlockTitle\scriptsize \hspace{0.1cm} #1 \hspace{0.1cm}}
-}
-\cs_set:Npn \__dnd_format_stat_titles:nn #1#2 {
-	%% \leavevmode starts the paragraph before the font's \color: otherwise the colour lands in vertical mode at the top
-	%% of the (p-type) cell, and the cell drops a line below the row.
-	%% In a Y cell, \linewidth is the width of the column: a title too wide for its column is shrunk to fit, rather than wrapping
-	&\leavevmode\RpgFontStatBlockTitle \normalsize\maxsizebox{\linewidth}{!}{\RpgString{score-and-modifier}{#1}{#2}}
+	}
+	\par
+	%% the boxes are one line to TeX, as deep as the rest of the taller box, so TeX would set the speed just below them.
+	%% The last line of each box ends with a \strut, and we are now at the bottom of that strut: giving TeX the strut's
+	%% depth as the depth of the last line puts the speed a normal line below it
+	\tex_prevdepth:D = \box_dp:N \strutbox \scan_stop:
+	\group_end:
+	\__dnd_statListBegin:
+	\item [\RpgString{speed-label}] \__dnd_statSpeed
+	\end {description}
 }
 
-
+%% ABILITY SCORE BLOCK -- three blocks side by side, as in the printed 2024 books, each of a physical ability above a
+%% mental one (Str and Int, Dex and Wis, Con and Cha). Each row is an ability, its score, its modifier and its save;
+%% every row is always shown
 \cs_set_protected_nopar:Npn \__dnd_stat_ability_scores:
 {
-	%%define colours and spacings
-	\color {StatblockHeading}
-	\setlength\topsep{0pt}
-	\setlength\tabcolsep{3pt}
-	\begin{center}
-		\begin{RpgTable}[vskip=0pt,noheader]{rYYYYYY}
-			~
-			\seq_map_inline:Nn\__dnd_Stats
-			{
-				\__dnd_format_stat_titles:nn{\RpgString{ability/##1}}{\use:c{__dnd_##1Score}}
-			}
-			\\
-			\__dnd_format_mod_labels:n{\RpgString{modifier-abbreviated}}
-			\seq_map_inline:Nn\__dnd_Stats
-			{
-				& \__dnd_format_signed_integer:N{\use:c{__dnd_##1Mod}}
-			}
-
-			%if any proficiencies set, then render the save row
-			\__dnd_if_any_saves:T
-			{
-				\\
-				\__dnd_format_mod_labels:n{\RpgString{save-label}}
-				\seq_map_inline:Nn{\__dnd_Stats}
-				{
-					& \tl_use:c{__##1Save}
-				}
-			}
-		\end{RpgTable}
-	\end{center}
-	\par \vspace{0.1cm}
+	\group_begin:
+	%% a fixed gap below the speed, rather than a full line's: the first line here is the small MOD and SAVE labels
+	\par \nointerlineskip
+	\vspace{5.5pt}
+	\noindent
+	\color{StatblockHeading}
+	%% narrow statblocks (and cards) have two blocks of three: the physical abilities beside the mental ones
+	\RpgIfSwitch{UseNarrowStats}
+	{
+		\__dnd_statAbilityBlock:nn {2} { str, dex, con }
+		\hfill
+		\__dnd_statAbilityBlock:nn {2} { int, wis, cha }
+	}
+	{
+		\__dnd_statAbilityBlock:nn {3} { str, int }
+		\hfill
+		\__dnd_statAbilityBlock:nn {3} { dex, wis }
+		\hfill
+		\__dnd_statAbilityBlock:nn {3} { con, cha }
+	}
+	\par
+	\group_end:
 }
 
 %% DETAILS BLOCK -- languages/skilsl etc
 \cs_set_protected_nopar:Npn \__dnd_stat_details:
 {
 	%% Each item is wrapped in command that ensures it only appears
-	%% if the value is non-empty
-	\begin {description}[
-		before   = \color {StatblockHeading},
-		font     = \RpgFontStatBlockBody\color {StatblockHeading},
-		labelsep = \__rpg_SpaceDim,
-		nosep]
+	%% if the value is non-empty, except the senses (which always have the passive Perception) and the languages
+	\__dnd_statImmunities:
+	\__dnd_statListBegin:
+	%% the passive Perception is a box, never split (as in print): when it does not fit, the line before it is far shorter
+	%% than the ragged right allows, so it is allowed some emergency stretch (used only when a line would otherwise be
+	%% overfull). Local to the list
+	\dim_set:Nn \emergencystretch { 3em }
 
 	\__maybe_item:ne {skills}					{\__dnd_statProcessedSkills} %% use e variant to force expansion if empty
 	\__maybe_item:nn {damage-vuln}				{\__dnd_statDamageWeak}
 	\__maybe_item:nn {damage-resist}			{\__dnd_statDamageResist}
-	\__maybe_item:nn {damage-immune}			{\__dnd_statDamageImmune}
-	\__maybe_item:nn {condition-immune}		{\__dnd_statConditionImmune}
+	\__maybe_item:nn {damage-immune}			{\__dnd_statImmunitiesText}
+	\__maybe_item:nn {gear}						{\__dnd_statGear}
 	\__maybe_item:nn {senses}					{\__dnd_construct_perception:}
-	\__maybe_item:nn {languages}				{\__dnd_statLanguages}
-	\__maybe_item:nn {challenge}				{\RpgString{challenge-text}{\__dnd_statCR}{\RpgNumber{\__dnd_statXP}}{\__dnd_format_signed_integer:N{\__dnd_statPB}}}
+	\item [\RpgString{languages}]
+	\tl_if_blank:VTF \__dnd_statLanguages { \RpgString{languages-none} } { \__dnd_statLanguages }
+	\item [\RpgString{challenge}]
+	\RpgString{challenge-text}
+		{ \__dnd_statCR }
+		{
+			\bool_if:NTF \__dnd_statLair
+			{ \RpgString{xp-in-lair} { \RpgNumber{\__dnd_statXP} } { \RpgNumber{\__dnd_statLairXP} } }
+			{ \RpgString{xp-text} { \RpgNumber{\__dnd_statXP} } }
+		}
+		{ \__dnd_format_signed_integer:N{\__dnd_statPB} }
 	\end {description}
 }
 
-% Fancy DnD 5e stat block rule
+%% Opens the list of labelled lines used by the header and the details (closed with \end{description})
+\cs_set_protected_nopar:Npn \__dnd_statListBegin:
+{
+	\begin {description}[
+		before   = \color {StatblockHeading},
+		font     = \RpgFontStatBlockBody\color {StatblockHeading},
+		labelsep = \__rpg_SpaceDim,
+		%% the margin it has always had, rather than the theme's hanging description lists'
+		leftmargin = 1em,
+		nosep]
+}
+
+%% Sets \__dnd_statImmunitiesText to the damage immunities, then the condition immunities, separated by a semicolon
+%% (if there are both): the two are given in separate keys, but share a line
+\tl_clear_new:N \__dnd_statImmunitiesText
+\cs_set_protected_nopar:Npn \__dnd_statImmunities:
+{
+	\tl_set_eq:NN \__dnd_statImmunitiesText \__dnd_statDamageImmune
+	\tl_if_blank:VF \__dnd_statConditionImmune
+	{
+		\tl_if_blank:VF \__dnd_statImmunitiesText { \tl_put_right:Nn \__dnd_statImmunitiesText { \RpgString{list-separator}~ } }
+		\tl_put_right:NV \__dnd_statImmunitiesText \__dnd_statConditionImmune
+	}
+}
+
+%% A column of the header of width #1, holding #2: the two columns are half the line, 1em apart. Text too long for its
+%% column wraps within it
+\cs_set_protected:Npn \__dnd_statHalf:nn #1#2
+{
+	\parbox [t] { \dim_eval:n {#1} } { \RaggedRight #2 \strut }
+}
+
+%% A labelled line of the header (#1, the key of the label's string; #2, the value)
+\cs_set_protected:Npn \__dnd_statEntry:nn #1#2
+{
+	\noindent
+	\textbf{\RpgString{#1}} \hspace{\__rpg_SpaceDim} #2
+}
+
+%% One block of the ability table, one of #1 across the line: the abilities in the list #2, one row each, with the
+%% ability and score in cells of the physical (or mental) color, and the modifier and save in cells of its Mod color
+%% (and lines between the rows in the background color, so that they show as gaps). As in print, the ability and its
+%% score share a cell, as wide as the two columns of numbers together (1.5 : 0.75 : 0.75), and the blocks are separated
+%% by 1em. The MOD
+%% and SAVE labels are a line of their own above it, in boxes as wide as its columns (a row of the table would be as tall
+%% as the others, and a table's rows are sized differently by XeLaTeX and LuaLaTeX). The rows are built before the table
+%% is opened, as a mapping cannot span the cells of a table
+%% The column widths are fixed, so the table is a plain tabular, which is quicker than a tabularx
+\tl_clear_new:N \__dnd_statAbilityRows
+\dim_zero_new:N \__dnd_statAbilityNumberWd
+\cs_set_protected:Npn \__dnd_statAbilityBlock:nn #1#2
+{
+	\tl_clear:N \__dnd_statAbilityRows
+	\clist_map_function:nN {#2} \__dnd_statAbilityRow:n
+	\dim_set:Nn \tabcolsep { 1pt }
+	\begin{minipage}[t]{ \dim_eval:n { ( \linewidth - 1em * ( #1 - 1 ) ) / #1 } }
+		%% the columns share \linewidth - 4\tabcolsep in those proportions, with 2\tabcolsep between them: a column of
+		%% numbers is \__dnd_statAbilityNumberWd wide, and the first column twice that
+		\dim_set:Nn \__dnd_statAbilityNumberWd { ( \linewidth - 4\tabcolsep ) / 4 }
+		\noindent
+		\hbox_to_wd:nn { \linewidth }
+		{
+			\skip_horizontal:n { \linewidth - 2\__dnd_statAbilityNumberWd - 2\tabcolsep }
+			\hbox_to_wd:nn { \__dnd_statAbilityNumberWd }
+				{ \hss \__dnd_statAbilityLabel:n { \RpgString{modifier-abbreviated} } \hss }
+			\skip_horizontal:n { 2\tabcolsep }
+			\hbox_to_wd:nn { \__dnd_statAbilityNumberWd } { \hss \__dnd_statAbilityLabel:n { \RpgString{save-label} } \hss }
+			\hss
+		}
+		\par \nointerlineskip
+		\vspace{1pt}
+		\cs_set:Npn \arraystretch { 1.15 }
+		\dim_set:Nn \arrayrulewidth { 0.8pt }
+		\arrayrulecolor{StatblockBackground} %% the lines between the rows are gaps, in the color of the background
+		\begin{tabular}
+			{
+				@{} >{\raggedright\arraybackslash} p{ 2\__dnd_statAbilityNumberWd }
+				*{2}{ >{\centering\arraybackslash} p{ \__dnd_statAbilityNumberWd } } @{}
+			}
+			\hline
+			\__dnd_statAbilityRows
+		\end{tabular}
+	\end{minipage}
+}
+
+%% Adds the row of the ability #1 to \__dnd_statAbilityRows: the ability and score in a cell of the name color, and the
+%% modifier and save in cells of the modifier color, with the save style around the save. These are set by the current
+%% ability style (see abilitystyles.theme.tex), which is given the ability, its modifier and its save
+\cs_set_protected:Npn \__dnd_statAbilityRow:n #1
+{
+	%% cleared first, so that a style which leaves one unset does not inherit the previous row's
+	\tl_clear:N \__dnd_statNameCell
+	\tl_clear:N \__dnd_statModCell
+	\tl_clear:N \__dnd_statSaveStyle
+	\use:c { __dnd_stat_ \__dnd_statAbilityStyle AbilityStyle:nnn }
+		{#1}
+		{ \int_use:c { __dnd_#1Mod } }
+		{ \bool_if:cTF { __dnd_Is#1SaveProficient } { \int_eval:n { \int_use:c { __dnd_#1Mod } + \__dnd_statPB } } { \int_use:c { __dnd_#1Mod } } }
+	\tl_put_right:Ne \__dnd_statAbilityRows
+	{
+		\exp_not:N \cellcolor{\__dnd_statNameCell} \exp_not:N \__dnd_statAbilityName:n {#1} \exp_not:N \__dnd_statAbilityScore:n { \tl_use:c { __dnd_#1Score } }
+		& \exp_not:N \cellcolor{\__dnd_statModCell} \__dnd_format_signed_integer:N { \int_use:c { __dnd_#1Mod } }
+		& \exp_not:N \cellcolor{\__dnd_statModCell}
+		{
+			%% the line is started first: a style like \color at the start of a cell would otherwise put the save below it
+			\exp_not:N \mode_leave_vertical:
+			\exp_not:o \__dnd_statSaveStyle
+			%% a save without proficiency is the modifier
+			\tl_if_empty:cTF { __#1Save } { \__dnd_format_signed_integer:N { \int_use:c { __dnd_#1Mod } } } { \tl_use:c { __#1Save } }
+		}
+		\exp_not:N \\ \exp_not:N \hline
+	}
+}
+
+%% The ability #1's abbreviation, as at the start of a row of the ability table: in bold small capitals (Str), in the
+%% font of the statblock's title, a little in from the edge of its cell
+\cs_set_protected:Npn \__dnd_statAbilityName:n #1
+{
+	\hspace*{0.3em}
+	{ \kepler \bfseries \scshape \__dnd_statCaseCached:nn {title} { \RpgString{ability/#1} } }
+}
+
+%% A label above the modifier and save columns of the ability table
+\cs_set_protected:Npn \__dnd_statAbilityLabel:n #1
+{
+	\scriptsize \color{StatblockAbilityLabel} \__dnd_statCaseCached:nn {upper} {#1}
+}
+
+%% Opens the columns of a twocolumn statblock (closed by \__dnd_statColumnsEnd:)
+\bool_if_exist:NF \__dnd_statColumnsOpen { \bool_new:N \__dnd_statColumnsOpen }
+\cs_set_protected_nopar:Npn \__dnd_statColumnsBegin:
+{
+	\bool_if:NT \__dnd_statTwocol
+	{
+		\bool_set_true:N \__dnd_statColumnsOpen
+		\dim_set:Nn \columnsep { 0.8 \columnsep } %% narrower than the page's columns
+		\skip_zero:N \multicolsep %% no space above (or below) the columns: the header sets its own
+		\begin{multicols}{2}
+	}
+}
+\cs_set_protected_nopar:Npn \__dnd_statColumnsEnd:
+{
+	\bool_if:NT \__dnd_statColumnsOpen
+	{
+		\end{multicols}
+		\bool_set_false:N \__dnd_statColumnsOpen
+	}
+}
+
+%% The rule below the name of a statblock, across the width of the text
 \DeclareDocumentCommand {\RpgStatLine} {}
 {
-	\par \vspace{-2pt} \noindent
-	\begin {tikzpicture}
-	\fill [StatblockRule] ( 0, 0 ) -- ( 0, 0.1 ) -- ( \linewidth, 0.05 );
-	\end {tikzpicture}
 	\par
+	\nointerlineskip
+	\vspace{1pt}
+	\noindent
+	\textcolor{StatblockRule}{ \rule{\linewidth}{0.8pt} }
+	\par
+	\vspace{1pt}
+}
+
+%%%%%%%%%%%%%%%%%%%%
+%% Helpers
+%%%%%%%%%%%%%%%%%%%%
+
+%% The ability table changes the case of the same few words in every statblock, and l3text's language-aware case
+%% changing costs most of a millisecond a call: so each result is kept, keyed by the text, the kind of change and the
+%% casing rules in force (as \MakeUppercase reads them), so that a change of language gives fresh results
+%% Arguments:	#1 upper (as \MakeUppercase) or title (lowercase, with a capital first letter)
+%%				#2 The text
+\cs_set_protected:Npn \__dnd_statCaseCached:nn #1#2
+{
+	\str_set:Ne \__dnd_statCaseLocale { \BCPdata { casing } }
+	\str_if_empty:NT \__dnd_statCaseLocale { \str_set:Ne \__dnd_statCaseLocale { \BCPdata { language } } }
+	\str_set:Ne \__dnd_statCaseKey { #1 / \__dnd_statCaseLocale / #2 }
+	\tl_if_exist:cF { __dnd_StatCase / \__dnd_statCaseKey }
+	{
+		\str_if_eq:nnTF {#1} {upper}
+		{
+			%% as \MakeUppercase, which has \oe give the capital ligature
+			\group_begin:
+			\cs_set_eq:NN \oe \OE
+			\tl_gset:ce { __dnd_StatCase / \__dnd_statCaseKey }
+				{ \exp_args:NV \text_uppercase:nn \__dnd_statCaseLocale {#2} }
+			\group_end:
+		}
+		{ \tl_gset:ce { __dnd_StatCase / \__dnd_statCaseKey } { \text_titlecase_first:n { \text_lowercase:n {#2} } } }
+	}
+	\tl_use:c { __dnd_StatCase / \__dnd_statCaseKey }
+}
+\str_if_exist:NF \__dnd_statCaseLocale { \str_new:N \__dnd_statCaseLocale }
+\str_if_exist:NF \__dnd_statCaseKey { \str_new:N \__dnd_statCaseKey }
+
+%% NONSTANDARD, purely for speed: the statblock's background and frame, drawn here rather than by tcolorbox (see the
+%% rpgstatbox style). tcolorbox would draw the background and each of the two lines as separate TikZ paths, which takes
+%% about twice as long as building them directly with pgf's basic layer. The sizes match what tcolorbox's own keys
+%% gave (arc=1.2mm with boxrule=2pt, so corners of radius 1.2mm + 2pt; borderlines of 0.6pt at 0pt and 1.3pt in from
+%% the edge), so this is the one place to change them
+%% Arguments:	#1 1 for the full frame; 0 for the background alone, with square corners (the filigree replaces the rest)
+\cs_set_protected:Npn \__dnd_statFrame:n #1
+{
+	\pgfpointanchor {frame} {south~west}
+	\dim_set_eq:Nc \__dnd_statFrameWest {pgf@x}
+	\dim_set_eq:Nc \__dnd_statFrameSouth {pgf@y}
+	\pgfpointanchor {frame} {north~east}
+	\dim_set_eq:Nc \__dnd_statFrameEast {pgf@x}
+	\dim_set_eq:Nc \__dnd_statFrameNorth {pgf@y}
+	\begin{pgfscope}
+		\pgfsetfillopacity {0.8}
+		\pgfsetfillcolor {StatblockBackground}
+		\int_compare:nNnTF {#1} = {0}
+			{ \__dnd_statFrameRect:nn {0pt} {0pt} }
+			{ \__dnd_statFrameRect:nn {0pt} {1.2mm + 2pt} }
+		\pgfusepath {fill}
+	\end{pgfscope}
+	\int_compare:nNnF {#1} = {0}
+	{
+		%% each line is stroked on its own: stroking both in one path loses one of them
+		\pgfsetlinewidth {0.6pt}
+		\pgfsetstrokecolor {StatblockFrame}
+		\__dnd_statFrameRect:nn {0.3pt} {1.2mm + 2pt - 0.3pt}
+		\pgfusepath {stroke}
+		\__dnd_statFrameRect:nn {1.6pt} {1.2mm + 2pt - 1.6pt}
+		\pgfusepath {stroke}
+	}
+}
+
+%% Builds the path of a rectangle #1 inside the frame (as read by \__dnd_statFrame:n), with corners of radius #2. Each
+%% corner is one Bézier curve whose control points are 0.4477 of the radius from the corner, as pgf draws its own
+%% rounded corners, so the result matches tcolorbox's
+\cs_set_protected:Npn \__dnd_statFrameRect:nn #1#2
+{
+	\dim_set:Nn \__dnd_statRectRadius {#2}
+	\dim_set:Nn \__dnd_statRectControl { 0.44771525 \__dnd_statRectRadius }
+	\dim_set:Nn \__dnd_statRectLeft { \__dnd_statFrameWest + (#1) }
+	\dim_set:Nn \__dnd_statRectBottom { \__dnd_statFrameSouth + (#1) }
+	\dim_set:Nn \__dnd_statRectRight { \__dnd_statFrameEast - (#1) }
+	\dim_set:Nn \__dnd_statRectTop { \__dnd_statFrameNorth - (#1) }
+	\pgfpathqmoveto { \dim_eval:n { \__dnd_statRectLeft + \__dnd_statRectRadius } } { \__dnd_statRectBottom }
+	\pgfpathqlineto { \dim_eval:n { \__dnd_statRectRight - \__dnd_statRectRadius } } { \__dnd_statRectBottom }
+	\pgfpathqcurveto
+		{ \dim_eval:n { \__dnd_statRectRight - \__dnd_statRectControl } } { \__dnd_statRectBottom }
+		{ \__dnd_statRectRight } { \dim_eval:n { \__dnd_statRectBottom + \__dnd_statRectControl } }
+		{ \__dnd_statRectRight } { \dim_eval:n { \__dnd_statRectBottom + \__dnd_statRectRadius } }
+	\pgfpathqlineto { \__dnd_statRectRight } { \dim_eval:n { \__dnd_statRectTop - \__dnd_statRectRadius } }
+	\pgfpathqcurveto
+		{ \__dnd_statRectRight } { \dim_eval:n { \__dnd_statRectTop - \__dnd_statRectControl } }
+		{ \dim_eval:n { \__dnd_statRectRight - \__dnd_statRectControl } } { \__dnd_statRectTop }
+		{ \dim_eval:n { \__dnd_statRectRight - \__dnd_statRectRadius } } { \__dnd_statRectTop }
+	\pgfpathqlineto { \dim_eval:n { \__dnd_statRectLeft + \__dnd_statRectRadius } } { \__dnd_statRectTop }
+	\pgfpathqcurveto
+		{ \dim_eval:n { \__dnd_statRectLeft + \__dnd_statRectControl } } { \__dnd_statRectTop }
+		{ \__dnd_statRectLeft } { \dim_eval:n { \__dnd_statRectTop - \__dnd_statRectControl } }
+		{ \__dnd_statRectLeft } { \dim_eval:n { \__dnd_statRectTop - \__dnd_statRectRadius } }
+	\pgfpathqlineto { \__dnd_statRectLeft } { \dim_eval:n { \__dnd_statRectBottom + \__dnd_statRectRadius } }
+	\pgfpathqcurveto
+		{ \__dnd_statRectLeft } { \dim_eval:n { \__dnd_statRectBottom + \__dnd_statRectControl } }
+		{ \dim_eval:n { \__dnd_statRectLeft + \__dnd_statRectControl } } { \__dnd_statRectBottom }
+		{ \dim_eval:n { \__dnd_statRectLeft + \__dnd_statRectRadius } } { \__dnd_statRectBottom }
+	\pgfpathclose
+}
+\dim_zero_new:N \__dnd_statFrameWest
+\dim_zero_new:N \__dnd_statFrameSouth
+\dim_zero_new:N \__dnd_statFrameEast
+\dim_zero_new:N \__dnd_statFrameNorth
+\dim_zero_new:N \__dnd_statRectLeft
+\dim_zero_new:N \__dnd_statRectBottom
+\dim_zero_new:N \__dnd_statRectRight
+\dim_zero_new:N \__dnd_statRectTop
+\dim_zero_new:N \__dnd_statRectRadius
+\dim_zero_new:N \__dnd_statRectControl
+
+%% The score of an ability, after its name: centred in a slot two digits wide at the right of the cell, as in print, so
+%% that the scores of a block line up whatever the lengths of the names
+\box_if_exist:NF \__dnd_statScoreBox { \box_new:N \__dnd_statScoreBox }
+\cs_set_protected:Npn \__dnd_statAbilityScore:n #1
+{
+	\hbox_set:Nn \__dnd_statScoreBox { 00 }
+	\hfill
+	\hbox_to_wd:nn { \box_wd:N \__dnd_statScoreBox } { \hss #1 \hss }
+	\hspace*{0.3em}
 }
 
 % \end{noindent}

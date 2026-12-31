@@ -30,19 +30,11 @@
 }
 
 
-%% Sets the specified image as a paper-sized background image on each subsequent page
+%% Sets the specified image as a paper-sized background image (empty: none), from the current page on: the paper is
+%% read as each page is shipped out
 \NewDocumentCommand\RpgThemePaperImage{ m }
 {
-	\bool_if:NT\__rpg_ShowBackground
-	{
-		\ClearShipoutPictureBG
-		\tl_if_empty:nF{#1}
-		{
-			%% in a \put, so that the image does not move eso-pic's current point (which would push anything else in the
-			%% background layer, such as \AddToShipoutPictureBG* content, a page-width to the right)
-			\AddToShipoutPictureBG{\put(0,0){\includegraphics[width=\paperwidth,height=\paperheight]{#1}}}
-		}
-	}
+	\bool_if:NT\__rpg_ShowBackground { \tl_gset:Nn \__rpg_PaperImage {#1} }
 }
 
 %% Adds the page number to the background shipout at the coordinates (#1,#2) from the bottom left
@@ -51,28 +43,168 @@
 	\put(\LenToUnit{#1},\LenToUnit{#2}){\makebox[0pt][c]{\RpgFontPageNumber \thepage}}
 }
 
-%% Sets the footer decoration as a shipoutimage overlaid on top of the current paper
-%% Arguments: #1 (starred) mirror-flips the footer decoration (Used for alternating pages)
-%%				#2 The height of th be decoration (use ! to use aspectratio height)
-%%				#3 The path to image to include as the footer
-%%				#4 Any other eso-pic code (such as an \put command or an \RpgThemePageNumberAt)
-\NewDocumentCommand\RpgThemeFooterDecoration{s m m m}
+%% The header and footer decorations: TikZ code in page coordinates, with the origin at the bottom-left corner of the
+%% page. The two are set separately but drawn alike; each is drawn once, into a PDF form (stored once in the file, and
+%% used by every page), since TikZ redrawn on every page is slow, and a box pasted on every page repeats its drawing in
+%% the content of each one
+\tl_new:N \__rpg_DecorationHeaderCode
+\tl_new:N \__rpg_DecorationFooterCode
+\tl_new:N \__rpg_DecorationHeaderForm
+\tl_new:N \__rpg_DecorationFooterForm
+
+\NewDocumentCommand \RpgThemeSetPageHeader { +m } { \__rpg_DecorationSet:nn { Header } {#1} }
+\NewDocumentCommand \RpgThemeSetPageFooter { +m } { \__rpg_DecorationSet:nn { Footer } {#1} }
+
+%% A cached drawing keeps the colours it was drawn in: this clears every cache, so that the next use redraws it
+\NewDocumentCommand \RpgRedrawDecorations { }
 {
-	\bool_if:NT\__rpg_ShowFooterDecoration
+	\tl_gclear:N \__rpg_DecorationHeaderForm
+	\tl_gclear:N \__rpg_DecorationFooterForm
+	\dim_gset:Nn \__rpg_RuleRenderCache { -1pt }
+}
+
+%% Places the header and footer decorations on the current page (starred: mirrored), then the overlay (eso-pic code,
+%% such as \RpgThemePageNumberAt). Called from a page style, so that a page whose style has no decoration (a chapter's
+%% opening page, a part page) has none
+\NewDocumentCommand \RpgThemePageDecoration { s m }
+{
+	\bool_if:NT \__rpg_ShowFooterDecoration
 	{
-		\AddToShipoutPictureFG*{
-			\IfBooleanTF{#1}
-			{
-				\put(\LenToUnit{.5\paperwidth},0) {\makebox[0pt][c]{\reflectbox{\includegraphics[width=\paperwidth,height=#2]{#3}}}}
-			}
-			{
-				\put(\LenToUnit{.5\paperwidth},0){\makebox[0pt][c]{\includegraphics[width=\paperwidth,height=#2]{#3}}}
-			}
-			#4
-
-		}
-
+		\__rpg_DecorationPlace:nn { Header } {#1}
+		\__rpg_DecorationPlace:nn { Footer } {#1}
+		\AddToShipoutPictureFG* {#2}
 	}
 }
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Helpers
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%% The paper has a slot of its own in eso-pic's background layer, which draws whatever image is set: eso-pic cannot
+%% remove one item from a layer, only clear the whole of it, which would take with it anything a user or theme has put
+%% there (a watermark, say). It is the first every-page item, as it is added when rpgtex loads, so it is drawn beneath
+%% everything else in the layer: eso-pic draws a layer's every-page items in the order they were added, and then its
+%% single-page (starred) items, whenever those were added. In a \put, so that the image does not move eso-pic's current
+%% point (which would push the rest of the layer a page-width to the right)
+\tl_new:N \__rpg_PaperImage
+\AddToShipoutPictureBG
+{
+	\tl_if_empty:NF \__rpg_PaperImage
+		{ \put(0,0) { \includegraphics[width=\paperwidth, height=\paperheight]{ \__rpg_PaperImage } } }
+}
+
+\cs_new_protected:Npn \__rpg_DecorationSet:nn #1#2
+{
+	\tl_gset:cn { __rpg_Decoration#1Code } {#2}
+	\tl_gclear:c { __rpg_Decoration#1Form }
+}
+
+%% #1: the slot (Header or Footer); #2: \BooleanTrue to mirror. The form is fixed now, as the picture is only drawn
+%% when the page is shipped out, by which time a redraw may have replaced it
+\cs_new_protected:Npn \__rpg_DecorationPlace:nn #1#2
+{
+	\tl_if_empty:cF { __rpg_Decoration#1Code }
+	{
+		\tl_if_empty:cT { __rpg_Decoration#1Form } { \__rpg_DecorationDraw:n {#1} }
+		\__rpg_DecorationPut:ne {#2} { \tl_use:c { __rpg_Decoration#1Form } }
+	}
+}
+\cs_new_protected:Npn \__rpg_DecorationPut:nn #1#2
+{
+	\AddToShipoutPictureFG*
+	{
+		\put(0,0) { \IfBooleanTF {#1} { \reflectbox } { \use:n } { \__rpg_DecorationFormUse:n {#2} } }
+	}
+}
+\cs_generate_variant:Nn \__rpg_DecorationPut:nn { ne }
+
+%% The form is the size of the page, so that nothing is clipped wherever the code draws
+\int_new:N \__rpg_DecorationFormCount
+\box_new:N \__rpg_DecorationBox
+\cs_new_protected:Npn \__rpg_DecorationDraw:n #1
+{
+	\hbox_gset:Nn \__rpg_DecorationBox
+	{
+		\begin{tikzpicture}
+			\useasboundingbox (0,0) rectangle (\paperwidth, \paperheight);
+			\tl_use:c { __rpg_Decoration#1Code }
+		\end{tikzpicture}
+	}
+	\int_gincr:N \__rpg_DecorationFormCount
+	\__rpg_DecorationFormNew:c { __rpg_Decoration#1Form }
+}
+
+%% Forms are made by each backend in its own way: \__rpg_DecorationFormNew:N turns \__rpg_DecorationBox into a form,
+%% saving its name in the token list #1, and \__rpg_DecorationFormUse:n gives a box \paperwidth wide holding the form.
+%% The engine writes the PDF itself when \pdfoutput is positive (expl3's test for \sys_if_output_pdf, which is only
+%% defined at the start of the document); otherwise xdvipdfmx does.
+%%
+%% Each form is given pgf's resources (the graphics states for its fadings and opacities, its patterns and colour
+%% spaces), as pgf does for the forms it makes itself: these are otherwise only the page's, and while some viewers
+%% (poppler) fall back to the page's resources for a form, others (MuPDF) correctly do not, and draw its fadings at
+%% full strength
+\int_compare:nNnTF { \cs_if_exist_use:NF \tex_pdfoutput:D { 0 } } > { 0 }
+{
+	\sys_if_engine_luatex:TF
+	{
+		%% \saveboxresource as luacolor redefines it, to apply the box's colours (the primitive would lose them)
+		\cs_new_protected:Npn \__rpg_DecorationFormNew:N #1
+		{
+			\saveboxresource resources { \use:c { pgf@sys@pdf@possible@resources } } \__rpg_DecorationBox
+			\tl_gset:Ne #1 { \int_use:N \lastsavedboxresourceindex }
+		}
+		\cs_new_protected:Npn \__rpg_DecorationFormUse:n #1
+		{
+			\hbox_to_wd:nn { \paperwidth } { \useboxresource #1 \relax \hss }
+		}
+	}
+	{
+		\cs_new_protected:Npn \__rpg_DecorationFormNew:N #1
+		{
+			\tex_pdfxform:D resources { \use:c { pgf@sys@pdf@possible@resources } } \__rpg_DecorationBox
+			\tl_gset:Ne #1 { \int_use:N \tex_pdflastxform:D }
+		}
+		\cs_new_protected:Npn \__rpg_DecorationFormUse:n #1
+		{
+			\hbox_to_wd:nn { \paperwidth } { \tex_pdfrefxform:D #1 \relax \hss }
+		}
+	}
+}
+{
+	%% xdvipdfmx (from XeTeX, or from latex's DVI) defines a form when the box holding its definition is shipped out,
+	%% so the box goes into the current page (with no size, as its content goes into the form rather than onto the page)
+	\cs_new_protected:Npn \__rpg_DecorationFormNew:N #1
+	{
+		\tl_gset:Ne #1 { rpgdecoration \int_use:N \__rpg_DecorationFormCount }
+		\hbox_gset:Nn \__rpg_DecorationBox
+		{
+			\special { pdf:bxobj ~ @#1 ~ width ~ \dim_use:N \paperwidth \c_space_tl
+				height ~ \dim_use:N \paperheight \c_space_tl depth ~ 0pt }
+			\box_use:N \__rpg_DecorationBox
+			\special
+			{
+				pdf:put ~ @resources ~ <<
+				\__rpg_DecorationPgfResource:nn { extgs } { /ExtGState ~ @pgfextgs }
+				\__rpg_DecorationPgfResource:nn { patterns } { /Pattern ~ @pgfpatterns }
+				\__rpg_DecorationPgfResource:nn { colorspaces } { /ColorSpace ~ @pgfcolorspaces }
+				>>
+			}
+			\special { pdf:exobj }
+		}
+		\box_gset_wd:Nn \__rpg_DecorationBox { 0pt }
+		\box_gset_ht:Nn \__rpg_DecorationBox { 0pt }
+		\box_gset_dp:Nn \__rpg_DecorationBox { 0pt }
+		\box_use:N \__rpg_DecorationBox
+	}
+	\cs_new_protected:Npn \__rpg_DecorationFormUse:n #1
+	{
+		\hbox_to_wd:nn { \paperwidth } { \special { pdf:uxobj ~ @#1 } \hss }
+	}
+	%% pgf only makes each of its resource objects once something needs it, and naming one that does not exist would
+	%% break the form
+	\cs_new:Npn \__rpg_DecorationPgfResource:nn #1#2 { \use:c { ifpgf@sys@pdf@#1@exists } #2 \fi: }
+}
+\cs_generate_variant:Nn \__rpg_DecorationFormNew:N { c }
+
 % \end{noindent}
 \ExplSyntaxOff

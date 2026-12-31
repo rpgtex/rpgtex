@@ -52,7 +52,7 @@
 
 		Each property is a key which may be given in the \texttt{properties} argument of the environment. Its value is stored in a variable, which the format can then use. Properties are set separately for each use of the environment, so a property which is not given takes its default value.
 
-		Properties belong to the environment, not to the theme which added them. Adding a property with the same name again replaces it, but a property added by one theme remains available after another theme is loaded.
+		Adding a property with the same name again replaces it. Loading a theme removes every property of every rule environment \RpgPage[p]{S:ThemeReset}, so that each theme starts from a blank canvas, and adds its own afresh; a document which adds its own properties should therefore do so after the theme is set. An environment which a theme creates is removed entirely when another theme is loaded.
 
 		\RpgFunction{Rpg[X]AddBoolean}{(*)\param{key}[<aliases>]\param{variable}}
 		{

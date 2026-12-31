@@ -297,6 +297,7 @@
 %%				#2 The code
 \cs_new_protected:Npn \__rpg_languageAddCode:nn #1#2
 {
+	\__rpg_stringReadFiles:e { \__rpg_languageName:n {#1} }
 	\tl_gput_right:cn {__rpg_Language_\__rpg_languageName:n {#1}} {#2}
 }
 \cs_generate_variant:Nn \__rpg_languageAddCode:nn {ne}
@@ -345,6 +346,7 @@
 %% Arguments:	#1 The language
 \cs_new_protected:Npn \__rpg_languageApply:n #1
 {
+	\__rpg_stringReadFiles:n {#1}
 	\prop_put:Nnn \__rpg_languageChain {#1} {}
 	%% the parent's value is used straight away, so the nested call may reuse \__rpg_languageParent
 	\prop_get:NnNTF \__rpg_LanguageParents {#1} \__rpg_languageParent

@@ -12,21 +12,42 @@
 	\fancypagestyle{empty} {\fancyhf {}}
 	\fancyhfoffset{0pt}
 
+	%% The footer: a bar along the foot of the page, rising in a slant at the left. Drawn 1.05 page-widths wide and 2cm
+	%% tall, and then scaled to the page's width and 1.5cm, the size it has always had
+	\definecolor { __scifi_footerGray } { HTML } { 454545 }
+	\RpgThemeSetPageFooter
+	{
+		\begin{scope}[ xscale = 1 / 1.05, yscale = 0.75 ]
+			\fill [ shading = radial, inner~color = __scifi_footerGray!50!white, outer~color = __scifi_footerGray ]
+				(0,0) --++ (0.05\paperwidth, 2cm) --++ (\paperwidth, 0) --++ (0, -1.4cm)
+				--++ ({ -0.94\paperwidth + 0.2cm }, 0) --++ (-0.015\paperwidth, -0.6cm) -- cycle;
+			\fill [ black ]
+				(0,0) --++ (0.2cm, 0) --++ (0.045\paperwidth, 1.8cm) --++ ({ 1.005\paperwidth - 0.2cm }, 0) --++ (0, -1cm)
+				--++ (-0.94\paperwidth, 0) --++ (-0.02\paperwidth, -0.8cm) -- cycle;
+			\fill [ shading = radial, left~color = blue!50!black, right~color = blue!20!black ]
+				(0,0) --++ (0.3cm, 0) --++ (0.0425\paperwidth, 1.7cm) --++ ({ 1.005\paperwidth - 0.25cm }, 0) --++ (0, -0.8cm)
+				--++ (-0.945\paperwidth, 0) --++ (-0.02222\paperwidth, -0.9cm) -- cycle;
+			\fill [ opacity = 0.2, shading = ball, ball~color = blue!30!black ]
+				(0,0) --++ (0.3cm, 0) --++ (0.0425\paperwidth, 1.7cm) --++ ({ 1.005\paperwidth - 0.25cm }, 0) --++ (0, -0.8cm)
+				--++ (-0.945\paperwidth, 0) --++ (-0.02222\paperwidth, -0.9cm) -- cycle;
+		\end{scope}
+	}
+
 	\fancypagestyle{fancy}{
 		% Left-even page footer (even pages only exist in two-sided documents)
 		\RpgIfTwoSide{
 			\fancyfoot[LE]{%
-				\RpgThemeFooterDecoration{1.5cm}{\__scifi_ThemeDir/img/scifi_scroll}{
-					\RpgPut[\linewidth][\flushleft](l){0.1\paperwidth}{0.45in}{\RpgFontFooter \leftmark}
+				\RpgThemePageDecoration{
+					\RpgPut[\linewidth][\flushleft](l){0.1\paperwidth}{0.45in}{\RpgFontFooter {\MakeUppercase{\leftmark}}}
 					\RpgPut{0.43in}{0.15in}{\RpgFontPageNumber {\thepage}}
 				}
 			}
 		}
 		% % Right-odd page footer
 		\fancyfoot[RO]{%
-			\RpgThemeFooterDecoration*{1.5cm}{\__scifi_ThemeDir/img/scifi_scroll}
+			\RpgThemePageDecoration*
 			{
-				\RpgPut[\linewidth][\flushright](r){0.9\paperwidth}{0.45in}{\RpgFontFooter \leftmark}
+				\RpgPut[\linewidth][\flushright](r){0.9\paperwidth}{0.45in}{\RpgFontFooter {\MakeUppercase{\leftmark}}}
 				\RpgPut{\paperwidth-0.43in}{0.15in}{\RpgFontPageNumber {\thepage}}
 			}
 		}

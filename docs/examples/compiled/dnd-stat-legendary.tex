@@ -2,12 +2,12 @@
 % options = listing above text
 % highlight = RpgStat*, RpgStatLegendarySection, RpgStatLegendaryResistance, RpgStatMythicSection, action
 \begin{ExampleBlock}[RpgStat*, RpgStatLegendarySection, RpgStatLegendaryResistance, RpgStatMythicSection, action][listing above text]{Legendary \& Mythic Actions, in a Full-Width Statblock}
-\begin{RpgStat*}{Ancient Wyrm}[size=Gargantuan, type=Dragon, cr=20]
+\begin{RpgStat*}{Ancient Wyrm}[size=Gargantuan, type=Dragon, cr=20, lair]
     \section{Traits}
         \RpgStatLegendaryResistance{3}
-    \RpgStatLegendarySection[uses=3, defiance]
+    \RpgStatLegendarySection[uses=3]
         \action{Tail Swipe} The wyrm makes a tail attack.
-        \action[2]{Wing Attack} The wyrm beats its wings.
+        \action{Wing Attack} The wyrm beats its wings. It can't take this action again until the start of its next turn.
     \RpgStatMythicSection[narration={The wyrm's scales blaze with light, and it rises again!}]
         \action{Radiant Breath} The wyrm exhales radiant fire.
 \end{RpgStat*}

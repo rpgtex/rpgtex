@@ -19,6 +19,15 @@
 	\prop_gput:Nnn \__rpg_SwitchList{#1}{}
 	\RpgSwitch{#1}{#2}
 }
+%% Creates the switch #1 with the value #2 only if it does not exist (as \providecommand does), and otherwise leaves it,
+%% and its value, as it is: for themes, which may be loaded more than once
+\NewDocumentCommand{\RpgProvideSwitch}{m O{false}}
+{
+	\prop_if_in:NnF \__rpg_SwitchList {#1}
+	{
+		\RpgNewSwitch{#1}[#2]
+	}
+}
 \NewDocumentCommand{\RpgSwitch}{m m}
 {
 	\__rpg_checkSwitch:n{#1}

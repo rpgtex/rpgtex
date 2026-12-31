@@ -1,0 +1,278 @@
+%% A class, as in the 2024 Player's Handbook: its features table is in table.theme.tex, and subclasses in
+%% subclass.theme.tex
+\ExplSyntaxOn
+% \begin{noindent}
+
+%% A class as in the 2024 books: its opening (a page of art with the name and subtitle, given an image, and otherwise a
+%% section), its core traits and its features table, then the body: the introduction, \classfeatures[keys] (the
+%% Becoming a ... and Class Features boilerplate), and the features, each opened with \feature{level}{name}. \feature*
+%% gives a feature which has no heading of its own (a subclass feature), for the features table only
+\RpgThemeNewRuleEnv{Class}
+\RpgClassAddProperty	{image}				{\__dnd_classImage}			{} %% the art for the opening page
+\RpgClassAddProperty	{subtitle}			{\__dnd_classSubtitle}		{} %% beneath the name on the art
+\RpgClassAddProperty	{article}			{\__dnd_classArticle}		{\RpgString{default/class-article}}
+\RpgClassAddProperty	{primary-ability}	{\__dnd_classAbility}		{}
+%% hit-die: the die's size (12 for D12 per Barbarian level)
+\RpgClassAddProperty	{hit-die}			{\__dnd_classHitDie}		{}
+\RpgClassAddProperty	{saves}				{\__dnd_classSaves}			{}
+\RpgClassAddProperty	{skills}			{\__dnd_classSkills}		{}
+\RpgClassAddProperty	{weapons}			{\__dnd_classWeapons}		{}
+\RpgClassAddProperty	{tools}				{\__dnd_classTools}			{}
+\RpgClassAddProperty	{armor}				{\__dnd_classArmor}			{}
+\RpgClassAddProperty	{equipment}			{\__dnd_classEquipment}		{}
+%% given to \classfeatures: the traits a multiclass character gains (Hit Point Die, proficiency with Martial weapons,
+%% and training with Shields), or the whole line, for a class which words it otherwise
+\RpgClassAddProperty	{multiclass}		{\__dnd_classMulticlass}	{}
+\RpgClassAddProperty	{multiclass-line}	{\__dnd_classMulticlassLine}	{}
+%% the features table's columns of the class's own, in order: {Rages = {2,2,3,...}, Rage Damage = {...}}, each with its
+%% value at each level, separated by commas
+\RpgClassAddProperty	{columns}			{\__dnd_classColumnsKey}	{}
+%% full or half: the spell slots of a full caster (levels 1 to 9) or a half caster (1 to 5), after the class's columns
+\RpgClassAddProperty	{spell-slots}		{\__dnd_classSpellSlots}	{}
+
+\RpgThemeClassFormat
+{
+	\tl_set:Nn \__dnd_className {#1}
+	\__dnd_classOpening:
+	\__dnd_classCoreTraits:
+	\__dnd_classTable:n {#2}
+	\bool_set_false:N \__dnd_classFeaturesSeen
+	%% only within the environment
+	\cs_set_eq:NN \classfeatures \__dnd_classFeatures
+	\cs_set_eq:NN \feature \__dnd_classFeature
+	#2
+	\bool_if:NF \__dnd_classFeaturesSeen { \msg_warning:nnn {rpg} {class-no-features} {#1} }
+}
+
+\tcbset
+{
+	dnd~class~traits/.style =
+	{
+		enhanced,
+		breakable	= false,
+		frame~hidden,
+		interior~hidden,
+		sharp~corners,
+		boxsep		= 0pt,
+		boxrule		= 0pt,
+		before~upper	= { \parindent = 0pt },
+		%% the frame stands out into the margins, so that the rows line up with the text beside them, as in the books
+		grow~to~left~by		= 12pt,
+		grow~to~right~by	= 12pt,
+		left		= 12pt,
+		right		= 12pt,
+		top			= 4pt,
+		bottom		= 11pt,
+		before~skip	= 4pt,
+		after~skip	= 14pt plus 4pt minus 2pt,
+		%% the frame as in the books: a band of one width, its sides fading in from the top (the fading is from
+		%% dnd.cfg's fadings library), bending around a circle cut out of each lower corner, as wide as the band
+		overlay		=
+		{
+			\fill [ ClassFrame, path~fading = north ]
+				( [yshift=\__dnd_ClassFrameWidth] frame.south~west )
+				rectangle ( [xshift=\__dnd_ClassFrameWidth] frame.north~west );
+			\fill [ ClassFrame, path~fading = north ]
+				( [yshift=\__dnd_ClassFrameWidth, xshift=-\__dnd_ClassFrameWidth] frame.south~east )
+				rectangle ( frame.north~east );
+			\fill [ ClassFrame ]
+				( [xshift=\__dnd_ClassFrameWidth] frame.south~west )
+				rectangle ( [xshift=-\__dnd_ClassFrameWidth, yshift=\__dnd_ClassFrameWidth] frame.south~east );
+			\fill [ ClassFrame ] ( [xshift=\__dnd_ClassFrameWidth] frame.south~west )
+				arc [start~angle=0, end~angle=90, radius=\__dnd_ClassFrameWidth] -- ++(0,\__dnd_ClassFrameWidth)
+				arc [start~angle=90, end~angle=0, radius=2\__dnd_ClassFrameWidth] -- cycle;
+			\fill [ ClassFrame ] ( [xshift=-\__dnd_ClassFrameWidth] frame.south~east )
+				arc [start~angle=180, end~angle=90, radius=\__dnd_ClassFrameWidth] -- ++(0,\__dnd_ClassFrameWidth)
+				arc [start~angle=90, end~angle=180, radius=2\__dnd_ClassFrameWidth] -- cycle;
+		},
+	}
+}
+
+\msg_set:nnn {rpg} {class-no-features}
+	{The~class~`#1'~has~no~\iow_char:N\\classfeatures,~so~its~Class~Features~heading~was~not~printed}
+\msg_set:nnn {rpg} {class-feature-unread}
+	{
+		The~feature~`#2'~(level~#1)~was~given~by~a~command~the~features~table~can't~read,~so~it~is~missing~from~the~
+		table:~write~\iow_char:N\\feature~in~the~class's~body~itself
+	}
+
+%%%%%%%%% Helpers
+%% created only once, as the theme can be loaded again in the same document
+\tl_clear_new:N \__dnd_className
+\tl_clear_new:N \__dnd_classRows
+\bool_if_exist:NF \__dnd_classFeaturesSeen { \bool_new:N \__dnd_classFeaturesSeen }
+\box_if_exist:NF \__dnd_classArtBox { \box_new:N \__dnd_classArtBox }
+\fp_if_exist:NF \__dnd_classArtScale { \fp_new:N \__dnd_classArtScale }
+\dim_if_exist:NF \__dnd_ClassFrameWidth { \dim_new:N \__dnd_ClassFrameWidth }
+\dim_set:Nn \__dnd_ClassFrameWidth { 3.5pt } %% the band, measured from the books
+\dim_if_exist:NF \__dnd_ClassLabelWidth { \dim_new:N \__dnd_ClassLabelWidth }
+\dim_set:Nn \__dnd_ClassLabelWidth { 99pt } %% with the cell padding, the books' 107pt to the values
+
+%% The opening: a section, or, given an image, a page of its own with the art and the name. That page is entered in the
+%% contents, the bookmarks and the running head as the section would be
+\cs_set_protected:Npn \__dnd_classOpening:
+{
+	\tl_if_empty:NTF \__dnd_classImage
+		{ \section{\__dnd_className} }
+		{
+			\clearpage
+			\use:e
+			{
+				\exp_not:N \AddToShipoutPictureFG*
+				{
+					\exp_not:N \__dnd_classArt:nnn
+						{ \exp_not:V \__dnd_classImage }
+						{ \exp_not:V \__dnd_className }
+						{ \exp_not:V \__dnd_classSubtitle }
+				}
+			}
+			\thispagestyle{empty}
+			\cs_if_exist_use:N \phantomsection
+			\addcontentsline{toc}{section}{\__dnd_className}
+			\cs_if_exist:NT \sectionmark { \sectionmark{\__dnd_className} }
+			\null
+			\clearpage
+		}
+}
+
+%% The art page's picture: the image covering the page (scaled to cover it, and cut to it), a gold frame inset from the
+%% page's edges, and the name and subtitle near its foot, white with a dark outline, the subtitle on a translucent gold
+%% band that fades at its ends, as in the books
+%% Arguments: #1 the image; #2 the name; #3 the subtitle
+\cs_set_protected:Npn \__dnd_classArt:nnn #1#2#3
+{
+	\hbox_set:Nn \__dnd_classArtBox { \includegraphics{#1} }
+	\fp_set:Nn \__dnd_classArtScale
+	{
+		max ( \dim_ratio:nn { \paperwidth } { \box_wd:N \__dnd_classArtBox } ,
+			\dim_ratio:nn { \paperheight } { \box_ht:N \__dnd_classArtBox } )
+	}
+	\AtPageLowerLeft
+	{
+		\begin{tikzpicture}
+			\useasboundingbox (0,0) rectangle (\paperwidth,\paperheight);
+			\clip (0,0) rectangle (\paperwidth,\paperheight);
+			\node [inner~sep=0pt] at (0.5\paperwidth,0.5\paperheight)
+				{ \includegraphics[scale=\fp_use:N \__dnd_classArtScale]{#1} };
+			\tl_if_empty:nF {#3}
+			{
+				\fill [ClassFrame, opacity=0.6, path~fading=west]
+					(0.16\paperwidth, 0.105\paperheight - 10pt) rectangle (0.3\paperwidth, 0.105\paperheight + 22pt);
+				\fill [ClassFrame, opacity=0.6]
+					(0.3\paperwidth, 0.105\paperheight - 10pt) rectangle (0.7\paperwidth, 0.105\paperheight + 22pt);
+				\fill [ClassFrame, opacity=0.6, path~fading=east]
+					(0.7\paperwidth, 0.105\paperheight - 10pt) rectangle (0.84\paperwidth, 0.105\paperheight + 22pt);
+			}
+			\draw [ClassFrame, line~width=2pt] \__dnd_classArtFrame:nn { 0.03\paperwidth } { 14pt };
+			\draw [ClassFrame, line~width=0.5pt] \__dnd_classArtFrame:nn { 0.03\paperwidth + 3.5pt } { 14pt };
+			\__dnd_classArtText:nnn { 0.14\paperheight } { \RpgFontChapter \fontsize{70}{70}\selectfont } {#2}
+			\tl_if_empty:nF {#3}
+			{
+				\__dnd_classArtText:nnn { 0.105\paperheight } { \normalfont \itshape \fontsize{18}{18}\selectfont } {#3}
+			}
+		\end{tikzpicture}
+	}
+}
+
+%% The path of the art page's frame: a rectangle inset from the page's edges, its corners cut in by quarter circles
+%% Arguments: #1 the inset; #2 the corners' radius
+\cs_set:Npn \__dnd_classArtFrame:nn #1#2
+{
+	(#1 + #2, #1) -- (\paperwidth - #1 - #2, #1)
+	arc [start~angle=180, end~angle=90, radius=#2] -- (\paperwidth - #1, \paperheight - #1 - #2)
+	arc [start~angle=270, end~angle=180, radius=#2] -- (#1 + #2, \paperheight - #1)
+	arc [start~angle=0, end~angle=-90, radius=#2] -- (#1, #1 + #2)
+	arc [start~angle=90, end~angle=0, radius=#2] -- cycle
+}
+
+%% A line of text on the art: white, with a black outline
+%% Arguments: #1 the height of its baseline; #2 its font; #3 the text
+\cs_set_protected:Npn \__dnd_classArtText:nnn #1#2#3
+{
+	\node [anchor=base, inner~sep=0pt] at (0.5\paperwidth, #1)
+		{ \RpgContour[inner=white, outer=black, style={#2}]{#3} };
+}
+
+%% The core traits: a framed class table, striped from its first row, with a row for each trait given. The rows are
+%% gathered first: a check left inside the table would start an empty row of its own
+\cs_set_protected:Npn \__dnd_classCoreTraits:
+{
+	\tl_clear:N \__dnd_classRows
+	\__dnd_classRow:nN { class/primary-ability }	\__dnd_classAbility
+	\tl_if_empty:NF \__dnd_classHitDie
+	{
+		\tl_put_right:Ne \__dnd_classRows
+		{
+			\exp_not:n { \RpgString{class/hit-die} & }
+			\exp_not:N \RpgString{class/hit-die-value}{ \exp_not:V \__dnd_classHitDie }{ \exp_not:V \__dnd_className }
+			\exp_not:N \\
+		}
+	}
+	\__dnd_classRow:nN { class/saves }		\__dnd_classSaves
+	\__dnd_classRow:nN { class/skills }		\__dnd_classSkills
+	\__dnd_classRow:nN { class/weapons }	\__dnd_classWeapons
+	\__dnd_classRow:nN { class/tools }		\__dnd_classTools
+	\__dnd_classRow:nN { class/armor }		\__dnd_classArmor
+	\__dnd_classRow:nN { class/equipment }	\__dnd_classEquipment
+	\begin{tcolorbox}[dnd~class~traits]
+		%% the cell padding sets the rows in from the title, as in the books
+		\setlength \tabcolsep {4pt}
+		\begin{RpgTable}
+			[
+				title		= \RpgString{class/core-traits}{\__dnd_className},
+				noheader,
+				color-odd,
+				color		= ClassTable,
+				vskip		= 0pt,
+			]
+			{ >{\bfseries\raggedright\arraybackslash} p{\__dnd_ClassLabelWidth} >{\raggedright\arraybackslash} X }
+			\__dnd_classRows
+		\end{RpgTable}
+	\end{tcolorbox}
+}
+
+%% Adds a row to the core traits, if the trait was given
+%% Arguments: #1 the label's string; #2 the trait's value
+\cs_set_protected:Npn \__dnd_classRow:nN #1 #2
+{
+	\tl_if_empty:NF #2 { \tl_put_right:Nn \__dnd_classRows { \RpgString{#1} & #2 \\ } }
+}
+
+%% \classfeatures within a class: sets the keys it is given, then prints the boilerplate: Becoming a ... (for a first
+%% level and a multiclass character), then the Class Features heading and its introduction. Its headings are not in the
+%% contents, which list only a class's subclasses beneath it, as in the books
+%% Arguments: #1 the keys
+\DeclareDocumentCommand \__dnd_classFeatures { O{} }
+{
+	\keys_set:nn { rpg/rule/RpgClass } {#1}
+	\bool_set_true:N \__dnd_classFeaturesSeen
+	\subsection*{ \RpgString{class/becoming}{\__dnd_classArticle}{\__dnd_className} }
+	\subsubsection{ \RpgString{class/as-level-one} }
+	\begin{itemize}
+		\item \RpgString{class/level-one-traits}{\__dnd_className}
+		\item \RpgString{class/level-one-features}{\__dnd_className}
+	\end{itemize}
+	\subsubsection{ \RpgString{class/as-multiclass} }
+	\begin{itemize}
+		\item
+			\tl_if_empty:NTF \__dnd_classMulticlassLine
+				{ \RpgString{class/multiclass-traits}{\__dnd_className}{\__dnd_classMulticlass} }
+				{ \__dnd_classMulticlassLine }
+		\item \RpgString{class/level-one-features}{\__dnd_className}
+	\end{itemize}
+	\subsection*{ \RpgString{class/features-heading}{\__dnd_className} }
+	\RpgString{class/features-intro}{\__dnd_classArticle}{\__dnd_className}
+	\par
+}
+
+%% \feature within a class: the heading of a feature (Level 1: Rage). The starred form prints nothing (a feature with
+%% no heading of its own, for the features table). Either warns if the features table's reading of the body missed it
+%% (an author's own command gave it), so that it is never left out of the table unnoticed
+%% Arguments: #1 the star; #2 the level; #3 the name
+\DeclareDocumentCommand \__dnd_classFeature { s m m }
+{
+	\seq_if_in:NnF \__dnd_classScanned { {#2} {#3} } { \msg_warning:nnnn {rpg} {class-feature-unread} {#2} {#3} }
+	\IfBooleanF {#1} { \subsubsection{ \RpgString{class/feature-heading}{#2}{#3} } }
+}
+% \end{noindent}
+\ExplSyntaxOff

@@ -1,23 +1,154 @@
 \ExplSyntaxOn
 % \begin{noindent}
 
+%% The dnd headings are all set here, rather than inherited from the default theme (which was copied from them), so that
+%% changes to the default theme do not change the look of the dnd one. Only the contents entries are inherited
 \RpgIfSections{
 
+	%% unnumbered headings
+	\setcounter{secnumdepth}{0}
+
+	% Chapter
+	%% As in the 2024 books: centred, the label (CHAPTER 5) in small spaced capitals on a line of its own above the name,
+	%% both in the same colour, a gold hook either side of the label and a gold rule beneath the name (see the helpers);
+	%% the gaps are measured from the books
+	\titleformat {\chapter} [display]
+		{ \centering } % format
+		{ \RpgFontChapterLabel \__dnd_chapterLabel:n { \MakeUppercase{ \RpgChapterLabel{\thechapter} } } } % label
+		{ 2.6bp } % sep
+		{ \RpgFontChapter } % before-code
+		[ \__dnd_chapterRule: ] % after-code
+
+	%% an empty label line, so that the name sits where a numbered chapter's does, as in the books' index
+	\titleformat {name = \chapter, numberless} [display]
+		{ \centering } % format
+		{ \RpgFontChapterLabel \strut } % label
+		{ 2.6bp } % sep
+		{ \RpgFontChapter } % before-code
+		[ \__dnd_chapterRule: ] % after-code
+
+	\titlespacing* {\chapter}
+		{ 0pt }  % left
+		{ 0pt }  % before-sep
+		{ 34bp } % after-sep
+
+	% Section
+	\titleformat {\section}
+		{ \RpgFontSection } % format
+		{ \thesection } % label
+		{ 1em } % sep
+		{ \nopagebreak } % before-code
+
+	%% the section and subsection spaces are measured against the 2024 books, whose text follows close below a heading
+	\titlespacing* { \section }
+		{ 0pt } % left
+		{ .5ex plus .25ex minus .25ex } % before-sep
+		{ 0pt plus .2ex } % after-sep
+
+	% Subsection
 	%% Adds the gold underline for subsections
 	\titleformat {\subsection}
 		{ \RpgFontSubsection } % format
 		{ \thesubsection } % label
 		{ 1em } % sep
 		{ \nopagebreak } % before-code
-		[ \vspace{-.3ex} \RpgThemeTitleLine{ \color{TitleGold} \titlerule[1pt] } ] % after-code
+		[ \vspace{-.3ex} \RpgThemeTitleLine{ \color{TitleGold} \titlerule[1.5pt] } ] % after-code
 
-	%% Adds a contour (of the default ContourColor) around the chapter
-	\titleformat {\chapter}
-		{ \RpgFontChapter } % format
-		{ \RpgContour{\RpgChapterLabel{\thechapter}\RpgString{label-separator}} } % label
-		{ \wordsep } % sep
-		{ \RpgContour} % before-code
+	\titlespacing* { \subsection }
+		{ 0pt } % left
+		{ 1.05ex plus .35ex minus .35ex } % before-sep
+		{ .9ex } % after-sep
+
+	% Subsubsection
+	\titleformat {\subsubsection}
+		{ \RpgFontSubsubsection } % format
+		{ \thesubsubsection } % label
+		{ 1em } % sep
+		{ \nopagebreak } % before-code
+
+	\titlespacing* { \subsubsection }
+		{ 0pt } % left
+		{ 2ex plus .67ex minus .67ex } % before-sep
+		{ .2ex } % after-sep
+
+	% Paragraph
+	\titleformat {\paragraph} [runin]
+		{ \RpgFontParagraph } % format
+		{ \theparagraph \quad } % label
+		{ 0pt } % sep
+		{ } % before-code
+		[.] % after-code
+
+	\titlespacing* {\paragraph}
+		{ 0pt } % left
+		{ \the\dimexpr\parskip+5pt\relax } % before-sep
+		{ \wordsep } % after-sep
+
+	% Subparagraph
+	%% Run-in paragraph headings (such as a spell's Using a Higher-Level Spell Slot.) start an ordinary paragraph, with
+	%% no extra space above, as in the published books
+	\titleformat {\subparagraph} [runin]
+		{ \RpgFontSubparagraph } % format
+		{ \thesubparagraph \quad } % label
+		{ 0pt } % sep
+		{ } % before-code
+		[.] % after-code
+
+	\titlespacing* {\subparagraph}
+		{ \parindent } % left
+		{ 0pt } % before-sep
+		{ \wordsep } % after-sep
 }
 
+%% Description lists are set as the books' lists of what players do (Make a Character. Team Up. ...): each name in
+%% semibold, with a full stop, flush left and run into its text, the rest of the item hanging beneath it; no space
+%% between the items, and a little around the list
+\setlist [description]
+{
+	font		= \__dnd_descriptionLabel:n,
+	leftmargin	= 0.7em,
+	labelindent	= 0pt,
+	labelsep	= \__rpg_SpaceDim,
+	topsep		= 5pt plus 1pt minus 1pt,
+	partopsep	= 0pt,
+	itemsep		= 0pt,
+	parsep		= 0pt,
+}
+\cs_set_protected:Npn \__dnd_descriptionLabel:n #1 { \RpgFontParagraph #1. }
+
+%% Numbered lists as the books': numbers as 1:, in the run-ins' weight, and no space between items (bulleted lists are
+%% already tight, from the core). One \setlist, as each replaces the keys of the last for the same list
+\setlist [enumerate]
+{
+	label		= \RpgFontParagraph \arabic*:,
+	ref			= \arabic*,
+	topsep		= 5pt plus 1pt minus 1pt,
+	partopsep	= 0pt,
+	itemsep		= 0pt,
+	parsep		= 0pt,
+}
+
+%%%%%%%%%%%%%%%%%%%%
+%% Helpers
+%%%%%%%%%%%%%%%%%%%%
+
+%% The chapter's label, with a hook either side, in boxes of no width so that the label stays centred. A hook stands
+%% 14bp clear of the label, its point 2bp below the baseline, as in the books; the left one is the right one reflected
+%% (which mirrors its fadings too). The hook is drawn in drawings/chapter.theme.tex
+\cs_set_protected:Npn \__dnd_chapterLabel:n #1
+{
+	\makebox [0pt] [r] { \reflectbox { \__dnd_drawChapterHook: } \hspace{14bp} }
+	#1
+	\makebox [0pt] [l] { \hspace{14bp} \__dnd_drawChapterHook: }
+}
+
+%% The rule beneath the chapter's name, its upper line 2bp below the name's last line, centred. The picture takes no
+%% space of its own, so the space after the heading is all in its \titlespacing. The rule is drawn in
+%% drawings/chapter.theme.tex
+\cs_set_protected:Npn \__dnd_chapterRule:
+{
+	\par \nointerlineskip \vspace{2bp}
+	\hbox_to_wd:nn { \linewidth } { \hfil \__dnd_drawChapterRule: \hfil }
+}
 % \end{noindent}
 \ExplSyntaxOff

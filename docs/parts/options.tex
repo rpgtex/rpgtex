@@ -35,7 +35,7 @@
 		{
 			Controls the behaviour of the background and footer decorations. The value must be one of the three listed above, else an error is thrown. The default value is \texttt{full}.
 
-			The most visible effect of this option is to control whether the `background paper' set by \cmdref{RpgThemePaperImage} and \cmdref{RpgThemePaperColor}, and the footer decorations set by \cmdref{RpgThemeFooterDecoration}, appear in the document:
+			The most visible effect of this option is to control whether the `background paper' set by \cmdref{RpgThemePaperImage} and \cmdref{RpgThemePaperColor}, and the header and footer decorations set by \cmd{RpgThemeSetPageHeader} and \cmdref{RpgThemeSetPageFooter}, appear in the document:
 
 			\begin{center}
 				\begin{tabular}{rcc}
@@ -66,7 +66,14 @@
 		}
 		\RpgFlag{justified}
 		{
-			If present, sets the text to be justified throughout the document. By default, text is left-aligned (`ragged right').
+			If present, sets the text to be justified throughout the document, including the text inside boxes (such as statblocks, cards and sidebars). By default, all of it is left-aligned (`ragged right'), as in the published fifth-edition books \RpgPage[p]{S:LineBreaking}.
+
+			A box made with \texttt{tcolorbox} follows this option by itself. Text in a \texttt{minipage} or \cmd*{parbox} does not, since \LaTeX{} sets every such box justified: use \cmdref{RpgConditionalRagged} at its start.
+		}
+		\RpgFlag{multitheme}{ \label{flag:multitheme}
+			If present, \cmdref{RpgSetTheme} may also be used in the document body. Without it, the theme can only be set in the preamble, and setting it in the body is an error.
+
+			A theme cannot undo everything the theme before it did \RpgPage[p]{S:ThemeReset}, so switching themes part-way through a document is only intended for showing several themes side by side (as this documentation does), and is used at your own risk. Switch at the start of a new page, and use each theme's environments (such as the \texttt{dnd} statblocks) only while that theme is active.
 		}
 		\RpgFlag{noemph}{
 			If present, the default behaviour of \cmd{emph} is left unchanged. By default, \cmd{emph} is redefined to be an alias of \cmdref{RpgKey}.

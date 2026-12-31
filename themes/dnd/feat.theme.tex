@@ -3,33 +3,117 @@
 
 \RpgFeatAddProperty{prerequisite}{\__dnd_rpgfeat_prereq}{}
 \RpgFeatAddProperty{requires}{\__dnd_rpgfeat_prereq}{}
+\RpgFeatAddProperty{category}{\__dnd_rpgfeat_category}{}
+\RpgFeatAddBoolean{epic}{\__dnd_feat_isEpic}
+\RpgFeatAddBoolean{fighting-style}{\__dnd_feat_isFightingStyle}
+\RpgFeatAddBoolean{origin}{\__dnd_feat_isOrigin}
+\RpgFeatAddBoolean{general}{\__dnd_feat_isGeneral}
 
 
 \RpgThemeFeatFormat
 {
-	\subsection{#1}
-	\tl_if_blank:eF{\__dnd_rpgfeat_prereq}
-	{
-		\textit{\RpgString{prerequisite}{\__dnd_rpgfeat_prereq}} \par
-	}
+	\RpgRuledHeading{#1}
+
+	\__dnd_featPresets:
+	\__dnd_featSubtitle:
+	%% the same space above the body, and the same unindented first paragraph, as spells and magic items. No break here:
+	%% the heading is kept with the line beneath it, which must be kept with the body in turn
+	\nopagebreak
+	\vspace{\__dnd_EntrySkip}
+
 	\noindent #2
 }
 
 \RpgThemeFeatCardFormat{
+	\__dnd_featPresets:
 	\subsubsection{#1}
-
 	\vspace{0.5cm}
 
 	{\RpgFontCardBody #2}
 
-	\tl_if_blank:eF{\__dnd_rpgfeat_prereq}
-	{
-
 		\vfill
 
-		{\begin{center} \RpgFontCardHeader \RpgString{prerequisite}{\__dnd_rpgfeat_prereq} \end{center}}
+		{\begin{center} \__dnd_featSubtitle: \end{center}}
+}
+
+
+%%%%%%%%% Helpers
+%% created only once, as the theme can be loaded again in the same document
+\tl_clear_new:N \__dnd_featTmp
+\bool_if_exist:NF \__dnd_featPresetUsed { \bool_new:N \__dnd_featPresetUsed }
+\cs_set_protected:Npn\__dnd_featPresets:
+{
+	\bool_set_false:N \__dnd_featPresetUsed
+	\tl_clear:N\__dnd_featTmp
+	\__dnd_feat_ifPreset:NT\__dnd_feat_isFightingStyle
+	{
+		\__dnd_feat_softSet:Nn\__dnd_rpgfeat_category{\RpgString{feat/fighting-style}}
+		\tl_set:Nn\__dnd_featTmp{\RpgJoin{,\ }{\RpgString{feat/fighting-style-prereq}}{\__dnd_rpgfeat_prereq}}
+	}
+	\__dnd_feat_ifPreset:NT\__dnd_feat_isEpic
+	{
+		\__dnd_feat_softSet:Nn\__dnd_rpgfeat_category{\RpgString{feat/epic}}
+		\tl_set:Nn\__dnd_featTmp{\RpgJoin{,\ }{\RpgString{feat/epic-prereq}}{\__dnd_rpgfeat_prereq}}
+	}
+	\__dnd_feat_ifPreset:NT\__dnd_feat_isGeneral
+	{
+		\__dnd_feat_softSet:Nn\__dnd_rpgfeat_category{\RpgString{feat/general}}
+		\tl_set:Nn\__dnd_featTmp{\RpgJoin{,\ }{\RpgString{feat/general-prereq}}{\__dnd_rpgfeat_prereq}}
+	}
+	\__dnd_feat_ifPreset:NT\__dnd_feat_isOrigin
+	{
+		\__dnd_feat_softSet:Nn\__dnd_rpgfeat_category{\RpgString{feat/origin}}
+		\tl_set:Nn\__dnd_featTmp{\__dnd_rpgfeat_prereq}
+	}
+
+	\bool_if:NF\__dnd_featPresetUsed
+	{
+		\tl_if_blank:eTF{\__dnd_rpgfeat_category}{
+			%% force general mode on and loop again
+			\bool_set_true:N\__dnd_feat_isGeneral
+			\__dnd_featPresets:
+		}
+		{
+			\tl_set:Nn\__dnd_featTmp{\__dnd_rpgfeat_prereq}
+		}
+	}
+
+}
+
+\cs_set_protected:Npn\__dnd_feat_ifPreset:NT#1#2
+{
+	\bool_if:NT#1
+	{
+		\bool_if:NT\__dnd_featPresetUsed
+		{
+			\msg_error:nn {rpg} {feat-categories}
+		}
+		#2
+		\bool_set_true:N\__dnd_featPresetUsed
+	}
+
+}
+\cs_set_protected:Npn\__dnd_feat_softSet:Nn#1#2
+{
+	\tl_if_empty:NT#1{\tl_set:Nn#1{#2}}
+}
+
+\cs_set_protected:Npn\__dnd_featSubtitle:
+{
+	{\RpgFontEntrySubtitle
+		\hyphenpenalty=10000 %% stop words being broken up in the prerequisit
+			\__dnd_rpgfeat_category
+
+			\tl_if_blank:eF{\__dnd_featTmp}
+			{
+				\ (\RpgString{prerequisite}{\__dnd_featTmp})
+			}
+			\par
 	}
 }
+
+\msg_set:nnn {rpg} {feat-categories}
+	{A~feat~can~have~only~one~category:~give~at~most~one~of~origin,~general,~fighting-style~and~epic}
 
 % \end{noindent}
 \ExplSyntaxOff

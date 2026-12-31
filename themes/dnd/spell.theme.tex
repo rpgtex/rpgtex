@@ -7,23 +7,45 @@
 
 \DeclareDocumentCommand\RpgSpellUpcast{O{\RpgString{default/upcast-lead}} m  O{1}}
 {
-	\subparagraph{\RpgString{spell/higher-levels}} \RpgString{spell/upcast}{#1}{#2}{#3}{\__rpg_dndSpellLevel}
+	\subparagraph{\RpgString{spell/higher-levels}} \RpgString{spell/upcast}{#1}{\RpgDice{#2}}{#3}{\__rpg_dndSpellLevel}
 }
-\DeclareDocumentCommand\RpgCantripScaling{O{\RpgString{default/scaling-header}} m m m m}
-{
-\RpgString{spell/cantrip-scaling}
 
-\RpgIfSwitch{UseSpellCard}
+
+%% Prints a cantrip's dice at a character level (bare, as 2d10 + 3, with no average): the base number of dice, plus the
+%% increase for each tier the level has reached (levels 5, 11 and 17)
+%% Arguments:	#1 The character level
+%%				#2 The base number of dice
+%%				#3 The sides of each die
+%%				[#4] A modifier (whole number), added to the dice
+%%				#5 The number of dice added at each tier
+\DeclareDocumentCommand\RpgSpellCantripCalculate{m m m o m}
 {
-	\begin{RpgTable}{X c c c c }
-}{
-	\begin{RpgTable}{X Y Y Y Y }
-		}
-		{ \RpgString{spell/scaling-level} } & \RpgString{spell/scaling-column}{1} & \RpgString{spell/scaling-column}{5}
-		& \RpgString{spell/scaling-column}{11} & \RpgString{spell/scaling-column}{17}
-		\\
-		{\RpgFontTableHeader  #1} & #2 & #3 & #4 & #5
-	\end{RpgTable}
+	%% the tier is (level + 1) / 6, rounded down: 0 below level 5, 1 for 5-10, 2 for 11-16 and 3 from 17 (capped, so
+	%% that a level past 20 stays at the last tier)
+	\exp_args:Ne\RpgDice{\int_eval:n { #2 + #5 * \int_min:nn {3} { \int_div_truncate:nn {#1 + 1} {6} } }
+	d#3
+	\IfValueT{#4}
+	{
+		+#4
+	}
+	}
+}
+
+%% The standard 2024 cantrip upgrade, for damage which increases at levels 5, 11 and 17: `The damage increases by 1d10
+%% when you reach levels 5 (2d10), 11 (3d10), and 17 (4d10).' Any other upgrade is written by hand, after
+%% \subparagraph{Cantrip Upgrade}
+%% Arguments:	[#1] The start of the sentence, in place of `The damage increases by 1d10'
+%%				#2 The base number of dice
+%%				#3 The sides of each die
+%%				#4 The number of dice added at each tier
+\DeclareDocumentCommand\RpgCantripScaling{o m m m}
+{
+	\subparagraph{\RpgString{spell/cantrip-scaling-label}}
+	\RpgString{spell/cantrip-scaling}
+	{ \IfValueTF{#1} {#1} { \RpgString{spell/cantrip-damage-increase}{#4}{#3} } }
+	{ \RpgSpellCantripCalculate{5}{#2}{#3}{#4} }
+	{ \RpgSpellCantripCalculate{11}{#2}{#3}{#4} }
+	{ \RpgSpellCantripCalculate{17}{#2}{#3}{#4} }
 }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -31,7 +53,8 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \ExplSyntaxOn
 
-\RpgSpellAddProperty	{school}		{\__rpg_dndSpellSchool} 	{}
+%% not given (rather than empty) by default, so that a missing school can be told apart from one deliberately left empty
+\RpgSpellAddProperty	{school}		{\__rpg_dndSpellSchool} 	{\c_novalue_tl}
 \RpgSpellAddProperty	{level}			{\__rpg_dndSpellLevel}		{0}
 \RpgSpellAddProperty	{casting-time}	{\__rpg_dndSpellCastingTime}{\RpgString{default/casting-time}}
 \RpgSpellAddProperty	{range}			{\__rpg_dndSpellRange } 	{\RpgString{default/spell-range}}
@@ -39,48 +62,67 @@
 \RpgSpellAddProperty	{duration}		{\__rpg_dndSpellDuration}	{\RpgString{default/duration}}
 \RpgSpellAddProperty	{source}		{\__rpg_dndSpellSource} 	{}
 \RpgSpellAddProperty	{area}			{\__rpg_dndSpellArea}	 	{}
+\RpgSpellAddProperty	{class}[classes]{\__rpg_dndSpellClass}	 	{}
 
 %%%%%%%%%%%%%%%%%%%%
 %% Text Format
 %%%%%%%%%%%%%%%%%%%%
 
 \RpgThemeSpellFormat{
-	 
-	\subsubsection{#1}
 
+	\RpgRuledHeading{#1}
 
-	%% Formats `3rd level conjuration' or `Evocation cantrip'
-	\textit{\__rpg_dnd_spell_header:}
-	\par \vspace{3pt} \noindent \ignorespaces
+	%% the level line and the casting grid are boxed, so that they are never split across columns (the heading already
+	%% stays with what follows it). The heading stays outside the box, so that the space above it can still be dropped
+	%% at the top of a column
+	\vbox
+	{
+		%% the level and school, then the classes: `Level 3 Evocation (Sorcerer, Wizard)', or `Evocation Cantrip'
+		{\RpgFontEntrySubtitle \__rpg_dnd_spell_header:n {#1} \par}
+		\vspace{\__dnd_EntrySkip} \noindent \ignorespaces
 
-	\__rpg_dnd_makeRangeOrArea:n{\ }
-	\begin{description}
-		[
-			nosep,
-			labelsep = \__rpg_SpaceDim,
-			after    = { \vspace{4pt plus 1pt minus 1pt} },
-		]
-		\item [ \RpgString{spell/casting-time}\RpgString{label-separator} ] \RpgGetKey{casting-time}
-		\item [ \__rpg_dndSpellTmpTitle\RpgString{label-separator} ] \__rpg_dndSpellTmp
-		\item [ \RpgString{spell/components}\RpgString{label-separator} ] \RpgGetKey{components}
-		\item [ \RpgString{spell/duration}\RpgString{label-separator} ] \RpgGetKey{duration}
+		\__rpg_dnd_makeRangeOrArea:n{\ }
+		\begin{description}
+			[
+				nosep,
+				labelsep = \__rpg_SpaceDim,
+				font     = {\RpgFontSpellHeader\bfseries},
+				%% the margin it has always had, rather than the theme's hanging description lists'
+				leftmargin = 1em
+			]
+			\RpgFontSpellHeader
+			\item [ \RpgString{spell/casting-time}\RpgString{label-separator} ] \RpgGetKey{casting-time}
+			\item [ \__rpg_dndSpellTmpTitle\RpgString{label-separator} ] \__rpg_dndSpellTmp
+			\item [ \RpgString{spell/components}\RpgString{label-separator} ] \RpgGetKey{components}
+			\item [ \RpgString{spell/duration}\RpgString{label-separator} ] \RpgGetKey{duration}
 
-		%% add the source element if present
-		\tl_if_blank:eF {\__rpg_dndSpellSource}{\item [ \RpgString{spell/source}\RpgString{label-separator} ] \textit{\RpgGetKey{source}} }
-	\end{description}
+			%% add the source element if present
+			\tl_if_blank:eF {\__rpg_dndSpellSource}{\item [ \RpgString{spell/source}\RpgString{label-separator} ] \textit{\RpgGetKey{source}} }
+		\end{description}
+	}
+	%% outside the box, so that it is dropped if the column breaks here
+	\vspace{\__dnd_SpellGridSkip}
 
-	%% spell body
-	#2
+	%% spell body: its first paragraph is not indented, as for feats and magic items
+	\noindent #2
 }
 
-%% Formats `3rd level conjuration' or `Evocation cantrip'
-\cs_set_protected:Npn \__rpg_dnd_spell_header:
+%% Formats the level and school, then the classes: `Level 3 Evocation (Sorcerer, Wizard)', or `Evocation Cantrip'.
+%% The classes are left out on a card (spell/classes has an empty card form). Every spell in the books has a school, so
+%% a missing one is warned about; school={} is taken as deliberate. #1 is the spell's name, for the warning
+\cs_set_protected:Npn \__rpg_dnd_spell_header:n #1
 {
-	%% GetKey doesn't expand very nicely, so call the macros by name 
+	\tl_if_novalue:eT { \__rpg_dndSpellSchool }
+	{
+		\msg_warning:nnn {rpg} {spell-no-school} {#1}
+		\tl_set:Nn \__rpg_dndSpellSchool {}
+	}
+	%% GetKey doesn't expand very nicely, so call the macros by name
 	\ignorespaces
 	\str_compare:eNeTF{\__rpg_dndSpellLevel}{=}{0}
 	{ \RpgString{spell/cantrip-header}{\__rpg_dndSpellSchool} }
 	{ \RpgString{spell/level-header}{\__rpg_dndSpellLevel}{\__rpg_dndSpellSchool} }
+	\tl_if_blank:VF{\__rpg_dndSpellClass}{\RpgString{spell/classes}{\__rpg_dndSpellClass}}
 }
 
 \cs_set_protected:Npn \__rpg_dnd_makeRangeOrArea:n#1
@@ -122,7 +164,7 @@
 
 }
 
-%% Format the structured data as a 2x2 grid 
+%% Format the structured data as a 2x2 grid
 \DeclareDocumentCommand{\FormatSpellHeading}{m}
 {
 
@@ -130,7 +172,7 @@
 
 			{
 				\RpgFontCardHeader\scriptsize
-				\__rpg_dnd_spell_header:
+				\__rpg_dnd_spell_header:n {#1}
 			}
 			{\\\RpgFontCardTitle\color{TitleRed}\mbox{#1}}
 
@@ -159,10 +201,17 @@
 \DeclareDocumentCommand{\AddSpellSource}{}{
 	\tl_if_blank:eF {\__rpg_dndSpellSource}{
 		\vfill
-		\hfil{\it \RpgString{spell/source}\RpgString{label-separator}~\__rpg_dndSpellSource} \hfil
+		\hfil{\textit{ \RpgString{spell/source}\RpgString{label-separator}~\__rpg_dndSpellSource}} \hfil
 		%%For some reason \centering has no effect, so manually force centering via hfil
 	}
 }
 
+
+%%%%%%%%%%%%%%%%%%%
+%% Helpers
+%%%%%%%%%%%%%%%%%%%
+
+\prg_generate_conditional_variant:Nnn \tl_if_novalue:n {e} {T}
+\msg_set:nnn {rpg} {spell-no-school} {The~spell~'#1'~has~no~school:~give~one~with~school=,~or~write~school={}~to~leave~it~out.}
 % \end{noindent}
 \ExplSyntaxOff

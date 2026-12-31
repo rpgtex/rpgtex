@@ -15,6 +15,7 @@
 	\def\contents{
 		\centering %center the box in the page
 		\parbox[t]{#2}{
+			\RpgConditionalRagged
 
 			\tl_if_blank:eF{#1}{{\centering \RpgFontAbstractTitle{} #1\par}}
 
@@ -27,7 +28,7 @@
 	\str_case:Nn \__rpg_PageColumns
 	{
 		{onecolumn}{\vspace{\gap}\contents\\[\gap] } %%if in on col mode, just put the box into the page
-			{twocolumn}{\begin{strip}\contents\end{strip}} %% if in twocol, wrap it in a split
+			{twocolumn}{ \__rpg_abstractCheckTop: \begin{strip}\contents\end{strip}} %% if in twocol, wrap it in a strip
 	}
 }{}
 
@@ -47,6 +48,26 @@
 		}
 		{
 	\end{RpgAbstract}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Internal functions
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%% In a two-column page, the abstract is placed in a cuted strip, which rebalances the columns above it. That is safe
+%% only at the top of a page (such as straight after \maketitle, whose title is set above the columns), where there is
+%% nothing to rebalance: elsewhere, boxes above it (such as statblocks) may be overlapped or pushed off the page
+\cs_new_protected:Nn \__rpg_abstractCheckTop:
+{
+	\par
+	\bool_lazy_and:nnF { \legacy_if_p:n { @firstcolumn } } { \dim_compare_p:nNn { \pagetotal } < { 1pt } }
+		{ \msg_warning:nn { rpg } { abstract-not-at-top } }
+}
+\msg_new:nnn {rpg} {abstract-not-at-top}
+{
+	An~abstract~in~a~two-column~document~should~be~at~the~top~of~a~page,~such~as~straight~after~
+	\iow_char:N\\maketitle~or~\iow_char:N\\clearpage~(\iow_char:N\\newpage~starts~only~a~new~column):~
+	elsewhere,~it~may~overlap~boxes~above~it,~or~push~them~off~the~page.
 }
 % \end{noindent}
 \ExplSyntaxOff

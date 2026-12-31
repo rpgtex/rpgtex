@@ -4,100 +4,68 @@
 
 
 % Page
-\definecolor {FooterGold}	{HTML} {B89A67} % pagenumbers and footer
-\definecolor {Papyrus}		{RGB}	{241,230,210}
+\definecolor {FooterLine}	{HTML} {CFB17C} % the lines of the footer
+\definecolor {FooterColor}	{HTML} {6F1F11} % the running head and page numbers
+\definecolor {Parchment}	{HTML}	{F1EEE8} % the 2024 books' paler page (the average of the Homebrewery 2024 style's page texture)
 
 % Titles
 \definecolor {TitleRed}		{HTML}	{58180D} % titles
 \definecolor {TitleGold}	{HTML}	{C9AD6A} % titlerules
 \definecolor {ContourGray}	{HTML}	{CACCBE} % outline color in part & chapter font
+\definecolor {DropCapTop}	{HTML}	{B89956} % the drop cap's gradient, from the top
+\definecolor {DropCapBottom}	{HTML}	{D8CDB6} % to the bottom
+\definecolor {DropCapOutline}	{HTML}	{816B3C} % and its outline, as much darker than its top as the books'
+\definecolor {ClassFrame}	{HTML}	{BB9460} % the frame of a class's core traits (Homebrewery's)
 \definecolor {TitleOuter}	{rgb}	{0,0,0}
 \definecolor {TitleInner}	{rgb}	{1,1,1}
 \definecolor {SubtitleOuter}	{rgb}	{1,1,1}
 \definecolor {SubtitleInner}	{rgb}	{0,0,0}
 
-% Decoration coloursdvance
-\definecolor {BrGreen}      {HTML} {E8E6DC} % Basic Rules
-\definecolor {BrTan}		{HTML} {F9EFD6} % lighter version of bgtan from the 2018 Basic Rules
-\definecolor {PhbLightGreen}{HTML} {E0E5C1} % PHB Part 1
-\definecolor {PhbLightCyan} {HTML} {B5CEB8} % PHB Part 2
-\definecolor {PhbMauve}     {HTML} {DCCCC5} % PHB Part 3
-\definecolor {PhbTan}       {HTML} {E5D5AC} % PHB appendix
-\definecolor {DmgLavender}  {HTML} {E3CED3} % DMG Part 1
-\definecolor {DmgCoral}     {HTML} {F3D7C1} % DMG Part 2
-\definecolor {DmgSlateGray} {HTML} {DBE4E4} % DMG Part 3
-\definecolor {DmgPatina}	{HTML} {d1e0d1} % DMG appendix
+\definecolor {RulerColor}   {rgb}  {0.6,0.6,0.6}
+% Boxes and tables
+\definecolor {DndTan}		{HTML} {F9EFD6} % the title page's banners
+%% the read-aloud box, as Homebrewery's 2024 style (after the 2024 adventure Uni and the Hunt for the Lost Horn)
+\definecolor {NarrationBlue}	{HTML} {DAE8ED} % fill
+\definecolor {NarrationRule}	{HTML} {A3C3CD} % side rules and corner dots
+%% the 2024 boxes and tables (from the Homebrewery 2024 PHB style, which agrees with the scans' warm sidebars and cool
+%% table stripes). Tables are coloured by purpose: color=ItemTable on a table, or \colorlet{TableColor}{...} for all
+%% that follow
+\definecolor {NotePeach}		{HTML} {E8D7C4} % sidebars and tips
+\definecolor {ClassTable}		{HTML} {DAE8ED} % class and general tables (the default)
+\definecolor {ItemTable}		{HTML} {E8D7C4} % magic item tables (the sidebars' peach)
+\definecolor {EquipmentTable}	{HTML} {E8E2D6} % equipment tables (Homebrewery's warm grey, of its statblock tables)
 
 
 % Statblock
 %% the defaults for every statblock; the color and frame-color properties override them in a single statblock
 \definecolor	{StatblockRule}		{HTML}	{9C2B1B}				% tapered rules
 \colorlet		{StatblockHeading}			{StatblockRule!50!black}	% title, section headings and header block
-\colorlet		{StatblockFrame}			{StatblockRule!80!white}	% frame
-\definecolor	{StatblockBackground}{HTML}	{FDF1DC}				% background (tan)
-\definecolor	{StatblockRibbon}	{HTML}	{E69A28}				% top/bottom borders in legacy mode (gold)
+\definecolor	{StatblockFrame}	{HTML}{7F7778}	% frame
+\definecolor	{StatblockBackground}{HTML}	{F4F0EB}				% background (as the 2024 PHB's, from the Homebrewery 2024 style)
+%% the ability table: the cells of Str, Dex and Con (and of their modifiers and saves), and of Int, Wis and Cha, likewise
+\definecolor	{StatblockAbilityPhysical}			{HTML}	{E8E2D6}
+\definecolor	{StatblockAbilityPhysicalMod}		{HTML}	{D9D0CA}
+\definecolor	{StatblockAbilityMental}			{HTML}	{D2D6CE}
+\definecolor	{StatblockAbilityMentalMod}			{HTML}	{CBC6C8}
+\definecolor	{StatblockAbilityLabel}			{HTML}	{7F7778}	% ability table: the MOD and SAVE labels (the frame's grey, as in print, but its own color)
 \colorlet		{StatblockSpellSymbol}		{black}					% the star marking a spell action (to match the body text)
 \colorlet		{StatblockSpellSymbolText}	{white}					% the spell level in the star
 
 % aliases (for grey/gray typos)
 \colorlet {ContourGrey} {ContourGray}
-\colorlet {DmgSlateGrey} {DmgSlateGray}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Color Hooks
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\colorlet	{PaperColor}		{Papyrus}
-\colorlet	{NarrationColor}	{BrTan}
+\colorlet	{PaperColor}		{Parchment}
+\colorlet	{NarrationColor}	{NarrationBlue}
 \colorlet	{ContourInnerColor}	{TitleRed}
 \colorlet	{ContourOuterColor}	{ContourGrey}
 \colorlet	{SecretColor}		{StatblockRule}
-\colorlet	{FiligreeColor}		{FooterGold}
-%% theme color set below...
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Varying colour cycles
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-%% Set the theme colour to increment at each part
-\RpgThemeOnPartChange{
-	\RpgAdvanceColors{}
-}
-
-\ExplSyntaxOn
-% \begin{noindent}
-\DeclareDocumentCommand\RpgAdvanceColors{}
-{
-	\__rpg_checkColorList:
-
-	\seq_gpop_left:NN \__rpg_ColorCycle \__rpg_nextColor
-	\RpgSetThemeColor{\__rpg_nextColor}
-	\seq_gput_right:NV \__rpg_ColorCycle \__rpg_nextColor
-}
-
-\DeclareDocumentCommand\RpgThemeSetColorCycle{m}
-{
-	\seq_set_from_clist:Nn \__rpg_ColorCycle{#1}
-	\RpgAdvanceColors{}
-}
-\DeclareDocumentCommand\RpgSetPHBColors{}
-{
-	\RpgThemeSetColorCycle{PhbLightGreen, PhbLightCyan, PhbMauve, PhbTan,DmgLavender,DmgCoral,DmgSlateGray,DmgPatina}
-}
-\DeclareDocumentCommand\RpgSetDMGColors{}
-{
-	\RpgThemeSetColorCycle{DmgLavender,DmgCoral,DmgSlateGray,DmgPatina,PhbLightGreen, PhbLightCyan, PhbMauve, PhbTan}
-}
-\cs_set_protected:Npn\__rpg_checkColorList:
-{
-	\seq_if_empty:NT \__rpg_ColorCycle
-	{
-		\msg_error:nnn{rpg}{empty-colors}{}
-	}
-}
-\seq_clear_new:N \__rpg_ColorCycle
-\msg_set:nnn {rpg}{empty-colors}{No~colors~in~color~cycle.~Call~RpgThemeSetColorCycle}
-
-% \end{noindent}
-\ExplSyntaxOff
-\RpgSetPHBColors{}
+\definecolor	{FiligreeColor}	{HTML} {B89A67}
+%% the 2024 books colour boxes and tables separately, so none follow ThemeColor
+\RpgThemeSetLinkedColors{}
+\colorlet	{SidebarColor}		{NotePeach}
+\colorlet	{TipColor}			{NotePeach}
+\colorlet	{TableColor}		{ClassTable}

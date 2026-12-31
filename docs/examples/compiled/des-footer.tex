@@ -1,15 +1,16 @@
 % options = listing only
-% highlight = RpgThemeFooterDecoration, RpgPut
-\begin{ExampleBlock}[RpgThemeFooterDecoration, RpgPut][listing only]{}
+% highlight = RpgThemeSetPageFooter, RpgThemePageDecoration, RpgThemePageNumberAt
+\begin{ExampleBlock}[RpgThemeSetPageFooter, RpgThemePageDecoration, RpgThemePageNumberAt][listing only]{}
+%% drawn for an odd page: a rule along the foot, and a ring at the outer edge, around the page number
+\RpgThemeSetPageFooter{
+    \draw[gray, line width=1pt] (0.5in,0.4in) -- ({\paperwidth-0.7in},0.4in);
+    \draw[gray] ({\paperwidth-0.5in},0.33in) circle (0.15in);
+}
 \fancyfoot[LE]{%
-    \RpgThemeFooterDecoration{1.5cm}{path/to/scroll}{
-        \RpgPut{0.43in}{0.15in}{\RpgFontPageNumber \thepage}
-    }
+    \RpgThemePageDecoration*{\RpgThemePageNumberAt{0.5in}{0.29in}}
 }
 \fancyfoot[RO]{%
-    \RpgThemeFooterDecoration*{1.5cm}{path/to/scroll}{
-        \RpgPut{\paperwidth-0.43in}{0.15in}{\RpgFontPageNumber \thepage}
-    }
+    \RpgThemePageDecoration{\RpgThemePageNumberAt{\paperwidth-0.5in}{0.29in}}
 }
 
 

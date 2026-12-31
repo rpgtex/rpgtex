@@ -63,7 +63,7 @@
 	\seq_clear_new:N \__dnd_statSkillHolder %% the skills, as they will be listed
 	\seq_clear_new:N \__dnd_statSkillsSeen %% the (lowercase) D&D skills already listed, so that none is listed twice
 	\str_clear_new:N \__dnd_statSkillKey
-	\tl_clear_new:N \__dnd_boxOptions
+	\tl_clear_new:N \__dnd_statBoxOptions %% the extra options of the statblock's box (the filigree)
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Environment Options
@@ -114,13 +114,24 @@
 \RpgStatAddProperty {proficiency-bonus}[proficiency,pb]{\__dnd_statPB}	{}
 \RpgStatAddProperty {challenge}[cr,CR]		{\__dnd_statCR}				{}
 \RpgStatAddProperty {xp}[XP,experience]		{\__dnd_statXP}				{}
-\RpgStatAddProperty {damage-vulnerabilities}{\__dnd_statDamageWeak}		{}
-\RpgStatAddProperty {damage-resistances}	{\__dnd_statDamageResist}	{}
-\RpgStatAddProperty {damage-immunities}		{\__dnd_statDamageImmune}	{}
+\RpgStatAddBoolean	{lair}						{\__dnd_statLair} %% the XP in its lair is also given
+\RpgStatAddProperty {lair-xp}[lair-XP]		{\__dnd_statLairXP}			{}
+\RpgStatAddProperty {damage-vulnerabilities}[vulnerabilities]{\__dnd_statDamageWeak}		{}
+\RpgStatAddProperty {damage-resistances}[resistances]	{\__dnd_statDamageResist}	{}
+\RpgStatAddProperty {damage-immunities}[immunities,immunity]	{\__dnd_statDamageImmune}	{}
 \RpgStatAddProperty {condition-immunities}	{\__dnd_statConditionImmune}{}
+\RpgStatAddProperty {gear}					{\__dnd_statGear}			{}
 
 
 \tl_clear_new:N \__dnd_statProcessedSkills %%storage for skills (& expertise) after processing
+\tl_clear_new:N \__dnd_statInitiativeScore %% 10 + the initiative bonus (+/- 5), or empty if the initiative is printed as written
+\tl_clear_new:N \__dnd_initiativeOverride
+\int_zero_new:N \__dnd_initiativeValue
+\int_zero_new:N \__dnd_initiativeProficiency
+\int_zero_new:N \__dnd_initiativeAdvantage
+\bool_if_exist:NF \__dnd_initiativeKnown { \bool_new:N \__dnd_initiativeKnown }
+\str_clear_new:N \__dnd_integerStr
+\bool_if_exist:NF \__dnd_integerBool { \bool_new:N \__dnd_integerBool }
 
 %%%%%%%%%%%%%%%%%%%%%%%
 %% Preprocessing
@@ -137,50 +148,47 @@
 		\__dnd_storeAbilityModifier:n{##1}
 		\__dnd_storeSaveModifier:n{##1}
 	}
-	% % compute skill bonuses
-	\__dnd_statProcessSkills:
-	%
-	% % check if values provided; otherwise compute from default assumptions
+	% % check if values provided; otherwise compute from default assumptions. The passive Perception comes before the
+	% % skills, which add the proficiency in Perception to it
 	\__dnd_checkInitiative:
 	\__dnd_checkPP:
+	% % compute skill bonuses
+	\__dnd_statProcessSkills:
 
 	\bool_if:NT \__dnd_statIsSingular { \tl_clear:N \__dnd_statArticle }
 }
 
-% Defines a bunch of commands; or redefines existing ones; within the statblock scope
-% Use 'Provide' so no conflicts with pre-existing definitions
+%% Defines the short names of the statblock commands (\action for \RpgStatAction, and so on), within the statblock.
+%% A name which the document (or a package) has already defined keeps that meaning, since the author presumably wants
+%% it, and a warning (once for each name) points to the long form, which always works
 \cs_set_protected_nopar:Npn\__dnd_remap_functions:
 {
-%alias a command that definitely exists
-\RenewDocumentCommand{		\section}{m}		{\RpgStatSection{##1}}
+	\RpgDiceDefault{mean}
+	%% \section always exists, and is deliberately replaced
+	\RenewDocumentCommand{\section}{m}{\RpgStatSection{##1}}
 
-	%provide short names that are likely to collide.
-	%'Provide' ensures that if a command with that name exists, the local version is used
-	\ProvideDocumentCommand		{\action}	{O{1} m}		{\RpgStatAction[##1]{##2}}
-	\ProvideDocumentCommand		{\trait}	{ m}		{\RpgStatAction[]{##1}}
-	\ProvideDocumentCommand		{\reaction}{m m}		{\RpgStatReaction{##1}{##2}}
-	\ProvideDocumentCommand		{\name}{}			{\RpgStatName{}}
-	\ProvideDocumentCommand		{\stat}{m}			{\RpgStatMod{##1}}
-	\ProvideDocumentCommand		{\save}{O{1} m O{}}		{\RpgStatSaveEffect[##1]{##2}[##3]}
-	%attacks
-	\ProvideDocumentCommand		{\attack}{m O{}}	{\RpgStatAttack{##1}[##2]}
-	\ProvideDocumentEnvironment	{subactions}{m m}				{\begin{RpgStatSubActions}{##1}{##2}}{\end{RpgStatSubActions}}
-	\ProvideDocumentEnvironment	{subactions*}{}					{\begin{RpgStatSubActions*}}{\end{RpgStatSubActions*}}
-	\ProvideDocumentEnvironment	{choices}{}						{\begin{RpgStatSubActions*}}{\end{RpgStatSubActions*}}
-	\ProvideDocumentEnvironment	{multiattack}{O{\RpgString{default/multiattack}} m}	{\begin{RpgStatSubActions}{##1}{##2}}{\end{RpgStatSubActions}}
-	\ProvideDocumentCommand		{\melee}{m O{}}		{\RpgStatAttack{##1}[##2,distance=melee]}
-	\ProvideDocumentCommand		{\ranged}{m O{}}	{\RpgStatAttack{##1}[##2,distance=ranged]}
-	%spellss
-	\ProvideDocumentEnvironment	{spells}{O{}}		{\begin{RpgStatSpells}[##1]}{\end{RpgStatSpells}}
-	%spell actions: {name}{level}, then the arguments of the original
-	\ProvideDocumentCommand		{\spell}{m m O{}}			{\RpgStatSpellAction{##1}{##2}[##3]}
-	\ProvideDocumentCommand		{\spellreaction}{m m m}	{\RpgStatSpellReaction{##1}{##2}{##3}}
-	\ProvideDocumentCommand		{\spellattack}{m m O{}}	{\RpgStatSpellAttack{##1}{##2}[##3]}
-	\ProvideDocumentCommand		{\spellsave}{m m O{}}		{\RpgStatSpellSave{##1}{##2}[##3]}
-	% \ProvideDocumentCommand		{\slot}{o o m}		{\RpgStatSpellSlots[##1][##2]{##3}}
-	% \ProvideDocumentCommand		{\innate}{O{} m}	{\RpgStatSpellList[##1]{##2}}
-
-	}
+	\__dnd_statShortCommand:Nnnn		\action		{O{} m}  		{\RpgStatAction[##1]{##2}}				{\RpgStatAction}
+	\__dnd_statShortCommand:Nnnn		\trait		{m}				{\RpgStatAction[]{##1}}					{\RpgStatAction}
+	\__dnd_statShortCommand:Nnnn		\reaction	{m m}			{\RpgStatReaction{##1}{##2}}			{\RpgStatReaction}
+	\__dnd_statShortCommand:Nnnn		\name		{}				{\RpgStatName{}}						{\RpgStatName}
+	\__dnd_statShortCommand:Nnnn		\stat		{m}				{\RpgStatMod{##1}}						{\RpgStatMod}
+	\__dnd_statShortCommand:Nnnn		\save		{O{} m O{}} 	{\RpgStatSaveEffect[##1]{##2}[##3]}		{\RpgStatSaveEffect}
+	%% attacks
+	\__dnd_statShortCommand:Nnnn		\attack		{m O{}}			{\RpgStatAttack{##1}[##2]}				{\RpgStatAttack}
+	\__dnd_statShortCommand:Nnnn		\melee		{m O{}}			{\RpgStatAttack{##1}[##2,distance=melee]}	{\RpgStatAttack}
+	\__dnd_statShortCommand:Nnnn		\ranged		{m O{}}			{\RpgStatAttack{##1}[##2,distance=ranged]}	{\RpgStatAttack}
+	\__dnd_statShortEnvironment:nnnnn	{subactions}	{m m}		{\begin{RpgStatSubActions}{##1}{##2}}	{\end{RpgStatSubActions}}	{RpgStatSubActions}
+	\__dnd_statShortEnvironment:nnnnn	{subactions*}	{}			{\begin{RpgStatSubActions*}}				{\end{RpgStatSubActions*}}	{RpgStatSubActions*}
+	\__dnd_statShortEnvironment:nnnnn	{choices}		{}			{\begin{RpgStatSubActions*}}				{\end{RpgStatSubActions*}}	{RpgStatSubActions*}
+	\__dnd_statShortEnvironment:nnnnn	{multiattack}	{O{\RpgString{default/multiattack}} m}	{\begin{RpgStatSubActions}{##1}{##2}}	{\end{RpgStatSubActions}}	{RpgStatSubActions}
+	%% spells
+	\__dnd_statShortEnvironment:nnnnn	{spells}		{O{}}		{\begin{RpgStatSpells}[##1]}				{\end{RpgStatSpells}}		{RpgStatSpells}
+	%% spell actions: {name}{level}, then the arguments of the original
+	\__dnd_statShortCommand:Nnnn		\spell			{m m O{}}	{\RpgStatSpellAction{##1}{##2}[##3]}		{\RpgStatSpellAction}
+	\__dnd_statShortCommand:Nnnn		\spellreaction	{m m m}		{\RpgStatSpellReaction{##1}{##2}{##3}}	{\RpgStatSpellReaction}
+	\__dnd_statShortCommand:Nnnn		\spellattack	{m m O{}}	{\RpgStatSpellAttack{##1}{##2}[##3]}		{\RpgStatSpellAttack}
+	\__dnd_statShortCommand:Nnnn		\spellsave		{m m O{}}	{\RpgStatSpellSave{##1}{##2}[##3]}		{\RpgStatSpellSave}
+}
 
 	%%%%%%%%%%%%%%%%%%%%%%%%
 	% String Manipulation
@@ -195,44 +203,76 @@
 	}
 	\cs_generate_variant:Nn \__maybe_item:nn{ne}
 
-	% Format signed integers for display
+	% Format signed integers for display, with a true minus sign (not a hyphen) for negative numbers
 	\cs_set_protected_nopar:Npn \__dnd_format_signed_integer:N #1
 	{
 		\int_compare:nNnTF {#1} < {0}
-			{ - }
+			{ \textminus }
 			{+}
 		\int_abs:n {#1}
 	}
 
-	% If string 2 is not present in token list #1; append it
-	% Useful for ensuring, i.e. distances always end in 'ft'.
-	% Closing braces and spaces at the end are skipped before comparing, so text which
-	% ends inside a group (such as \textit{scorched.}) does not gain a second full stop.
-
 %% guarded, since a theme can be loaded more than once
 \str_if_exist:NF \__dnd_appendTail { \str_new:N \__dnd_appendTail }
 
-\cs_set_protected:Npn \__dnd_append_if_missing:nn #1#2
+%% Ends the sentence in the token list #1 with a full stop, unless it already ends with punctuation (. : ; ! or ?), so
+%% that text introducing a list (`one of the following options:') keeps its colon, and a question keeps its question
+%% mark. Closing braces and spaces at the end are skipped, so that text which ends inside a group (such as
+%% \textit{scorched.}) does not gain a second full stop
+\cs_set_protected:Npn \__dnd_end_sentence:N #1
 {
-        \str_set:Ne \__dnd_appendTail { \tl_to_str:N #1 }
-        \regex_replace_once:nnN { [\}\s]* \Z } { } \__dnd_appendTail
-        \str_if_eq:eeF
-                { \str_range:Nnn \__dnd_appendTail { - \str_count:n {#2} } { -1 } }
-                { \tl_to_str:n {#2} }
-                { \tl_put_right:Nn #1 {#2} }
+	\str_set:Ne \__dnd_appendTail { \tl_to_str:N #1 }
+	\__dnd_strTrimEnd:Ne \__dnd_appendTail { \c_right_brace_str \c_space_tl }
+	\str_case_e:nnF { \str_item:Nn \__dnd_appendTail { -1 } }
+		{ {.}{} {:}{} {;}{} {!}{} {?}{} }
+		{ \tl_put_right:Nn #1 {.} }
 }
 
 %% Appends the distance unit (the distance-unit string) to the distance in #1, unless it already ends with it. Spaces
-%% (including non-breaking and thin ones) are ignored when comparing, so that 1,5 m and 1,5~m both end with the French ~m
+%% (including non-breaking and thin ones) are ignored when comparing, so that 1,5 m and 1,5~m both end with the French ~m,
+%% and so is a final full stop, so that 5ft and 5 ft both end with the English ~ft.
 \cs_set_protected:Npn \__dnd_append_unit:N #1
 {
+	\__dnd_distanceUnit:
 	\str_set:Ne \__dnd_appendTail { \text_purify:n {#1} }
-	\str_set:Ne \l_tmpa_str { \text_purify:n { \RpgString{distance-unit} } }
-	\regex_replace_all:nnN { [\s\x{A0}\x{2009}\x{202F}] } { } \__dnd_appendTail
-	\regex_replace_all:nnN { [\s\x{A0}\x{2009}\x{202F}] } { } \l_tmpa_str
-	\str_if_eq:eeF { \str_range:Nnn \__dnd_appendTail { - \str_count:N \l_tmpa_str } { -1 } } { \l_tmpa_str }
+	\__dnd_strRemoveSpaces:N \__dnd_appendTail
+	\__dnd_strDropEnd:Nn \__dnd_appendTail {.}
+	\__dnd_strIfEndsWithUnit:NF \__dnd_appendTail
 	{ \tl_put_right:Nn #1 { \RpgString{distance-unit} } }
-}	%% If no nickname set, use the 'main name'
+}
+
+%% Removes the distance unit from the end of the distance in #1, if it is there (ignoring spaces and a final full stop, as
+%% for \__dnd_append_unit:N), for strings which add their own (60-foot Cone)
+\cs_set_protected:Npn \__dnd_strip_unit:N #1
+{
+	\__dnd_distanceUnit:
+	\str_set:Ne \__dnd_appendTail { \text_purify:n {#1} }
+	\__dnd_strTrimEnd:NV \__dnd_appendTail \c__dnd_Spaces
+	\__dnd_strDropEnd:Nn \__dnd_appendTail {.}
+	\__dnd_strTrimEnd:NV \__dnd_appendTail \c__dnd_Spaces
+	\__dnd_strIfEndsWithUnit:NT \__dnd_appendTail
+	{
+		%% the distance without the unit, and without the spaces before it
+		\str_set:Ne \__dnd_appendTail { \str_range:Nnn \__dnd_appendTail { 1 } { -1 - \str_count:N \__dnd_DistanceUnit } }
+		\__dnd_strTrimEnd:NV \__dnd_appendTail \c__dnd_Spaces
+		\tl_set_eq:NN #1 \__dnd_appendTail
+	}
+}
+
+%% Typesets the label of a roll (in italics: Melee Attack Roll:, Dexterity Saving Throw:) and what follows it (#2: +5,
+%% reach 5 ft.), as a sentence: a full stop is added unless #2 already ends with one (as the English unit, ft., does)
+\cs_set_protected:Npn \__dnd_statRollLabel:nn #1#2
+{
+	\textit{#1}~#2
+	%% only the last character matters, and formatting commands come before the text they format (\textbf{5 ft.}), so
+	%% the text need only be expanded (purifying it is slow), and the closing braces and spaces after it skipped
+	\str_set:Ne \__dnd_appendTail {#2}
+	\__dnd_strTrimEnd:Ne \__dnd_appendTail { \c__dnd_Spaces \c_right_brace_str }
+	%% the space before the next sentence (Hit:), as a token: a ~ alone at the start of a line would be skipped
+	\str_if_eq:eeF { \str_item:Nn \__dnd_appendTail { -1 } } { . } { . }
+	\c_space_tl
+}
+	%% If no nickname set, use the 'main name'
 	\cs_set_protected_nopar:Npn\__dnd_checkNickname:n#1
 	{
 		\tl_if_empty:eT{\__dnd_statName}
@@ -245,16 +285,79 @@
 	%% If no senses provided, just uses passive, otherwise put other senses first
 	\cs_set_protected_nopar:Npn \__dnd_construct_perception:
 	{
-		\RpgJoin{,~}{\__dnd_statSenses}{\RpgString{passive-perception}{\__dnd_statPP}}
+		\RpgJoin{\RpgString{list-separator}~}{\__dnd_statSenses}{\mbox{\RpgString{passive-perception}{\__dnd_statPP}}}
 	}
 
-	%% Checks if a manual initiative value was passed
+	%% Computes the initiative bonus and score from the initiative property, a comma-separated list of:
+	%%   proficient / expert	adds the proficiency bonus (or twice it) to the Dexterity modifier (or proficiency / expertise)
+	%%   advantage / disadvantage	adds 5 to the score (or takes 5 from it): the bonus is unchanged, and the two cancel
+	%%   a whole number			the bonus itself (such as +7), in place of the Dexterity modifier and any proficiency
+	%% The score is always 10 + the bonus (+/- 5). If any item is not one of these, the whole property is printed as
+	%% written, with no score
 	\cs_set_protected_nopar:Npn \__dnd_checkInitiative:
 	{
-		\tl_if_blank:eT{\__dnd_statInitiativeBonus}
+		\bool_set_true:N \__dnd_initiativeKnown
+		\int_zero:N \__dnd_initiativeProficiency
+		\int_zero:N \__dnd_initiativeAdvantage
+		\tl_clear:N \__dnd_initiativeOverride
+		\exp_args:NV \clist_map_inline:nn \__dnd_statInitiativeBonus
 		{
-			\tl_set:Ne\__dnd_statInitiativeBonus{\__dnd_format_signed_integer:N \__dnd_dexMod}
+			\str_case:enF { \str_casefold:n {##1} }
+			{
+				{proficient}	{ \int_set:Nn \__dnd_initiativeProficiency { 1 } }
+				{proficiency}	{ \int_set:Nn \__dnd_initiativeProficiency { 1 } }
+				{expert}		{ \int_set:Nn \__dnd_initiativeProficiency { 2 } }
+				{expertise}		{ \int_set:Nn \__dnd_initiativeProficiency { 2 } }
+				{advantage}		{ \int_incr:N \__dnd_initiativeAdvantage }
+				{disadvantage}	{ \int_decr:N \__dnd_initiativeAdvantage }
+			}
+			{
+				\__dnd_ifInteger:nTF {##1}
+				{ \tl_set:Nn \__dnd_initiativeOverride {##1} }
+				{
+					\bool_set_false:N \__dnd_initiativeKnown
+					\clist_map_break:
+				}
+			}
 		}
+		\bool_if:NTF \__dnd_initiativeKnown
+		{
+			\tl_if_empty:NTF \__dnd_initiativeOverride
+			{
+				\int_set:Nn \__dnd_initiativeValue
+				{ \__dnd_dexMod + \__dnd_initiativeProficiency * ( \__dnd_statPB ) }
+			}
+			{
+				\int_set:Nn \__dnd_initiativeValue { \__dnd_initiativeOverride }
+			}
+			\tl_set:Ne \__dnd_statInitiativeBonus
+			{ \__dnd_format_signed_integer:N { \int_use:N \__dnd_initiativeValue } }
+			\tl_set:Ne \__dnd_statInitiativeScore
+			{ \int_eval:n { 10 + \__dnd_initiativeValue + 5 * \int_sign:n { \__dnd_initiativeAdvantage } } }
+		}
+		{
+			\tl_clear:N \__dnd_statInitiativeScore
+		}
+	}
+
+	%% Whether #1 is a whole number, with an optional sign: true for 7, +7 and -1; false for +7 (advantage), or a macro
+	\prg_set_conditional:Npnn \__dnd_ifInteger:n #1 { TF }
+	{
+		\str_set:Ne \__dnd_integerStr { \tl_trim_spaces:e { \tl_to_str:n {#1} } }
+		\exp_args:Nne \str_if_in:nnT { +- } { \str_head:N \__dnd_integerStr }
+		{
+			\str_set:Ne \__dnd_integerStr { \str_tail:N \__dnd_integerStr }
+		}
+		\bool_set:Nn \__dnd_integerBool { ! \str_if_empty_p:N \__dnd_integerStr }
+		\str_map_inline:Nn \__dnd_integerStr
+		{
+			\str_if_in:nnF { 0123456789 } {##1}
+			{
+				\bool_set_false:N \__dnd_integerBool
+				\str_map_break:
+			}
+		}
+		\bool_if:NTF \__dnd_integerBool { \prg_return_true: } { \prg_return_false: }
 	}
 
 
@@ -283,7 +386,7 @@
 	%% appear in the table
 	\cs_set_protected_nopar:Npn \__dnd_storeSaveModifier:n#1
 	{
-		\bool_if:cT{__dnd_Is#1SaveProficient}
+		\bool_if:cTF{__dnd_Is#1SaveProficient}
 		{
 			\tl_set:ce{__#1Save}{\__dnd_format_signed_integer:N{\int_eval:n{\int_use:c{__dnd_#1Mod} + \__dnd_statPB}}}
 		}
@@ -334,36 +437,55 @@
 
 		\tl_if_blank:eT{\__dnd_statXP}
 		{
-			%%an approximate formula for xp gain (accurate to +/- 100xp until cr16)
-			\fp_compare:nNnTF{\fp_eval:n{round(\__dnd_statCR)}}{>}{0}
+			\__dnd_statComputeXP:Nn \__dnd_statXP { \__dnd_statCR }
+		}
+
+		%% in its lair, a creature is worth the experience points of a challenge rating one higher
+		\bool_if:NT \__dnd_statLair
+		{
+			\tl_if_blank:eT{\__dnd_statLairXP}
 			{
-				\int_set:Nn{\l_tmpa_int}{\__dnd_statCR/7}
-				\tl_set:Ne{\__dnd_statXP}{\int_eval:n{100+50*((\__dnd_statCR)*(\__dnd_statCR)+(\__dnd_statCR)+2*(\__dnd_statCR)*\l_tmpa_int-7*\l_tmpa_int*\l_tmpa_int - 5 * \l_tmpa_int)}}
-			}
-			{
-				\tl_set:Ne{\__dnd_statXP}{\fp_eval:n{10*round(10*\__dnd_statCR)}}
+				\__dnd_statComputeXP:Nn \__dnd_statLairXP { ( \__dnd_statCR ) + 1 }
 			}
 		}
 	}
 
-	%%Executes the code in the True block if any of the save bools are true
-	\cs_set_protected_nopar:Npn \__dnd_if_any_saves:T#1
+	%% Sets #1 to the experience points of the challenge rating #2 (an expression): the published value for each challenge
+	%% rating the table lists (0, 1/8, 1/4, 1/2, and 1 to 30), continuing its trend above 30 (+20,000 for each challenge
+	%% rating). Any other challenge rating (such as 2.5) is rounded to the nearest whole number, halves rounding up, and
+	%% looked up in turn
+	\cs_set_protected:Npn \__dnd_statComputeXP:Nn #1#2
 	{
-		\bool_set_false:N\l_tmpa_bool
-
-		\seq_map_inline:Nn{\__dnd_Stats}
+		\fp_compare:nNnTF { #2 } > { 30 }
 		{
-			\bool_if:cT{__dnd_Is##1SaveProficient}
-			{
-				\bool_set_true:N\l_tmpa_bool
-			}
+			\tl_set:Ne #1 { \fp_eval:n { round( 155000 + 20000 * ( ( #2 ) - 30 ) ) } }
 		}
-		\bool_if:nT{\l_tmpa_bool}
 		{
-			#1
+			\tl_set:Ne #1 { \__dnd_statTableXP:e { \fp_eval:n { #2 } } }
+			\tl_if_empty:NT #1
+			{
+				\tl_set:Ne #1 { \__dnd_statTableXP:e { \fp_eval:n { max( 0, floor( ( #2 ) + 0.5 ) ) } } }
+			}
 		}
 	}
 
+	%% The published experience points for a challenge rating (#1, as evaluated, so 1/4 is 0.25), or nothing if the table
+	%% does not list it. CR 0 is worth 0 or 10: 10 is used, the value for a creature with any effective attack
+	\cs_set:Npn \__dnd_statTableXP:n #1
+	{
+		\str_case:nnF {#1}
+		{
+			{0}{10}			{0.125}{25}		{0.25}{50}		{0.5}{100}
+			{1}{200}		{2}{450}		{3}{700}		{4}{1100}		{5}{1800}
+			{6}{2300}		{7}{2900}		{8}{3900}		{9}{5000}		{10}{5900}
+			{11}{7200}		{12}{8400}		{13}{10000}		{14}{11500}		{15}{13000}
+			{16}{15000}		{17}{18000}		{18}{20000}		{19}{22000}		{20}{25000}
+			{21}{33000}		{22}{41000}		{23}{50000}		{24}{62000}		{25}{75000}
+			{26}{90000}		{27}{105000}	{28}{120000}	{29}{135000}	{30}{155000}
+		}
+		{ }
+	}
+	\cs_generate_variant:Nn \__dnd_statTableXP:n { e }
 
 	%%%%%%%%%%%%%%%%%%%%%%%
 	% Compute Skills
@@ -375,20 +497,14 @@
 	{
 		\tl_set:Ne \l_tmpa_tl {\prop_item:Nn \__dnd_Skills {#1}}
 		\tl_set:Ne\l_tmpa_tl{\__dnd_format_signed_integer:N{\fp_eval:n{\l_tmpa_tl + +#2*\__dnd_statPB}}}
-		\RpgString{skill/#1}~(\l_tmpa_tl)
-
-		\bool_if:NT{\__dnd_searchPerception}
-		{
-			\str_if_eq:nnT {#1} {perception}
-			{
-				\tl_set:Ne{\__dnd_statPP}{\fp_eval:n{\__dnd_statPP +#2*\__dnd_statPB}}
-			}
-		}
+		\RpgString{skill/#1} \nobreakspace \l_tmpa_tl
 	}
 
 	%% Adds a skill to the list, with #2 times the proficiency bonus. Each of the D&D skills is only listed once, the first
 	%% time it is seen (so expertise, which is processed first, wins over proficiency, and a skill given twice in the same
-	%% list appears once); anything else (such as a manual override) is always listed, as written.
+	%% list appears once); anything else (such as a manual override) is always listed, as written. Perception also adds
+	%% to the passive Perception, unless one was given.
+	%% Each item is a pair, {sort key}{what is printed}: the key is the name as it is printed, so the list can be sorted
 	\cs_set_protected:Npn \__dnd_statAddSkill:nn #1 #2
 	{
 		\__dnd_statParseSkill:n {#1}
@@ -398,11 +514,22 @@
 			{
 				\seq_put_right:NV \__dnd_statSkillsSeen \__dnd_statSkillKey
 				\seq_put_right:Ne \__dnd_statSkillHolder
-				{ \exp_not:N \__dnd_statComputeBonuses:nn { \__dnd_statSkillKey } {#2} }
+				{
+					{ \__dnd_statSortKey:n { \exp_args:Ne \RpgString { skill/\__dnd_statSkillKey } } } %% \RpgString needs its name written out
+					{ \exp_not:N \__dnd_statComputeBonuses:nn { \__dnd_statSkillKey } {#2} }
+				}
+				\bool_if:NT \__dnd_searchPerception
+				{
+					\str_if_eq:VnT \__dnd_statSkillKey {perception}
+					{
+						\tl_set:Ne \__dnd_statPP { \fp_eval:n { \__dnd_statPP + #2 * \__dnd_statPB } }
+					}
+				}
 			}
 		}
 		{
-			\seq_put_right:Nn \__dnd_statSkillHolder { \text_titlecase_all:n {#1} }
+			\seq_put_right:Ne \__dnd_statSkillHolder
+				{ { \__dnd_statSortKey:n {#1} } { \exp_not:n { \text_titlecase_all:n {#1} } } }
 		}
 	}
 
@@ -439,9 +566,146 @@
 		%%then normal skills (1x prof)
 		\exp_args:NV \clist_map_inline:nn \__dnd_statRawSkills { \__dnd_statAddSkill:nn {##1} {1} }
 
+		%% sorted alphabetically by their printed names, as in the 2024 books (expertise among the rest), then the sort keys
+		%% are dropped (\exp_not:o takes the second item of the pair and expands nothing more). The sort is stable, so equal
+		%% keys keep their order
+		\seq_sort:Nn \__dnd_statSkillHolder
+			{ \str_compare:eNeTF { \use_i:nn ##1 } > { \use_i:nn ##2 } \sort_return_swapped: \sort_return_same: }
+		\seq_set_map_e:NNn \__dnd_statSkillHolder \__dnd_statSkillHolder { \exp_not:o { \use_ii:nn ##1 } }
+
 		%%save the sequence as a string; use seq to automatically format the list delimiters
 		\tl_set:Nn{\__dnd_statProcessedSkills }{\seq_use:Nn{\__dnd_statSkillHolder}{,~}}
 	}
+
+%%%%%%%%%%%%%%%%%%%%
+%% Helpers
+%%%%%%%%%%%%%%%%%%%%
+
+%% A sort key for #1: purified, lowercased, and with the accents removed (Ü gives u), so that accented letters sort with
+%% their base letter. Right for most languages; in those whose alphabets put some accented letters after the base letter
+%% (Swedish å, ä, ö after z), the list is close to, but not exactly, alphabetical. Spaces are dropped
+\cs_set:Npn \__dnd_statSortKey:n #1
+	{ \exp_args:Ne \str_map_function:nN { \text_lowercase:n { \text_purify:n {#1} } } \__dnd_statSortChar:N }
+
+%% The base letter of the character #1 (the first character of its decomposed form); combining accents (U+0300 to
+%% U+036F, such as the dot which lowercasing İ leaves after the i) are dropped
+\cs_set:Npn \__dnd_statSortChar:N #1
+{
+	\bool_lazy_and:nnF { \int_compare_p:nNn { `#1 } > { "02FF } } { \int_compare_p:nNn { `#1 } < { "0370 } }
+		{ \exp_args:Ne \tl_head:n { \codepoint_to_nfd:n { `#1 } } }
+}
+
+\seq_if_exist:NF \__dnd_StatShortWarned { \seq_new:N \__dnd_StatShortWarned }	%% the short names already warned about
+\msg_set:nnn {rpg} {stat-short-name} {#1~is~already~defined,~so~it~keeps~that~meaning~in~statblocks:~use~#2~instead.}
+
+%% Defines a statblock's short command, unless the name is already taken (see \__dnd_remap_functions:)
+%% Arguments:	#1 The short command
+%%				#2 Its argument specification
+%%				#3 Its code
+%%				#4 The long form, named in the warning
+\cs_set_protected:Npn \__dnd_statShortCommand:Nnnn #1#2#3#4
+{
+	\cs_if_exist:NTF #1
+	{
+		\__dnd_statShortWarn:ee { \token_to_str:N #1 } { \token_to_str:N #4 }
+	}
+	{
+		\DeclareDocumentCommand #1 {#2} {#3}
+	}
+}
+
+%% As \__dnd_statShortCommand:Nnnn, for a short environment
+%% Arguments:	#1 The short environment's name
+%%				#2 Its argument specification
+%%				#3 Its begin code
+%%				#4 Its end code
+%%				#5 The long form's name, named in the warning
+\cs_set_protected:Npn \__dnd_statShortEnvironment:nnnnn #1#2#3#4#5
+{
+	\cs_if_exist:cTF {#1}
+	{
+		\__dnd_statShortWarn:nn { the~environment~#1 } { the~environment~#5 }
+	}
+	{
+		\DeclareDocumentEnvironment {#1} {#2} {#3} {#4}
+	}
+}
+
+%% Warns that a short name is taken, once for each name in the document
+%% Arguments:	#1 The short name, as it is to be printed
+%%				#2 The long form, as it is to be printed
+\cs_set_protected:Npn \__dnd_statShortWarn:nn #1#2
+{
+	\seq_if_in:NnF \__dnd_StatShortWarned {#1}
+	{
+		\seq_gput_right:Nn \__dnd_StatShortWarned {#1}
+		\msg_warning:nnnn {rpg} {stat-short-name} {#1} {#2}
+	}
+}
+\cs_generate_variant:Nn \__dnd_statShortWarn:nn {ee}
+
+%% The spaces which distances may contain: the space, and the non-breaking, thin and narrow non-breaking spaces. An
+%% 8-bit engine (pdfTeX) cannot make the last two, which are beyond its character range
+\str_if_exist:NF \c__dnd_Spaces
+{
+	\str_const:Ne \c__dnd_Spaces
+	{
+		\c_space_tl \char_generate:nn {"A0} {12}
+		\sys_if_engine_pdftex:F { \char_generate:nn {"2009} {12} \char_generate:nn {"202F} {12} }
+	}
+}
+
+%% Removes every space in \c__dnd_Spaces from the string #1
+\cs_set_protected:Npn \__dnd_strRemoveSpaces:N #1
+{
+	\str_map_inline:Nn \c__dnd_Spaces { \str_remove_all:Nn #1 {##1} }
+}
+
+%% Removes characters from the end of the string #1 for as long as the last one is in the string #2
+\cs_set_protected:Npn \__dnd_strTrimEnd:Nn #1#2
+{
+	\str_if_empty:NF #1
+	{
+		\exp_args:Nne \str_if_in:nnT {#2} { \str_item:Nn #1 { -1 } }
+		{
+			\str_set:Ne #1 { \str_range:Nnn #1 { 1 } { -2 } }
+			\__dnd_strTrimEnd:Nn #1 {#2}
+		}
+	}
+}
+\cs_generate_variant:Nn \__dnd_strTrimEnd:Nn {NV, Ne}
+
+%% Removes the character #2 from the end of the string #1, once, if the string ends with it
+\cs_set_protected:Npn \__dnd_strDropEnd:Nn #1#2
+{
+	\str_if_eq:eeT { \str_item:Nn #1 { -1 } } {#2}
+	{ \str_set:Ne #1 { \str_range:Nnn #1 { 1 } { -2 } } }
+}
+
+\str_if_exist:NF \__dnd_DistanceUnit { \str_new:N \__dnd_DistanceUnit }		%% the unit, ready for comparing
+\str_if_exist:NF \__dnd_DistanceUnitRaw { \str_new:N \__dnd_DistanceUnitRaw }	%% the distance-unit string it was made from
+
+%% Sets \__dnd_DistanceUnit to the distance unit (the distance-unit string) in the form distances are compared with it:
+%% purified, without spaces, and without a final full stop (ft. gives ft). It is only made again when the string
+%% changes (such as with the language), as making it is slow
+\cs_set_protected:Npn \__dnd_distanceUnit:
+{
+	\str_set:Ne \l_tmpa_str { \RpgString{distance-unit} }
+	\str_if_eq:NNF \l_tmpa_str \__dnd_DistanceUnitRaw
+	{
+		\str_set_eq:NN \__dnd_DistanceUnitRaw \l_tmpa_str
+		\str_set:Ne \__dnd_DistanceUnit { \text_purify:n { \RpgString{distance-unit} } }
+		\__dnd_strRemoveSpaces:N \__dnd_DistanceUnit
+		\__dnd_strDropEnd:Nn \__dnd_DistanceUnit {.}
+	}
+}
+
+%% Whether the string #1 ends with the distance unit (as set by \__dnd_distanceUnit:)
+\prg_set_protected_conditional:Npnn \__dnd_strIfEndsWithUnit:N #1 {T, F}
+{
+	\str_if_eq:eeTF { \str_range:Nnn #1 { - \str_count:N \__dnd_DistanceUnit } { -1 } } { \__dnd_DistanceUnit }
+	{ \prg_return_true: } { \prg_return_false: }
+}
 
 % \end{noindent}
 \ExplSyntaxOff

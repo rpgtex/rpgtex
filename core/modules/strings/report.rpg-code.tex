@@ -96,6 +96,7 @@
 %% Arguments:	#1 The language
 \cs_new_protected:Npn \__rpg_languageCollectParents:n #1
 {
+	\__rpg_stringReadFiles:n {#1}
 	\seq_put_right:Nn \__rpg_reportVisited {#1}
 	\prop_get:NnNT \__rpg_LanguageParents {#1} \__rpg_languageParent
 	{

@@ -6,22 +6,32 @@
 %% TRANSLATED WITH AI, AND NOT YET CHECKED BY A HUMAN. If you speak this language, please check these translations,
 %% correct them, and then delete this notice.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% There is no official Ukrainian translation of the 5th edition: the terms follow those common among Ukrainian players
-%% (КБ, хіти, СИЛ/СПР/СТА/ІНТ/МДР/ХАР, СК, рятівний кидок, замовляння, комірка заклинань)
+%% There is no official Ukrainian translation of the 5th edition, 2014 or 2024: the terms follow those common among
+%% Ukrainian players (КБ, хіти, СИЛ/СПР/СТА/ІНТ/МДР/ХАР, СК, БМ, рятівний кидок, кидок атаки, замовляння, комірка
+%% заклинань, стан, еманація, риса), with distances in metres
 %% Ukrainian has no articles, so the creature's name stands alone (default/article is empty), and the sentences are
 %% written with the name as their subject, in the nominative, since a name cannot be declined. Counted nouns take the
 %% three Ukrainian plural forms (1 дія, 2 дії, 5 дій) through \RpgPlural's list of forms
-%% The core ordinal suffix is the masculine nominative (1-й рівень): where a level appears in another case, its ending
-%% is
-%% written out instead (на 5-му рівні, вище 1-го)
+%% Spell levels are plain numbers after the noun, as in the 2024 books (Рівень 3); where a level is an ordinal in
+%% another case, its ending is written out (на 5-му рівні, понад 1-й), boxed so that the line cannot break at the hyphen
 %% Check: the default size and alignment are feminine (Середня, нейтральна), to agree with the default type (істота); a
 %% masculine type, such as гуманоїд, needs the size given too
 %% Check: the damage line. The damage arrives as dice text (7 (1к8+3)), not a number, so the genitive is used throughout
 %% (дробильної шкоди), with the damage types to match
-%% Check: the saving throw sentence, in the present tense (робить рятівний кидок), so that it needs no gender
+%% Check: the save areas are in the locative after в (кожна істота в конусі довжиною 4,5 м), and their origin, often the
+%% creature's name, follows in brackets (джерело: ...), so that it needs no case. "Each enemy" is кожна ворожа істота so
+%% that both targets end in a vowel and take в
+%% Check: the spellcasting ability is given in brackets (заклинальна характеристика: Харизма), as the ability arrives in
+%% the nominative and "використовуючи" would need the accusative
 
 \RpgStringBlock{ukrainian}
 {
+	%% Top block
+	\set{ac-label}{КБ}
+	\set{hp-label}{Хіти}
+	\set{speed-label}{Швидкість}
+	\set{initiative-label}{Ініціатива}
+
 	%% Defaults
 	\set{default/size}{Середня}
 	\set{default/type}{істота}
@@ -34,22 +44,17 @@
 	\set{default/damage-type}{дробильної}
 	\set{default/plus-type}{рубальної}
 	\set{default/save-size}{18}
+	\set{default/line-width}{1,5}
+	\set{default/cylinder-height}{12}
 	\set{default/spellcasting}{Чаклування}
 	\set{default/recharge-time}{день}
 	\set{default/mythic-trait-name}{Друга фаза}
 	\set{default/upcast-lead}{Шкода збільшується на}
-	\set{default/scaling-header}{Шкода}
-	\set{default/casting-time}{1 дія}
-	\set{default/spell-range}{на себе}
-	\set{default/components}{В, С, М}
-	\set{default/duration}{миттєва}
-	\set{default/mythic-trait}{Опустившись до 0~хітів, #1 відновлює всі хіти та позбувається всіх негативних ефектів.}
-
-	%% Top block
-	\set{ac-label}{КБ}
-	\set{hp-label}{Хіти}
-	\set{speed-label}{Швидкість}
-	\set{initiative-label}{Ініціатива}
+	\set{default/casting-time}{Дія}
+	\set{default/spell-range}{На себе}
+	\set{default/components}{В,~С,~М}
+	\set{default/duration}{Миттєва}
+	\set{default/mythic-trait}{Замість того щоб опуститися до 0~хітів, #1 відновлює всі свої хіти й позбувається всіх станів.}
 
 	%% Abilities
 	\set{ability/str}{СИЛ}
@@ -94,100 +99,126 @@
 	%% Ability table and details
 	\set{modifier-abbreviated}{мод.}
 	\set{save-label}{рят.}
-	\set{score-and-modifier}{#1 (#2)}
 	\set{book-origin}{Джерело: #1}
 	\set{subtitle}{\RpgJoin{, }{\RpgJoin{ }{#1}{#2}}{#3}}
 	\set{skills}{Навички}
-	\set{saving-throws}{Рятівні кидки}
-	\set{damage-vuln}{Вразливість до шкоди}
-	\set{damage-resist}{Опір шкоді}
-	\set{damage-immune}{Імунітет до шкоди}
-	\set{condition-immune}{Імунітет до станів}
+	%% singular, as mass nouns for a list: the plurals are unusual
+	\set{damage-vuln}{Вразливість}
+	\set{damage-resist}{Опір}
+	\set{damage-immune}{Імунітет}
 	\set{senses}{Чуття}
-	\set{passive-perception}{пасивна Уважність #1}
+	\set{passive-perception}{пасивна Уважність~#1}
 	\set{languages}{Мови}
 	\set{challenge}{Небезпека}
-	\set{challenge-text}{#1 (#2~досвіду, бонус майстерності #3)}
+	%% БМ, as the English abbreviates PB: the full phrase wraps the line at high CRs
+	\set{challenge-text}{#1 (#2; БМ~#3)}
+	\set{xp-text}{#1~досвіду}
+	\set{xp-in-lair}{#1~досвіду або #2 у лігві}
+	\set{languages-none}{немає}
+	\set{gear}{Спорядження}
 
 	%% Actions
 	\set{action-cost}{(\RpgPlural[дії, дій]{#1}{дія})}
-	\set{reaction-trigger}{(Умова: #1)}
+	\set{reaction/trigger}{Умова:}
+	\set{reaction/response}{Відповідь:}
+	\set{reaction/response-save}{Відповідь---}
 
 	%% Attacks
 	\set{distance-unit}{~м}
-	\set{attack/type-weapon}{зброєю}
-	\set{attack/type-spell}{заклинанням}
-	\set{attack/melee}{\RpgJoin{\ }{Рукопашна атака}{#1} (#2):}
-	\set{attack/ranged}{\RpgJoin{\ }{Дальня атака}{#1} (#2):}
-	\set{attack/both}{\RpgJoin{\ }{Рукопашна (#2) або дальня (#3) атака}{#1}:}
-	\set{attack/to-hit}{#1 до влучання.}
+	\set{attack/type-weapon}{}
+	\set{attack/type-spell}{}
+	\set{attack/label-melee}{\RpgJoin{\ }{Кидок рукопашної атаки}{#1}:}
+	\set{attack/label-ranged}{\RpgJoin{\ }{Кидок дальньої атаки}{#1}:}
+	\set{attack/label-both}{\RpgJoin{\ }{Кидок рукопашної або дальньої атаки}{#1}:}
+	\set{attack/reach}{#1, досяжність #2}
+	\set{attack/range}{#1, дальність #2}
+	\set{attack/reach-or-range}{#1, досяжність #2 або дальність #3}
 	\set{attack/on-hit}{Влучання:}
 	\set{attack/on-miss}{Промах:}
 	\set{attack/hit-or-miss}{Влучання або промах:}
 	\set{attack/damage}{#1 #2 шкоди}
-	\set{attack/damage-or}{, або \RpgJoin{\ }{#1 #2 шкоди}{#3}}
-	\set{attack/damage-plus}{\ плюс #1 #2 шкоди}
+	\set{attack/damage-or}{\ або \RpgJoin{\ }{#1 #2 шкоди}{#3}}
+	\set{attack/damage-plus}{\ плюс \RpgJoin{\ }{#1 #2 шкоди}{#3}}
 
 	%% Saving throws
 	\set{dc}{СК~#1}
-	\set{save/one-creature}{Одна істота в межах #1}
-	\set{save/one-enemy}{Один ворог у межах #1}
-	\set{save/all-creatures}{Усі істоти}
-	\set{save/all-enemies}{Усі вороги}
-	\set{save/area}{#1 #2}
-	\set{save/cone}{в конусі довжиною #1}
-	\set{save/sphere}{в сфері радіусом #1}
-	\set{save/line}{на лінії довжиною #1}
-	\set{save/cube}{в кубі з ребром #1}
-	\set{save/self}{в межах #1} %% not #2: `from' would need the name in the genitive
-	\set{save/choose}{Оберіть #1.}
-	\set{save/must-make}{#1 робить рятівний кидок #3 #2.}
-	\set{save/must-make-plural}{#1 роблять рятівний кидок #3 #2.}
+	\set{save/label}{Рятівний кидок #2:}
+	\set{save/dc-target}{#1, #2}
+	\set{save/one-creature}{одна істота в межах #1~м}
+	\set{save/one-enemy}{один ворог у межах #1~м}
+	\set{save/each-creature}{кожна істота}
+	\set{save/each-enemy}{кожна ворожа істота}
+	\set{save/area}{#1 в #2}
+	\set{save/cone}{конусі довжиною #1~м}
+	\set{save/cube}{кубі з ребром #1~м}
+	\set{save/cylinder}{циліндрі радіусом #1~м і висотою #2~м}
+	\set{save/emanation}{еманації радіусом #1~м}
+	\set{save/line}{лінії довжиною #1~м і шириною #2~м}
+	\set{save/sphere}{сфері радіусом #1~м}
+	\set{save/centered-on}{(центр: #1)}
+	\set{save/originating-from}{(джерело: #1)}
 	\set{save/on-failure}{Провал:}
 	\set{save/on-success}{Успіх:}
+	\set{save/failure-or-success}{Провал або успіх:}
 
 	%% Spellcasting
-	\set{spell/intro}{\RpgJoin{\ }{\RpgJoin{\ }{#1 може творити такі заклинання}{#2}}{#3}.}
-	\set{spell/at-level}{на #1-му рівні}
-	\set{spell/innate}{без компонентів}
-	\set{spell/bonus}{Бонус атаки заклинанням #1, СК рятівного кидка #2.}
+	\set{spell/intro}{\RpgJoin{,\ }{\RpgJoin{\ }{#1 творить одне з таких заклинань}{#2}}{#3} (заклинальна характеристика: #4#5):}
+	\set{spell/at-level}{на~\mbox{#1-му}~рівні}
+	\set{spell/no-material}{не потребуючи матеріальних компонентів}
+	\set{spell/no-somatic-material}{не потребуючи соматичних і матеріальних компонентів}
+	\set{spell/no-all}{не потребуючи компонентів}
+	%% inside the brackets that spell/intro opens for the ability
+	\set{spell/details}{;\ #1}
+	\set{spell/save-dc}{СК рятівного кидка~#1}
+	\set{spell/attack}{#1~до влучання атаками заклинаннями}
 	\set{spell/cantrips}{Замовляння:}
-	\set{spell/slots}{\RpgOrdinal{#1}~рівень (\RpgPlural[комірки, комірок]{#2}{комірка}):}
-	\set{spell/level-at-will}{\RpgOrdinal{#1}~рівень (необмежено):}
+	\set{spell/slots}{Рівень~#1 (\RpgPlural[комірки, комірок]{#2}{комірка}):}
+	\set{spell/level-at-will}{Рівень~#1 (необмежено):}
 	\set{spell/at-will}{Необмежено:}
 	\set{spell/per-time}{#1/#2:}
 	\set{spell/per-time-each}{#1/#2 кожне:}
 
 	%% Legendary and mythic
-	\set{legendary/title}{Легендарні дії (\RpgPlural[використання, використань]{#1}{використання})}
-	\set{legendary/intro}{Одразу після ходу іншої істоти #1 може витратити легендарну дію, щоб виконати одну з наведених нижче дій. Витрачені дії відновлюються на початку кожного власного ходу.}
-	\set{legendary/defiance-name}{Легендарна непохитність}
-	\set{legendary/defiance}{#1 повторює рятівний кидок, провалений протягом останньої години, ефект якого досі діє. Штрафи, пов'язані з цим ефектом, під час повторного кидка не враховуються. У разі успіху ефект закінчується.}
+	\set{legendary/title}{Легендарні дії}
+	\set{legendary/uses-label}{Використання легендарних дій:}
+	\set{legendary/uses-lair}{#1 (#2 у лігві)}
+	\set{legendary/intro}{#1. Одразу після ходу іншої істоти #2 може витратити одне використання, щоб здійснити одну з наведених нижче дій. #3 відновлює всі витрачені використання на початку кожного свого ходу.}[#1]
 	\set{legendary/resistance-name}{Легендарний опір (#1/день)}
-	\set{legendary/resistance}{Якщо #1 провалює рятівний кидок, провал можна замінити успіхом.} %% no pronoun, which would need a gender
+	\set{legendary/resistance-name-lair}{Легендарний опір (#1/день або #2/день у лігві)}
+	\set{legendary/resistance}{Провалюючи рятівний кидок, #1 може натомість обрати успіх.}
 	\set{mythic/title}{Міфічне чудовисько}
 	\set{mythic/narration-intro}{Коли спрацьовує міфічна риса, прочитайте вголос таке:}
-	\set{mythic/gains}{Коли спрацьовує міфічна риса, #1 отримує такі риси.}
-	\set{mythic/gains-actions}{Коли спрацьовує міфічна риса, #1 отримує такі риси та легендарні дії.}
+	\set{mythic/gains}{Поки міфічна риса активна, #1 має такі риси.}
+	\set{mythic/gains-actions}{Поки міфічна риса активна, #1 має такі риси й може використовувати такі дії як легендарні.}
 
 	%% Spells
 	\set{spell/cantrip-header}{\RpgJoin{,\ }{Замовляння}{#1}}
-	\set{spell/level-header}{\RpgJoin{,\ }{\RpgOrdinal{#1}~рівень}{#2}}
+	\set{spell/level-header}{\RpgJoin{,\ }{Рівень~#1}{#2}}
+	\set{spell/classes}{~(#1)}[]
 	\set{spell/casting-time}{Час творення}
 	\set{spell/range}{Дальність}
 	\set{spell/area}{Область}
 	\set{spell/components}{Компоненти}
 	\set{spell/duration}{Тривалість}
 	\set{spell/source}{Джерело}
-	\set{spell/higher-levels}{На вищих рівнях}
-	\set{spell/upcast}{#1 #2 за \RpgByNumber{#3}{ {=}{1}{кожен рівень комірки} }{кожні \RpgPlural[рівні, рівнів]{#3}{рівень} комірки} понад #4-й.}
-	\set{spell/cantrip-scaling}{Це замовляння посилюється з рівнем вашого персонажа:}
-	\set{spell/scaling-level}{Рівень}
-	\set{spell/scaling-column}{\RpgOrdinal{#1}}
+	\set{spell/higher-levels}{Використання комірки вищого рівня}[На вищих рівнях]
+	\set{spell/upcast}{#1 #2 за \RpgPlural*[кожні #3 рівні комірки, кожні #3 рівнів комірки]{#3}{кожен рівень комірки} понад~\mbox{#4-й}.}
+	\set{spell/cantrip-scaling-label}{Посилення замовляння}
+	\set{spell/cantrip-damage-increase}{Шкода збільшується на #1\RpgString{dice-letter}#2}
+	\set{spell/cantrip-scaling}{#1, коли ви досягаєте рівнів 5 (#2), 11 (#3) і 17 (#4).}
+
+	%% Feats
+	\set{feat/origin}{Риса походження}
+	\set{feat/fighting-style}{Риса бойового стилю}
+	\set{feat/general}{Загальна риса}
+	\set{feat/epic}{Риса епічного дару}
+	\set{feat/fighting-style-prereq}{Уміння «Бойовий стиль»}
+	\set{feat/general-prereq}{Рівень~4+}
+	\set{feat/epic-prereq}{Рівень~19+}
 
 	%% Items
 	\set{item/rarity-type}{\RpgJoin{,\ }{#2}{#1}}
-	\set{item/attunement}{\RpgJoin{\ }{Потребує налаштування}{#1}}
+	\set{item/attunement}{(\RpgJoin{\ }{Потребує налаштування}{#1})}[\RpgJoin{\ }{Потребує налаштування}{#1}]
 
 	%% Tactics
 	\set{tactics/spine}{Тактика чудовиська}

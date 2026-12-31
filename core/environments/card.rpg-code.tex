@@ -10,13 +10,14 @@
 	%% Do this before group because it does set a global flag
 
 	\group_begin:
+	\RpgStringUseCardMode
 	\__rpg_card_EntryCheck:
 	\RpgCardSet{#1}
 
 	\tl_gclear:N \__rpg_card_fontState
-	\tl_gclear:N \__rpg_card_footnote
+	\seq_gclear:N \__rpg_card_footnotes
 	\RenewDocumentCommand{\cardbreak}{}{ \par \penalty -10000 \mbox{} }
-	\RenewDocumentCommand{\footnote}{m}{ \__rpg_card_footnoteChar\tl_gset:Nn{\__rpg_card_footnote}{##1} }
+	\RenewDocumentCommand{\footnote}{m}{ \__rpg_card_footnote:n {##1} }
 
 
 	\__rpg_card_processContents:n{#2}
@@ -44,7 +45,6 @@
 	\RpgThemeBoolKey{vcenter}{\__rpg_card_vcentre}
 	%% appearance
 	\RpgThemeTLKey{color}{\__rpg_card_color}{}
-	\RpgThemeTLKey{opacity}{\__rpg_card_opacity}{}
 }
 
 \NewDocumentCommand\RpgCardReset{}
@@ -57,7 +57,6 @@
 		vmargin=0.2cm,
 		color=white,
 		cardsep=5pt,
-		opacity=1,
 	}
 }
 \tcbset{rpgcard/.style={
@@ -67,7 +66,8 @@
 			size=tight,
 			arc=1mm,
 			auto~outer~arc,
-			enhanced~jigsaw,
+			%% not enhanced jigsaw, which is only needed for a see-through background, and is slow: cards are opaque
+			enhanced,
 		}}
 
 \NewDocumentCommand\RpgCardSet{+m}
@@ -80,17 +80,16 @@
 	\exp_args:Nx \tcbset
 	{
 		rpgcard/.append~style={
-		\__rpg_card_unknownKeys, 
+		\__rpg_card_unknownKeys,
 		title={},
 		colback=\__rpg_card_color,
-		opacityback=\__rpg_card_opacity,
 		width=\__rpg_card_width,
 		height=\__rpg_card_height,
-		} 
+		}
 	}
 
 
-	%%% now set the text box size 
+	%%% now set the text box size
 
 	\dim_set:Nn \__rpg_card_textWidth{
 		\dim_eval:n { \__rpg_card_width - (\__rpg_card_hmargin * 2) }
@@ -221,13 +220,13 @@
 
 		\vfil
 
-		\tl_if_empty:eF{\__rpg_card_footnote}
+		\seq_if_empty:NF \__rpg_card_footnotes
 		{
 			\vbox{
 				\hrule
 				\vspace{0.5em}
-
-				\noindent \__rpg_card_footnoteChar~\__rpg_card_footnote
+				\seq_map_indexed_inline:Nn \__rpg_card_footnotes
+					{ \noindent \__rpg_card_footnoteMark:n {##1}~##2 \par }
 			}
 		}
 
@@ -235,6 +234,32 @@
 }
 
 
+
+%% A footnote within a card: its text is added to the card's notes, and its mark printed. A card's contents may be
+%% typeset more than once (tabularx, as used by RpgTable, typesets its cells in trial runs), so a note which has already
+%% been added is not added again, but given the mark it already has: every run then prints the same marks
+\cs_new_protected:Npn \__rpg_card_footnote:n #1
+{
+	\int_zero:N \__rpg_card_footnoteIndex
+	\seq_map_indexed_inline:Nn \__rpg_card_footnotes
+	{
+		\tl_if_eq:nnT {##2} {#1}
+			{ \int_set:Nn \__rpg_card_footnoteIndex {##1} \seq_map_break: }
+	}
+	\int_compare:nNnT { \__rpg_card_footnoteIndex } = { 0 }
+	{
+		\seq_gput_right:Nn \__rpg_card_footnotes {#1}
+		\int_set:Nn \__rpg_card_footnoteIndex { \seq_count:N \__rpg_card_footnotes }
+	}
+	\__rpg_card_footnoteMark:n { \__rpg_card_footnoteIndex }
+}
+
+%% The mark of a card's #1-th note: the card's footnote symbol, repeated #1 times (*, **, ***)
+\cs_new:Npn \__rpg_card_footnoteMark:n #1
+	{ \prg_replicate:nn {#1} { \__rpg_card_footnoteChar } }
+
+\seq_new:N \__rpg_card_footnotes
+\int_new:N \__rpg_card_footnoteIndex
 
 %%%%% And at the very end....
 

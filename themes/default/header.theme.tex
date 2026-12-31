@@ -4,8 +4,10 @@
 %% only load this if the paper option was set, since we're altering primitives here
 \RpgIfPaper{
 
-	%%clear background images
+	%%clear background images and decorations
 	\RpgThemePaperImage{}
+	\RpgThemeSetPageHeader{}
+	\RpgThemeSetPageFooter{}
 
 	% Setup for custom footer
 	\renewcommand*{\headrulewidth}{0pt} % no rule for header
@@ -20,14 +22,14 @@
 		%% even pages only exist in two-sided documents
 		\RpgIfTwoSide{
 			\fancyfoot[LE]{%
-				\raggedright \RpgFontFooter \leftmark \par
+				\RaggedRight \RpgFontFooter \MakeUppercase{\leftmark} \par
 				{\RpgFontPageNumber~\thepage}
 			}
 		}
 
 		% Right-odd page footer
 		\fancyfoot[RO]{%
-			\raggedleft \RpgFontFooter \leftmark \par
+			\raggedleft \RpgFontFooter \MakeUppercase{\leftmark} \par
 			{\RpgFontPageNumber~\thepage}
 		}
 	}

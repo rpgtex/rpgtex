@@ -6,7 +6,108 @@
 %% The function used to switch themes. Immediately loads in the new overloads, overloading any previous definitions
 %% A theme's .cfg is always read in normal (not expl3) syntax, wherever \RpgSetTheme is called from, and expl3 syntax
 %% is left off afterwards
+%% In the body, only themes named in the preamble may be set, since only the preamble can load their packages
+%% Arguments:	#1 The theme's name, or the path to its .cfg
 \NewDocumentCommand\RpgSetTheme { m }
+{
+	\bool_if:NTF \__rpg_ThemeScan
+	{
+		%% declaring: read the parent's preamble part, without changing the current theme
+		\int_gincr:N \__rpg_ThemeDepth
+		\__rpg_loadThemeFile:n{#1}
+		\int_gdecr:N \__rpg_ThemeDepth
+	}
+	{
+		\__rpg_checkThemeSwitchAllowed:n{#1}
+
+		\int_gincr:N \__rpg_ThemeDepth
+		%% a theme creates its own families (see \RpgThemeCreateFamily)
+		\__rpg_fontReset:
+
+		\__rpg_loadThemeFile:n{#1}
+
+		\int_gdecr:N \__rpg_ThemeDepth
+		\__rpg_applyLengths:
+		\RpgThemePaperColor{PaperColor}
+	}
+}
+
+%% Allows themes to be set in the body, loading their packages without setting them
+%% Arguments:	#1 Comma-separated list of themes
+
+\NewDocumentCommand\RpgDeclareTheme{ m }
+{
+	\RpgIfPreambleTF
+	{
+		\clist_map_function:nN{#1}\__rpg_declareTheme:n
+	}
+	{
+		\msg_error:nnn { rpg } {declare-in-body}{#1}
+	}
+}
+
+%% Clears away as much of the previous themes as can be undone, so that a theme starts from a blank canvas: the strings
+%% are reset (see \RpgStringReset); every rule environment loses its properties, and its formats return to the plain
+%% fallback (the name as a subsection, then the body); the rule environments which a theme created are removed;
+%% \RpgRule, the theme's lengths and the chapter mark return to their defaults; no colours are linked to ThemeColor;
+%% numbered and description lists lose the theme's settings (each \setlist replaces the last for its list, so an empty
+%% one clears them; bulleted lists keep the core's); \tableofcontents is the class's again, in multitoc's two columns.
+%% Commands and colors a theme defines are not undone (nothing records them), but the next theme overrides those it sets
+%% default.cfg calls this, so that every theme (each of which builds on default) starts afresh
+\NewDocumentCommand\RpgThemeReset{}
+{
+	\RpgStringReset
+	\__rpg_ruleEnvResetAll:
+	\RpgThemeRule{ \draw (0,0)--++(\linewidth,0); }
+	\__rpg_lengthsReset:
+	\clist_gclear:N \__rpg_LinkedColors
+	\cs_set_eq:NN \__rpg_ChapterMarkText:nn \__rpg_DefaultChapterMarkText:nn
+	\setlist [enumerate] {}
+	\setlist [description] {}
+	\cs_set_eq:NN \tableofcontents \__rpg_DefaultTableOfContents
+	\cs_if_exist:NT \multicolumntoc { \renewcommand \multicolumntoc {2} }
+}
+
+\NewDocumentCommand\RpgSetThemePath { m }
+{
+	\tl_set:Nn \__rpg_ThemePath {#1}
+}
+
+%% Ends a .cfg's preamble part, which is all \RpgDeclareTheme reads; what comes before it must be safe to read twice
+\cs_new_protected:Npn \RpgThemeBody
+{
+	\int_compare:nNnT { \__rpg_ThemeDepth } = { 1 } { \bool_gset_true:N \__rpg_ThemeBodyFound }
+	\bool_if:NT \__rpg_ThemeScan { \endinput }
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Helpers
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\msg_new:nnn {rpg} {theme-in-group}	{The~theme~'#1'~was~set~inside~a~group~or~environment:~most~of~it~would~be~
+										undone~at~the~end~of~the~group,~but~not~all~of~it~(such~as~its~strings).~Set~
+										themes~outside~any~group.~Continuing~will~load~the~theme~regardless.}
+\msg_new:nnn {rpg} {theme-in-document}	{The~theme~'#1'~was~set~in~the~document~body,~but~was~not~named~in~the~
+										preamble.~A~theme~set~in~the~body~must~first~be~set~in~the~preamble,~or~
+										declared~there~with~\iow_char:N\\RpgDeclareTheme{#1},~so~that~the~packages~it~
+										needs~are~loaded.~Continuing~will~load~the~theme~regardless.}
+\msg_new:nnn { rpg } { theme_missing } {Could~not~locate~theme~#1~directly,~and~is~not~on~theme~path(#2)}
+\msg_new:nnn { rpg } { declare-in-body } {Theme~pre-declaration~(#1)~must~occur~in~the~preamble,~not~document~body.}
+\msg_new:nnn { rpg } { theme-no-body }	{The~theme~'#1'~has~no~\iow_char:N\\RpgThemeBody~in~its~.cfg,~so~declaring~it~
+										read~all~of~it,~and~set~it~in~the~preamble.~Mark~where~its~preamble~part~ends~
+										with~\iow_char:N\\RpgThemeBody.}
+
+\int_new:N \__rpg_ThemeDepth	%% the number of theme files being read: above 0, \RpgSetTheme is called by a theme
+
+\cs_new_eq:NN \__rpg_DefaultTableOfContents \tableofcontents	%% the class's, which \RpgThemeReset restores
+
+%% the themes the body may switch to
+\clist_new:N \__rpg_NamedThemes
+\tl_new:N \__rpg_themeName
+\bool_new:N \__rpg_ThemeScan			%% true while declaring
+\bool_new:N \__rpg_ThemeBodyFound	%% for the missing-marker warning
+
+\cs_new_protected:Npn \__rpg_checkThemeSwitchAllowed:n#1
 {
 	%% Most of a theme is local, but some of it (such as its strings) is global, so a theme set inside a group would
 	%% only be partly undone at the end of the group. The document body is at group level 0, as with the preamble
@@ -14,9 +115,24 @@
 	{
 		\msg_error:nnn {rpg} {theme-in-group} {#1}
 	}
-	%% a theme creates its own families (see \RpgThemeCreateFamily)
-	\__rpg_fontReset:
-
+	%% expanded, since the class passes the name as a variable
+	\tl_set:Ne \__rpg_themeName {#1}
+	\int_compare:nNnT { \__rpg_ThemeDepth } = { 0 }
+	{
+		\RpgIfPreambleTF
+		{
+			\clist_if_in:NVF \__rpg_NamedThemes \__rpg_themeName { \clist_gput_right:NV \__rpg_NamedThemes \__rpg_themeName }
+		}
+		{
+			\clist_if_in:NVF \__rpg_NamedThemes \__rpg_themeName
+			{
+				\msg_error:nnn {rpg} {theme-in-document} {#1}
+			}
+		}
+	}
+}
+\cs_new_protected:Npn \__rpg_loadThemeFile:n#1
+{
 	%%%first try looking in the package themes
 	\def\temp@themePath{\__rpg_ThemePath/#1/#1.cfg}
 	\file_if_exist:nTF \temp@themePath
@@ -43,18 +159,23 @@
 			}
 		}
 	}
-
-	\RpgThemePaperColor{PaperColor}
 }
 
-\msg_new:nnn {rpg} {theme-in-group}	{The~theme~'#1'~was~set~inside~a~group~or~environment:~most~of~it~would~be~
-										undone~at~the~end~of~the~group,~but~not~all~of~it~(such~as~its~strings).~Set~
-										themes~outside~any~group.~Continuing~will~load~the~theme~regardless.}
-\msg_new:nnn { rpg } { theme_missing } {Could~not~locate~theme~#1~directly,~and~is~not~on~theme~path(#2)}
-
-\NewDocumentCommand\RpgSetThemePath { m }
+\cs_new_protected:Npn\__rpg_declareTheme:n#1
 {
-	\tl_set:Nn \__rpg_ThemePath {#1}
+	\clist_if_in:NnF \__rpg_NamedThemes {#1}
+	{
+		\clist_gput_right:Nn \__rpg_NamedThemes {#1}
+		%% depth 1, so that its parents are not named too
+		\bool_gset_true:N \__rpg_ThemeScan
+		\bool_gset_false:N \__rpg_ThemeBodyFound
+		\int_gincr:N \__rpg_ThemeDepth
+		\__rpg_loadThemeFile:n{#1}
+		\int_gdecr:N \__rpg_ThemeDepth
+		\bool_gset_false:N \__rpg_ThemeScan
+		\bool_if:NF \__rpg_ThemeBodyFound { \msg_warning:nnn { rpg } { theme-no-body } {#1} }
+	}
 }
+
 % \end{noindent}
 \ExplSyntaxOff

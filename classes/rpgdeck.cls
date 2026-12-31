@@ -16,7 +16,7 @@
 
 \input {core/rpgoptions.clo}
 \ExplSyntaxOn %% rpgoptions.clo turns expl3 syntax off at its end, which also turns it off here
-\LoadClass[a4paper] { \__rpg_BaseClass }
+\LoadClass { \__rpg_BaseClass }
 
 \RequirePackage[left=5pt,right=5pt,top=5pt,bottom=5pt]{geometry}
 

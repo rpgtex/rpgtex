@@ -1,18 +1,12 @@
 
 \ExplSyntaxOn
 % \begin{noindent}
-\ProvideDocumentCommand\ConditionalRagged{}
-{
-	\bool_if:NF \__rpg_IsJustified {\RaggedRight}
-}
 %%% Sidebar
 % \end{noindent}
 \ExplSyntaxOff
 
 \tcbset{
 	rpgsidebar/.style={
-		before upper     = \ConditionalRagged{},
-		code={\linespread{.9}},
 		frame hidden,
 		boxrule          = 0pt,
 		enhanced,
@@ -28,10 +22,22 @@
 		fontlower        = \RpgFontSidebarBody,
 		sharp corners,
 		parbox           = false,
-		borderline north = {1pt} {-0.5pt} {black},
-		borderline south = {1pt} {-0.5pt} {black},
 		coltitle         = black,
 		fuzzy shadow     = {0mm} {-3.5pt} {-0.5pt} {0.4mm} {black!60!white},
+		%% the rules above and below, each with a small triangle rising from both ends. Each is a single filled outline (the
+		%% 1pt rule just inside the edge, and the triangles on it), rather than lines drawn separately, so that there are no
+		%% joins between the pieces
+		overlay          =
+		{
+			\fill [black]
+			(frame.north west) -- ([yshift=-1pt]frame.north west) -- ([yshift=-1pt]frame.north east) -- (frame.north east)
+			-- ([xshift=-7pt, yshift=3pt]frame.north east) -- ([xshift=-7pt]frame.north east)
+			-- ([xshift=7pt]frame.north west) -- ([xshift=7pt, yshift=3pt]frame.north west) -- cycle;
+			\fill [black]
+			(frame.south west) -- ([yshift=1pt]frame.south west) -- ([yshift=1pt]frame.south east) -- (frame.south east)
+			-- ([xshift=-7pt, yshift=-3pt]frame.south east) -- ([xshift=-7pt]frame.south east)
+			-- ([xshift=7pt]frame.south west) -- ([xshift=7pt, yshift=-3pt]frame.south west) -- cycle;
+		},
 		after skip       = 14pt plus 4pt minus 4pt,
 	}
 }
@@ -40,8 +46,6 @@
 
 \tcbset{
 	rpgnarration/.style={
-		before upper    = \ConditionalRagged{},
-		code            = {\linespread {1.1} },
 		enhanced jigsaw,
 		frame hidden,
 		boxrule         = 0pt,
@@ -58,12 +62,12 @@
 		fontupper       = \RpgFontNarration,
 		fontlower       = \RpgFontNarration,
 		after skip      = 13pt plus 4pt minus 4pt,
-		borderline west = {1pt} {-0.5pt} {TitleRed},
-		borderline east = {1pt} {-0.5pt} {TitleRed},
+		borderline west = {1pt} {-0.5pt} {NarrationRule},
+		borderline east = {1pt} {-0.5pt} {NarrationRule},
 		overlay         =
 		{
 			\foreach\n   in   { {north east},{north west},{south east},{south west}}
-				{\draw [ TitleRed, fill = TitleRed ] ( frame.\n ) circle (1.5pt); };
+				{\draw [ NarrationRule, fill = NarrationRule ] ( frame.\n ) circle (1.5pt); }
 		},
 	}
 }
@@ -71,8 +75,6 @@
 %% tip
 \tcbset{
 	rpgtip/.style={
-		before upper = \ConditionalRagged{},
-		code         = {\linespread{.9}},
 		frame hidden,
 		boxrule      = 0pt,
 		breakable,
@@ -95,3 +97,17 @@
 		rounded corners,
 	}
 }
+
+%% The filigree box's style, replaced rather than added to, so as to drop the default theme's 2pt of padding inside the
+%% frame, which dnd's boxes do not have (the filigree itself is drawn in drawings/filigree.theme.tex). In expl3 syntax
+%% for the core's \rpg_Filigree:
+\ExplSyntaxOn
+% \begin{noindent}
+\tcbset{
+	rpgfiligree/.style={
+		overlay = { \rpg_Filigree: },
+		frame~hidden,
+	}
+}
+% \end{noindent}
+\ExplSyntaxOff

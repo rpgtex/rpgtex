@@ -114,7 +114,7 @@
 		{
 			Typesets a short, centred summary block, such as the introduction to an adventure. The \texttt{title} (default: `Abstract') is typeset in the \FontRef{AbstractTitle} font element, and the body in \FontRef{AbstractBody}. The block has the given \texttt{width} (default: \texttt{0.7\textbackslash{}linewidth}), with a vertical \texttt{gap} above and below it (default: \texttt{15pt}).
 
-			In two-column mode, the block spans both columns. The standard \texttt{abstract} environment is redefined to be identical to \texttt{RpgAbstract}.
+			In two-column mode, the block spans both columns, using the \texttt{strip} environment of the \texttt{cuted} package. It is meant for the top of a page, such as straight after \cmd*{maketitle} or \cmd*{clearpage} (in two columns, \cmd*{newpage} starts only a new column), and gives a warning anywhere else: below other material on a page, the columns above it are rebalanced, and boxes which cannot be split (such as statblocks) may be overlapped or pushed off the page. The standard \texttt{abstract} environment is redefined to be identical to \texttt{RpgAbstract}.
 		}
 		\RpgEnvironment{summary}{[<title>][<width>][<gap>]}
 		{
@@ -230,11 +230,11 @@
 		}
 		\RpgFunction{footnote}{\param{text}}
 		{
-			Within an \texttt{RpgCard}, \cmd{footnote} is redefined so that its text appears at the end of the card's contents, below a horizontal rule. \textbf{Only one footnote may appear in each card}: if more than one is used, only the last is shown. Card footnotes do not affect the document's footnote numbering.
+			Within an \texttt{RpgCard}, \cmd{footnote} is redefined so that its text appears at the end of the card's contents, below a horizontal rule. A card may have any number of footnotes: they are marked with the card's \texttt{footnote} symbol, repeated once for each (`*', `**', `***'), and listed in order. The same text given twice shares a mark. Card footnotes do not affect the document's footnote numbering.
 		}
 		\RpgEnvironment{RpgCard}{[<options>]}
 		{
-			Typesets its contents in one or more cards, placed side by side. The text is typeset in the \FontRef{CardBody} font element. The following options are available:
+			Typesets its contents in one or more cards, placed side by side. The text is typeset in the \FontRef{CardBody} font element, and strings give their card forms, which may be shorter than their usual text \RpgPage[p]{S:CardStrings}. The following options are available:
 			\begin{RpgTable}{lXl}
 				Option & Effect & Default
 				\\
@@ -242,13 +242,11 @@
 				\\
 				\texttt{color} & The colour of the card's background. & \texttt{white}
 				\\
-				\texttt{footnote} & The symbol used to mark the card's footnote. & \texttt{*}
+				\texttt{footnote} & The symbol used to mark the card's footnotes, repeated for the second and later ones. & \texttt{*}
 				\\
 				\texttt{height} & The outer height of each card. & \texttt{9.7cm}
 				\\
 				\texttt{hmargin} & The horizontal space between the edge of the card and its text. It must be less than half of the \texttt{width}. & \texttt{0.2cm}
-				\\
-				\texttt{opacity} & The opacity of the card's background. & \texttt{1}
 				\\
 				\texttt{vcenter} & An alias of \texttt{vcentre}. & off
 				\\

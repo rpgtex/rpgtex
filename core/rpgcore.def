@@ -9,7 +9,6 @@
 
 \RequirePackage {array}						% Array operations
 \RequirePackage {enumitem}					% Manipulate lists
-\RequirePackage {hang}						% hanging paragraphs
 \RequirePackage {tabularx}					% variable-width table columns
 \RequirePackage {xltabular}					% breakable tables
 \RequirePackage {supertabular}				% long tables
@@ -23,7 +22,6 @@
 \RequirePackage{float}						%% Better floats
 %\RequirePackage{dblfloatfix}				%% Float fixes for twocolumn environments
 \RequirePackage{stfloats}				%% Float fixes for twocolumn environments
-\RequirePackage{adjustbox}					%% For RpgCard boxes
 
 %% For strip environment -- needs some care as cuted can drop content if its the last thing on the page
 \RequirePackage{cuted}
@@ -52,27 +50,40 @@
 %% force layout changes -- but only when loaded through a class
 \bool_if:NT \__rpg_IsClass
 {
-	% \def\raggedright\RaggedRight
-
 	\bool_if:NT \__rpg_HasMulticolToc
 	{ \RequirePackage [toc] {multitoc} }
 
 
 
 
-	% Restrict hyphenation
-	\tolerance        = 1
-	\emergencystretch = \maxdimen
-	\hyphenpenalty    = 10000
+	% Occasional hyphenation: 300 gives about the rate of the 2024 books (around 13 a page of prose)
+	\hyphenpenalty    = 300
 	\hbadness         = 10000
-	% Multicols defines its own tolerances; we patch them here to copy the global ones
-	\multicoltolerance    = \tolerance
-	\multicolpretolerance = \pretolerance
-	\cs_set:Npn \setemergencystretch #1#2 { \emergencystretch = \maxdimen }
+
+	% An ordinary space between sentences, as in the published books, rather than TeX's traditional wider one, which
+	% also widens the space after an abbreviation that TeX takes for the end of a sentence (5 ft. or range)
+	\frenchspacing
+
+	% Columns and pages end where their text does, rather than being stretched to the bottom of the page (which leaves
+	% large gaps around unbreakable boxes, such as statblocks): the published books let column bottoms differ
+	\raggedbottom
 
 	% Set left justification if not justified
-	\bool_if:NF \__rpg_IsJustified
-	{ \raggedright }
+	\bool_if:NTF \__rpg_IsJustified
+	{
+		\justifying
+		% Justified text in narrow columns: never let a line overflow, however much its spaces stretch.
+		% Multicols defines its own tolerances; we patch them here to copy the global ones
+		\tolerance        = 1
+		\emergencystretch = \maxdimen
+		\multicoltolerance    = \tolerance
+		\multicolpretolerance = \pretolerance
+		\cs_set:Npn \setemergencystretch #1#2 { \emergencystretch = \maxdimen }
+	}
+	{	\RaggedRight
+		\tcbset{halign~code=\RaggedRight,
+				halign~lower~code=\RaggedRight}
+	}
 
 	% Customize itemize environment.
 	\setlist{leftmargin=1em}
@@ -105,6 +116,7 @@
 \__rpg_InputModule:n {core/modules/	parts			.rpg-code.tex}
 \__rpg_InputModule:n {core/modules/	switch			.rpg-code.tex}
 \__rpg_InputModule:n {core/modules/	titles			.rpg-code.tex}
+\__rpg_InputModule:n {core/modules/	rule			.rpg-code.tex}
 
 \__rpg_InputModule:n {core/environments/	callouts		.rpg-code.tex}
 \__rpg_InputModule:n {core/environments/	filigree		.rpg-code.tex}
@@ -115,15 +127,5 @@
 \__rpg_InputModule:n {core/environments/	secret			.rpg-code.tex}
 \__rpg_InputModule:n {core/environments/	card			.rpg-code.tex}
 \__rpg_InputModule:n {core/environments/	make-env		.rpg-code.tex}
-% \RequirePackage {core/environments/switchenv}
-%
-% % % % Main modules in alphabetical order
-% \RequirePackage {core/environments/card}
-% \RequirePackage {core/environments/colorboxes}    % inline tip, narration and sidebar boxes
-% \RequirePackage {core/environments/featureforge}
-% \RequirePackage {core/environments/map}   % section styling and special section headers
-% \RequirePackage {core/environments/secret}
-% \RequirePackage {core/environments/table}      % tables
-
 % \end{noindent}
 \ExplSyntaxOff

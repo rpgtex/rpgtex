@@ -51,20 +51,27 @@
 
 %% Overload '[x]mark' commands to store the names in the names as well 
 
-%% The chapter's mark (\leftmark, used in running headers and footers): "CHAPTER 3: NAME", labelled with \RpgChapterLabel
-%% (rather than LaTeX's \chaptername) and the label-separator string, so that it is translated
+%% Sets the wording of a numbered chapter's mark (\leftmark, used in running headers and footers), so that a theme can
+%% change it without touching its headers and footers: #1 is the chapter's number (or letter), #2 its name. A theming
+%% decision, so not a string: the words in it (the chapter label, the separator) are strings of their own, and follow
+%% the language
+\NewDocumentCommand \RpgThemeSetChapterMark { +m }
+{
+	\cs_set:Npn \__rpg_ChapterMarkText:nn ##1##2 {#1}
+}
+
+%% The chapter's mark. A chapter without a number (in the front matter, or with numbering off) gives its name alone.
+%% It keeps its case, so that each theme chooses its own: capitals with \MakeUppercase, or small capitals with \scshape
+%% (which capitals would defeat)
 \cs_new:Npn \__rpg_chaptermark #1
 {
 	\markboth
 	{
-		\MakeUppercase
-		{
-			\int_compare:nNnT { \c@secnumdepth } > { -1 }
-			{
-				\legacy_if:nT { @mainmatter } { \RpgChapterLabel{\thechapter}\RpgString{label-separator}\ }
-			}
-			#1
-		}
+		\bool_lazy_and:nnTF
+			{ \int_compare_p:nNn { \c@secnumdepth } > { -1 } }
+			{ \legacy_if_p:n { @mainmatter } }
+			{ \__rpg_ChapterMarkText:nn {\thechapter} {#1} }
+			{ #1 }
 	}
 	{}
 }
@@ -92,5 +99,40 @@
 	\leavevmode #1\endgraf         % \endgraf, not \par: wrapfig doesn't count this as a line
 	\endgroup
 	\hrule\@height\z@ \nobreak}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Helpers
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%% The default chapter mark (Chapter 3: Name), which \RpgThemeSetChapterMark replaces
+\cs_new:Npn \__rpg_ChapterMarkText:nn #1#2 { \RpgChapterLabel{#1}\RpgString{label-separator}\ #2 }
+%% for \RpgThemeReset
+\cs_new_eq:NN \__rpg_DefaultChapterMarkText:nn \__rpg_ChapterMarkText:nn
+
+%% In one column, the chapter head is boxed as \@topnewpage boxes it in two, and the text below it starts as a column
+%% does, so that a chapter sits at the same height either way (unboxed, it gains \topskip and an interline gap).
+%% titlesec's \ttl@mkchap is wrapped, since it rebuilds \@makechapterhead at every \titleformat{\chapter}. It is an
+%% internal, so if a titlesec update removes it, chapters are left unboxed, with a warning
+\msg_new:nnn { rpg } { no-ttl-mkchap } {titlesec~no~longer~defines~\iow_char:N\\ttl@mkchap,~so~in~one~column~chapter~
+	headings~sit~lower~than~in~two.}
+\cs_if_exist:cTF { ttl@mkchap }
+{
+	\cs_new_eq:Nc \__rpg_makeChapterHead:nnnnnnn { ttl@mkchap }
+	\cs_set_protected:cpn { ttl@mkchap } #1#2#3#4#5#6#7
+	{
+		\legacy_if:nTF { @twocolumn }
+			{ \__rpg_makeChapterHead:nnnnnnn {#1} {#2} {#3} {#4} {#5} {#6} {#7} }
+			{ \__rpg_boxChapterHead:n { \__rpg_makeChapterHead:nnnnnnn {#1} {#2} {#3} {#4} {#5} {#6} {#7} } }
+	}
+}
+{
+	\msg_warning:nn { rpg } { no-ttl-mkchap }
+}
+\cs_new_protected:Npn \__rpg_boxChapterHead:n #1
+{
+	\vbox { \hsize \textwidth \use:c { @parboxrestore } #1 }
+	\tex_prevdepth:D \dim_eval:n { \baselineskip - \topskip }
+}
 % \end{noindent}
 \ExplSyntaxOff

@@ -10,7 +10,7 @@
 		{\footnotesize
 			\begin{multicols}{3}
 				\begin{itemize}[nosep, label={}, leftmargin=0pt]
-					\item \texttt{adjustbox}
+					\item \texttt{adjustbox}*
 					\item \texttt{array} (\texttt{tools})
 					\item \texttt{contour}
 					\item \texttt{cuted} (\texttt{sttools})
@@ -24,7 +24,7 @@
 					\item \texttt{fontspec}*
 					\item \texttt{geometry}*
 					\item \texttt{graphicx} (\texttt{graphics})
-					\item \texttt{hang}
+					\item \texttt{hang}*
 					\item \texttt{l3keys2e} (\texttt{l3packages})
 					\item \texttt{lettrine}
 					\item \texttt{luacolor}*
@@ -33,8 +33,7 @@
 					\item \texttt{multitoc}* (\texttt{ms})
 					\item \texttt{nameref} (\texttt{hyperref})
 					\item \texttt{ragged2e}
-					\item \texttt{relsize}
-					\item \texttt{Royal} (\texttt{cfr-initials})
+					\item \texttt{relsize}*
 					\item \texttt{standalone}*
 					\item \texttt{stfloats} (\texttt{sttools})
 					\item \texttt{supertabular}
@@ -53,9 +52,11 @@
 
 	The packages marked with an asterisk are loaded as follows:
 	\begin{itemize}
+		\item \texttt{adjustbox}: by the \texttt{dnd} and \texttt{scifi} themes.
 		\item \texttt{extarticle} and \texttt{extbook}: as the base classes of \texttt{rpghandout} and \texttt{rpgbook} respectively.
 		\item \texttt{fontenc} and \texttt{fontspec}: when the \texttt{font} option is active \RpgPage[p]{S:PackageOptions}.
 		\item \texttt{geometry}: by the \rpgtex{} classes.
+		\item \texttt{hang} and \texttt{relsize}: by the \texttt{dnd} theme.
 		\item \texttt{luacolor}: when compiling with \texttt{lualatex}.
 		\item \texttt{multitoc}: by the \rpgtex{} classes, unless the \texttt{nomultitoc} option is used.
 		\item \texttt{standalone}: by the \texttt{rpgcard} and \texttt{rpgdeck} classes.
@@ -64,10 +65,9 @@
 
 	\section{Fonts}
 
-		The \texttt{default} and \texttt{dnd} themes use fonts from the \TeX{} distribution, while the fonts of the \texttt{scifi} theme are distributed with \rpgtex{} itself, in \texttt{themes/scifi/fonts}. Fonts are only loaded when the \texttt{font} option is active. The \texttt{default} theme uses Latin Modern, which is part of every \TeX{} distribution; the \texttt{dnd} theme uses:
+		The \texttt{default} and \texttt{dnd} themes use fonts from the \TeX{} distribution, while the fonts of the \texttt{scifi} theme, and the GilliusRpg family of the \texttt{dnd} theme, are distributed with \rpgtex{} itself, in \texttt{themes/scifi/fonts} and \texttt{themes/dnd/fonts}. Fonts are only loaded when the \texttt{font} option is active. The \texttt{default} theme uses Latin Modern, which is part of every \TeX{} distribution; the \texttt{dnd} theme uses:
 		\begin{itemize}
-			\item \texttt{texgyrebonum-*.otf} (\texttt{tex-gyre}): TeX Gyre Bonum, the main body font.
-			\item \texttt{EBGaramond-Regular.otf} (\texttt{ebgaramond}): EB Garamond, used for small capitals.
+			\item \texttt{LibertinusSerif-*.otf} (\texttt{libertinus-fonts}): Libertinus Serif, the main body font.
 			\item \texttt{KpSans-*.otf} and \texttt{KpRoman-*.otf} (\texttt{kpfonts-otf}): Kp-Fonts, used for titles and table headings.
-			\item \texttt{GilliusADFNo2-*.otf} (\texttt{gillius}): Gillius ADF No2, used for subtitles and table text.
+			\item \texttt{GilliusRpg-*} (distributed with the theme): GilliusRpg, used for statblocks, subtitles and table text. It is built from Gillius ADF No2 (\texttt{gillius}), Lato Heavy (\texttt{lato}) and EB Garamond (\texttt{ebgaramond}) by \texttt{scripts/make-gilliusrpg}, which is only needed to rebuild it; their licences are in \texttt{themes/dnd/fonts/GilliusRpg-LICENSE.txt}.
 		\end{itemize}

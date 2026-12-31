@@ -1,11 +1,9 @@
 %% expl3 syntax, for the theme folder (\__dnd_ThemeDir, set in dnd.cfg)
 \ExplSyntaxOn
 % \begin{noindent}
-%% Set the textured paper (off by default)
-\DeclareDocumentCommand\RpgSetDndPaper{}
-{
-	\RpgThemePaperImage{\__dnd_ThemeDir/img/paper}
-}
+%% the textured paper (dropped in print mode, by \RpgThemePaperImage)
+\RpgThemePaperImage{\__dnd_ThemeDir/img/paper}
+
 
 %% only load this if the paper option was set, since we're altering primitives here
 \RpgIfPaper{
@@ -17,24 +15,41 @@
 	\fancypagestyle{empty} {\fancyhf {}}
 	\fancyhfoffset{0pt}
 
+
+	%% The page number sits in the footer's circle, centred in the part of it that shows (from the upper rule, 18bp
+	%% up, to the top of the arc, about 41bp up), rather than about the circle's own centre, which is lower; the
+	%% running head runs beside it, on the same baseline, on the side towards the spine. Both are placed against the edge of the page, as the footer is drawn,
+	%% rather than against the text
 	\fancypagestyle{fancy}{
 		% Left-even page footer (even pages only exist in two-sided documents)
 		\RpgIfTwoSide{
 			\fancyfoot[LE]{%
-				\RpgFontFooter \leftmark
-
-				\RpgThemeFooterDecoration*{!}{\__dnd_ThemeDir/img/footerscroll}{\RpgThemePageNumberAt{0.28in}{0.29in}}
-
+				\RpgThemePageDecoration*{%
+					\RpgThemePageNumberAt{22.5bp}{26bp}%
+					\put(\LenToUnit{55.5bp},\LenToUnit{26bp}){\makebox[0pt][l]{\RpgFontFooter \leftmark}}%
+				}%
 			}
 		}
-		% % Right-odd page footer
+		% Right-odd page footer
 		\fancyfoot[RO]{%
-			\RpgFontFooter \leftmark
-			\RpgThemeFooterDecoration{!}{\__dnd_ThemeDir/img/footerscroll}{\RpgThemePageNumberAt{\paperwidth-0.28in}{0.29in}}
+			\RpgThemePageDecoration{%
+				\RpgThemePageNumberAt{\paperwidth-22.5bp}{26bp}%
+				\put(\LenToUnit{\paperwidth-55.5bp},\LenToUnit{26bp}){\makebox[0pt][r]{\RpgFontFooter \leftmark}}%
+			}%
 		}
 	}
 
 	\pagestyle{fancy}
 }
+
+%% The chapter mark as in the 2024 books (CHAPTER 7 | SPELLS), whatever the language: the bar is part of the design.
+%% Lowercased, so that the footer's small capitals set it all at one height
+\RpgThemeSetChapterMark{ \MakeLowercase{ \RpgChapterLabel{#1} \nobreakspace | \nobreakspace #2 } }
+
+%% The paragraph indent of the 2024 books, which is lighter than the default 1em: about 0.8em of the scaled body font;
+%% and lines 13pt apart, rather than set solid (12pt, the scaled body font's size). The books' are nearer 14pt, which
+%% looks too open here
+%% Table rows are 15pt apart, as in the books: 1.3 times the table text's 11.5pt leading (font.theme.tex)
+\RpgThemeLengths{ par-indent = 9.5bp, line-spread = 1.0833, table-row-stretch = 1.3 }
 % \end{noindent}
 \ExplSyntaxOff

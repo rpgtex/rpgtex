@@ -16,7 +16,7 @@
 
 \input {core/rpgoptions.clo}
 \ExplSyntaxOn %% rpgoptions.clo turns expl3 syntax off at its end, which also turns it off here
-\LoadClass[a4paper] { \__rpg_BaseClass }
+\LoadClass { \__rpg_BaseClass }
 
 \RequirePackage{rpgtex}
 
@@ -25,18 +25,9 @@
 
 % Set page geometry
 \RequirePackage {geometry}
-\geometry
-{
-	hmargin   = .65in, % Left and right margins
-	top       = .4in, % Top of text area to top of page
-	bottom    = .75in,  % Bottom of text area to bottom of page
-	footskip  = .3in, % Bottom of text area to bottom of footer text
-	columnsep = .25in, % Space between columns
-}
-% Set paragraph and line spacing
-\setlength {\parindent}            {1em}
-\setlength {\RaggedRightRightskip} {0pt plus 1em}
-\setlength {\RaggedRightParindent} {\parindent}
+%% from here on, lengths are applied whenever a theme is set (see \RpgThemeLengths)
+\bool_gset_true:N \__rpg_LengthsActive
+\__rpg_applyLengths:
 
 % \end{noindent}
 \ExplSyntaxOff

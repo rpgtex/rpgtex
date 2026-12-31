@@ -6,13 +6,17 @@
 %% TRANSLATED WITH AI, AND NOT YET CHECKED BY A HUMAN. If you speak this language, please check these translations,
 %% correct them, and then delete this notice.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% Terms follow the Czech translation of the 5th edition (OČ, životy, SO, ZK, záchranný hod, trik, pozice)
+%% Terms follow the Czech translation of the 5th edition (2014: OČ, životy, SO, ZK, záchranný hod, trik, pozice,
+%% odbornost), as there is no Czech translation of the 2024 rules. The 2024 terms with no 2014 equivalent are coined:
+%% hod na útok (Attack Roll), emanace (Emanation), Spouštěč and Odezva (Trigger and Response)
 %% Czech has no articles, so the creature's name stands alone (default/article is empty), and the sentences are written
 %% with the name as their subject, in the nominative, since a name cannot be declined. Counted nouns take the three
 %% Czech plural forms (1 akce, 2 akce, 5 akcí) through \RpgPlural's list of forms
-%% Check: the damage line. The damage arrives as dice text (2 (1k4)), not a number, so the genitive is used throughout
-%% (drtivého zranění), with the damage types to match
-%% Check: the components (Složky) and their abbreviations, left as V, S, M
+%% Check: the damage line. The damage arrives as dice text (2 (1k4)), not a number, so damage is counted like hit
+%% points, in the genitive plural (drtivých zranění): authors type damage types to match (ohnivých, bodných)
+%% Check: the components (Složky), left as V, S, M, and their names (hmotné, pohybové)
+%% Area sizes are plain numbers in metres. An area's origin is put in brackets (střed: ..., počátek: ...), since it is
+%% often the creature's name, which cannot be declined
 
 \RpgStringBlock{czech}
 {
@@ -25,19 +29,20 @@
 	\set{default/multiattack}{Vícenásobný útok}
 	\set{default/reach}{1,5}
 	\set{default/range}{6/18}
-	\set{default/damage-type}{drtivého}
-	\set{default/plus-type}{sečného}
+	\set{default/damage-type}{drtivých}
+	\set{default/plus-type}{sečných}
 	\set{default/save-size}{18}
+	\set{default/line-width}{1,5}
+	\set{default/cylinder-height}{12}
 	\set{default/spellcasting}{Sesílání kouzel}
 	\set{default/recharge-time}{den}
 	\set{default/mythic-trait-name}{Druhá fáze}
 	\set{default/upcast-lead}{Zranění se zvýší o}
-	\set{default/scaling-header}{Zranění}
-	\set{default/casting-time}{1 akce}
+	\set{default/casting-time}{akce}
 	\set{default/spell-range}{sebe}
-	\set{default/components}{V, S, M}
+	\set{default/components}{V,~S,~M}
 	\set{default/duration}{okamžité}
-	\set{default/mythic-trait}{Když #1 klesne na 0~životů, obnoví si všechny životy a zbaví se všech negativních účinků.}
+	\set{default/mythic-trait}{Když #1 klesne na 0~životů, místo toho si obnoví všechny životy a~ukončí na sobě všechny stavy.}
 
 	%% Top block
 	\set{ac-label}{OČ}
@@ -88,63 +93,79 @@
 	%% Ability table and details
 	\set{modifier-abbreviated}{opr.}
 	\set{save-label}{ZH}
-	\set{score-and-modifier}{#1 (#2)}
 	\set{book-origin}{Zdroj: #1}
 	\set{subtitle}{\RpgJoin{, }{\RpgJoin{ }{#1}{#2}}{#3}}
 	\set{skills}{Dovednosti}
-	\set{saving-throws}{Záchranné hody}
-	\set{damage-vuln}{Zranitelnost}
-	\set{damage-resist}{Odolnost vůči zranění}
-	\set{damage-immune}{Imunita vůči zranění}
-	\set{condition-immune}{Imunita vůči stavům}
+	%% plural, as in the 2024 English: the singular Odolnost would read as the ability
+	\set{damage-vuln}{Zranitelnosti}
+	\set{damage-resist}{Odolnosti}
+	\set{damage-immune}{Imunity}
 	\set{senses}{Smysly}
-	\set{passive-perception}{pasivní Vnímání #1}
+	\set{passive-perception}{pasivní Vnímání~#1}
 	\set{languages}{Jazyky}
 	\set{challenge}{Nebezpečnost}
-	\set{challenge-text}{#1 (#2~ZK, zdatnostní bonus #3)}
+	\set{challenge-text}{#1 (#2; zdatnostní bonus~#3)}
+	\set{xp-text}{#1~ZK}
+	\set{xp-in-lair}{#1~ZK nebo #2 v~doupěti}
+	\set{languages-none}{žádné}
+	\set{gear}{Vybavení}
 
 	%% Actions
 	\set{action-cost}{(\RpgPlural[akce, akcí]{#1}{akce})}
-	\set{reaction-trigger}{(Spouštěč: #1)}
+	\set{reaction/trigger}{Spouštěč:}
+	\set{reaction/response}{Odezva:}
+	\set{reaction/response-save}{Odezva\,--\,}
 
 	%% Attacks
 	\set{distance-unit}{~m}
-	\set{attack/type-weapon}{zbraní}
-	\set{attack/type-spell}{kouzlem}
-	\set{attack/melee}{\RpgJoin{\ }{Útok}{#1} na blízko (#2):}
-	\set{attack/ranged}{\RpgJoin{\ }{Útok}{#1} na dálku (#2):}
-	\set{attack/both}{\RpgJoin{\ }{Útok}{#1} na blízko (#2) nebo na dálku (#3):}
-	\set{attack/to-hit}{#1 k zásahu.}
+	\set{attack/type-weapon}{}
+	\set{attack/type-spell}{}
+	%% the type, when given, follows the noun (Hod na útok kouzlem na blízko)
+	\set{attack/label-melee}{\RpgJoin{\ }{Hod na útok}{#1} na blízko:}
+	\set{attack/label-ranged}{\RpgJoin{\ }{Hod na útok}{#1} na dálku:}
+	\set{attack/label-both}{\RpgJoin{\ }{Hod na útok}{#1} na blízko nebo na dálku:}
+	\set{attack/reach}{#1, dosah~#2}
+	\set{attack/range}{#1, dostřel~#2}
+	\set{attack/reach-or-range}{#1, dosah~#2 nebo dostřel~#3}
 	\set{attack/on-hit}{Zásah:}
 	\set{attack/on-miss}{Minutí:}
 	\set{attack/hit-or-miss}{Zásah nebo minutí:}
 	\set{attack/damage}{#1 #2 zranění}
 	\set{attack/damage-or}{\ nebo \RpgJoin{\ }{#1 #2 zranění}{#3}}
-	\set{attack/damage-plus}{\ plus #1 #2 zranění}
+	\set{attack/damage-plus}{\ plus \RpgJoin{\ }{#1 #2 zranění}{#3}}
 
 	%% Saving throws
 	\set{dc}{SO~#1}
-	\set{save/one-creature}{Jeden tvor do #1}
-	\set{save/one-enemy}{Jeden nepřítel do #1}
-	\set{save/all-creatures}{Všichni tvorové}
-	\set{save/all-enemies}{Všichni nepřátelé}
+	\set{save/label}{Záchranný hod #2:}
+	\set{save/dc-target}{#1, #2}
+	\set{save/one-creature}{jeden tvor do vzdálenosti #1~m}
+	\set{save/one-enemy}{jeden nepřítel do vzdálenosti #1~m}
+	\set{save/each-creature}{každý tvor}
+	\set{save/each-enemy}{každý nepřítel}
+	%% each area carries its own preposition, since it is ve before válci
 	\set{save/area}{#1 #2}
-	\set{save/cone}{v kuželu o délce #1}
-	\set{save/sphere}{v kouli o poloměru #1}
-	\set{save/line}{v čáře o délce #1}
-	\set{save/cube}{v krychli o hraně #1}
-	\set{save/self}{v okruhu #1} %% not #2: `around' would need the name in another case
-	\set{save/choose}{Zvol #1.}
-	\set{save/must-make}{#1 musí uspět v záchranném hodu #3 (#2).}
-	\set{save/must-make-plural}{#1 musí uspět v záchranném hodu #3 (#2).}
+	\set{save/cone}{v~kuželu o~délce #1~m}
+	\set{save/cube}{v~krychli o~hraně #1~m}
+	\set{save/cylinder}{ve válci o~poloměru #1~m a~výšce #2~m}
+	\set{save/emanation}{v~emanaci o~dosahu #1~m}
+	\set{save/line}{v~čáře o~délce #1~m a~šířce #2~m}
+	\set{save/sphere}{v~kouli o~poloměru #1~m}
+	\set{save/centered-on}{(střed: #1)}
+	\set{save/originating-from}{(počátek: #1)}
 	\set{save/on-failure}{Neúspěch:}
 	\set{save/on-success}{Úspěch:}
+	\set{save/failure-or-success}{Neúspěch nebo úspěch:}
 
-	%% Spellcasting
-	\set{spell/intro}{\RpgJoin{\ }{\RpgJoin{\ }{#1 může sesílat následující kouzla}{#2}}{#3}.}
+	%% Spellcasting. The ability's name is in apposition (se sesílací vlastností Inteligence), so it stays in the
+	%% nominative
+	\set{spell/intro}{\RpgJoin{\ }{#1 sesílá jedno z~následujících kouzel}{#2}, \RpgJoin{\ }{#3}{se sesílací vlastností #4}#5:}
 	\set{spell/at-level}{na \RpgOrdinal{#1}~úrovni}
-	\set{spell/innate}{bez složek}
-	\set{spell/bonus}{Útok kouzlem #1, SO záchranného hodu~#2.}
+	\set{spell/no-material}{bez potřeby hmotných složek a}
+	\set{spell/no-somatic-material}{bez potřeby pohybových a~hmotných složek a}
+	\set{spell/no-all}{bez potřeby složek kouzla a}
+	\set{spell/details}{\ (#1)}
+	\set{spell/save-dc}{SO záchranného hodu proti kouzlům~#1}
+	\set{spell/attack}{#1 k~zásahu útoky kouzlem}
 	\set{spell/cantrips}{Triky:}
 	\set{spell/slots}{\RpgOrdinal{#1}~úroveň (\RpgPlural[pozice, pozic]{#2}{pozice}):}
 	\set{spell/level-at-will}{\RpgOrdinal{#1}~úroveň (libovolně):}
@@ -153,35 +174,46 @@
 	\set{spell/per-time-each}{#1/#2 každé:}
 
 	%% Legendary and mythic
-	\set{legendary/title}{Legendární akce (\RpgPlural{#1}{použití})}
-	\set{legendary/intro}{Bezprostředně po tahu jiného tvora může #1 utratit legendární akci a provést jednu z následujících akcí. Utracené akce se obnovují na začátku každého vlastního tahu.}
-	\set{legendary/defiance-name}{Legendární vzdor}
-	\set{legendary/defiance}{#1 zopakuje neúspěšný záchranný hod z uplynulé hodiny, jehož účinek stále trvá. Postihy spojené s tímto účinkem se při novém hodu ignorují. Při úspěchu účinek skončí.}
+	\set{legendary/title}{Legendární akce}
+	\set{legendary/uses-label}{Použití legendárních akcí:}
+	\set{legendary/uses-lair}{#1 (#2 v~doupěti)}
+	\set{legendary/intro}{#1. Ihned po tahu jiného tvora může #2 utratit jedno použití a~provést jednu z~následujících akcí. #3 si obnoví všechna utracená použití na začátku každého svého tahu.}[#1]
 	\set{legendary/resistance-name}{Legendární odolání (#1/den)}
-	\set{legendary/resistance}{Pokud #1 neuspěje v záchranném hodu, může se rozhodnout, že místo toho uspěje.}
+	\set{legendary/resistance-name-lair}{Legendární odolání (#1/den nebo #2/den v~doupěti)}
+	\set{legendary/resistance}{Pokud #1 neuspěje v~záchranném hodu, může se rozhodnout, že místo toho uspěje.}
 	\set{mythic/title}{Mýtická nestvůra}
 	\set{mythic/narration-intro}{Když se aktivuje mýtická vlastnost, přečti nahlas následující:}
-	\set{mythic/gains}{Když se aktivuje mýtická vlastnost, #1 získá následující vlastnosti.}
-	\set{mythic/gains-actions}{Když se aktivuje mýtická vlastnost, #1 získá následující vlastnosti a legendární akce.}
+	\set{mythic/gains}{Dokud je mýtická vlastnost aktivní, má #1 následující vlastnosti.}
+	\set{mythic/gains-actions}{Dokud je mýtická vlastnost aktivní, má #1 následující vlastnosti a~může používat následující akce jako legendární akce.}
 
 	%% Spells
 	\set{spell/cantrip-header}{\RpgJoin{,\ }{Trik}{#1}}
 	\set{spell/level-header}{\RpgJoin{,\ }{\RpgOrdinal{#1}~úroveň}{#2}}
-	\set{spell/casting-time}{Doba sesílání}
+	\set{spell/classes}{~(#1)}[]
+	\set{spell/casting-time}{Doba seslání}
 	\set{spell/range}{Dosah}
 	\set{spell/area}{Oblast účinku}
 	\set{spell/components}{Složky}
 	\set{spell/duration}{Trvání}
 	\set{spell/source}{Zdroj}
-	\set{spell/higher-levels}{Na vyšších úrovních}
-	\set{spell/upcast}{#1 #2 \RpgByNumber{#3}{ {=}{1}{za každou úroveň pozice} {}{2-4}{za každé #3 úrovně pozice} }{za každých #3 úrovní pozice} nad \RpgOrdinal{#4}~úrovní.}
-	\set{spell/cantrip-scaling}{Tento trik zesiluje s úrovní tvé postavy:}
-	\set{spell/scaling-level}{Úroveň}
-	\set{spell/scaling-column}{\RpgOrdinal{#1}}
+	\set{spell/higher-levels}{Použití pozice vyšší úrovně}[Na vyšších úrovních]
+	\set{spell/upcast}{#1~#2 \RpgByNumber{#3}{ {=}{1}{za každou úroveň pozice} {}{2-4}{za každé #3 úrovně pozice} }{za každých #3 úrovní pozice} nad \RpgOrdinal{#4}~úrovní.}
+	\set{spell/cantrip-scaling-label}{Zesílení triku}
+	\set{spell/cantrip-damage-increase}{Zranění se zvýší o~#1\RpgString{dice-letter}#2}
+	\set{spell/cantrip-scaling}{#1, když dosáhneš 5.~úrovně (#2), 11.~úrovně (#3) a~17.~úrovně (#4).}
+
+	%% Feats (odbornosti, as in the 2014 Czech books)
+	\set{feat/origin}{Odbornost původu}
+	\set{feat/fighting-style}{Odbornost bojového stylu}
+	\set{feat/general}{Obecná odbornost}
+	\set{feat/epic}{Odbornost epického daru}
+	\set{feat/fighting-style-prereq}{schopnost Bojový styl}
+	\set{feat/general-prereq}{úroveň~4+}
+	\set{feat/epic-prereq}{úroveň~19+}
 
 	%% Items
 	\set{item/rarity-type}{\RpgJoin{,\ }{#2}{#1}}
-	\set{item/attunement}{\RpgJoin{\ }{Vyžaduje sladění}{#1}}
+	\set{item/attunement}{(\RpgJoin{\ }{vyžaduje sladění}{#1})}[\RpgJoin{\ }{Vyžaduje sladění}{#1}]
 
 	%% Tactics
 	\set{tactics/spine}{Taktika nestvůry}

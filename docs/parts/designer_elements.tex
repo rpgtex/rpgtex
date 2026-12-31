@@ -28,9 +28,9 @@
 
 		The following commands control the elements which are not built from a \texttt{tcolorbox} style.
 
-		\RpgFunction{RpgThemeDiceFormat}{\param{code}}
+		\RpgFunction{RpgThemeDiceFormat}{[<name>]\param{code}}
 		{
-			Stores the code which typesets a dice expression, after it has been parsed by \cmdref{RpgDice}. The available arguments are:
+			Stores the code which typesets a dice expression, after it has been parsed by \cmdref{RpgDice}, as the format called \texttt{name} (\texttt{plain}, if none is given). \texttt{plain} always exists, and is the default for \cmd{RpgDice}; any other name adds a format, which a document chooses with \texttt{\textbackslash RpgDice[<name>]}, or makes the default with \cmdref{RpgDiceDefault}. A name should be a single word (hyphens may be used), since spaces are lost when it is given under \cmd*{ExplSyntaxOn}. The available arguments are:
 			\begin{RpgTable}{lX}
 				Argument & Value
 				\\
@@ -67,6 +67,12 @@
 			The code is run during full expansion, and so must be expandable: functions such as \cmd*{int_to_Roman:n} may be used, but assignments may not.
 
 			\RpgGetExample{des-map-format}
+		}
+		\RpgFunction{RpgThemeRule}{\param{code}}
+		{
+			Stores the \texttt{tikz} code which draws the rule of \cmdref{RpgRule}, inside a \texttt{tikzpicture}. The rule should begin at \texttt{(0,0)} and span \cmd*{linewidth}. The default is a plain line, \texttt{\textbackslash draw (0,0)--++(\textbackslash linewidth,0);}.
+
+			Since a \texttt{tikzpicture} is slow to draw, the rule is drawn once and reused, and only drawn again when \cmd*{linewidth} changes (such as between a column and a card). The code should therefore depend on nothing else which may change within a document: a rule in the \texttt{ThemeColor}, for example, would keep the colour it was first drawn in, even after the colour changes, unless \cmdref{RpgRedrawDecorations} is used.
 		}
 		\RpgFunction{RpgThemeSetFiligree}{\param{code}}
 		{
@@ -126,3 +132,5 @@
 		{
 			The label of a chapter: the \texttt{chapter-label} string (`Chapter~1', in English) before \cmd{appendix}, and the \texttt{appendix-label} string (`Appendix~A') after it. The default theme uses it in its chapter headings, as \cmd*{RpgChapterLabel}\{\cmd*{thechapter}\}.
 		}
+
+		The running headers and footers (\cmd*{leftmark}) show a numbered chapter in the wording set by \cmd*{RpgThemeSetChapterMark}\{\textit{code}\}, whose code is given the chapter's number (or letter) as \#1 and its name as \#2. Its default is \cmd*{RpgChapterLabel}\{\#1\}\cmd*{RpgString}\{label-separator\}\textbackslash{}~\#2, giving `Chapter~1: Name'; a theme changes the wording without touching its headers and footers, as the dnd theme does to give `Chapter~1~|~Name'. It is a theme's choice rather than a string, but the chapter label and separator in it are strings, and follow the language. The mark keeps the case of its text, and each theme sets its own: the default and scifi themes print it in capitals, with \cmd*{MakeUppercase}\{\cmd*{leftmark}\}, while the dnd theme sets it in small capitals. A chapter without a number (in the front matter, or with numbering turned off) shows its name alone.

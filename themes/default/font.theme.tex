@@ -137,3 +137,13 @@
 	card-body-family=\normalfont,
 	card-body-style=\small,
 }
+
+%% The drop cap as core draws it: the letter as it is, four lines deep, a space from the text. Set here, as well as in
+%% core, so that a theme switch undoes another theme's
+\RpgThemeSetDropCap{#1}
+\RpgThemeDropCapHeight{4}
+\ExplSyntaxOn
+% \begin{noindent}
+\setlength{\RpgDropCapSeparation}{\dim_use:N \__rpg_SpaceDim}
+% \end{noindent}
+\ExplSyntaxOff

@@ -125,6 +125,13 @@
 		{ \wordsep } % sep
 		{  } % before-code
 
+		%% the same without the label, set explicitly so that a numberless format from an earlier theme doesn't remain
+		\titleformat {name = \chapter, numberless}
+		{ \RpgFontChapter } % format
+		{} % label
+		{ 0pt } % sep
+		{} % before-code
+
 		\titlespacing* {\chapter}
 		{ 0pt }  % left
 		{ .3ex }  % before-sep
@@ -183,7 +190,7 @@
 		\titleformat {\subparagraph} [runin]
 		{ \RpgFontSubparagraph } % format
 		{ \thesubparagraph \quad } % label
-		{pt} % sep
+		{0pt} % sep
 		{}    % before-code
 		[.]   % after-code
 

@@ -11,7 +11,12 @@
 	\RpgThemeTLChoiceKey{modifier}{\__dnd_statSpellMod}{str,dex,con,int,wis,cha}{int}
 	\RpgThemeTLMapKey{modifier}{\__dnd_statSpellMod}{STR,DEX,CON,INT,WIS,CHA}{str,dex,con,int,wis,cha}{INT}
 
-	\RpgThemeBoolKey{innate}{\__dnd_statSpellInnate}
+	%% the components the spells do without (requiring no Material components): none, material, somatic-material or all
+	\RpgThemeTLChoiceKey{no-components}{\__dnd_statSpellNoComponents}{none,material,somatic-material,all}{none}
+	%% the save DC and the attack bonus are shown unless suppressed (the 2024 books leave out the attack bonus unless a spell
+	%% makes an attack roll: showing it by default is deliberate, as a missing bonus costs more at the table than a spare one)
+	\RpgThemeBoolKey*{no-save}{\__dnd_statSpellShowSave}
+	\RpgThemeBoolKey*{no-attack}{\__dnd_statSpellShowAttack}
 	\RpgThemeBoolKey*{no-intro}{\__dnd_statSpellUseHeader}
 	\RpgThemeTLKey{recharge-time}{\__dnd_statSpellRecharge}{\RpgString{default/recharge-time}}
 	\RpgThemeTLKey{fix-level}{\__dnd_statSpellLevelForce}{}
@@ -27,17 +32,34 @@
 		\__dnd_make_modifier:nnn{\__dnd_statSpellTotal}{\__dnd_statSpellMod}{\__dnd_statSpellBonus}
 		\tl_set:Ne \__dnd_statSpellSave{\int_eval:n{8 + \__dnd_statSpellTotal}}
 
-		\RpgStatAction{\__dnd_statSpellTitle} \
+		%% The lich casts one of the following spells, using Intelligence as the spellcasting ability (spell save DC 20):
+		\tl_set:Ne \__dnd_statSpellAbility { \prop_item:Ne{\__dnd_StatNames}{\__dnd_statSpellMod} }
+		\RpgStatAction{\__dnd_statSpellTitle}~
 		\RpgString{spell/intro}
 		{ \RpgStatName**{} }
 		{ \tl_if_empty:NF \__dnd_statSpellLevelForce { \RpgString{spell/at-level}{\__dnd_statSpellLevelForce} } }
-		{ \bool_if:NT \__dnd_statSpellInnate { \RpgString{spell/innate} } }
-		\ \RpgString{spell/bonus}{\__dnd_statSpellTotal}{\__dnd_statSpellSave}
-
+		{
+			\str_if_eq:eeF { \__dnd_statSpellNoComponents } { none }
+			{ \exp_args:Ne \RpgString { spell/no-\__dnd_statSpellNoComponents } }
+		}
+		{ \exp_args:Ne \RpgString { ability/\__dnd_statSpellAbility } }
+		{
+			%% ( spell save DC 20, +12 to hit with spell attacks), either part, or nothing
+			\bool_if:nT { \__dnd_statSpellShowSave || \__dnd_statSpellShowAttack }
+			{
+				\RpgString{spell/details}
+				{
+					\RpgJoin{,~}
+					{ \bool_if:NT \__dnd_statSpellShowSave { \RpgString{spell/save-dc}{\__dnd_statSpellSave} } }
+					{ \bool_if:NT \__dnd_statSpellShowAttack { \RpgString{spell/attack}{\__dnd_statSpellTotal} } }
+				}
+			}
+		}
 	}
-	\providecommand{\perDay[2]}{\RpgStatSpellList[##1]{##2}}
-	\providecommand{\atWill[1]}{\RpgStatSpellList{##1}}
-	\providecommand{\level}{\RpgStatSpellSlots}
+	%% the short names, only within the environment (with a warning if the name is already taken)
+	\__dnd_statShortCommand:Nnnn \perDay {m m} {\RpgStatSpellList[##1]{##2}} {\RpgStatSpellList}
+	\__dnd_statShortCommand:Nnnn \atWill {m} {\RpgStatSpellList{##1}} {\RpgStatSpellList}
+	\__dnd_statShortCommand:Nnnn \level {o o m} {\RpgStatSpellSlots[##1][##2]{##3}} {\RpgStatSpellSlots}
 
 	%% not e-expanded: the body is typed by the user, and fully expanding it breaks on \footnote, \label etc.
 	%% \par is removed and blank is tested (not empty), so a body of only spaces and blank lines counts as empty
@@ -45,9 +67,13 @@
 	\tl_remove_all:Nn \l_tmpa_tl {\par}
 	\tl_if_blank:VF \l_tmpa_tl
 	{
+		%% as in print: a gap between the sentence and the lists (as between two actions), and each list flush with the
+		%% text, with its further lines indented
+		\bool_if:NT \__dnd_statSpellUseHeader { \par \skip_vertical:N \__dnd_statActionSkip }
 		\begin{description}[font = \normalfont\bfseries \RpgFontStatBlockBody,
 				labelsep = \__rpg_SpaceDim,
-				labelindent=1em,
+				labelindent = 0pt,
+				leftmargin = 1em,
 				noitemsep,
 				topsep = 0pt plus 2pt minus 2pt]
 			#2
@@ -82,18 +108,8 @@
 	      ]
 	\RpgEmphSpellString{#2}
 }
-\tikzset{
-spell~star/pinch/.initial=0.15,
-pics/spell~star/.style={code={
-		\def\p{\pgfkeysvalueof{/tikz/spell~star/pinch}}
-		\path[pic~actions]
-		(0,1)  .. controls (\p,\p)   .. (1,0)
-		.. controls (\p,-\p)  .. (0,-1)
-		.. controls (-\p,-\p) .. (-1,0)
-		.. controls (-\p,\p)  .. cycle;
-	}},
-}
-%% The star which marks a spell, with the spell's level (#1) in it; a cantrip (level 0) is just the star
+%% The star which marks a spell, with the spell's level (#1) in it; a cantrip (level 0) is just the star. The star is
+%% drawn in drawings/spell-star.theme.tex
 \cs_set_protected:Npn \__dnd_spell_symbol:n #1
 {
 	%% the star is taller than a line: \smash stops it pushing the line away from the one above
@@ -128,7 +144,7 @@ pics/spell~star/.style={code={
 {
 	\group_begin:
 	\seq_set_from_clist:Nn \l_tmpa_seq {#1}
-	\seq_set_map:NNn \l_tmpb_seq \l_tmpa_seq { \exp_not:n { \it {##1} } }
+	\seq_set_map:NNn \l_tmpb_seq \l_tmpa_seq { \exp_not:n { { \itshape ##1 } } }
 	\seq_use:Nn \l_tmpb_seq { ,~ }
 	\group_end:
 }

@@ -24,7 +24,6 @@
 % aliased in the environment by \action
 % optional arg is used by legendary actions
 
-\bool_set_false:N \__dnd_inLegendary
 \bool_if_exist:NF \__dnd_statInSubActions { \bool_new:N \__dnd_statInSubActions }
 \DeclareDocumentCommand {\RpgStatAction} {O{} m}
 {
@@ -36,7 +35,8 @@
 	{ \int_compare_p:nNn { \lastpenalty } = { 10000 } }
 	{ \skip_vertical:N \__dnd_statActionSkip }
 	\noindent {
-		\bool_if:NTF{\__dnd_statInSubActions}{\gillius\bfseries}{\RpgFontParagraph }#2
+		%% a sub-action's name is upright, in the same family
+		\RpgFontAction \bool_if:NT{\__dnd_statInSubActions}{\upshape}#2
 
 		\bool_if:NT\__dnd_inLegendary
 		{
@@ -47,15 +47,22 @@
 }
 
 % An action whose body is a run of sub-actions (the attacks of a multiattack, a set of options, a roll table), indented
-% under a bar. #1 = the action's name, #2 = the text on its line, before the sub-actions
+% under a bar. #1 = the action's name, #2 = the text on its line, before the sub-actions (ended with a full stop, unless
+% it ends with other punctuation)
 % aliased in the environment by subactions, and by multiattack (with the name defaulting to Multiattack)
 %% A box (such as a tcolorbox) cannot be split, so in a twocolumn statblock the whole block would jump to the next
 %% column. Instead: typeset the body 10pt narrower, peel its lines off from the bottom up, give each its own piece of
 %% the bar, and put them back, so the block can break between any two lines
+\tl_clear_new:N \__dnd_statSubActionsText
 \DeclareDocumentEnvironment{RpgStatSubActions}{m m}
 {
 	\RpgStatAction{#1}
-	\tl_if_blank:nF{#2}{~#2}
+	\tl_if_blank:nF{#2}
+	{
+		\tl_set:Nn \__dnd_statSubActionsText {#2}
+		\__dnd_end_sentence:N \__dnd_statSubActionsText
+		\c_space_tl \__dnd_statSubActionsText
+	}
 	\__dnd_subactions_begin:
 }
 { \__dnd_subactions_end: }
@@ -136,11 +143,25 @@
 	\__dnd_subactions_unwind:
 }
 
-% As with action, but allows for an italicised trigger
-\DeclareDocumentCommand\RpgStatReaction{m m}
+% As with action, with its trigger: Parry. Trigger: The bandit is hit by a melee attack roll. Response: ... (a full stop
+% is added to the trigger if missing). Without a trigger, it is a plain action
+\tl_clear_new:N \__dnd_statReactionTrigger
+\DeclareDocumentCommand\RpgStatReaction{s m m}
 {
-	\RpgStatAction{#1}
-	\tl_if_blank:nF{#2}{~\textit{\RpgString{reaction-trigger}{#2}}\ }
+	\RpgStatAction{#2}
+	\tl_if_blank:nF{#3}
+	{
+		\tl_set:Nn \__dnd_statReactionTrigger {#3}
+		\__dnd_end_sentence:N \__dnd_statReactionTrigger
+		%% a ~ at the start of a line would be skipped
+		\c_space_tl \textit{\RpgString{reaction/trigger}}~\__dnd_statReactionTrigger
+		\c_space_tl
+		%% the star (a save as the response) joins the save with a dash; otherwise the response follows after one space,
+		%% whether or not the author leaves one after the trigger's closing brace (\ignorespaces skips theirs)
+		\IfBooleanTF{#1}
+			{ \textit{\RpgString{reaction/response-save}} }
+			{ \textit{\RpgString{reaction/response}} \c_space_tl \ignorespaces }
+	}
 }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

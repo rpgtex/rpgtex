@@ -13,28 +13,31 @@
 
 			\RpgFunction{gillius}{\param{}}
 			{
-				{\gillius Gillius ADF No2}, a light sans-serif font, used for subtitles and for the body text of tables, tips, sidebars and narration.
+				{\gillius GilliusRpg}, a light sans-serif font, used for statblocks, subtitles, and the body text of tables, tips, sidebars and narration. It is Gillius ADF No2, with the letters it lacks added (such as \textit{č}, \textit{ą}, \textit{ğ} and \textit{ő}), and the Heavy weight of Lato, scaled to match, as its bold (Gillius's own is too light to stand out). It is distributed with the theme.
 			}
-			\RpgFunction{gyreBonum}{\param{}}
+			\RpgFunction{libertinus}{\param{}}
 			{
-				{\gyreBonum TeX Gyre Bonum}, a Bookman-style serif font, used for the main body text and statblocks.
+				{\libertinus Libertinus Serif}, used for the main body text: of the fonts in \TeX{} distributions, it is the closest to the body font of the 2024 books. It is scaled by 1.2, to set as many words to a line as the books do, and its semibold weight is used for run-in headings (\cmd*{paragraph} and \cmd*{subparagraph}). It covers the Cyrillic and Greek scripts.
 			}
 			\RpgFunction{kepler}{\param{}}
 			{
-				{\kepler Kp Sans}, used for the titles of tables, tips and sidebars, statblock sections and part subtitles.
+				{\kepler Kp Sans}, used for the titles of tables, tips and sidebars, the names and sections of statblocks, and part subtitles.
 			}
 			\RpgFunction{keplerserif}{\param{}}
 			{
 				{\keplerserif Kp Roman}, used in small capitals for headings, emphasis, card titles and the table of contents.
 			}
 
-			Drop capitals use the decorative {\Royal ROYAL} initials, from the \texttt{cfr-initials} package. The theme also creates two font elements of its own: \texttt{part-subtitle} (\cmd*{RpgFontPartSubtitle}), for the name of a part on its part page, and \texttt{stat-block-legendary} (\cmd*{RpgFontStatBlockLegendary}), for the explanatory text of a statblock's legendary actions.
+			Drop capitals (\cmdref{RpgDropCap}) follow the 2024 books: three lines deep, in {\keplerserif Kp Roman} bold, filled with a gold gradient within a thin darker outline, with the rest of the first line in small capitals. The theme also creates five font elements of its own: \texttt{part-subtitle} (\cmd*{RpgFontPartSubtitle}), for the name of a part on its part page; \texttt{stat-block-note} (\cmd*{RpgFontStatBlockNote}), for a statblock's subtitle and the explanatory text of its legendary actions; \texttt{action} (\cmd*{RpgFontAction}), for the names of a statblock's traits and actions (upright for the attacks of a multiattack); \texttt{spell-header} (\cmd*{RpgFontSpellHeader}), for the casting time, range, components and duration of a spell; and \texttt{entry-subtitle} (\cmd*{RpgFontEntrySubtitle}), for the line beneath the name of a spell (its level and school), a magic item (its type and rarity) or a feat (its category and prerequisites).
 
 			The values assigned to the font elements are as follows (note that \cmd{normalfont} is aliased to the value of \FontRef{Body}):
 
 			\begingroup
 			\FontTableElement{\RpgFontPartSubtitle}{part-subtitle}
-			\FontTableElement{\RpgFontStatBlockLegendary}{stat-block-legendary}
+			\FontTableElement{\RpgFontStatBlockNote}{stat-block-note}
+			\FontTableElement{\RpgFontAction}{action}
+			\FontTableElement{\RpgFontSpellHeader}{spell-header}
+			\FontTableElement{\RpgFontEntrySubtitle}{entry-subtitle}
 			\InsertFontTable{}
 			\endgroup
 
@@ -46,62 +49,40 @@
 
 			It also defines a number of colors of its own:
 
-			\noindent\Swatch[paper]{Papyrus}
-			\Swatch[footer \& page numbers]{FooterGold}
+			\noindent\Swatch[footer lines]{FooterLine}
+			\Swatch[running head \& page numbers]{FooterColor}
 			\Swatch[sections \& contour inner]{TitleRed}
 			\Swatch[cover contour (title outer)]{TitleOuter}
 			\Swatch[cover contour (title inner)]{TitleInner}
 			\Swatch[cover contour (subtitle \& author outer)]{SubtitleOuter}
 			\Swatch[cover contour (subtitle \& author inner)]{SubtitleInner}
 			\Swatch[title rules]{TitleGold}
+			\Swatch[the rule above spells, feats \& items]{RulerColor}
 			\Swatch[contour outer]{ContourGray}
-			\Swatch[narration]{BrTan}
+			\Swatch[title page banners]{DndTan}
+			\Swatch[narration]{NarrationBlue}
+			\Swatch[narration rules]{NarrationRule}
 			\Swatch[statblock rules]{StatblockRule}
 			\Swatch[statblock headings]{StatblockHeading}
 			\Swatch[statblock frame]{StatblockFrame}
 			\Swatch[statblock background]{StatblockBackground}
-			\Swatch[legacy statblock borders]{StatblockRibbon}
+			\Swatch[ability table (Str, Dex, Con)]{StatblockAbilityPhysical}
+			\Swatch[ability table (Str, Dex, Con modifiers)]{StatblockAbilityPhysicalMod}
+			\Swatch[ability table (Int, Wis, Cha)]{StatblockAbilityMental}
+			\Swatch[ability table (Int, Wis, Cha modifiers)]{StatblockAbilityMentalMod}
+			\Swatch[ability table labels]{StatblockAbilityLabel}
 			\Swatch[statblock spell symbol]{StatblockSpellSymbol}
 			\Swatch[statblock spell symbol text]{StatblockSpellSymbolText}
-			\Swatch[Basic Rules]{BrGreen}
-			\Swatch[PHB Part 1]{PhbLightGreen}
-			\Swatch[PHB Part 2]{PhbLightCyan}
-			\Swatch[PHB Part 3]{PhbMauve}
-			\Swatch[PHB Appendix]{PhbTan}
-			\Swatch[DMG Part 1]{DmgLavender}
-			\Swatch[DMG Part 2]{DmgCoral}
-			\Swatch[DMG Part 3]{DmgSlateGray}
-			\Swatch[DMG Appendix]{DmgPatina}
+			\Swatch[sidebars \& tips]{NotePeach}
+			\Swatch[class \& general tables]{ClassTable}
+			\Swatch[magic item tables]{ItemTable}
+			\Swatch[equipment tables]{EquipmentTable}
 
-			The colors from \texttt{BrGreen} to \texttt{DmgPatina} match the tables and sidebars of the corresponding parts of the Basic Rules, the \textit{Player's Handbook} and the \textit{Dungeon Master's Guide} when set as the \texttt{ThemeColor} \RpgPage[p]{Cmd:RpgSetThemeColor}. Rather than setting them by hand, the theme steps through a cycle of these colors, moving to the next one at the start of each part, so that each part of a document has its own color. The following commands control the cycle:
-
-			\RpgFunction{RpgAdvanceColors}{\param{}}
-			{
-				Moves to the next color in the cycle immediately, and sets it as the \texttt{ThemeColor}. This is called automatically at the start of each part.
-			}
-			\RpgFunction{RpgSetDMGColors}{\param{}}
-			{
-				Sets the cycle to the colors of the \textit{Dungeon Master's Guide}, followed by those of the \textit{Player's Handbook}, and moves to the first of them.
-			}
-			\RpgFunction{RpgSetPHBColors}{\param{}}
-			{
-				Sets the cycle to the colors of the \textit{Player's Handbook}, followed by those of the \textit{Dungeon Master's Guide}, and moves to the first of them. This is the cycle used by default.
-			}
-			\RpgFunction{RpgThemeSetColorCycle}{\param{colors}}
-			{
-				Sets the cycle to the comma-separated list of \texttt{colors}, and moves to the first of them.
-			}
+			As in the 2024 books, tables are colored by their purpose: \texttt{TableColor} is \texttt{ClassTable}, and a single table takes another with its \texttt{color} option (\texttt{color=ItemTable}). None of these colors follow \texttt{ThemeColor}.
 
 		\subsection{Backgrounds \& Footers}
 
-			Each page is given a plain background in \texttt{Papyrus}, the \texttt{PaperColor} of the theme. A paper texture may be used instead:
-
-			\RpgFunction{RpgSetDndPaper}{\param{}}
-			{
-				Sets the background of each subsequent page to the theme's paper texture image.
-			}
-			This effect is demonstrated on this page (and the subsequent pages of the dnd theme).
-			\RpgSetDndPaper{}
+			Each page has a paper texture, tinted to the theme's \texttt{PaperColor}, \texttt{Parchment}. In print mode (\texttt{bg=print}) the texture and the color are both left out \RpgPage[p]{S:PackageOptions}.
 
 			The footer is decorated with a scroll across the bottom of the page, which is mirrored on alternate pages in two-sided documents\footnote{This document is set to use the \texttt{oneside} option, so the footnotes do not alternate}. The name of the chapter is placed above the scroll, in \FontRef{Footer}, and the page number sits in a notch in the scroll, in \FontRef{PageNumber}.
 
@@ -162,15 +143,35 @@
 
 			\RpgGetExample{theme-section-headers}
 
+			Both run-in headings are in semibold, followed by a full stop: a \cmd*{paragraph} heading is upright and flush left, and a \cmd*{subparagraph} heading is italic, and starts an ordinary indented paragraph, as for a spell's \textit{Using a Higher-Level Spell Slot}.
+
+			Description lists are set as the books' lists of what players do: each item's name is in semibold, followed by a full stop (which is added, so is not written in the label), and run into its text, and the rest of the item hangs beneath the name. The items have no space between them, and the list a little above and below it:
+
+			\RpgGetExample{dnd-description}
+
+			The 2024 books draw a faint rule above the names of their spells, feats and magic items, and of the traits of each species, but not above other headings. The theme's rule (\cmdref{RpgRule}) is drawn in \texttt{RulerColor}, with a small hook at its left end and a notch near its right, and is placed above a heading by:
+
+			\RpgFunction{RpgRuledHeading}{[<skip>]\param{name}}
+			{
+				Typesets \texttt{name} as a \cmd*{subsubsection}, beneath the theme's rule. The rule and the heading are kept together: they are never split by a page or column break, and are never left at the bottom of a column without the text which follows them. The optional \texttt{skip} is the space between the rule and the heading (default: \texttt{2pt}).
+
+				Spells, feats and magic items use it in text mode; it may also be used for headings of the same kind, such as the traits of a species.
+			}
+
 		\subsection{Table of Contents}
 
 			The table of contents is laid out as in the default theme \RpgPage[p]{Theme:Default}, but the entries for parts and chapters are set in small capitals, in \texttt{TitleRed}, and the rule beneath each part is in \texttt{TitleGold}.
 
-		\subsection{RpgDice}\index{RpgDice}
+		\subsection{RpgDice}\label{S:DndDice}\index{RpgDice}
 
-			Following the style of D\&D statblocks, \cmdref{RpgDice} shows the average of the roll, followed by the roll itself in brackets. A roll without a number of dice, such as \texttt{d8}, is shown as \texttt{1d8}. The letter is the language's own (\texttt{1W8} in German, for example), whichever letter the roll was typed with:
+			The \texttt{dnd} theme has two formats for \cmdref{RpgDice}, following the 2024 books:
+			\begin{description}
+				\item[\texttt{plain}] The roll alone, as in spells, magic items and other rules for players: `2d6 + 3'. This is the default.
+				\item[\texttt{mean}] The average of the roll, followed by the roll itself in brackets, as in statblocks: `10 (2d6 + 3)'. Statblocks use it by default, and \texttt{\textbackslash RpgDice[mean]} gives it elsewhere, such as for the damage of a trap.
+			\end{description}
+			In both, the modifier is spaced, with a true minus sign, and a roll without a number of dice, such as \texttt{d8}, is shown as \texttt{1d8}. The letter is the language's own (\texttt{1W8} in German, for example), whichever letter the roll was typed with:
 
-			\RpgGetExample{theme-dice}
+			\RpgGetExample{dnd-dice}
 
 
 	\section{RpgItems}\label{S:DndItem}
@@ -179,41 +180,46 @@
 		\begin{RpgTable}{lXl}
 			Property & Effect & Default
 			\\
-			\texttt{description} & A short summary of the item, shown in small capitals beneath its name in card mode, in place of its rarity and type. & \textit{(none)}
+			\texttt{description} & A short summary of the item, shown in place of its type and rarity (in small capitals above its name, in card mode). The 2024 books always give the type and rarity. & \textit{(none)}
 			\\
 			\texttt{image} & The path to an image of the item, shown beneath its name in card mode, at most 3cm tall. & \textit{(none)}
 			\\
 			\texttt{rarity} & The rarity of the item, such as \texttt{Rare}. & \textit{(none)}
 			\\
-			\texttt{requires-attunement} & Whether the item requires attunement. Given as a flag, it adds `Requires attunement'; given a value, such as \texttt{by a paladin}, the value is added after it. & \texttt{none}
+			\texttt{requires-attunement} & Whether the item requires attunement. Given as a flag, it adds `(Requires Attunement)' after the type and rarity; given a value, such as \texttt{by a Paladin}, the value is added within the brackets: `(Requires Attunement by a Paladin)'. In card mode, it is given on a line of its own, beneath the image, without brackets. & \texttt{none}
 			\\
-			\texttt{type} & The type of the item, such as \texttt{weapon (sword)} or \texttt{wondrous item}. & \textit{(none)}
+			\texttt{type} & The type of the item, such as \texttt{Weapon (Any Sword)} or \texttt{Wondrous Item}. & \textit{(none)}
 		\end{RpgTable}
 
-		In text mode, the name of the item is typeset as a \cmd{subsubsection}, followed by a line in italics giving its rarity, type and attunement (ending in a full stop), and then the body:
+		In text mode, the name of the item is typeset with \cmdref{RpgRuledHeading}, followed by a line in italics giving its type, rarity and attunement, as in the 2024 books (`Weapon (Longsword), Rare (Requires Attunement)'), and then the body:
 
 		\RpgGetExample{dnd-item-text}
 
-		In card mode, which is turned on with \cmd{RpgSwitch}\param{UseItemCard}\param{on} \RpgPage[p]{Cmd:RpgSwitch}, the name is placed on a ribbon, which shrinks the text if it would not otherwise fit. The description (or the rarity and type) is placed above it, and the image, attunement and body below:
+		In card mode, which is turned on with \cmd{RpgSwitch}\param{UseItemCard}\param{on} \RpgPage[p]{Cmd:RpgSwitch}, the name is placed on a ribbon, which shrinks the text if it would not otherwise fit. The description (or the type and rarity) is placed above it, and the image, attunement and body below:
 
 		\RpgGetExample{dnd-item-card}
 
 	\section{RpgFeats}\label{S:DndFeat}
 
-		The \texttt{dnd} theme gives \texttt{RpgFeat} \RpgPage[p]{S:RuleEnvs} the following properties:
+		Beneath its name, each feat has a line giving its category and prerequisites, as in the 2024 books: `General Feat (Prerequisite: Level 4+, Strength or Dexterity 13+)'. The \texttt{dnd} theme gives \texttt{RpgFeat} \RpgPage[p]{S:RuleEnvs} the following properties:
 		\begin{RpgTable}{lXl}
 			Property & Effect & Default
 			\\
-			\texttt{prerequisite} & The prerequisites for gaining the feat, shown as `Prerequisite: \ldots'. & \textit{(none)}
+			\texttt{origin}, \texttt{general}, \texttt{fighting-style}, \texttt{epic} & Flags, which give one of the four categories of the 2024 rules, with its standard prerequisite: `Origin Feat' (none), `General Feat' (`Level 4+'), `Fighting Style Feat' (`Fighting Style Feature') or `Epic Boon Feat' (`Level 19+'). At most one may be given. & \textit{(general)}
+			\\
+			\texttt{category} & A category of the author's own, printed as written, such as \texttt{Dragonmark Feat}. Given with one of the flags, it replaces the flag's category, but keeps its standard prerequisite. & \textit{(none)}
+			\\
+			\texttt{prerequisite} & The feat's own prerequisites. They follow the category's standard prerequisite, if it has one: \texttt{general, prerequisite=\{Dexterity 13+\}} gives `(Prerequisite: Level 4+, Dexterity 13+)'. & \textit{(none)}
 			\\
 			\texttt{requires} & The same as \texttt{prerequisite}, for compatibility with the default theme \RpgPage[p]{S:DefaultFeat}. & \textit{(none)}
 		\end{RpgTable}
+		A feat given neither a flag nor a \texttt{category} is a General feat. The categories of the flags are strings, so they follow the document's language; their values are always given in English (\texttt{general}, not \texttt{allgemein}), as are the choices of other properties.
 
-		In text mode, the name of the feat is typeset as a \cmd{subsection}, followed by its prerequisites in italics, and the body:
+		In text mode, the name of the feat is typeset with \cmdref{RpgRuledHeading}, followed by the category line, in the \texttt{entry-subtitle} font element, and the body:
 
 		\RpgGetExample{dnd-feat-text}
 
-		In card mode, which is turned on with \cmd{RpgSwitch}\param{UseFeatCard}\param{on} \RpgPage[p]{Cmd:RpgSwitch}, the prerequisites are centred at the bottom of the card instead:
+		In card mode, which is turned on with \cmd{RpgSwitch}\param{UseFeatCard}\param{on} \RpgPage[p]{Cmd:RpgSwitch}, the category line is centred at the bottom of the card instead:
 
 		\RpgGetExample{dnd-feat-card}
 
@@ -223,25 +229,27 @@
 		\begin{RpgTable}{lXl}
 			Property & Effect & Default
 			\\
-			\texttt{area} & The area of effect of the spell. If given, `Area of Effect' is shown in place of `Range', with the range in brackets after it. & \textit{(none)}
+			\texttt{area} & The area of effect of the spell. If given, `Area of Effect' is shown in place of `Range', with the range in brackets after it. This is a variant, kept from earlier versions: the 2024 books give the area in the spell's text (`each creature in a 60-foot Cone'). & \textit{(none)}
 			\\
-			\texttt{casting-time} & The time taken to cast the spell. & \texttt{1 action}
+			\texttt{casting-time} & The time taken to cast the spell, such as \texttt{Bonus Action} or \texttt{Action or Ritual}. & \texttt{Action}
 			\\
-			\texttt{components} & The verbal, somatic and material components of the spell. & \texttt{VSM}
+			\texttt{class} (or \texttt{classes}) & The classes which have the spell on their lists, shown in brackets after the level and school (but not on a card). & \textit{(none)}
 			\\
-			\texttt{duration} & The duration of the spell. & \texttt{Instantaneous}
+			\texttt{components} & The verbal, somatic and material components of the spell, such as \texttt{\{V, S, M (a pinch of sulfur)\}}. & \texttt{V, S, M}
+			\\
+			\texttt{duration} & The duration of the spell, such as \texttt{\{Concentration, up to 1 minute\}}. & \texttt{Instantaneous}
 			\\
 			\texttt{level} & The level of the spell, as a whole number. Level \texttt{0} is shown as a cantrip. & \texttt{0}
 			\\
-			\texttt{range} & The range of the spell. & \texttt{self}
+			\texttt{range} & The range of the spell, such as \texttt{120 feet}. & \texttt{Self}
 			\\
-			\texttt{school} & The school of magic of the spell, such as \texttt{Evocation}. & \textit{(none)}
+			\texttt{school} & The school of magic of the spell, such as \texttt{Evocation}, or a school of the author's own. Every spell in the books has one, so a spell without it gives a warning; \texttt{school=\{\}} leaves it out deliberately, with no warning. & \textit{(none)}
 			\\
 			\texttt{source} & The book in which the spell is found. If given, it is shown after the other components. & \textit{(none)}
 		\end{RpgTable}
 		Any of these may contain a \cmd{footnote}, although only a single footnote may be used on a card \RpgPage[p]{Env:RpgCard}.
 
-		In text mode, the name of the spell is typeset as a \cmd{subsubsection}, followed by its level and school in italics (such as `3rd level Evocation', or `Evocation Cantrip'), a list of its components, and the body:
+		In text mode, the name of the spell is typeset with \cmdref{RpgRuledHeading}, followed by its level, school and classes in italics (such as `Level 3 Evocation (Sorcerer, Wizard)', or `Evocation Cantrip'), a list of its components, and the body:
 
 		\RpgGetExample{dnd-spell-text}
 
@@ -251,13 +259,15 @@
 
 		The theme also provides two commands for the standard wording of D\&D spells:
 
-		\RpgFunction{RpgCantripScaling}{[<name>]\param{1st}\param{5th}\param{11th}\param{17th}}
+		\RpgFunction{RpgCantripScaling}{[<text>]\param{dice}\param{sides}\param{increase}}
 		{
-			Typesets the sentence `This cantrip improves with your character level', followed by a table of the values of the cantrip at levels 1, 5, 11 and 17. The \texttt{name} labels the row of the table, and is `Damage' (in the document's language) by default.
+			Typesets the `Cantrip Upgrade' paragraph of a cantrip whose damage increases at character levels 5, 11 and 17. The cantrip deals \texttt{dice} dice of \texttt{sides} sides, and gains \texttt{increase} more dice at each of those levels: \cmd{RpgCantripScaling}\texttt{\{1\}\{10\}\{1\}} gives `The damage increases by 1d10 when you reach levels 5 (2d10), 11 (3d10), and 17 (4d10).' The \texttt{text} replaces the start of the sentence, `The damage increases by 1d10', such as for a cantrip whose additional damage increases.
+
+			Cantrips which improve in other ways (such as by creating more beams) have no fixed wording: write their upgrade by hand, after \cmd*{subparagraph}\texttt{\{Cantrip Upgrade\}}.
 		}
 		\RpgFunction{RpgSpellUpcast}{[<text>]\param{increase}[<levels>]}
 		{
-			Typesets the `At higher levels' paragraph of a spell: the \texttt{text} (`The damage increases by', in the document's language, by default), followed by the \texttt{increase} for every \texttt{levels} spell levels (\texttt{1}, by default) above the level of the spell. Since it uses the level of the current spell, it should only be used within an \texttt{RpgSpell}:
+			Typesets the `Using a Higher-Level Spell Slot' paragraph of a spell (`Upcasting', on a card): the \texttt{text} (`The damage increases by', in the document's language, by default), followed by the \texttt{increase} for every \texttt{levels} spell levels (\texttt{1}, by default) above the level of the spell. Since it uses the level of the current spell, it should only be used within an \texttt{RpgSpell}:
 
 			\RpgGetExample{dnd-spell-upcast}
 		}
@@ -276,7 +286,7 @@
 		}
 		\RpgEnvironment{RpgTactics*}{\param{name}[<properties>]}
 		{
-			The same as \texttt{RpgTactics}, but sets the \texttt{twocolumn} property. In a two-column document, the box spans the width of the page, using the \texttt{strip} environment of the \texttt{cuted} package. As with \texttt{RpgStat*}, the box cannot break across pages, and is fragile: placed straight after a box which has broken across a column, the two may overlap.
+			The same as \texttt{RpgTactics}, but sets the \texttt{twocolumn} property, and spans the width of the page. It is placed as \texttt{RpgStat*} is \RpgPage[p]{S:DndWideStat}: in a two-column document, it floats with the placement \texttt{tb} unless \texttt{float} is given, and \texttt{float=h} places it where it appears, in a \texttt{strip}, which fails if the columns above it hold boxes which cannot be split (such as statblocks). As with \texttt{RpgStat*}, the box cannot break across pages.
 		}
 
 		The following properties may be given:
@@ -285,6 +295,7 @@
 			\statRow{article}{The word placed before the name in the title, capitalised.}{\textit{(the language's)}}[By default, the language's definite article (`The' in English). Set it to \texttt{a} for `A Swarm of Rats', or leave it empty (\texttt{article=}) for a name such as `Tiamat'.]
 			\statRow{color}{The color of the spine and the rules.}{\texttt{StatblockRule}}
 			\statRow{engages}{When and how the monster joins a fight.}{\textit{(none)}}
+			\statRow{float}{If given, places the box in a float, with this placement (such as \texttt{t} or \texttt{h}).}{\textit{(none)}}[A \texttt{figure}, or a \texttt{figure*} for \texttt{RpgTactics*}, which has its own default in a two-column document.]
 			\statRow{header-color}{The color of the title, the summary and the labels of the header.}{\textit{(from \texttt{color})}}[By default, a darker shade of \texttt{color}.]
 			\statRow{label-color}{The color of the `Monster Tactics' label on the spine.}{\texttt{StatblockBackground}}
 			\statRow{no-separator}{A flag, which leaves out the rule between the header and the body.}{\textit{(off)}}[Useful when the body opens with a \cmd{section}, which has a rule of its own. The rule is left out anyway if the body is empty.]
@@ -326,15 +337,72 @@
 				Every statblock is drawn in the following colors \RpgPage[p]{S:DndColor}, which may be redefined to change the appearance of all statblocks:
 				\begin{RpgTable}{lX}
 					Color & Used for
-					\\ \texttt{StatblockRule} & The tapered rules. A pale shade of it is also used as the \texttt{ThemeColor} within the statblock, and so for its tables.
+					\\ \texttt{StatblockRule} & The rule beneath the name. A pale shade of it is also used as the \texttt{ThemeColor} within the statblock, and so for its tables.
 					\\ \texttt{StatblockHeading} & The title, the section headings, and the text of the header block (from the armor class to the challenge rating).
-					\\ \texttt{StatblockFrame} & The frame, and the filigree of \texttt{filigree-match}.
-					\\ \texttt{StatblockBackground} & The background, unless the \texttt{background} option is off, when it is white.
-					\\ \texttt{StatblockRibbon} & The borders at the top and bottom, in the legacy appearance \RpgPage[p]{S:DndStatLegacy}.
+					\\ \texttt{StatblockFrame} & The frame (a double line, in grey, as in the 2024 books), and the filigree of \texttt{filigree-match}. The \texttt{color} property replaces it with a lighter shade of its own color.
+					\\ \texttt{StatblockBackground} & The background, unless the \texttt{bg} option is \texttt{print} or \texttt{none}, when it is white.
+					\\ \texttt{StatblockAbilityPhysical} & The cells of the ability table holding the name and score of Strength, Dexterity and Constitution (the top row of each of its three blocks).
+					\\ \texttt{StatblockAbilityPhysicalMod} & The cells holding their modifiers and saves.
+					\\ \texttt{StatblockAbilityMental} & The cells holding the name and score of Intelligence, Wisdom and Charisma (the bottom row).
+					\\ \texttt{StatblockAbilityMentalMod} & The cells holding their modifiers and saves.
+					\\ \texttt{StatblockAbilityLabel} & The `MOD' and `SAVE' labels above the ability table. It is the same grey as the frame, but a color of its own, so it does not change with the frame.
 					\\ \texttt{StatblockSpellSymbol} & The star in front of a spell action, which shows the level of the spell. It is black, to match the text.
 					\\ \texttt{StatblockSpellSymbolText} & The spell level in the star (white).
 				\end{RpgTable}
 				Since \cmd*{colorlet} copies a color at the moment it is used, a color defined in terms of another (such as \texttt{StatblockHeading}, which is a dark shade of \texttt{StatblockRule}) does not change when the other is redefined: each must be redefined separately. The \texttt{color} and \texttt{frame-color} properties \RpgPage[p]{S:DndStatAppearance} override these colors within a single statblock.
+
+			\subsubsection{Ability Table Styles}\label{S:DndAbilityStyles}
+
+				The colors of each row of the ability table are chosen by the current ability style, which is selected with \cmdref{RpgStatAbilityStyle}. The \texttt{default} style uses the four \texttt{StatblockAbility...} colors above. A style is a piece of code, run once for each row, which sets the row's colors and the style of its save with the following two commands. Both are reset before each row: a style which does not use \cmd{RpgThemeAbilitySaveStyle} leaves the save as it is.
+
+				\RpgFunction{RpgThemeAbilityRowColors}{\param{name}\param{modifier}}
+				{
+					Gives the current row's ability and score the color \texttt{name}, and its modifier and save the color \texttt{modifier}. Each may be any \texttt{xcolor} color, such as \texttt{StatblockAbilityPhysical} or \texttt{red!30}.
+				}
+
+				\RpgFunction{RpgThemeAbilitySaveStyle}{\param{code}}
+				{
+					Places \texttt{code} before the current row's save, such as \texttt{\textbackslash color\{gray\}}. Its effect ends with the cell.
+				}
+
+				\RpgFunction{RpgThemeStatAbilityStyle}{[<name>]\param{code}}
+				{
+					Defines the ability style called \texttt{name} (by default, \texttt{default}, which replaces the theme's own). Within the \texttt{code}, \texttt{\#1} is the ability (\texttt{str}, \texttt{dex}, \texttt{con}, \texttt{int}, \texttt{wis} or \texttt{cha}), \texttt{\#2} its modifier, and \texttt{\#3} its save, which is the modifier if the creature is not proficient. The modifier and save are given as code which gives a whole number, to be used in a numerical expression (such as \cmd*{ifnum} or \cmd*{numexpr}), rather than typeset. For example, the following style colors only the abilities in which the creature is proficient:
+					\begin{center}
+						\begin{minipage}{0.9\linewidth}
+							\ttfamily
+							\textbackslash RpgThemeStatAbilityStyle[proficient]\{\%\\
+							\hspace*{2em}\textbackslash ifnum\textbackslash numexpr\#3\textbackslash relax=\textbackslash numexpr\#2\textbackslash relax\\
+							\hspace*{4em}\textbackslash RpgThemeAbilityRowColors\{white\}\{white\}\%\\
+							\hspace*{2em}\textbackslash else\\
+							\hspace*{4em}\textbackslash RpgThemeAbilityRowColors\{TitleRed!20\}\{TitleRed!30\}\%\\
+							\hspace*{2em}\textbackslash fi\\
+							\}
+						\end{minipage}
+					\end{center}
+				}
+
+				\RpgFunction{RpgThemeStatAbilityScale}{[<name>]\param{below}\param{zero}\param{above}[<options>]}
+				{
+					Defines the ability style called \texttt{name} (by default, \texttt{scale}) which colors each row by its modifier, as the theme's \texttt{scale} style does. \texttt{zero} is the color of a modifier of 0, and \texttt{below} and \texttt{above} are lists of colors, separated by commas, from the mildest to the most extreme: a modifier moves along its side's colors quickly near 0, and then more slowly, approaching the last color without reaching it. The sides may have different numbers of colors. Each color is either a hexadecimal code, such as \texttt{E6DAC6}, or any \texttt{xcolor} color. The \texttt{options} are:
+					\begin{RpgTable}[width=0.8\linewidth]{lXl}
+						Option & Effect & Default
+						\statRow{half-bad}{How far below 0 a modifier is halfway along the colors below.}{\texttt{1.3}}[Smaller values move along the colors faster.]
+						\statRow{half-good}{How far above 0 a modifier is halfway along the colors above.}{\texttt{2.9}}
+						\statRow{save-fade}{How far, as a percentage, a save in which the creature is not proficient fades from the text color into the color of its cell.}{\texttt{45}}[\texttt{0} leaves every save as it is.]
+					\end{RpgTable}
+					The theme's \texttt{scale} style is:
+					\begin{center}
+						\begin{minipage}{0.9\linewidth}
+							\ttfamily
+							\textbackslash RpgThemeStatAbilityScale[scale]\\
+							\hspace*{2em}\{F1E4C4, E1C993, CB9C5B, A77A42\}\\
+							\hspace*{2em}\{E6DAC6\}\\
+							\hspace*{2em}\{D0E4B9, A3D2BF, 8BC6C5, 82AFC0\}
+						\end{minipage}
+					\end{center}
+					Each color is only worked out the first time it is needed, so a document with many statblocks is not slowed down.
+				}
 
 			\subsubsection{The Frame}
 
@@ -342,15 +410,15 @@
 				\begin{center}
 					\cmd*{tcbset}\{rpgstatbox/.append style=\{sharp corners\}\}
 				\end{center}
-				removes the rounded corners of every statblock which follows. \cmdref{RpgStatLegacyMode} replaces the style with the legacy appearance, so any changes should be made after it is called.
+				removes the rounded corners of every statblock which follows. The double line of the frame is drawn by two \texttt{borderline} options, inside a frame of the background color; \texttt{rpgstatbox/.append style=\{borderline=\{0.6pt\}\{2.6pt\}\{StatblockFrame\}\}} would add a third line, for example.
 
 			\subsubsection{Rules}
 
-				The tapered rules which separate the parts of a statblock are drawn by:
+				The rule beneath the name of a statblock is drawn by:
 
 				\RpgFunction{RpgStatLine}{\param{}}
 				{
-					Draws a tapered rule across the width of the line, in \texttt{StatblockRule}. It may also be used outside of a statblock.
+					Draws a plain rule across the width of the line, in \texttt{StatblockRule}. It may also be used outside of a statblock.
 				}
 
 		\subsection{Tactics}
@@ -366,7 +434,7 @@
 
 		\subsection{Wording \& Translation}\label{S:DndWording}
 
-			Every piece of text the \texttt{dnd} theme writes for itself is a string \RpgPage[p]{C:Strings}, and so follows the language of the document. This covers labels (`AC', `Legendary Actions'), default values (a spell's `1 action', a statblock's `Medium Creature'), and the stock sentences around the author's text (`One creature within 60ft must make a DC~12 Wisdom save.'). The text the author types (names, descriptions, damage types, and the values of properties) is never translated or changed.
+			Every piece of text the \texttt{dnd} theme writes for itself is a string \RpgPage[p]{C:Strings}, and so follows the language of the document. This covers labels (`AC', `Legendary Actions'), default values (a spell's `1 action', a statblock's `Medium Creature'), and the stock sentences around the author's text (`\textit{Melee Attack Roll:} +5, reach 5 ft.'). The text the author types (names, descriptions, damage types, and the values of properties) is never translated or changed.
 
 			The theme is translated into every language of the core \RpgPage[p]{S:SupportedLanguages}. Every one of these translations was made with an AI, and none has yet been checked by a speaker of the language: corrections are very welcome.
 
@@ -374,7 +442,7 @@
 			\begin{Code}
 				\cmd*{RpgStringSet}\{english\}\{challenge\}\{CR\}
 			\end{Code}
-			labels the challenge rating `CR'. The strings are declared, with their English text and a note on each of their arguments, in \texttt{themes/dnd/strings/english.theme.tex}, and translated in a file for each language in the same folder. They are grouped by the category at the start of their keys:
+			labels the challenge rating `CR'. The strings are declared, with their English text and a note on each of their arguments, in \texttt{themes/dnd/strings/english.theme.tex}, and translated in a file for each language in the same folder, which is only read if the document uses the language \RpgPage[p]{S:TranslationFiles}. They are grouped by the category at the start of their keys:
 			\begin{RpgTable}{lX}
 				Category & Text
 				\\ \textit{(none)} & The labels of a statblock's header and details (\texttt{ac-label}, \texttt{skills}, \texttt{challenge}, and so on), the subtitle, the cost of a legendary action, and the trigger of a reaction.
@@ -385,8 +453,9 @@
 				\\ \texttt{save/} & The sentences of a saving throw, and its areas. The difficulty class itself is \texttt{dc}.
 				\\ \texttt{spell/} & A statblock's spellcasting, and the headers, labels and standard sentences of spells.
 				\\ \texttt{legendary/}, \texttt{mythic/} & The legendary and mythic sections of a statblock \RpgPage[p]{S:Legendary}.
-				\\ \texttt{item/} & The rarity, type and attunement of an item.
+				\\ \texttt{item/} & The type, rarity and attunement of an item.
 				\\ \texttt{tactics/} & The labels of \texttt{RpgTactics}.
+				\\ \texttt{feat/} & The categories of a feat, and their standard prerequisites.
 			\end{RpgTable}
 			The prerequisite of a feat uses the core string \texttt{prerequisite}, shared with the default theme.
 

@@ -1,5 +1,5 @@
-paper.jpg, footerscroll.svg, footerscroll.pdf
-=============================================
+paper.jpg, footerscroll.svg
+===========================
 
 Taken from the D&D 5e LaTeX Template by Evan Bergeron and the rpgtex project
 (https://github.com/rpgtex/DND-5e-LaTeX-Template), from which rpgtex is
@@ -12,3 +12,7 @@ The Lost and Taken website is no longer fully functional. Its published terms
 allowed the textures to be used royalty-free in personal and commercial
 projects with no attribution required, but asked that the textures not be
 re-hosted or redistributed in their original format.
+
+rpgtex has recoloured paper.jpg: each colour channel is shifted so that its
+average matches the dnd theme's page colour (Parchment, #F1EEE8), for the paler
+page of the 2024 books, and reduced to 150 dpi.

@@ -19,7 +19,14 @@
 		nindent = 0pt,
 		#1
 	]
-	{#2}{#3}
+	{ \__rpg_DropCapLetter:n {#2} } {#3}
+}
+
+%% Sets how the drop cap's letter is drawn, so that a theme can do more than choose its font (a gradient, an outline).
+%% In the code, #1 is the letter, already in the drop-cap font and at its size; the default sets it as it is
+\NewDocumentCommand \RpgThemeSetDropCap { +m }
+{
+	\cs_set_protected:Npn \__rpg_DropCapLetter:n ##1 {#1}
 }
 
 
@@ -40,5 +47,13 @@
 	\int_set:Nn\__rpg_DropCapHeight{#1}
 }
 \RpgThemeDropCapHeight{4}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Helpers
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%% The drop cap's letter, as \RpgThemeSetDropCap sets it: by default, the letter as it is
+\cs_new_protected:Npn \__rpg_DropCapLetter:n #1 {#1}
 % \end{noindent}
 \ExplSyntaxOff

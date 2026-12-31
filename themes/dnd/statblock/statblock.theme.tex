@@ -8,23 +8,19 @@
 \DeclareDocumentCommand\statInclude{m}{\input{\CurrentFilePath/#1}}
 
 \statInclude{processing.theme.tex}
+\statInclude{abilitystyles.theme.tex}
 \statInclude{appearance.theme.tex}
 \statInclude{commands.theme.tex}
 \statInclude{attack.theme.tex}
 \statInclude{spells.theme.tex}
 \statInclude{saves.theme.tex}
 \statInclude{legendary.theme.tex}
-\statInclude{appearance_classic.theme.tex}
-% \statInclude{appearance_classic.sty}
 
 \ExplSyntaxOn
 % \begin{noindent}
 
 \RpgThemeStatFormat{
 	\group_begin:
-
-	%% Set legendary mode to false
-	\bool_set_false:N \__dnd_inLegendary
 	%%initial value processing
 	\__dnd_statPreprocessing:
 	\__dnd_checkNickname:n{#1}
@@ -34,15 +30,29 @@
 	\__dnd_remap_functions:
 	\__stat_begin:
 	%% This is the main magic of the environment
+	%% the header block ends in the body font
 	\RpgHeaderBlock{#1}
-	{\RpgFontStatBlockBody \nopagebreak #2}
+	{#2}
 	\__stat_end:
 	\group_end:
 }
 %
+%% Narrow statblocks set the ability table as two blocks of three, rather than three of two, for widths too narrow for
+%% the printed table. Cards are always narrow: if the switch is off, the card turns it on, and back off at its end, so
+%% the switch stays the one record of the layout
+\RpgProvideSwitch{UseNarrowStats}
+\bool_if_exist:NF \__dnd_statCardNarrowed { \bool_new:N \__dnd_statCardNarrowed }
+
 \RpgThemeStatCardFormat{
 
 	\group_begin:
+	\RpgFontStatBlockBody %% cards do not use rpgstatbox, whose fontupper sets the body font
+	\bool_set_false:N \__dnd_statCardNarrowed
+	\RpgIfSwitch{UseNarrowStats}{}
+	{
+		\RpgSwitch{UseNarrowStats}{on}
+		\bool_set_true:N \__dnd_statCardNarrowed
+	}
 
 	%%initial value processing
 	\__dnd_statPreprocessing:
@@ -52,10 +62,12 @@
 	%%define functions remappings inside environment
 	\__dnd_remap_functions:
 
+	%% the header block ends in the body font
 	\RpgHeaderBlock{#1}
 
-	{\RpgFontStatBlockBody	#2}
+	{#2}
 
+	\bool_if:NT \__dnd_statCardNarrowed { \RpgSwitch{UseNarrowStats}{off} }
 	\group_end:
 
 }
@@ -80,34 +92,36 @@
 
 \cs_set_protected_nopar:Npn \__stat_begin:
 {
-
-	\tl_if_blank:eTF{\__dnd_statFloat}
+	%% A wide statblock on a two-column page floats to the top or bottom of a page unless placed otherwise. float=h
+	%% places it here instead, in a cuted strip: that rebalances the columns above it, which fails (silently, or by
+	%% overflowing the page) if they hold unbreakable boxes such as other statblocks.
+	\bool_if:NT \__dnd_statIsBig
 	{
-		\bool_if:NT \__dnd_statIsBig
+		\str_if_eq:VnT \__rpg_PageColumns {twocolumn}
 		{
-			\str_compare:eNeT{\__rpg_PageColumns}{=}{twocolumn}
-			{
-				\tl_set:Ne{\__dnd_statFloat}{-}	
-				\tl_set:Ne{\__dnd_statFloatType}{strip}
-				\begin{strip}
-			}
+			\tl_if_blank:eT {\__dnd_statFloat} { \tl_set:Nn \__dnd_statFloat {tb} }
+			\str_if_eq:VnT \__dnd_statFloat {h} { \tl_set:Nn \__dnd_statFloatType {strip} }
 		}
 	}
+
+	\tl_if_blank:eF{\__dnd_statFloat}
 	{
-		\edef\floatbegin{\noexpand\begin{\__dnd_statFloatType}[\__dnd_statFloat]}%
-		\floatbegin
+		\str_if_eq:VnTF \__dnd_statFloatType {strip}
+		{ \begin{strip} }
+		{
+			\edef\floatbegin{\noexpand\begin{\__dnd_statFloatType}[\__dnd_statFloat]}%
+			\floatbegin
+		}
 	}
 
 	\begin{RpgStatBox}[\__dnd_statBoxOptions]
-
-		\bool_if:NT\__dnd_statTwocol{ \begin{multicols}{2} }
 }
 
 \cs_set_protected_nopar:Npn\__stat_end:
 {
-		\bool_if:NT\__dnd_statTwocol { \end{multicols} } 
+		\__dnd_statColumnsEnd:
 	\end{RpgStatBox}
-	 
+
 	\tl_if_blank:eF{\__dnd_statFloat}
 	{
 		\expandafter\end\expandafter{\__dnd_statFloatType}

@@ -29,6 +29,8 @@
 	\RpgThemeTLKey		{theme}		{\__rpg_Theme}		{default}
 
 	\RpgThemeTLMapKey	{columns}	{\__rpg_PageColumns}	{1,2}	{onecolumn,twocolumn} {2}
+	%% only the sizes the layout is designed for, though the base classes support a5, b5, legal and executive too
+	\RpgThemeTLMapKey	{papersize}	{\__rpg_PaperSize}	{a4,letter}	{a4paper,letterpaper} {a4}
 
 	\RpgThemeCodeMapKey	{bg}		{full,print,none} {
 		\bool_set_true:N \__rpg_ShowBackground
@@ -71,6 +73,7 @@
 
 	\PassOptionsToClass{\__rpg_FontSize}{\__rpg_BaseClass}
 	\PassOptionsToClass{\__rpg_PageColumns}{\__rpg_BaseClass}
+	\PassOptionsToClass{\__rpg_PaperSize}{\__rpg_BaseClass}
 
 	%% only book classes have chapters, which these options control
 	\tl_if_in:NnT \__rpg_BaseClass { book }

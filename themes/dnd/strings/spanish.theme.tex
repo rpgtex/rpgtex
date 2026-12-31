@@ -6,14 +6,24 @@
 %% TRANSLATED WITH AI, AND NOT YET CHECKED BY A HUMAN. If you speak this language, please check these translations,
 %% correct them, and then delete this notice.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% Terms follow the Spanish translation of the 5th edition (CA, PG, CD, VD, PX, tirada de salvación, truco)
-%% Check: the subtitle puts the type before the size (`Criatura mediana, neutral'), with the size agreeing with criatura
+%% Terms follow the official Spanish SRD 5.2.1 (Documento de referencia del sistema 5.2.1): CA, PG, VD, PX, BC,
+%% Acierto, Detonante, Respuesta, emanación, truco, Mejora de truco
+%% Check: the subtitle puts the type before the size (`Criatura Mediana, neutral'), with the size agreeing with criatura
 %% Check: the article (el, la, los: set by the author) is never contracted, so `de' and `a' never stand before the name
+%% Damage types follow `de daño', so the noun types are typed with their `de', as the SRD prints them: dmg-type={de
+%% fuego} gives `de daño de fuego', while dmg-type=cortante gives `de daño cortante'
+%% The areas carry their own article (un cono, una esfera), since `en un' or `en una' depends on the shape
 
 \RpgStringBlock{spanish}
 {
+	%% Top block
+	\set{ac-label}{CA}
+	\set{hp-label}{PG}
+	\set{speed-label}{Velocidad}
+	\set{initiative-label}{Iniciativa}
+
 	%% Defaults
-	\set{default/size}{mediana}
+	\set{default/size}{Mediana}
 	\set{default/type}{Criatura}
 	\set{default/alignment}{neutral}
 	\set{default/speed}{9~m}
@@ -24,22 +34,17 @@
 	\set{default/damage-type}{contundente}
 	\set{default/plus-type}{cortante}
 	\set{default/save-size}{18}
+	\set{default/line-width}{1,5}
+	\set{default/cylinder-height}{12}
 	\set{default/spellcasting}{Lanzamiento de conjuros}
 	\set{default/recharge-time}{día}
 	\set{default/mythic-trait-name}{Segunda fase}
 	\set{default/upcast-lead}{El daño aumenta en}
-	\set{default/scaling-header}{Daño}
-	\set{default/casting-time}{1 acción}
-	\set{default/spell-range}{personal}
-	\set{default/components}{V, S, M}
-	\set{default/duration}{instantánea}
-	\set{default/mythic-trait}{Cuando queda a 0~PG, #1 recupera todos sus puntos de golpe y se libra de todos los efectos negativos.}
-
-	%% Top block
-	\set{ac-label}{CA}
-	\set{hp-label}{PG}
-	\set{speed-label}{Velocidad}
-	\set{initiative-label}{Iniciativa}
+	\set{default/casting-time}{Acción}
+	\set{default/spell-range}{Lanzador}
+	\set{default/components}{V,~S,~M}
+	\set{default/duration}{Instantáneo}
+	\set{default/mythic-trait}{Si #1 fuera a quedarse a 0 puntos de golpe, en su lugar recupera todos sus puntos de golpe y pone fin a todos los estados que le afecten.}
 
 	%% Abilities
 	\set{ability/str}{FUE}
@@ -82,65 +87,81 @@
 	\set{skill/persuasion}{Persuasión}
 
 	%% Ability table and details
-	\set{modifier-abbreviated}{mod}
-	\set{save-label}{salv}
-	\set{score-and-modifier}{#1 (#2)}
+	\set{modifier-abbreviated}{mod.}
+	\set{save-label}{salv.}
 	\set{book-origin}{Fuente: #1}
 	\set{subtitle}{\RpgJoin{, }{\RpgJoin{ }{#2}{#1}}{#3}}
 	\set{skills}{Habilidades}
-	\set{saving-throws}{Tiradas de salvación}
-	\set{damage-vuln}{Vulnerabilidades al daño}
-	\set{damage-resist}{Resistencias al daño}
-	\set{damage-immune}{Inmunidades al daño}
-	\set{condition-immune}{Inmunidades a estados}
+	\set{damage-vuln}{Vulnerabilidades}
+	\set{damage-resist}{Resistencias}
+	\set{damage-immune}{Inmunidades}
 	\set{senses}{Sentidos}
-	\set{passive-perception}{Percepción pasiva #1}
+	\set{passive-perception}{Percepción pasiva~#1}
 	\set{languages}{Idiomas}
-	\set{challenge}{Desafío}
-	\set{challenge-text}{#1 (#2~PX, bonificador por competencia #3)}
+	\set{challenge}{VD}
+	\set{challenge-text}{#1 (#2; BC~#3)}
+	\set{xp-text}{#1~PX}
+	\set{xp-in-lair}{#1~PX o #2 en la guarida}
+	\set{languages-none}{ninguno}
+	\set{gear}{Equipo}
 
 	%% Actions
 	\set{action-cost}{(\RpgPlural[acciones]{#1}{acción})}
-	\set{reaction-trigger}{(Desencadenante: #1)}
+	\set{reaction/trigger}{Detonante:}
+	\set{reaction/response}{Respuesta:}
+	%% the SRD has `Respuesta; tirada de salvación', but the save's label starts with a capital, which a semicolon cannot
+	%% precede in Spanish
+	\set{reaction/response-save}{Respuesta---}
 
 	%% Attacks
 	\set{distance-unit}{~m}
-	\set{attack/type-weapon}{con arma}
-	\set{attack/type-spell}{de conjuro}
-	\set{attack/melee}{Ataque \RpgJoin{\ }{#1}{cuerpo a cuerpo} (#2):}
-	\set{attack/ranged}{Ataque \RpgJoin{\ }{#1}{a distancia} (#2):}
-	\set{attack/both}{Ataque \RpgJoin{\ }{#1}{cuerpo a cuerpo (#2) o a distancia (#3)}:}
-	\set{attack/to-hit}{#1 a impactar.}
-	\set{attack/on-hit}{Impacto:}
+	\set{attack/type-weapon}{}
+	\set{attack/type-spell}{}
+	\set{attack/label-melee}{\RpgJoin{\ }{Tirada de ataque}{#1} cuerpo a cuerpo:}
+	\set{attack/label-ranged}{\RpgJoin{\ }{Tirada de ataque}{#1} a distancia:}
+	\set{attack/label-both}{\RpgJoin{\ }{Tirada de ataque}{#1} cuerpo a cuerpo o a distancia:}
+	\set{attack/reach}{#1, alcance #2}
+	\set{attack/range}{#1, alcance #2}
+	\set{attack/reach-or-range}{#1, alcance #2 o #3 a distancia}
+	\set{attack/on-hit}{Acierto:}
 	\set{attack/on-miss}{Fallo:}
-	\set{attack/hit-or-miss}{Impacto o fallo:}
+	\set{attack/hit-or-miss}{Acierto o fallo:}
 	\set{attack/damage}{#1 de daño #2}
 	\set{attack/damage-or}{, o \RpgJoin{\ }{#1 de daño #2}{#3}}
-	\set{attack/damage-plus}{\ más #1 de daño #2}
+	\set{attack/damage-plus}{\ más \RpgJoin{\ }{#1 de daño #2}{#3}}
 
 	%% Saving throws
 	\set{dc}{CD~#1}
-	\set{save/one-creature}{Una criatura a #1 o menos}
-	\set{save/one-enemy}{Un enemigo a #1 o menos}
-	\set{save/all-creatures}{Todas las criaturas}
-	\set{save/all-enemies}{Todos los enemigos}
-	\set{save/area}{#1 #2}
-	\set{save/cone}{en un cono de #1}
-	\set{save/sphere}{en una esfera de #1 de radio}
-	\set{save/line}{en una línea de #1}
-	\set{save/cube}{en un cubo de #1}
-	\set{save/self}{en un radio de #1} %% not #2: `de' + `el goblin' would need contracting to `del'
-	\set{save/choose}{Elige #1.}
-	\set{save/must-make}{#1 debe superar una tirada de salvación #3 #2.}
-	\set{save/must-make-plural}{#1 deben superar una tirada de salvación #3 #2.}
+	\set{save/label}{Tirada de salvación #2:}
+	\set{save/dc-target}{#1, #2}
+	\set{save/one-creature}{una criatura a #1~m o menos}
+	\set{save/one-enemy}{un enemigo a #1~m o menos}
+	\set{save/each-creature}{todas las criaturas}
+	\set{save/each-enemy}{todos los enemigos}
+	\set{save/area}{#1 en #2}
+	\set{save/cone}{un cono de #1~m}
+	\set{save/cube}{un cubo de #1~m de lado}
+	\set{save/cylinder}{un cilindro de #1~m de radio y #2~m de altura}
+	\set{save/emanation}{una emanación de #1~m}
+	\set{save/line}{una línea de #1~m de largo y #2~m de ancho}
+	\set{save/sphere}{una esfera de #1~m de radio}
+	%% follows a sphere (feminine) or a cylinder (masculine), so not `centrada'
+	\set{save/centered-on}{con centro en #1}
+	\set{save/originating-from}{que se origina en #1}
 	\set{save/on-failure}{Fallo:}
 	\set{save/on-success}{Éxito:}
+	\set{save/failure-or-success}{Fallo o éxito:}
 
-	%% Spellcasting
-	\set{spell/intro}{\RpgJoin{\ }{\RpgJoin{\ }{#1 puede lanzar los siguientes conjuros}{#2}}{#3}.}
+	%% Spellcasting. The level goes before the list of spells, so that the `que' clause still follows conjuros. The
+	%% ability is given with `su', since its article would depend on the ability (el Carisma, la Sabiduría)
+	\set{spell/intro}{\RpgJoin{\ }{#1 lanza}{#2} uno de los siguientes conjuros, que \RpgJoin{\ }{#3}{utiliza su #4 como aptitud mágica}#5:}
 	\set{spell/at-level}{a nivel~#1}
-	\set{spell/innate}{sin componentes}
-	\set{spell/bonus}{Sus conjuros tienen #1 a impactar y CD de salvación~#2.}
+	\set{spell/no-material}{no requiere componentes materiales y}
+	\set{spell/no-somatic-material}{no requiere componentes somáticos o materiales y}
+	\set{spell/no-all}{no requiere componentes y}
+	\set{spell/details}{\ (#1)}
+	\set{spell/save-dc}{CD de salvación de conjuros #1}
+	\set{spell/attack}{#1 a acertar con ataques de conjuro}
 	\set{spell/cantrips}{Trucos:}
 	\set{spell/slots}{Nivel~#1 (\RpgPlural{#2}{espacio}):}
 	\set{spell/level-at-will}{Nivel~#1 (a voluntad):}
@@ -149,35 +170,46 @@
 	\set{spell/per-time-each}{#1/#2 cada uno:}
 
 	%% Legendary and mythic
-	\set{legendary/title}{Acciones legendarias (\RpgPlural{#1}{uso})}
-	\set{legendary/intro}{Inmediatamente después del turno de otra criatura, #1 puede gastar una acción legendaria para realizar una de las siguientes acciones. Recupera las acciones gastadas al comienzo de cada uno de sus turnos.}
-	\set{legendary/defiance-name}{Desafío legendario}
-	\set{legendary/defiance}{#1 repite una tirada de salvación que haya fallado en la última hora y cuyo efecto aún persista. Las penalizaciones asociadas a ese efecto se ignoran al hacer esta nueva tirada. Si la supera, el efecto termina.}
+	\set{legendary/title}{Acciones legendarias}
+	\set{legendary/uses-label}{Usos de acciones legendarias:}
+	\set{legendary/uses-lair}{#1 (#2 en la guarida)}
+	\set{legendary/intro}{#1. Justo después del turno de otra criatura, #2 puede emplear un uso para llevar a cabo una de las siguientes acciones. #3 recupera todos los usos al principio de cada uno de sus turnos.}[#1]
 	\set{legendary/resistance-name}{Resistencia legendaria (#1/día)}
-	\set{legendary/resistance}{Si #1 falla una tirada de salvación, puede elegir superarla en su lugar.}
+	\set{legendary/resistance-name-lair}{Resistencia legendaria (#1/día o #2/día en la guarida)}
+	\set{legendary/resistance}{Si #1 falla una tirada de salvación, puede elegir tener éxito en su lugar.}
 	\set{mythic/title}{Monstruo mítico}
 	\set{mythic/narration-intro}{Cuando se activa el rasgo mítico, lee lo siguiente en voz alta:}
-	\set{mythic/gains}{Cuando se activa el rasgo mítico, #1 obtiene los siguientes rasgos.}
-	\set{mythic/gains-actions}{Cuando se activa el rasgo mítico, #1 obtiene los siguientes rasgos y acciones legendarias.}
+	\set{mythic/gains}{Mientras su rasgo mítico esté activo, #1 tiene los siguientes rasgos.}
+	\set{mythic/gains-actions}{Mientras su rasgo mítico esté activo, #1 tiene los siguientes rasgos y puede usar las siguientes acciones como acciones legendarias.}
 
-	%% Spells
-	\set{spell/cantrip-header}{\RpgJoin{,\ }{Truco}{#1}}
-	\set{spell/level-header}{\RpgJoin{,\ }{Nivel~#1}{#2}}
-	\set{spell/casting-time}{Tiempo de lanzamiento}
+	%% Spells. The school comes first and in lower case in the SRD (Evocación de nivel 3, Truco de evocación)
+	\set{spell/cantrip-header}{\RpgJoin{\ de\ }{Truco}{#1}}
+	\set{spell/level-header}{\RpgJoin{\ de\ }{#2}{nivel~#1}}
+	\set{spell/classes}{~(#1)}[]
+	\set{spell/casting-time}{Tiempo de lanzamiento}[Lanzamiento]
 	\set{spell/range}{Alcance}
-	\set{spell/area}{Área de efecto}
+	\set{spell/area}{Área de efecto}[Área]
 	\set{spell/components}{Componentes}
 	\set{spell/duration}{Duración}
 	\set{spell/source}{Fuente}
-	\set{spell/higher-levels}{A niveles superiores}
-	\set{spell/upcast}{#1 #2 \RpgByNumber{#3}{ {=}{1}{por cada nivel de espacio} }{por cada #3 niveles de espacio} por encima del nivel~#4.}
-	\set{spell/cantrip-scaling}{Este truco mejora con tu nivel de personaje:}
-	\set{spell/scaling-level}{Nivel}
-	\set{spell/scaling-column}{\RpgOrdinal{#1}}
+	\set{spell/higher-levels}{Con un espacio de conjuro de nivel superior}[Niveles superiores]
+	\set{spell/upcast}{#1 #2 por \RpgPlural*[cada #3 niveles]{#3}{cada nivel} por encima de~#4 que tenga el espacio.}
+	\set{spell/cantrip-scaling-label}{Mejora de truco}
+	\set{spell/cantrip-damage-increase}{El daño aumenta en #1\RpgString{dice-letter}#2}
+	\set{spell/cantrip-scaling}{#1 cuando alcanzas los niveles 5 (#2), 11 (#3) y 17 (#4).}
 
-	%% Items
+	%% Feats
+	\set{feat/origin}{Dote de origen}
+	\set{feat/fighting-style}{Dote de estilo de combate}
+	\set{feat/general}{Dote general}
+	\set{feat/epic}{Dote de don épico}
+	\set{feat/fighting-style-prereq}{rasgo Estilo de combate}
+	\set{feat/general-prereq}{nivel 4 o más}
+	\set{feat/epic-prereq}{nivel 19 o más}
+
+	%% Items: `Objeto maravilloso, raro (requiere sintonización por parte de un clérigo)'
 	\set{item/rarity-type}{\RpgJoin{,\ }{#2}{#1}}
-	\set{item/attunement}{\RpgJoin{\ }{Requiere sintonización}{#1}}
+	\set{item/attunement}{(\RpgJoin{\ }{requiere sintonización}{#1})}[\RpgJoin{\ }{Requiere sintonización}{#1}]
 
 	%% Tactics
 	\set{tactics/spine}{Tácticas del monstruo}

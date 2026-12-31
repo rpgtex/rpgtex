@@ -1,0 +1,202 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Ability-table styles for statblocks
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\ExplSyntaxOn
+% \begin{noindent}
+
+%% Defines an ability-table style: code run for each row of the table, which sets the row's colors and save style with
+%% \RpgThemeAbilityRowColors and \RpgThemeAbilitySaveStyle
+%% Arguments:	[#1] The name of the style (default: default)
+%%				#2 The code, in which #1 is the ability (such as str), #2 its modifier and #3 its save
+\DeclareDocumentCommand\RpgThemeStatAbilityStyle{O{default} m}
+{
+	\cs_set_protected:cn{__dnd_stat_#1AbilityStyle:nnn}{#2}
+}
+
+%% Switches to the ability-table style #1
+\DeclareDocumentCommand\RpgStatAbilityStyle{m}
+{
+	\cs_if_exist:cTF{__dnd_stat_#1AbilityStyle:nnn}
+	{
+		\tl_set:Nn\__dnd_statAbilityStyle{#1}
+	}
+	{
+		\msg_error:nnn {rpg} {stat-ability-style} {#1}
+	}
+}
+
+%% Sets the colors of a row of the ability table: #1 for the ability and score, and #2 for the modifier and save
+\DeclareDocumentCommand\RpgThemeAbilityRowColors{m m}
+{
+	\tl_set:Nn\__dnd_statNameCell{#1}
+	\tl_set:Nn\__dnd_statModCell{#2}
+}
+
+%% Sets the code put before the save of a row of the ability table, such as \color{...} (it ends with the cell)
+\DeclareDocumentCommand\RpgThemeAbilitySaveStyle{m}
+{
+	\tl_set:Nn\__dnd_statSaveStyle{#1}
+}
+
+%% Defines an ability-table style which colors each row by its modifier. A modifier of 0 has the neutral color; one
+%% further from 0 moves along that side's colors, quickly at first and then more slowly (a tanh curve), so that the last
+%% color is approached but never quite reached. A save without proficiency (equal to the modifier) is faded into its cell
+%% Arguments:	[#1] The name of the style (default: scale)
+%%				#2 The colors below 0, from the mildest to the worst
+%%				#3 The color of 0
+%%				#4 The colors above 0, from the mildest to the best
+%%				[#5] Keys:
+%%					half-bad and half-good: the distance from 0 at which a modifier is halfway along its side's colors
+%%					(defaults: 1.3 and 2.9)
+%%					save-fade: how far (as a percentage) a save without proficiency fades from the text color into its
+%%					cell's color (default: 45; 0 for none)
+%% Each color is a hex code (such as E6DAC6) or any xcolor color (such as StatblockAbilityPhysical, or red!30)
+\DeclareDocumentCommand\RpgThemeStatAbilityScale{O{scale} m m m O{}}
+{
+	\__dnd_statScaleSet:nnnnn {#1} {#2} {#3} {#4} {#5}
+	\RpgThemeStatAbilityStyle[#1]{ \__dnd_statScaleRow:nnn {#1} {##2} {##3} }
+}
+
+%%%%%% Helpers
+
+\msg_set:nnn {rpg} {stat-ability-style} {No~statblock~ability~style~called~'#1'~has~been~set}
+
+\tl_clear_new:N\__dnd_statAbilityStyle
+\tl_clear_new:N\__dnd_statNameCell
+\tl_clear_new:N\__dnd_statModCell
+\tl_clear_new:N\__dnd_statSaveStyle
+
+\tl_clear_new:N	\__dnd_statScaleResult		%% the name of the color found by \__dnd_statScaleColor:nn
+\int_zero_new:N	\__dnd_statScaleSaveFade	%% the save-fade key
+\fp_zero_new:N	\__dnd_statScaleHalfBad		%% the half-bad and half-good keys
+\fp_zero_new:N	\__dnd_statScaleHalfGood
+\fp_zero_new:N	\__dnd_statScalePosition	%% how far along its side's colors a value is (0 to the number of colors)
+\int_zero_new:N	\__dnd_statScaleStep		%% the color before that position
+\bool_if_exist:NF \__dnd_statScaleIsHex { \bool_new:N \__dnd_statScaleIsHex }
+
+\keys_define:nn {dnd/abilityscale}
+{
+	half-bad	.fp_set:N = \__dnd_statScaleHalfBad,
+	half-good	.fp_set:N = \__dnd_statScaleHalfGood,
+	save-fade	.int_set:N = \__dnd_statScaleSaveFade,
+}
+
+%% Stores the colors, curves and save fade of the scale style #1. Each style's colors are named dnd@scale@<style>@<z,
+%% n1, n2..., p1, p2...>, and the colors found for each modifier are cached as dnd@scale@<style>@<generation>@<value>:
+%% the generation goes up each time the style is set, so that the colors cached for an earlier setting are not used
+%% Arguments:	#1 The name of the style
+%%				#2, #3, #4 The colors below 0, of 0, and above 0
+%%				#5 The keys
+\cs_set_protected:Npn \__dnd_statScaleSet:nnnnn #1#2#3#4#5
+{
+	\keys_set:nn {dnd/abilityscale} { half-bad = 1.3, half-good = 2.9, save-fade = 45, #5 }
+	\int_gzero_new:c { __dnd_statScale_#1_SaveFade }
+	\int_gset_eq:cN { __dnd_statScale_#1_SaveFade } \__dnd_statScaleSaveFade
+	%% tanh(x) is 1/2 at x = atanh(1/2), so a value of v is v / k along the curve, with k = half / atanh(1/2)
+	\fp_gzero_new:c { __dnd_statScale_#1_KBad }
+	\fp_gzero_new:c { __dnd_statScale_#1_KGood }
+	\fp_gset:cn { __dnd_statScale_#1_KBad } { \__dnd_statScaleHalfBad / 0.5493061443340549 }
+	\fp_gset:cn { __dnd_statScale_#1_KGood } { \__dnd_statScaleHalfGood / 0.5493061443340549 }
+	\__dnd_statScaleDefine:nn { dnd@scale@#1@z } {#3}
+	\__dnd_statScaleSide:nnn {#1} {n} {#2}
+	\__dnd_statScaleSide:nnn {#1} {p} {#4}
+	\int_if_exist:cF { __dnd_statScale_#1_Generation } { \int_new:c { __dnd_statScale_#1_Generation } }
+	\int_gincr:c { __dnd_statScale_#1_Generation }
+}
+
+%% Stores the colors of one side of the scale style #1, and how many there are
+%% Arguments:	#1 The name of the style
+%%				#2 The side: n (below 0) or p (above 0)
+%%				#3 Its colors, from the mildest
+\cs_set_protected:Npn \__dnd_statScaleSide:nnn #1#2#3
+{
+	\int_gzero_new:c { __dnd_statScale_#1_#2Count }
+	\clist_map_inline:nn {#3}
+	{
+		\int_gincr:c { __dnd_statScale_#1_#2Count }
+		\__dnd_statScaleDefine:nn { dnd@scale@#1@#2 \int_use:c { __dnd_statScale_#1_#2Count } } {##1}
+	}
+}
+
+%% Defines the color #1 (globally) as #2: a hex code if #2 is six hex digits, and otherwise any xcolor color
+\cs_set_protected:Npn \__dnd_statScaleDefine:nn #1#2
+{
+	\bool_set:Nn \__dnd_statScaleIsHex { \int_compare_p:nNn { \str_count:n {#2} } = { 6 } }
+	\str_map_inline:nn {#2}
+	{
+		\str_if_in:nnF { 0123456789abcdefABCDEF } {##1} { \bool_set_false:N \__dnd_statScaleIsHex }
+	}
+	\bool_if:NTF \__dnd_statScaleIsHex
+	{ \xglobal \definecolor {#1} {HTML} {#2} }
+	{ \xglobal \colorlet {#1} {#2} }
+}
+
+%% The scale styles' rows: every cell in the modifier's color, and a save without proficiency faded into it
+%% Arguments:	#1 The name of the style
+%%				#2 The modifier
+%%				#3 The save
+\cs_set_protected:Npn \__dnd_statScaleRow:nnn #1#2#3
+{
+	\__dnd_statScaleColor:nn {#1} {#2}
+	\tl_set_eq:NN \__dnd_statNameCell \__dnd_statScaleResult
+	\tl_set_eq:NN \__dnd_statModCell \__dnd_statScaleResult
+	\int_compare:nNnT { #3 } = { #2 }
+		{
+			\tl_set:Ne \__dnd_statSaveStyle
+				{ \exp_not:N \color { . ! \int_eval:n { 100 - \int_use:c { __dnd_statScale_#1_SaveFade } } ! \__dnd_statScaleResult } }
+		}
+}
+
+%% Sets \__dnd_statScaleResult to the name of the color of the modifier #2 in the scale style #1, working it out (and
+%% caching it) the first time that value is used
+\cs_set_protected:Npn \__dnd_statScaleColor:nn #1#2
+{
+	\tl_set:Ne \__dnd_statScaleResult
+		{ dnd@scale@#1@ \int_use:c { __dnd_statScale_#1_Generation } @ \int_eval:n {#2} }
+	\cs_if_exist:cF { \c_backslash_str color@ \__dnd_statScaleResult }
+	{
+		\int_compare:nNnTF { #2 } = { 0 }
+		{ \xglobal \colorlet { \__dnd_statScaleResult } { dnd@scale@#1@z } }
+		{
+			\int_compare:nNnTF { #2 } < { 0 }
+			{ \__dnd_statScaleMix:nnnn {#1} {n} { 0 - (#2) } { __dnd_statScale_#1_KBad } }
+			{ \__dnd_statScaleMix:nnnn {#1} {p} {#2} { __dnd_statScale_#1_KGood } }
+		}
+	}
+}
+
+%% Defines the color \__dnd_statScaleResult as the color #3 (a positive value) along side #2 of the scale style #1,
+%% whose curve is set by the fp variable named #4: between the two colors either side of tanh(#3 / k) times the number
+%% of colors (where 0 is the neutral color)
+\cs_set_protected:Npn \__dnd_statScaleMix:nnnn #1#2#3#4
+{
+	\fp_set:Nn \__dnd_statScalePosition
+		{ ( 1 - 2 / ( exp( 2 * (#3) / \fp_use:c {#4} ) + 1 ) ) * \int_use:c { __dnd_statScale_#1_#2Count } }
+	\int_set:Nn \__dnd_statScaleStep
+		{ \fp_eval:n { min( floor( \__dnd_statScalePosition ), \int_use:c { __dnd_statScale_#1_#2Count } - 1 ) } }
+	\xglobal \colorlet { \__dnd_statScaleResult }
+		{
+			dnd@scale@#1@#2 \int_eval:n { \__dnd_statScaleStep + 1 }
+			! \fp_eval:n { round( 100 * ( \__dnd_statScalePosition - \__dnd_statScaleStep ) ) } !
+			\int_compare:nNnTF { \__dnd_statScaleStep } = { 0 } { dnd@scale@#1@z } { dnd@scale@#1@#2 \int_use:N \__dnd_statScaleStep }
+		}
+}
+
+%% The compliant style: the physical abilities' rows in the physical colors, and the mental abilities' in the mental
+\RpgThemeStatAbilityStyle[default]{
+	\str_case:nnTF{#1}
+	{
+		{str}{} {dex}{} {con}{}
+	}
+	{\RpgThemeAbilityRowColors{StatblockAbilityPhysical}{StatblockAbilityPhysicalMod}}
+	{\RpgThemeAbilityRowColors{StatblockAbilityMental}{StatblockAbilityMentalMod}}
+}
+%% The scale style: brown below 0, through green and teal to blue above it, with saves without proficiency dimmed
+\RpgThemeStatAbilityScale[scale]
+	{F1E4C4, E1C993, CB9C5B, A77A42}
+	{E6DAC6}
+	{D0E4B9, A3D2BF, 8BC6C5, 82AFC0}[save-fade=60]
+\RpgStatAbilityStyle{default}
+
+% \end{noindent}
+\ExplSyntaxOff
