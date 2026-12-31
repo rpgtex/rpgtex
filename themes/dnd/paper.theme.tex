@@ -1,11 +1,8 @@
 %% expl3 syntax, for the theme folder (\__dnd_ThemeDir, set in dnd.cfg)
 \ExplSyntaxOn
 % \begin{noindent}
-%% Set the textured paper (off by default)
-\DeclareDocumentCommand\RpgSetDndPaper{}
-{
-	\RpgThemePaperImage{\__dnd_ThemeDir/img/paper}
-}
+%% the textured paper (dropped in print mode, by \RpgThemePaperImage)
+\RpgThemePaperImage{\__dnd_ThemeDir/img/paper}
 
 
 %% only load this if the paper option was set, since we're altering primitives here

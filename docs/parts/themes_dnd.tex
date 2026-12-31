@@ -104,14 +104,7 @@
 
 		\subsection{Backgrounds \& Footers}
 
-			Each page is given a plain background in \texttt{Papyrus}, the \texttt{PaperColor} of the theme. A paper texture may be used instead:
-
-			\RpgFunction{RpgSetDndPaper}{\param{}}
-			{
-				Sets the background of each subsequent page to the theme's paper texture image.
-			}
-			This effect is demonstrated on this page (and the subsequent pages of the dnd theme).
-			\RpgSetDndPaper{}
+			Each page has a paper texture, tinted to the theme's \texttt{PaperColor}, \texttt{Parchment}. In print mode (\texttt{bg=print}) the texture and the color are both left out \RpgPage[p]{S:PackageOptions}.
 
 			The footer is decorated with a scroll across the bottom of the page, which is mirrored on alternate pages in two-sided documents\footnote{This document is set to use the \texttt{oneside} option, so the footnotes do not alternate}. The name of the chapter is placed above the scroll, in \FontRef{Footer}, and the page number sits in a notch in the scroll, in \FontRef{PageNumber}.
 

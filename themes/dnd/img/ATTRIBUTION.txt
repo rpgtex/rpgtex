@@ -15,4 +15,4 @@ re-hosted or redistributed in their original format.
 
 rpgtex has recoloured paper.jpg: each colour channel is shifted so that its
 average matches the dnd theme's page colour (Parchment, #F1EEE8), for the paler
-page of the 2024 books.
+page of the 2024 books, and reduced to 150 dpi.
