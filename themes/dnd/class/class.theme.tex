@@ -135,8 +135,9 @@
 		}
 }
 
-%% The art page's picture: the image covering the page (scaled to cover it, and cut to it), the name and subtitle near
-%% its foot, white with a dark outline, as in the books
+%% The art page's picture: the image covering the page (scaled to cover it, and cut to it), a gold frame inset from the
+%% page's edges, and the name and subtitle near its foot, white with a dark outline, the subtitle on a translucent gold
+%% band that fades at its ends, as in the books
 %% Arguments: #1 the image; #2 the name; #3 the subtitle
 \cs_set_protected:Npn \__dnd_classArt:nnn #1#2#3
 {
@@ -153,6 +154,17 @@
 			\clip (0,0) rectangle (\paperwidth,\paperheight);
 			\node [inner~sep=0pt] at (0.5\paperwidth,0.5\paperheight)
 				{ \includegraphics[scale=\fp_use:N \__dnd_classArtScale]{#1} };
+			\tl_if_empty:nF {#3}
+			{
+				\fill [ClassFrame, opacity=0.6, path~fading=west]
+					(0.16\paperwidth, 0.105\paperheight - 10pt) rectangle (0.3\paperwidth, 0.105\paperheight + 22pt);
+				\fill [ClassFrame, opacity=0.6]
+					(0.3\paperwidth, 0.105\paperheight - 10pt) rectangle (0.7\paperwidth, 0.105\paperheight + 22pt);
+				\fill [ClassFrame, opacity=0.6, path~fading=east]
+					(0.7\paperwidth, 0.105\paperheight - 10pt) rectangle (0.84\paperwidth, 0.105\paperheight + 22pt);
+			}
+			\draw [ClassFrame, line~width=2pt] \__dnd_classArtFrame:nn { 0.03\paperwidth } { 14pt };
+			\draw [ClassFrame, line~width=0.5pt] \__dnd_classArtFrame:nn { 0.03\paperwidth + 3.5pt } { 14pt };
 			\__dnd_classArtText:nnn { 0.14\paperheight } { \RpgFontChapter \fontsize{70}{70}\selectfont } {#2}
 			\tl_if_empty:nF {#3}
 			{
@@ -162,21 +174,23 @@
 	}
 }
 
-%% A line of text on the art: white, over copies of itself in a ring, in dark grey, which make its outline
+%% The path of the art page's frame: a rectangle inset from the page's edges, its corners cut in by quarter circles
+%% Arguments: #1 the inset; #2 the corners' radius
+\cs_set:Npn \__dnd_classArtFrame:nn #1#2
+{
+	(#1 + #2, #1) -- (\paperwidth - #1 - #2, #1)
+	arc [start~angle=180, end~angle=90, radius=#2] -- (\paperwidth - #1, \paperheight - #1 - #2)
+	arc [start~angle=270, end~angle=180, radius=#2] -- (#1 + #2, \paperheight - #1)
+	arc [start~angle=0, end~angle=-90, radius=#2] -- (#1, #1 + #2)
+	arc [start~angle=90, end~angle=0, radius=#2] -- cycle
+}
+
+%% A line of text on the art: white, with a black outline
 %% Arguments: #1 the height of its baseline; #2 its font; #3 the text
 \cs_set_protected:Npn \__dnd_classArtText:nnn #1#2#3
 {
-	\int_step_inline:nnn { 0 } { 15 }
-	{
-		\node
-			[
-				anchor = base, inner~sep = 0pt,
-				xshift = \fp_eval:n { 1.6 * cosd ( ##1 * 22.5 ) } pt,
-				yshift = \fp_eval:n { 1.6 * sind ( ##1 * 22.5 ) } pt,
-			]
-			at (0.5\paperwidth, #1) { #2 \color{black!65} #3 };
-	}
-	\node [anchor=base, inner~sep=0pt] at (0.5\paperwidth, #1) { #2 \color{white} #3 };
+	\node [anchor=base, inner~sep=0pt] at (0.5\paperwidth, #1)
+		{ \RpgContour[inner=white, outer=black, style={#2}]{#3} };
 }
 
 %% The core traits: a framed class table, striped from its first row, with a row for each trait given. The rows are

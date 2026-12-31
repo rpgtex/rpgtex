@@ -47,6 +47,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 * dnd sidebar text is as large as the body text and on its line pitch, with a larger title, as in the 2024 books (it was set about 10% smaller, on lines closer together)
 * dnd tips take the sidebar's text sizes, and tips and narration boxes are on the body's line pitch (they set their own, tighter and looser respectively)
 * dnd narration boxes are the 2024 read-aloud blue (`NarrationBlue`, #DAE8ED, with `NarrationRule` side rules and corner dots, #A3C3CD), after Homebrewery's 2024 style, in place of the 2018 Basic Rules' cream and red
+* A dnd class's art page has a gold frame inset from the page's edges, with its subtitle on a translucent gold band that fades at its ends, and its name and subtitle outlined in black, as in the 2024 books
+* The dnd running footer is lowercased, so that its small capitals set the whole chapter mark at one height (CHAPTER 3 | CHARACTER CLASSES), as in the 2024 books
 * dnd tables are spaced as in the 2024 books: lines within a cell are closer (11.5pt apart, from 14pt), and rows further apart (15pt, from 14pt), with `table-row-stretch = 1.3`
 * dnd numbered lists are labelled `1:` in the run-ins' weight, with no space between items, as in the 2024 books; the subsection rule is heavier (1.5pt)
 * The dnd contents follow the 2024 books (new file themes/dnd/toc.theme.tex): a plain title, three columns, and small entries in TitleRed, each with a dotted leader up to its page number; chapter entries in bold (`Chapter 1: Name`, `Appendix A: Name`), sections flush left, and subsections listed and indented (`tocdepth` 2)

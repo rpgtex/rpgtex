@@ -42,8 +42,9 @@
 	\pagestyle{fancy}
 }
 
-%% The chapter mark as in the 2024 books (CHAPTER 7 | SPELLS), whatever the language: the bar is part of the design
-\RpgThemeSetChapterMark{ \RpgChapterLabel{#1} \nobreakspace | \nobreakspace #2 }
+%% The chapter mark as in the 2024 books (CHAPTER 7 | SPELLS), whatever the language: the bar is part of the design.
+%% Lowercased, so that the footer's small capitals set it all at one height
+\RpgThemeSetChapterMark{ \MakeLowercase{ \RpgChapterLabel{#1} \nobreakspace | \nobreakspace #2 } }
 
 %% The paragraph indent of the 2024 books, which is lighter than the default 1em: about 0.8em of the scaled body font;
 %% and lines 13pt apart, rather than set solid (12pt, the scaled body font's size). The books' are nearer 14pt, which
