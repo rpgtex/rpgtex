@@ -38,8 +38,9 @@
 
 
 %%%%%%%%% Helpers
-\tl_new:N \__dnd_featTmp
-\bool_new:N \__dnd_featPresetUsed
+%% created only once, as the theme can be loaded again in the same document
+\tl_clear_new:N \__dnd_featTmp
+\bool_if_exist:NF \__dnd_featPresetUsed { \bool_new:N \__dnd_featPresetUsed }
 \cs_set_protected:Npn\__dnd_featPresets:
 {
 	\bool_set_false:N \__dnd_featPresetUsed
