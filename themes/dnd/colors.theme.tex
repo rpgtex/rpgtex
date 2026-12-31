@@ -4,10 +4,8 @@
 
 
 % Page
-\definecolor {FooterGold}	{HTML} {B89A67} % filigree
 \definecolor {FooterLine}	{HTML} {CFB17C} % the lines of the footer
 \definecolor {FooterColor}	{HTML} {6F1F11} % the running head and page numbers
-\definecolor {Papyrus}		{RGB}	{241,230,210} % the 2014 books' parchment
 \definecolor {Parchment}	{HTML}	{F1EEE8} % the 2024 books' paler page (the average of the Homebrewery 2024 style's page texture)
 
 % Titles
@@ -23,21 +21,15 @@
 \definecolor {SubtitleInner}	{rgb}	{0,0,0}
 
 \definecolor {RulerColor}   {rgb}  {0.6,0.6,0.6}
-% Decoration colours
-\definecolor {BrGreen}      {HTML} {E8E6DC} % Basic Rules
-\definecolor {BrTan}		{HTML} {F9EFD6} % lighter version of bgtan from the 2018 Basic Rules
-\definecolor {PhbLightGreen}{HTML} {E0E5C1} % PHB Part 1
-\definecolor {PhbLightCyan} {HTML} {B5CEB8} % PHB Part 2
-\definecolor {PhbMauve}     {HTML} {DCCCC5} % PHB Part 3
-\definecolor {PhbTan}       {HTML} {E5D5AC} % PHB appendix
-\definecolor {DmgLavender}  {HTML} {E3CED3} % DMG Part 1
-\definecolor {DmgCoral}     {HTML} {F3D7C1} % DMG Part 2
-\definecolor {DmgSlateGray} {HTML} {DBE4E4} % DMG Part 3
-\definecolor {DmgPatina}	{HTML} {d1e0d1} % DMG appendix
+% Boxes and tables
+\definecolor {DndTan}		{HTML} {F9EFD6} % narration and the title page's banners
 %% the 2024 boxes and tables (from the Homebrewery 2024 PHB style, which agrees with the scans' warm sidebars and cool
-%% table stripes)
-\definecolor {NotePeach}    {HTML} {E8D7C4} % sidebars and tips
-\definecolor {TableBlue}    {HTML} {DAE8ED} % table stripes
+%% table stripes). Tables are coloured by purpose: color=ItemTable on a table, or \colorlet{TableColor}{...} for all
+%% that follow
+\definecolor {NotePeach}		{HTML} {E8D7C4} % sidebars and tips
+\definecolor {ClassTable}		{HTML} {DAE8ED} % class and general tables (the default)
+\definecolor {ItemTable}		{HTML} {E8D7C4} % magic item tables (the sidebars' peach)
+\definecolor {EquipmentTable}	{HTML} {E8E2D6} % equipment tables (Homebrewery's warm grey, of its statblock tables)
 
 
 % Statblock
@@ -57,20 +49,19 @@
 
 % aliases (for grey/gray typos)
 \colorlet {ContourGrey} {ContourGray}
-\colorlet {DmgSlateGrey} {DmgSlateGray}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Color Hooks
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \colorlet	{PaperColor}		{Parchment}
-\colorlet	{NarrationColor}	{BrTan}
+\colorlet	{NarrationColor}	{DndTan}
 \colorlet	{ContourInnerColor}	{TitleRed}
 \colorlet	{ContourOuterColor}	{ContourGrey}
 \colorlet	{SecretColor}		{StatblockRule}
-\colorlet	{FiligreeColor}		{FooterGold}
+\definecolor	{FiligreeColor}	{HTML} {B89A67}
 %% the 2024 books colour boxes and tables separately, so none follow ThemeColor
 \RpgThemeSetLinkedColors{}
 \colorlet	{SidebarColor}		{NotePeach}
 \colorlet	{TipColor}			{NotePeach}
-\colorlet	{TableColor}		{TableBlue}
+\colorlet	{TableColor}		{ClassTable}

@@ -10,7 +10,7 @@
 	\def\radius{0.18\paperwidth}
 	\def\overset{7}
 	\begin{tikzpicture}
-		\draw[line~width=3pt,TitleGold,fill=BrTan] (0,0) ++ ({-\radius*cos(\overset)},{8pt}) arc[start~angle={180-\overset}, end~angle={360+\overset}, radius=\radius]--cycle;
+		\draw[line~width=3pt,TitleGold,fill=DndTan] (0,0) ++ ({-\radius*cos(\overset)},{8pt}) arc[start~angle={180-\overset}, end~angle={360+\overset}, radius=\radius]--cycle;
 	\end{tikzpicture}
 }
 
@@ -23,7 +23,7 @@
 	\def\p{0.08\paperwidth}
 	\def\f{0.3}
 	\begin{tikzpicture}
-		\draw[line~width=3pt,ContourGray!30!black,fill=BrTan] (-\w,0)--(\w,0)--(\w,-\h)--(0,{-(\h + \p)})--(-\w,-\h)--cycle;
+		\draw[line~width=3pt,ContourGray!30!black,fill=DndTan] (-\w,0)--(\w,0)--(\w,-\h)--(0,{-(\h + \p)})--(-\w,-\h)--cycle;
 
 		\node (A) at ({-\w+\f*\w},{-\h - \f*\p}){};
 		\node (B) at ({\w-\f*\w},{-\h - \f*\p}){};

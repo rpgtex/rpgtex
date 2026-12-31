@@ -49,9 +49,7 @@
 
 			It also defines a number of colors of its own:
 
-			\noindent\Swatch[paper]{Papyrus}
-			\Swatch[filigree]{FooterGold}
-			\Swatch[footer lines]{FooterLine}
+			\noindent\Swatch[footer lines]{FooterLine}
 			\Swatch[running head \& page numbers]{FooterColor}
 			\Swatch[sections \& contour inner]{TitleRed}
 			\Swatch[cover contour (title outer)]{TitleOuter}
@@ -61,7 +59,7 @@
 			\Swatch[title rules]{TitleGold}
 			\Swatch[the rule above spells, feats \& items]{RulerColor}
 			\Swatch[contour outer]{ContourGray}
-			\Swatch[narration]{BrTan}
+			\Swatch[narration \& title page banners]{DndTan}
 			\Swatch[statblock rules]{StatblockRule}
 			\Swatch[statblock headings]{StatblockHeading}
 			\Swatch[statblock frame]{StatblockFrame}
@@ -73,34 +71,12 @@
 			\Swatch[ability table labels]{StatblockAbilityLabel}
 			\Swatch[statblock spell symbol]{StatblockSpellSymbol}
 			\Swatch[statblock spell symbol text]{StatblockSpellSymbolText}
-			\Swatch[Basic Rules]{BrGreen}
-			\Swatch[PHB Part 1]{PhbLightGreen}
-			\Swatch[PHB Part 2]{PhbLightCyan}
-			\Swatch[PHB Part 3]{PhbMauve}
-			\Swatch[PHB Appendix]{PhbTan}
-			\Swatch[DMG Part 1]{DmgLavender}
-			\Swatch[DMG Part 2]{DmgCoral}
-			\Swatch[DMG Part 3]{DmgSlateGray}
-			\Swatch[DMG Appendix]{DmgPatina}
+			\Swatch[sidebars \& tips]{NotePeach}
+			\Swatch[class \& general tables]{ClassTable}
+			\Swatch[magic item tables]{ItemTable}
+			\Swatch[equipment tables]{EquipmentTable}
 
-			The colors from \texttt{BrGreen} to \texttt{DmgPatina} match the tables and sidebars of the corresponding parts of the Basic Rules, the \textit{Player's Handbook} and the \textit{Dungeon Master's Guide} when set as the \texttt{ThemeColor} \RpgPage[p]{Cmd:RpgSetThemeColor}. Rather than setting them by hand, the theme steps through a cycle of these colors, moving to the next one at the start of each part, so that each part of a document has its own color. The following commands control the cycle:
-
-			\RpgFunction{RpgAdvanceColors}{\param{}}
-			{
-				Moves to the next color in the cycle immediately, and sets it as the \texttt{ThemeColor}. This is called automatically at the start of each part.
-			}
-			\RpgFunction{RpgSetDMGColors}{\param{}}
-			{
-				Sets the cycle to the colors of the \textit{Dungeon Master's Guide}, followed by those of the \textit{Player's Handbook}, and moves to the first of them.
-			}
-			\RpgFunction{RpgSetPHBColors}{\param{}}
-			{
-				Sets the cycle to the colors of the \textit{Player's Handbook}, followed by those of the \textit{Dungeon Master's Guide}, and moves to the first of them. This is the cycle used by default.
-			}
-			\RpgFunction{RpgThemeSetColorCycle}{\param{colors}}
-			{
-				Sets the cycle to the comma-separated list of \texttt{colors}, and moves to the first of them.
-			}
+			As in the 2024 books, tables are colored by their purpose: \texttt{TableColor} is \texttt{ClassTable}, and a single table takes another with its \texttt{color} option (\texttt{color=ItemTable}). None of these colors follow \texttt{ThemeColor}.
 
 		\subsection{Backgrounds \& Footers}
 
