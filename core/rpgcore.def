@@ -9,7 +9,6 @@
 
 \RequirePackage {array}						% Array operations
 \RequirePackage {enumitem}					% Manipulate lists
-\RequirePackage {hang}						% hanging paragraphs
 \RequirePackage {tabularx}					% variable-width table columns
 \RequirePackage {xltabular}					% breakable tables
 \RequirePackage {supertabular}				% long tables
@@ -23,7 +22,6 @@
 \RequirePackage{float}						%% Better floats
 %\RequirePackage{dblfloatfix}				%% Float fixes for twocolumn environments
 \RequirePackage{stfloats}				%% Float fixes for twocolumn environments
-\RequirePackage{adjustbox}					%% For RpgCard boxes
 
 %% For strip environment -- needs some care as cuted can drop content if its the last thing on the page
 \RequirePackage{cuted}

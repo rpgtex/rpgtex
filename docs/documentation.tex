@@ -1,4 +1,4 @@
-\documentclass[theme=default,justified,oneside,columns=1,multitheme]{rpgbook}
+\documentclass[theme=default,justified,oneside,columns=1]{rpgbook}
 % \documentclass[theme=dnd,justified,oneside,columns=1]{rpgbook}
 \usepackage[german,english]{babel} % for the language-switching examples (English, given last, is the main language)
 
@@ -13,6 +13,8 @@
 \subtitle{A package for generating beautiful RPG documents}
 \author{Jack Fraser-Govil}
 \cover{img/typewriter}
+%% the theme guides switch to each theme in turn, so those themes are declared here for the switches to be allowed
+\RpgDeclareTheme{dnd, scifi}
 \RpgCoverTransparency{0.6}
 
 \RpgDefaultPartImage{img/typewriter.jpg}

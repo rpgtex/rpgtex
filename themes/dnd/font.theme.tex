@@ -149,7 +149,11 @@
 	footer-style		= {\color{FooterColor}\fontsize{10.5bp}{12bp}\selectfont\scshape},
 	page-number-family	= {\keplerserif},
 	page-number-style	= {\color{FooterColor}\fontsize{10.5bp}{12bp}\selectfont},
-	drop-cap-family		= {\Royal},
+	%% the drop cap as in the 2024 books: a capital in the headings' family (the books' is Pegasus, as their headings'),
+	%% bold, which the chapter label already loads; the rest of the first line in small capitals
+	drop-cap-family		= {\keplerserif},
+	drop-cap-style		= {\bfseries},
+	drop-cap-after-style	= {\scshape},
 	%% Spell block
 	spell-header-family = {\gillius},
 	%% lines as far apart as the body's: 12pt, which the theme's line spread takes to 13pt
@@ -170,6 +174,11 @@
 	emph-style = {\bfseries\scshape\larger[1]},
 
 }
+
+%% The drop cap three lines deep, as in the books, a little further from its text than a space (its gradient and outline
+%% are drawn in drawings/drop-cap.theme.tex)
+\RpgThemeDropCapHeight{3}
+\setlength{\RpgDropCapSeparation}{6pt}
 
 % \end{noindent}
 \ExplSyntaxOff

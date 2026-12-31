@@ -1,0 +1,39 @@
+%% The drop cap's letter (\RpgDropCap), as in the 2024 books: filled with a gold gradient, light towards the bottom,
+%% within a thin darker outline. Core places it, with lettrine; the letter arrives in the drop-cap font, at its size
+\ExplSyntaxOn
+% \begin{noindent}
+\RpgThemeSetDropCap{ \__dnd_drawDropCap:n {#1} }
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Helpers
+%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%% created only once, as the theme can be loaded again in the same document
+\int_if_exist:NF \__dnd_DropCapCount { \int_new:N \__dnd_DropCapCount }
+\tl_clear_new:N \__dnd_dropCapFade
+
+%% The letter (#1): set invisibly, to give the picture its size; then outlined, by setting it thickened all round in the
+%% outline's colour; then a shading cut to the letter's shape, by a fading made from the letter, which covers all but
+%% the edge of the outline. Each letter needs a fading of its own: TikZ keeps the first fading declared under a name
+\cs_set_protected:Npn \__dnd_drawDropCap:n #1
+{
+	\int_gincr:N \__dnd_DropCapCount
+	\tl_set:Ne \__dnd_dropCapFade { __dnd_dropCapFade \int_use:N \__dnd_DropCapCount }
+	\exp_args:NnV \__dnd_drawDropCapWith:nn {#1} \__dnd_dropCapFade
+}
+\cs_set_protected:Npn \__dnd_drawDropCapWith:nn #1 #2
+{
+	\begin{tikzfadingfrompicture}[name=#2]
+		\node [inner~sep=0pt, text=transparent!0] {#1};
+	\end{tikzfadingfrompicture}
+	\tikz[baseline=(L.base)]
+	{
+		\node [inner~sep=0pt, text~opacity=0] (L) {#1};
+		\node [inner~sep=0pt] at (L) { \contourlength{0.4pt} \contour{DropCapOutline}{ \textcolor{DropCapOutline}{#1} } };
+		\shade [top~color=DropCapTop, bottom~color=DropCapBottom, path~fading=#2, fit~fading=false]
+			(L.south~west) rectangle (L.north~east);
+	}
+}
+
+% \end{noindent}
+\ExplSyntaxOff

@@ -44,6 +44,18 @@ A theme keeps its TikZ drawings apart from its logic, in a `drawings/` folder (s
 * What stays with its box: decorations written as tcolorbox options in a box's definition (an `overlay`, `borderline` or shadow), which describe the box rather than draw something placed in it
 * The theme's `.cfg` file inputs the drawings after the files they depend on (such as colours), and loads the TikZ libraries they need, outside expl3 syntax (see below)
 
+### Packages
+
+Every document pays for the packages core loads (in compile time, and in clashes with the author's own), whatever theme it uses, so core loads only what core needs.
+
+* Core loads a package only if:
+	* core's own code uses it (`siunitx` for `\RpgNumber`, `lettrine` for `\RpgDropCap`)
+	* it is part of what themes are built with, which the designer documentation describes (`tcolorbox`, TikZ, `titlesec`, `titletoc`, `fancyhdr`)
+	* it is promised to authors in the documentation (`multicol`)
+	* or it sets the typesetting of every document (`microtype`, `stfloats`)
+* A package or TikZ library which only some themes use is loaded by those themes, inside `\RpgIfPreamble`, in the preamble part of its `.cfg` (above `\RpgThemeBody`, so that `\RpgDeclareTheme` loads it too), and the theme gives an error if it cannot have it, rather than failing later in an obscure way: a theme set in the document body cannot load packages there. What comes before `\RpgThemeBody` is read once when the theme is declared and again when it is set, so must be harmless to read twice
+* Each `\RequirePackage` in core says, in a comment, what core uses the package for, and each package core loads is listed in `docs/parts/appendix_dependencies.tex`
+
 ## Comments
 
 * Comments use `%%`, including inside code (indented with the code) and after a declaration on the same line. A single `%` is reserved for the `noindent` markers (see below) and for code which has been commented out.
