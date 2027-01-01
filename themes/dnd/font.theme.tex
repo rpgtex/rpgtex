@@ -21,17 +21,16 @@
 	BoldItalicFont=*-BoldItalic,
 ]
 
-%% GilliusRpg, bundled with the theme: Gillius ADF No2 with the letters it lacks added (such as č, ą, ğ and ő), Lato
+%% GilliusRpg, bundled with rpgtex: Gillius ADF No2 with the letters it lacks added (such as č, ą, ğ and ő), Lato
 %% Heavy, scaled to match it, as its bold (Gillius's own bold is too light to stand out), and EB Garamond's small caps.
-%% It is built by scripts/make-gilliusrpg
-\RpgThemeCreateFamily{\gillius}{GilliusRpg}
+%% It is built by scripts/make-gilliusrpg, into rpgtex's fonts folder, where it is found by its file names
+%% (The family is named by its upright face's file, so that fontspec looks every face up as a file, not a system font)
+\RpgThemeCreateFamily{\gillius}{GilliusRpg-Regular.otf}
 [
-	Path = \__dnd_ThemeDir/fonts/,
-	UprightFont = *-Regular.otf,
-	ItalicFont = *-Italic.otf,
-	BoldFont = *-Bold.ttf,
-	BoldItalicFont = *-BoldItalic.ttf,
-	SmallCapsFont = *-SmallCaps.otf,
+	ItalicFont = GilliusRpg-Italic.otf,
+	BoldFont = GilliusRpg-Bold.ttf,
+	BoldItalicFont = GilliusRpg-BoldItalic.ttf,
+	SmallCapsFont = GilliusRpg-SmallCaps.otf,
 	SmallCapsFeatures = {Letters = SmallCaps},
 ]
 

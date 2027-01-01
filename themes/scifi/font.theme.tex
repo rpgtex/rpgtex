@@ -3,24 +3,22 @@
 % \begin{noindent}
 
 
-\RpgThemeCreateFamily{\galaxy}{GalaxyEdge} % <--- Use Family + Style
-[Path=\__scifi_ThemeDir/fonts/]
+%% The theme's own fonts are in rpgtex's fonts folder, found by their file names. Each family is named by its upright
+%% face's file, so that fontspec looks every face up as a file, not a system font
+\RpgThemeCreateFamily{\galaxy}{GalaxyEdge.ttf}
 
-\RpgThemeCreateFamily{\scifi}{Orbitron}
+\RpgThemeCreateFamily{\scifi}{Orbitron-Bold.ttf}
 [
-	Path=\__scifi_ThemeDir/fonts/,
-	UprightFont = *-Bold,
-	BoldFont= *-ExtraBold,
-	ItalicFont=*-Bold,
+	BoldFont = Orbitron-ExtraBold.ttf,
+	ItalicFont = Orbitron-Bold.ttf,
 ]
 
-\RpgThemeCreateFamily{\jura}{Jura}
+\RpgThemeCreateFamily{\jura}{Jura-Regular.ttf}
 [
-	Path=\__scifi_ThemeDir/fonts/,
-	UprightFont = *-Regular,
-	BoldFont= *-Bold,
+	BoldFont = Jura-Bold.ttf,
 	AutoFakeSlant=0.2,
-	%% Jura's own small caps only cover some letters, so borrow Fira Sans' (weights chosen to match Jura's)
+	%% Jura's own small caps only cover some letters, so borrow Fira Sans' (weights chosen to match Jura's), from TeX
+	%% Live's fira package
 	SmallCapsFont = FiraSans-Light.otf,
 	SmallCapsFeatures = {Letters=SmallCaps},
 	BoldFeatures = {SmallCapsFont = FiraSans-Medium.otf, SmallCapsFeatures = {Letters=SmallCaps}},

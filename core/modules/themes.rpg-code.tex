@@ -92,9 +92,9 @@
 										preamble.~A~theme~set~in~the~body~must~first~be~set~in~the~preamble,~or~
 										declared~there~with~\iow_char:N\\RpgDeclareTheme{#1},~so~that~the~packages~it~
 										needs~are~loaded.~Continuing~will~load~the~theme~regardless.}
-\msg_new:nnn { rpg } { theme-missing }	{The~theme~'#1'~was~not~found.~rpgtex~looked~for~#1/#1.rpg.tex~in~the~theme~
-										path~(#2),~in~its~own~themes~folder,~beside~the~document~and~in~the~TeX~trees;~
-										and~for~a~file~called~'#1'.}
+\msg_new:nnn { rpg } { theme-missing }	{The~theme~'#1'~was~not~found.~rpgtex~looked~for~themes/#1/#1.rpg.tex~and~
+										#1/#1.rpg.tex,~beside~the~document~and~in~the~TeX~trees;~in~the~theme~path~
+										('#2');~and~for~a~file~called~'#1'.}
 \msg_new:nnn { rpg } { declare-in-body } {Theme~pre-declaration~(#1)~must~occur~in~the~preamble,~not~document~body.}
 \msg_new:nnn { rpg } { theme-no-body }	{The~theme~'#1'~has~no~\iow_char:N\\RpgThemeBody~in~its~entry~file,~
 										so~declaring~it~read~all~of~it,~and~set~it~in~the~preamble.~Mark~where~its~
@@ -134,9 +134,9 @@
 		}
 	}
 }
-%% Reads a theme's entry file, found by name: <name>/<name>.rpg.tex in the theme path; in rpgtex's own themes folder,
-%% so that its themes always match the core; anywhere TeX searches (beside the document, then in the TeX trees); or,
-%% failing those, the argument as the path of the file itself
+%% Reads a theme's entry file, found by name: <name>/<name>.rpg.tex in the theme path, if one is set; rpgtex's own
+%% themes/<name>/<name>.rpg.tex, then any <name>/<name>.rpg.tex, beside the document or in the TeX trees; or, failing
+%% those, the argument as the path of the file itself
 %% Arguments: #1 the theme's name, or the path to its entry file
 \cs_new_protected:Npn \__rpg_loadThemeFile:n #1
 {
@@ -169,16 +169,20 @@
 
 \tl_new:N \__rpg_themeFile
 
-%% Finds a theme's entry file, trying each place in turn. Found by TeX's search, the path kept is the relative
-%% <name>/<name>.rpg.tex (XeTeX cannot tell where the search found it), so the theme's own files are found by the same
-%% search, as a package's are
+\clist_new:N \__rpg_themePlaces
+
+%% Finds a theme's entry file, trying each place in turn. Found by TeX's search, the path kept is relative (XeTeX cannot
+%% tell where the search found it), so the theme's own files are found by the same search, as a package's are. A file
+%% found with no folder in its path is given ./, so that \CurrentFilePath is never empty while it is read
 %% Arguments: #1 the theme's name, or the path to its entry file; #2 the variable to keep the path in (empty if none)
 \cs_new_protected:Npn \__rpg_themeFind:nN #1#2
 {
 	\tl_clear:N #2
-	\clist_map_inline:nn
-		{ \__rpg_ThemePath/#1/#1.rpg.tex, \RpgPackagePath/themes/#1/#1.rpg.tex, #1/#1.rpg.tex, #1 }
+	\clist_set:Nn \__rpg_themePlaces { themes/#1/#1.rpg.tex, #1/#1.rpg.tex, #1 }
+	\tl_if_empty:NF \__rpg_ThemePath { \clist_put_left:Nn \__rpg_themePlaces { \__rpg_ThemePath/#1/#1.rpg.tex } }
+	\clist_map_inline:Nn \__rpg_themePlaces
 		{ \file_get_full_name:nNT {##1} #2 { \clist_map_break: } }
+	\tl_if_empty:NF #2 { \tl_if_in:NnF #2 { / } { \tl_put_left:Nn #2 { ./ } } }
 }
 
 % \end{noindent}

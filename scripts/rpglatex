@@ -106,47 +106,12 @@ def argprint(args,message):
 	if not args.quiet: print(message)
 	
 
-###Replaces the need for the manual configuration step by auto-injecting the package directory into document
-def locatePackageDirectory():
-	package_name = "rpgtex.sty"
-	command = ['kpsewhich',"-subdir=rpgtex", package_name]
-	try:
-		result = subprocess.run(
-            command,
-            capture_output=True,
-            text=True,
-            check=False  # Do not raise an exception if kpsewhich returns non-zero (i.e., not found)
-        )
-		# The path is the last line of stdout which ends with the package name: some tools print warnings first
-		# (MiKTeX does when run with elevated privileges)
-		lines = [line.strip() for line in result.stdout.splitlines() if line.strip().endswith(package_name)]
-		full_path = lines[-1].replace("\\", "/") if lines else ""
-		if result.returncode == 0 and full_path:
-
-			# 3. Extract the directory path
-			return f" \\def\\RpgPackagePath{{{os.path.dirname(full_path)}}}"
-		else:
-			print(f"   Error: Package '{package_name}' not found by kpsewhich")
-			print(f"   Running without auto-injection. You may see error messages.")
-			return None
-	except FileNotFoundError:
-		print("\n--- ERROR --- The 'kpsewhich' command was not found.")
-		print("Please ensure TeX Live or MiKTeX is installed and configured in your system's PATH.")
-		sys.exit(1)
-	except Exception as e:
-		print(f"An unexpected error occurred: {e}")
-		sys.exit(1)
-
 def code_injection(args):
 	
     additional_code = ""
     if args.print:
         additional_code = f"\\def\\RpgCMD{{bg=print}}"
 	#other code
-
-    packageDir =  locatePackageDirectory()
-    if packageDir is not None:
-        additional_code += packageDir
 
     #then insert the desired code
     additional_code += f" \\input"

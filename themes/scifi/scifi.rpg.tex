@@ -1,13 +1,6 @@
 %% The scifi theme's entry point, read by \RpgSetTheme{scifi}: not a document, so it can't be compiled on its own
 %% Theme files are input relative to \CurrentFilePath (the folder of the file being read), so the theme works wherever
-%% it is installed. The fonts and footer images are used later, when \CurrentFilePath no longer points here, so the folder is kept
-%% in \__scifi_ThemeDir for them.
-\ExplSyntaxOn
-% \begin{noindent}
-\tl_gclear_new:N \__scifi_ThemeDir
-\tl_gset:Ne \__scifi_ThemeDir { \CurrentFilePath }
-% \end{noindent}
-\ExplSyntaxOff
+%% it is installed
 
 \RpgSetTheme{default}
 %% adjustbox: the title page's \maxsizebox

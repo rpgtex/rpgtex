@@ -1,5 +1,6 @@
-## Compiles tests/smoke.tex with each theme on a fresh TeX installation, to check that rpgtex installs
-## and configures itself as the documentation describes. Each run uploads the logs and PDFs as an artifact.
+## Installs rpgtex from its .tds.zip on a fresh TeX installation, as the documentation tells users to, and compiles
+## tests/smoke.tex with each theme. The checkout itself is in no TeX tree, so everything must come from the
+## installed copy, which the last step checks. Each run uploads the logs and PDFs as an artifact.
 ##
 ## Run by hand from the Actions tab. To run it on every push to main as well, add:
 ##   push:
@@ -19,16 +20,31 @@ jobs:
       matrix:
         theme: [default, dnd, scifi]
     steps:
+      ## The zip script needs git (to list the tracked files) and python3; install them first if the TeX Live image
+      ## lacks them, so that the checkout below is a real git repository
+      - name: Install git and python3
+        run: |
+          if ! command -v git >/dev/null || ! command -v python3 >/dev/null; then
+            apt-get update && apt-get install -y git python3
+          fi
+
       - uses: actions/checkout@v4
         with:
           path: rpgtex
 
-      ## The 'symbolic link' installation from the documentation
-      - name: Install rpgtex into TEXMFHOME
+      - name: Build the .tds.zip
+        working-directory: rpgtex
         run: |
-          mkdir -p "$(kpsewhich -var-value TEXMFHOME)/tex/latex"
-          ln -s "$GITHUB_WORKSPACE/rpgtex" "$(kpsewhich -var-value TEXMFHOME)/tex/latex/rpgtex"
-          kpsewhich rpgtex.sty
+          git config --global --add safe.directory "$GITHUB_WORKSPACE/rpgtex"
+          python3 scripts/make-tds-zip dist/rpgtex.tds.zip
+
+      ## Unzipped into TEXMFHOME, which TeX searches without a file database
+      - name: Install into TEXMFHOME
+        run: |
+          home="$(kpsewhich -var-value TEXMFHOME)"
+          mkdir -p "$home"
+          python3 -c "import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])" rpgtex/dist/rpgtex.tds.zip "$home"
+          kpsewhich rpgtex.sty GilliusRpg-Regular.otf Orbitron-Bold.ttf
 
       - name: Compile the smoke test
         working-directory: rpgtex/tests
@@ -37,16 +53,12 @@ jobs:
             xelatex -interaction=nonstopmode -halt-on-error -jobname="smoke-${{ matrix.theme }}" "\def\RpgCMD{theme=${{ matrix.theme }}}\input{smoke}"
           done
 
-      ## No rpg-config.cfg exists in a fresh checkout, so the path must have been found automatically,
-      ## and must be exactly the installation directory. TeX wraps long log lines, so they are joined first
-      - name: Check that rpgtex configured itself with kpsewhich
+      ## The theme must have been read from TEXMFHOME, not the checkout. TeX wraps long log lines, so they are joined
+      - name: Check that the installed copy was used
         working-directory: rpgtex/tests
         run: |
-          found=$(tr -d '\r\n' < "smoke-${{ matrix.theme }}.log" | grep -o 'located via kpsewhich: [^()]*' | sed 's/^located via kpsewhich: //; s/[[:space:]]*$//')
-          expected="$(kpsewhich -var-value TEXMFHOME)/tex/latex/rpgtex"
-          echo "RpgPackagePath: $found"
-          echo "Expected:       $expected"
-          [ "$found" = "$expected" ]
+          home="$(kpsewhich -var-value TEXMFHOME)"
+          tr -d '\r\n' < "smoke-${{ matrix.theme }}.log" | grep -q "$home/tex/latex/rpgtex/themes/${{ matrix.theme }}/${{ matrix.theme }}.rpg.tex"
 
       - name: Upload the logs and PDF
         if: always()
@@ -68,10 +80,9 @@ jobs:
       run:
         shell: pwsh
     steps:
-      ## Check out into a TDS-style tree, which is registered with MiKTeX as a root directory below
       - uses: actions/checkout@v4
         with:
-          path: texmf/tex/latex/rpgtex
+          path: rpgtex
 
       ## NOTE: the MiKTeX commands below are untested, and may need adjusting on the first run
       - name: Install MiKTeX
@@ -79,38 +90,38 @@ jobs:
           choco install miktex --no-progress -y
           "C:\Program Files\MiKTeX\miktex\bin\x64" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
 
-      ## Install missing packages without asking, then follow the Windows instructions in the documentation:
-      ## register the folder containing rpgtex as a root directory, and refresh the file name database
-      - name: Configure MiKTeX
+      - name: Build the .tds.zip
+        working-directory: rpgtex
+        run: python scripts/make-tds-zip dist/rpgtex.tds.zip
+
+      ## Install missing packages without asking, then follow the Windows instructions in the documentation: unzip into
+      ## a folder, register it with MiKTeX as a root directory, and refresh the file name database
+      - name: Install and configure MiKTeX
         run: |
+          Expand-Archive -Path rpgtex/dist/rpgtex.tds.zip -DestinationPath "$env:GITHUB_WORKSPACE\texmf"
           initexmf --admin --set-config-value=[MPM]AutoInstall=1
           initexmf --set-config-value=[MPM]AutoInstall=1
           miktex --admin packages update-package-database
           initexmf --admin --register-root="$env:GITHUB_WORKSPACE\texmf"
           initexmf --admin --update-fndb
-          kpsewhich rpgtex.sty
+          kpsewhich rpgtex.sty GilliusRpg-Regular.otf Orbitron-Bold.ttf
 
       - name: Compile the smoke test
-        working-directory: texmf/tex/latex/rpgtex/tests
+        working-directory: rpgtex/tests
         run: |
           foreach ($pass in 1, 2) {
             xelatex -interaction=nonstopmode -halt-on-error -jobname="smoke-${{ matrix.theme }}" "\def\RpgCMD{theme=${{ matrix.theme }}}\input{smoke}"
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
 
-      ## The path must have been found automatically, and must be exactly the installation directory
-      ## (MiKTeX's kpsewhich prints a warning before the path when run with elevated privileges, as it is here).
-      ## TeX wraps long log lines, so they are joined first
-      - name: Check that rpgtex configured itself with kpsewhich
-        working-directory: texmf/tex/latex/rpgtex/tests
+      ## The theme must have been read from the registered root, not the checkout. TeX wraps long log lines, and
+      ## MiKTeX may write either slash, so both are normalised first
+      - name: Check that the installed copy was used
+        working-directory: rpgtex/tests
         run: |
-          $log = (Get-Content -Raw "smoke-${{ matrix.theme }}.log") -replace "`r?`n", ""
-          if ($log -notmatch 'located via kpsewhich: ([^()]*)') { Write-Error "rpgtex did not configure itself with kpsewhich"; exit 1 }
-          $found = $Matches[1].Trim()
-          $expected = "$env:GITHUB_WORKSPACE/texmf/tex/latex/rpgtex" -replace '\\', '/'
-          "RpgPackagePath: $found"
-          "Expected:       $expected"
-          if ($found -ne $expected) { Write-Error "RpgPackagePath is not the installation directory"; exit 1 }
+          $log = ((Get-Content -Raw "smoke-${{ matrix.theme }}.log") -replace "`r?`n", "") -replace '\\', '/'
+          $expected = ("$env:GITHUB_WORKSPACE/texmf/tex/latex/rpgtex/themes/${{ matrix.theme }}/${{ matrix.theme }}.rpg.tex") -replace '\\', '/'
+          if (-not $log.Contains($expected)) { Write-Error "The theme was not read from the installed copy"; exit 1 }
 
       - name: Upload the logs and PDF
         if: always()
@@ -118,5 +129,5 @@ jobs:
         with:
           name: miktex-${{ matrix.theme }}
           path: |
-            texmf/tex/latex/rpgtex/tests/*.log
-            texmf/tex/latex/rpgtex/tests/*.pdf
+            rpgtex/tests/*.log
+            rpgtex/tests/*.pdf
