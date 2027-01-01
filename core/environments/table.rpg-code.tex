@@ -66,6 +66,7 @@
 \tl_new:N	\__rpg_tablePreamble		%% the column specification, with the style column added to each column
 \bool_new:N	\__rpg_tableColMarked		%% whether the column being read has had its style added (before its first >)
 \bool_new:N	\__rpg_TableCellSeen		%% whether a cell has begun since the last row boundary
+\bool_new:N	\__rpg_tableOwnRows		%% true between an RpgTable's rows; false in its cells and nested tables
 \cs_gset_eq:NN \currentRpgRowStyle \relax	%% the style of the current row (see \RpgRowStyle)
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -206,14 +207,14 @@
 %% end of each row, by a hook on TeX's \everycr (which runs after each row, and after the preamble). A row boundary
 %% with no cell since the last one is the start of the table (or of one of tabularx's trial runs), so the hook sets the
 %% header style there, rather than the table placing \RpgRowStyle in its first cell (which a \multicolumn must begin)
-%% The hook is added to the primitive \everycr, after colortbl's: colortbl's own \everycr token list is cleared by
-%% \ialign as each table begins. colortbl clears the primitive in each cell, so a table nested in a cell does not add
-%% to its container's hook (but its rows change the global state, which \__rpg_tableRowStylesEnd: restores)
+%% How the hook is added depends on the version of array (see \__rpg_tableRowHookAdd:). A table nested in a cell does
+%% not run its container's hook (but its rows change the global state, which \__rpg_tableRowStylesEnd: restores)
 \cs_new_protected:Npn \__rpg_tableRowStyles:
 {
 	\cs_set_eq:NN \__rpg_tableOuterStyle \currentRpgRowStyle	%% the style of a containing table's row
 	\bool_gset_false:N \__rpg_TableCellSeen
-	\tex_everycr:D \exp_after:wN { \tex_the:D \tex_everycr:D \tex_noalign:D { \__rpg_tableRowEnd: } }
+	\bool_set_true:N \__rpg_tableOwnRows
+	\__rpg_tableRowHookAdd:
 	%% a \multicolumn replaces its columns' templates, so it is given the style column itself (unless a table which
 	%% contains this one has done so already)
 	\cs_if_eq:NNF \multicolumn \__rpg_tableMulticolumn:nn
@@ -234,6 +235,7 @@
 %% The start of a cell in a column marked with ^: records that the row has begun, and applies its style
 \cs_new_protected:Npn \__rpg_tableCellStart:
 {
+	\bool_set_false:N \__rpg_tableOwnRows
 	\bool_gset_true:N \__rpg_TableCellSeen
 	\currentRpgRowStyle
 }
@@ -358,5 +360,20 @@
 		\exp_not:n {#3} \exp_not:N \q_stop
 	}
 }
+%% Adds the row boundary code to the table about to begin. From array 2.7 (2026), array sets \everycr itself as each
+%% table begins, and runs the hook tbl/row/init at each row boundary instead, as colortbl now uses: the code is added
+%% to it once, and acts only between an RpgTable's own rows. Before, the code is added to the primitive \everycr, after
+%% colortbl's (colortbl's own \everycr token list is cleared by \ialign as each table begins, and colortbl clears the
+%% primitive in each cell)
+\IfPackageAtLeastTF {array} {2026/02/24}
+{
+	\AddToHook {tbl/row/init} [rpgtex] { \bool_if:NT \__rpg_tableOwnRows { \__rpg_tableRowEnd: } }
+	\cs_new_protected:Npn \__rpg_tableRowHookAdd: { }
+}
+{
+	\cs_new_protected:Npn \__rpg_tableRowHookAdd:
+		{ \tex_everycr:D \exp_after:wN { \tex_the:D \tex_everycr:D \tex_noalign:D { \__rpg_tableRowEnd: } } }
+}
+
 % \end{noindent}
 \ExplSyntaxOff

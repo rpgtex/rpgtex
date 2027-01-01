@@ -133,6 +133,24 @@
 	seven & eight\SmokeCheck{\SmokeRowStyled}{plain} & nine
 \end{RpgTable}
 
+%% Row styles around nested tables: a table in a cell has its own rows, and leaves its container's row styles as they
+%% were (array 2.7 and later run the row hook for every table, nested ones included)
+\begin{RpgTable}{lX}
+	Head\SmokeCheck{\SmokeRowStyled}{styled} & Head
+	\\
+	one & \begin{tabular}{l} a \\ b \end{tabular}\SmokeCheck{\SmokeRowStyled}{plain}
+	\\
+	two\SmokeCheck{\SmokeRowStyled}{plain} & three
+	\\
+	\RpgRowStyle{\itshape}four & \begin{RpgTable}{ll}
+		Inner\SmokeCheck{\SmokeRowStyled}{styled} & Head
+		\\
+		five\SmokeCheck{\SmokeRowStyled}{plain} & six
+	\end{RpgTable}\SmokeCheck{\SmokeRowStyled}{styled}
+	\\
+	seven\SmokeCheck{\SmokeRowStyled}{plain} & eight
+\end{RpgTable}
+
 \section{Rule Environments}
 
 \begin{RpgItem}{An Item}[description={A test item}]

@@ -140,6 +140,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 * The default theme's sans-serif text (the titles and headers of tables, the titles of tips and sidebars, and statblock sections) uses its own family, `\lrsans` (Latin Modern Sans, as before), rather than `\sffamily`, so that it follows the script
 
 ### Bugfixes
+* `RpgTable`'s row styles (the header row, and `\RpgRowStyle`) work with TeX Live 2026 again: its `array` (v2.7) sets `\everycr` as each table begins, which removed the hook that ends each row's style, so headers were left plain and styles ran on into the next rows and tables. With `array` 2.7 or later, rpgtex uses `array`'s own row hook (`tbl/row/init`), as `colortbl` now does
 * In a one-column document, and on the contents page (which is always set in one column), chapter headings sat about 15pt lower than in a two-column document: they now sit at the same height
 * The dnd theme loads under pdfLaTeX: it asked for space characters an 8-bit engine cannot make
 * A save whose `custom-target` ended with a full stop (`within 30 ft.`) printed two (`30 ft.. Failure:`)
