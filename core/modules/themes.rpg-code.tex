@@ -4,10 +4,10 @@
 
 
 %% The function used to switch themes. Immediately loads in the new overloads, overloading any previous definitions
-%% A theme's .cfg is always read in normal (not expl3) syntax, wherever \RpgSetTheme is called from, and expl3 syntax
-%% is left off afterwards
+%% A theme's entry file is always read in normal (not expl3) syntax, wherever \RpgSetTheme is called from, and expl3
+%% syntax is left off afterwards
 %% In the body, only themes named in the preamble may be set, since only the preamble can load their packages
-%% Arguments:	#1 The theme's name, or the path to its .cfg
+%% Arguments:	#1 The theme's name, or the path to its entry file
 \NewDocumentCommand\RpgSetTheme { m }
 {
 	\bool_if:NTF \__rpg_ThemeScan
@@ -53,7 +53,7 @@
 %% numbered and description lists lose the theme's settings (each \setlist replaces the last for its list, so an empty
 %% one clears them; bulleted lists keep the core's); \tableofcontents is the class's again, in multitoc's two columns.
 %% Commands and colors a theme defines are not undone (nothing records them), but the next theme overrides those it sets
-%% default.cfg calls this, so that every theme (each of which builds on default) starts afresh
+%% default.rpg.tex calls this, so that every theme (each of which builds on default) starts afresh
 \NewDocumentCommand\RpgThemeReset{}
 {
 	\RpgStringReset
@@ -73,7 +73,8 @@
 	\tl_set:Nn \__rpg_ThemePath {#1}
 }
 
-%% Ends a .cfg's preamble part, which is all \RpgDeclareTheme reads; what comes before it must be safe to read twice
+%% Ends an entry file's preamble part, which is all \RpgDeclareTheme reads; what comes before it must be safe to read
+%% twice
 \cs_new_protected:Npn \RpgThemeBody
 {
 	\int_compare:nNnT { \__rpg_ThemeDepth } = { 1 } { \bool_gset_true:N \__rpg_ThemeBodyFound }
@@ -91,11 +92,13 @@
 										preamble.~A~theme~set~in~the~body~must~first~be~set~in~the~preamble,~or~
 										declared~there~with~\iow_char:N\\RpgDeclareTheme{#1},~so~that~the~packages~it~
 										needs~are~loaded.~Continuing~will~load~the~theme~regardless.}
-\msg_new:nnn { rpg } { theme_missing } {Could~not~locate~theme~#1~directly,~and~is~not~on~theme~path(#2)}
+\msg_new:nnn { rpg } { theme-missing }	{The~theme~'#1'~was~not~found.~rpgtex~looked~for~#1/#1.rpg.tex~in~the~theme~
+										path~(#2),~in~its~own~themes~folder,~beside~the~document~and~in~the~TeX~trees;~
+										and~for~a~file~called~'#1'.}
 \msg_new:nnn { rpg } { declare-in-body } {Theme~pre-declaration~(#1)~must~occur~in~the~preamble,~not~document~body.}
-\msg_new:nnn { rpg } { theme-no-body }	{The~theme~'#1'~has~no~\iow_char:N\\RpgThemeBody~in~its~.cfg,~so~declaring~it~
-										read~all~of~it,~and~set~it~in~the~preamble.~Mark~where~its~preamble~part~ends~
-										with~\iow_char:N\\RpgThemeBody.}
+\msg_new:nnn { rpg } { theme-no-body }	{The~theme~'#1'~has~no~\iow_char:N\\RpgThemeBody~in~its~entry~file,~
+										so~declaring~it~read~all~of~it,~and~set~it~in~the~preamble.~Mark~where~its~
+										preamble~part~ends~with~\iow_char:N\\RpgThemeBody.}
 
 \int_new:N \__rpg_ThemeDepth	%% the number of theme files being read: above 0, \RpgSetTheme is called by a theme
 
@@ -131,34 +134,19 @@
 		}
 	}
 }
-\cs_new_protected:Npn \__rpg_loadThemeFile:n#1
+%% Reads a theme's entry file, found by name: <name>/<name>.rpg.tex in the theme path; in rpgtex's own themes folder,
+%% so that its themes always match the core; anywhere TeX searches (beside the document, then in the TeX trees); or,
+%% failing those, the argument as the path of the file itself
+%% Arguments: #1 the theme's name, or the path to its entry file
+\cs_new_protected:Npn \__rpg_loadThemeFile:n #1
 {
-	%%%first try looking in the package themes
-	\def\temp@themePath{\__rpg_ThemePath/#1/#1.cfg}
-	\file_if_exist:nTF \temp@themePath
-	{
-		\ExplSyntaxOff
-		\input{\tl_use:N \temp@themePath}
-	}
-	{
-		%%% Then try looking in my *original* path
-		\file_if_exist:nTF{\RpgPackagePath/themes/#1/#1.cfg}
+	\__rpg_themeFind:nN {#1} \__rpg_themeFile
+	\tl_if_empty:NTF \__rpg_themeFile
+		{ \msg_error:nnee { rpg } { theme-missing } {#1} { \__rpg_ThemePath } }
 		{
 			\ExplSyntaxOff
-			\input{\RpgPackagePath/themes/#1/#1.cfg}
+			\exp_args:NV \input \__rpg_themeFile
 		}
-		{
-			%%%if not found then try reading it as a direct reference
-			\file_if_exist:nTF{#1}
-			{
-				\ExplSyntaxOff
-				\input{#1}
-			}
-			{
-				\msg_error:nnxx { rpg } { theme_missing } { #1 } { \temp@themePath }
-			}
-		}
-	}
 }
 
 \cs_new_protected:Npn\__rpg_declareTheme:n#1
@@ -175,6 +163,22 @@
 		\bool_gset_false:N \__rpg_ThemeScan
 		\bool_if:NF \__rpg_ThemeBodyFound { \msg_warning:nnn { rpg } { theme-no-body } {#1} }
 	}
+}
+
+%% Helpers
+
+\tl_new:N \__rpg_themeFile
+
+%% Finds a theme's entry file, trying each place in turn. Found by TeX's search, the path kept is the relative
+%% <name>/<name>.rpg.tex (XeTeX cannot tell where the search found it), so the theme's own files are found by the same
+%% search, as a package's are
+%% Arguments: #1 the theme's name, or the path to its entry file; #2 the variable to keep the path in (empty if none)
+\cs_new_protected:Npn \__rpg_themeFind:nN #1#2
+{
+	\tl_clear:N #2
+	\clist_map_inline:nn
+		{ \__rpg_ThemePath/#1/#1.rpg.tex, \RpgPackagePath/themes/#1/#1.rpg.tex, #1/#1.rpg.tex, #1 }
+		{ \file_get_full_name:nNT {##1} #2 { \clist_map_break: } }
 }
 
 % \end{noindent}
