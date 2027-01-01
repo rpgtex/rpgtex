@@ -32,13 +32,13 @@
 }
 
 %% Outputs a string. Expandable, so that strings can be title-cased, used in bookmarks, and so on
+%% (Not \cs_if_exist_use:cF: from 2026, under LuaTeX it breaks when case-changed, as by \MakeUppercase)
 %% Arguments:	#1 The key of the string, followed by the string's own arguments (\RpgString{damage}{7 (1d8)}{fire})
 \cs_new:Npn \RpgString #1
 {
-	\cs_if_exist_use:cF {__rpg_String_\tl_to_str:n {#1}}
-	{
-		\msg_expandable_error:nnn {rpg} {string-use-undeclared} {#1}
-	}
+	\cs_if_exist:cTF {__rpg_String_\tl_to_str:n {#1}}
+		{ \use:c {__rpg_String_\tl_to_str:n {#1}} }
+		{ \msg_expandable_error:nnn {rpg} {string-use-undeclared} {#1} }
 }
 
 %% Replaces RpgString with RpgStringCard for the duration of the current group
@@ -52,10 +52,9 @@
 %% Card versions are guaranteed to exist if the baseline string does, as they're co-created
 \cs_new:Npn \RpgStringCard #1
 {
-	\cs_if_exist_use:cF {__rpg_String_\tl_to_str:n {#1}/__card}
-	{
-		\msg_expandable_error:nnn {rpg} {string-use-undeclared} {#1}
-	}
+	\cs_if_exist:cTF {__rpg_String_\tl_to_str:n {#1}/__card}
+		{ \use:c {__rpg_String_\tl_to_str:n {#1}/__card} }
+		{ \msg_expandable_error:nnn {rpg} {string-use-undeclared} {#1} }
 }
 
 %% Sets a string in a language: stored, and applied straight away if the language is in use (see languages)

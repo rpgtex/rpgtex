@@ -1,5 +1,5 @@
 ## Installs rpgtex from its .tds.zip on a fresh TeX installation, as the documentation tells users to, and compiles
-## tests/smoke.tex with each theme. The checkout itself is in no TeX tree, so everything must come from the
+## tests/smoke.tex with each theme (on TeX Live, with both XeLaTeX and LuaLaTeX). The checkout itself is in no TeX tree, so everything must come from the
 ## installed copy, which the last step checks. Each run uploads the logs and PDFs as an artifact.
 ##
 ## Run by hand from the Actions tab. To run it on every push to main as well, add:
@@ -12,13 +12,14 @@ on:
 
 jobs:
   texlive:
-    name: TeX Live (Linux) - ${{ matrix.theme }}
+    name: TeX Live (Linux) - ${{ matrix.theme }} (${{ matrix.engine }})
     runs-on: ubuntu-latest
     container: texlive/texlive:latest
     strategy:
       fail-fast: false
       matrix:
         theme: [default, dnd, scifi]
+        engine: [xelatex, lualatex]
     steps:
       ## The zip script needs git (to list the tracked files) and python3; install them first if the TeX Live image
       ## lacks them, so that the checkout below is a real git repository
@@ -50,7 +51,7 @@ jobs:
         working-directory: rpgtex/tests
         run: |
           for pass in 1 2; do
-            xelatex -interaction=nonstopmode -halt-on-error -jobname="smoke-${{ matrix.theme }}" "\def\RpgCMD{theme=${{ matrix.theme }}}\input{smoke}"
+            ${{ matrix.engine }} -interaction=nonstopmode -halt-on-error -jobname="smoke-${{ matrix.theme }}" "\def\RpgCMD{theme=${{ matrix.theme }}}\input{smoke}"
           done
 
       ## The theme must have been read from TEXMFHOME, not the checkout. TeX wraps long log lines, so they are joined
@@ -64,7 +65,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: texlive-${{ matrix.theme }}
+          name: texlive-${{ matrix.theme }}-${{ matrix.engine }}
           path: |
             rpgtex/tests/*.log
             rpgtex/tests/*.pdf
@@ -84,7 +85,6 @@ jobs:
         with:
           path: rpgtex
 
-      ## NOTE: the MiKTeX commands below are untested, and may need adjusting on the first run
       - name: Install MiKTeX
         run: |
           choco install miktex --no-progress -y
