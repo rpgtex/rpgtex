@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 * dnd spell cards head their upcasting paragraph `Upcasting`, rather than `Using a Higher-Level Spell Slot`, and leave out the list of classes
 
 ### Breaking Changes
+* rpgtex needs LaTeX 2023-11-01 or later (TeX Live 2023 with its final updates, or newer), which brought the `e`-type expl3 functions it uses; older releases fail with hundreds of errors. This was always the case, but rpgtex now says so, with `\NeedsTeXFormat`, and the compile tests check TeX Live 2023 as well as the latest
 * rpgtex no longer locates its own folder: everything it reads (its code, themes, strings, images and fonts) is found by TeX's search. `\RpgPackagePath`, `core/rpg-config.cfg` and `scripts/configure-rpgtex` are removed, `rpglatex` no longer passes the path in, and the `themepath` option is empty by default
 * The themes' fonts are in a folder of their own at the top of rpgtex, `fonts/`, and are loaded by file name, with no `Path`, as other packages' fonts are: XeTeX and LuaTeX look for fonts only in the TeX trees' `fonts/` folders. The `.tds.zip` installs them there. A clone of the repository needs two links: the repository to `TEXMFHOME/tex/latex/rpgtex`, and its `fonts/` to `TEXMFHOME/fonts/opentype/rpgtex`. The Overleaf bundle adds its `fonts/` to the font search in its `latexmkrc`
 * The scifi theme's Fira Sans (Light and Medium, the small capitals of `\jura`) is no longer bundled: the files were the same as those in TeX Live's `fira` package, which is now needed

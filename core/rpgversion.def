@@ -1,4 +1,7 @@
-%% The version and release date of rpgtex, shared by rpgtex.sty and every class.
+%% The version and release date of rpgtex, and the LaTeX release it needs, shared by rpgtex.sty and every class.
 %% To release a new version, change these two lines (and add a heading to docs/CHANGELOG.md).
 \def\RpgVersion{1.2.0}
 \def\RpgDate{2026/12/10}
+%% The oldest LaTeX rpgtex works with: its 2023-11-01 release brought expl3's e-type variants. Tested in CI (TeX
+%% Live 2023); raising it is a breaking change
+\NeedsTeXFormat{LaTeX2e}[2023-11-01]
