@@ -3,12 +3,15 @@
 ## LuaLaTeX, and on MiKTeX with XeLaTeX. The checkout itself is in no TeX tree, so everything must come from the
 ## installed copy, which a later step checks. Each run uploads the logs and PDFs as an artifact.
 ##
-## Run by hand from the Actions tab. To run it on every push to main as well, add:
-##   push:
-##     branches: [main]
+## Runs on every push to dev (including merges into it), on every pull request into main (testing the result of the
+## merge, before it is made), and by hand from the Actions tab for any other branch.
 name: Compile tests
 
 on:
+  push:
+    branches: [dev]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 jobs:
