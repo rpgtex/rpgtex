@@ -40,29 +40,26 @@ kept in the file named alongside it.
 
 Fonts
 
-  themes/scifi/fonts/Orbitron-*
+  fonts/GilliusRpg-*
+      GilliusRpg, built by scripts/make-gilliusrpg from Gillius ADF No2 (Hirwen
+      Harendal, Arkandis Digital Foundry; GNU GPL 2 or later, with the font
+      exception), Lato (Lukasz Dziedzic, tyPoland; SIL Open Font License 1.1)
+      and EB Garamond (The EB Garamond Project Authors; SIL Open Font License
+      1.1) -- see GilliusRpg-LICENSE.txt
+
+  fonts/Orbitron-*
       Orbitron, Matt McInerney / The Orbitron Project Authors
       SIL Open Font License 1.1 -- see Orbitron-LICENSE.txt
 
-  themes/scifi/fonts/Jura-*
+  fonts/Jura-*
       Jura, The Jura Project Authors
       SIL Open Font License 1.1 -- see Jura-LICENSE.txt
 
-  themes/scifi/fonts/FiraSans-*
-      Fira Sans, The Mozilla Foundation and Telefonica S.A.
-      SIL Open Font License 1.1 -- see FiraSans-LICENSE.txt
-
-  themes/scifi/fonts/GalaxyEdge.ttf
+  fonts/GalaxyEdge.ttf
       Edge of the Galaxy, SonicFontsHD
       CC0 1.0 (public domain) -- see GalaxyEdge-LICENSE.txt
 
 Images
-
-  themes/dnd/img/paper.jpg, footerscroll.*
-      Included in good faith from the original work (Evan Bergeron's D&D 5e
-      LaTeX Template, https://github.com/rpgtex/DND-5e-LaTeX-Template), which
-      credits the background to Lost and Taken (https://lostandtaken.com/).
-      See themes/dnd/img/ATTRIBUTION.txt.
 
   docs/img/typewriter.jpg
       "Keyboard, Typewriter, Antiquity" by bjoern-hiekel, Pixabay Content License

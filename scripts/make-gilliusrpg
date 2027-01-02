@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-## Builds GilliusRpg, the sans-serif family of the dnd theme, into themes/dnd/fonts/:
+## Builds GilliusRpg, the sans-serif family of the dnd theme, into rpgtex's fonts/ folder:
 ##   GilliusRpg-Regular.otf, GilliusRpg-Italic.otf		Gillius ADF No2, with the letters it lacks added
 ##   GilliusRpg-Bold.ttf, GilliusRpg-BoldItalic.ttf	Lato Heavy, scaled to sit with Gillius
 ##   GilliusRpg-SmallCaps.otf						EB Garamond, whose small caps the family uses (Gillius has none)
@@ -16,7 +16,7 @@
 ##   - the bold is Lato Heavy, scaled by 95% so that its capitals match Gillius's, and cut down to the characters of the
 ##     regular faces. Lato's Cyrillic and Greek are left out: in those scripts the theme falls back to another family.
 ##   - the small caps are EB Garamond's (as the theme used before), cut down in the same way. It is bundled so that
-##     every face of the family is in the theme's folder: fontspec looks for all of a family's faces in its Path.
+##     the family is complete in one place, whatever the user has installed.
 ## The four main faces share the family name GilliusRpg, so they are paired as regular, italic, bold and bold italic.
 ##
 ## Lato's Reserved Font Name means that no modified version of it may be called Lato, and the family is renamed in any
@@ -27,7 +27,7 @@
 ## The sources are read from TeX Live (the gillius, lato and ebgaramond packages, found with kpsewhich). Requires
 ## fontTools (pip install fonttools).
 ##
-## Usage:    scripts/make-gilliusrpg [output folder]      (default: themes/dnd/fonts)
+## Usage:    scripts/make-gilliusrpg [output folder]      (default: fonts)
 import math
 import os
 import subprocess
@@ -79,7 +79,7 @@ def find(name):
 
 def main():
 	here = os.path.dirname(os.path.abspath(__file__))
-	out = os.path.normpath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(here, '..', 'themes', 'dnd', 'fonts'))
+	out = os.path.normpath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(here, '..', 'fonts'))
 	os.makedirs(out, exist_ok=True)
 
 	regulars = {}

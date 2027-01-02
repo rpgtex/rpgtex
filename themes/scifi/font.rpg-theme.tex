@@ -1,0 +1,130 @@
+%%Set the D&D specific fonts
+\ExplSyntaxOn
+% \begin{noindent}
+
+
+%% The theme's own fonts are in rpgtex's fonts folder, found by their file names. Each family is named by its upright
+%% face's file, so that fontspec looks every face up as a file, not a system font
+\RpgThemeCreateFamily{\galaxy}{GalaxyEdge.ttf}
+
+\RpgThemeCreateFamily{\scifi}{Orbitron-Bold.ttf}
+[
+	BoldFont = Orbitron-ExtraBold.ttf,
+	ItalicFont = Orbitron-Bold.ttf,
+]
+
+\RpgThemeCreateFamily{\jura}{Jura-Regular.ttf}
+[
+	BoldFont = Jura-Bold.ttf,
+	AutoFakeSlant=0.2,
+	%% Jura's own small caps only cover some letters, so borrow Fira Sans' (weights chosen to match Jura's), from TeX
+	%% Live's fira package
+	SmallCapsFont = FiraSans-Light.otf,
+	SmallCapsFeatures = {Letters=SmallCaps},
+	BoldFeatures = {SmallCapsFont = FiraSans-Medium.otf, SmallCapsFeatures = {Letters=SmallCaps}},
+]
+
+%% None of these families covers the Cyrillic or Greek scripts: all of them are sans-serif, so fall back to
+%% Libertinus Sans
+\RpgThemeFamilyFallback{\galaxy}{cyrillic, greek}{LibertinusSans}
+[
+	Extension = .otf,
+	UprightFont = *-Regular,
+	BoldFont = *-Bold,
+	ItalicFont = *-Italic,
+]
+\RpgThemeFamilyFallback{\scifi}{cyrillic, greek}{LibertinusSans}
+[
+	Extension = .otf,
+	UprightFont = *-Regular,
+	BoldFont = *-Bold,
+	ItalicFont = *-Italic,
+]
+\RpgThemeFamilyFallback{\jura}{cyrillic, greek}{LibertinusSans}
+[
+	Extension = .otf,
+	UprightFont = *-Regular,
+	BoldFont = *-Bold,
+	ItalicFont = *-Italic,
+]
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%
+%Important!
+%%%%%%%%%%%%%%%%%%%%%%%%
+%The white color of the cover page in rpgbook mode is not set here, but in the \RpgDrawCoverPage command
+%This is to prevent white text being used everywhere else!
+\RpgThemeFont{
+	main-body-family 	={\jura},
+	%Sections
+	title-family 		={\galaxy},
+	title-style			= {\fontsize{80}{50}\selectfont},
+	subtitle-family		={\scifi},
+	subtitle-style 		= {\Large},
+	part-family			= {\galaxy},
+	part-style			= {\fontsize{60}{50}\selectfont\color{TitleBlue}\scshape},
+	chapter-family		= {\normalfont\scifi},
+	chapter-style		= {\Huge},
+	section-family		= {\scifi},
+	section-style		= {\huge},
+	subsection-family	= {\scifi},
+	subsection-style	= {\Large},
+	subsubsection-family= {\scifi},
+	subsubsection-style	= {\large},
+	paragraph-family	= {\scifi},
+	paragraph-style		= {\bfseries},
+	subparagraph-family	= {\scifi},
+	subparagraph-style	= {\bfseries},
+	%Tables
+	table-title-family	= {\scifi},
+	table-title-style	= {\bfseries\large},
+	table-header-family	= {\scifi},
+	table-body-family	= {\normalfont},
+	%tip boxes
+	tip-title-family= {\scifi},
+	tip-title-style	= {\bfseries\scshape},
+	tip-body-family	= {\normalfont},
+	tip-body-style	= {\small},
+	%sidebars
+	sidebar-title-family= {\scifi},
+	sidebar-title-style	= {\bfseries},
+	sidebar-body-family	= {\normalfont},
+	sidebar-body-style	= {\small},
+	%narration
+	narration-family	= {\normalfont},
+	narration-style		= {\small},
+	% TOC
+	toc-part-family		= {\scifi},
+	toc-part-style		= {\Large},
+	toc-chapter-family	= {\scifi},
+	toc-chapter-style	= {\large},
+	toc-section-style	= {\normalsize},
+	%stat block
+	stat-block-title-family={\scifi},
+	stat-block-title-style= {\bfseries \LARGE},
+	stat-block-body-family={\normalfont},
+	stat-block-body-style={\small},
+	stat-block-section-family={\scifi},
+	stat-block-section-style={\large},
+	%%misc
+	footer-family		= {\scifi},
+	footer-style		= {\scriptsize\textcolor{SlateGray}},
+	page-number-family	= {\scifi},
+	page-number-style	= {\small\textcolor{SlateGray}},
+	drop-cap-family		= {\galaxy},
+	% drop-cap-first-line-style = {\scifi},
+	emph-family = {\scifi},
+	emph-style = {\bfseries},
+}
+
+% \str_if_eq:NNT \__rpg_BaseClass {article}
+% {
+% 	\RpgSetFont{
+% 		title-style			= {\Huge\color{black}},
+% 		subtitle-style			= {\large\scifi\color{black}},
+% 	}
+% 	{}
+% }
+% \end{noindent}
+\ExplSyntaxOff

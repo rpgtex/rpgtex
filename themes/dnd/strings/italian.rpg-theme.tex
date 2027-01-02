@@ -1,0 +1,218 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% dnd Strings: Italian
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% The Italian text of the dnd strings declared in english.rpg-theme.tex. Read in normal syntax
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% TRANSLATED WITH AI, AND NOT YET CHECKED BY A HUMAN. If you speak this language, please check these translations,
+%% correct them, and then delete this notice.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Terms follow the official Italian SRD 5.2.1 (the 2024 rules): CA, PF, CD, GS, PE, BC, SALV, tiro salvezza, tiro per
+%% colpire, trucchetto, slot, Attivazione/Esito, emanazione, Talento Origini/Generale/Dono epico
+%% Check: the subtitle puts the type before the size (`Creatura Media, neutrale')
+%% Check: the article (il, lo, la, l': set by the author) is never contracted, so `di' and `a' never stand before the
+%% name
+
+\RpgStringBlock{italian}
+{
+	%% Top block
+	\set{ac-label}{CA}
+	\set{hp-label}{PF}
+	\set{speed-label}{Velocità}
+	\set{initiative-label}{Iniziativa}
+
+	%% Defaults
+	\set{default/size}{Media}
+	\set{default/type}{Creatura}
+	\set{default/alignment}{neutrale}
+	\set{default/speed}{9~m}
+	\set{default/article}{il}
+	\set{default/multiattack}{Multiattacco}
+	\set{default/reach}{1,5}
+	\set{default/range}{6/18}
+	\set{default/damage-type}{contundenti}
+	\set{default/plus-type}{taglienti}
+	\set{default/save-size}{18}
+	\set{default/line-width}{1,5}
+	\set{default/cylinder-height}{12}
+	\set{default/spellcasting}{Incantesimi}
+	\set{default/recharge-time}{giorno}
+	\set{default/mythic-trait-name}{Seconda fase}
+	\set{default/upcast-lead}{I danni aumentano di}
+	\set{default/casting-time}{azione}
+	\set{default/spell-range}{incantatore}
+	\set{default/components}{V,~S,~M}
+	\set{default/duration}{istantanea}
+	%% `su di sé' rather than a pronoun such as `lo', which would give the creature a gender
+	\set{default/mythic-trait}{Se #1 dovesse scendere a 0 punti ferita, recupera invece tutti i suoi punti ferita e pone fine a tutte le condizioni su di sé.}
+
+	%% Abilities
+	\set{ability/str}{FOR}
+	\set{ability/dex}{DES}
+	\set{ability/con}{COS}
+	\set{ability/int}{INT}
+	\set{ability/wis}{SAG}
+	\set{ability/cha}{CAR}
+	\set{ability/strength}{Forza}
+	\set{ability/dexterity}{Destrezza}
+	\set{ability/constitution}{Costituzione}
+	\set{ability/intelligence}{Intelligenza}
+	\set{ability/wisdom}{Saggezza}
+	\set{ability/charisma}{Carisma}
+	\set{ability/of-strength}{su Forza}
+	\set{ability/of-dexterity}{su Destrezza}
+	\set{ability/of-constitution}{su Costituzione}
+	\set{ability/of-intelligence}{su Intelligenza}
+	\set{ability/of-wisdom}{su Saggezza}
+	\set{ability/of-charisma}{su Carisma}
+
+	%% Skills
+	\set{skill/athletics}{Atletica}
+	\set{skill/acrobatics}{Acrobazia}
+	\set{skill/sleight of hand}{Rapidità di mano}
+	\set{skill/stealth}{Furtività}
+	\set{skill/arcana}{Arcano}
+	\set{skill/history}{Storia}
+	\set{skill/investigation}{Indagare}
+	\set{skill/nature}{Natura}
+	\set{skill/religion}{Religione}
+	\set{skill/animal handling}{Addestrare animali}
+	\set{skill/insight}{Intuizione}
+	\set{skill/medicine}{Medicina}
+	\set{skill/perception}{Percezione}
+	\set{skill/survival}{Sopravvivenza}
+	\set{skill/deception}{Inganno}
+	\set{skill/intimidation}{Intimidire}
+	\set{skill/performance}{Intrattenere}
+	\set{skill/persuasion}{Persuasione}
+
+	%% Ability table and details
+	\set{modifier-abbreviated}{mod}
+	\set{save-label}{salv}
+	\set{book-origin}{Fonte: #1}
+	\set{subtitle}{\RpgJoin{, }{\RpgJoin{ }{#2}{#1}}{#3}}
+	\set{skills}{Abilità}
+	\set{damage-vuln}{Vulnerabilità}
+	\set{damage-resist}{Resistenze}
+	\set{damage-immune}{Immunità}
+	\set{senses}{Sensi}
+	\set{passive-perception}{Percezione passiva~#1}
+	\set{languages}{Lingue}
+	\set{challenge}{GS}
+	\set{challenge-text}{#1 (#2; BC~#3)}
+	\set{xp-text}{PE~#1}
+	\set{xp-in-lair}{PE~#1, o #2 nella tana}
+	\set{languages-none}{nessuna}
+	\set{gear}{Attrezzatura}
+
+	%% Actions
+	\set{action-cost}{(costa \RpgPlural[azioni]{#1}{azione})}
+	\set{reaction/trigger}{Attivazione:}
+	\set{reaction/response}{Esito:}
+	\set{reaction/response-save}{Esito---}
+
+	%% Attacks
+	\set{distance-unit}{~m}
+	\set{attack/type-weapon}{}
+	\set{attack/type-spell}{}
+	\set{attack/label-melee}{\RpgJoin{\ }{Tiro per colpire}{#1} in mischia:}
+	\set{attack/label-ranged}{\RpgJoin{\ }{Tiro per colpire}{#1} a distanza:}
+	\set{attack/label-both}{\RpgJoin{\ }{Tiro per colpire}{#1} in mischia o a distanza:}
+	\set{attack/reach}{#1, portata #2}
+	\set{attack/range}{#1, gittata #2}
+	\set{attack/reach-or-range}{#1, portata #2 o gittata #3}
+	\set{attack/on-hit}{Colpito:}
+	\set{attack/on-miss}{Mancato:}
+	\set{attack/hit-or-miss}{Colpito o mancato:}
+	\set{attack/damage}{#1 danni #2}
+	\set{attack/damage-or}{, o \RpgJoin{\ }{#1 danni #2}{#3}}
+	\set{attack/damage-plus}{\ più \RpgJoin{\ }{#1 danni #2}{#3}}
+
+	%% Saving throws. The SRD spells out `metri' in save areas and distances, but writes `m' in attacks
+	\set{dc}{CD~#1}
+	\set{save/label}{Tiro salvezza #2:}
+	\set{save/dc-target}{#1, #2}
+	\set{save/one-creature}{una creatura entro #1~metri}
+	\set{save/one-enemy}{un nemico entro #1~metri}
+	\set{save/each-creature}{tutte le creature}
+	\set{save/each-enemy}{tutti i nemici}
+	%% each area carries its own article, as the gender differs (un cono, una sfera, un'emanazione)
+	\set{save/area}{#1 in #2}
+	\set{save/cone}{un cono di #1~metri}
+	\set{save/cube}{un cubo con spigolo di #1~metri}
+	\set{save/cylinder}{un cilindro di #1~metri di raggio e #2~metri d'altezza}
+	\set{save/emanation}{un'emanazione di #1~metri}
+	\set{save/line}{una linea lunga #1~metri e larga #2~metri}
+	\set{save/sphere}{una sfera di #1~metri di raggio}
+	%% `con centro' rather than `centrata', which would have to agree with the sphere or the cylinder
+	\set{save/centered-on}{con centro su #1}
+	%% the SRD's `di cui il lich è il punto di origine' puts no preposition before the name
+	\set{save/originating-from}{di cui #1 è il punto di origine}
+	\set{save/on-failure}{Fallimento:}
+	\set{save/on-success}{Successo:}
+	\set{save/failure-or-success}{Fallimento o successo:}
+
+	%% Spellcasting
+	\set{spell/intro}{\RpgJoin{\ }{#1 lancia uno dei seguenti incantesimi}{#2}, \RpgJoin{\ }{#3}{utilizzando #4 come caratteristica da incantatore}#5:}
+	\set{spell/at-level}{con uno slot di \RpgOrdinal{#1}~livello}
+	\set{spell/no-material}{senza bisogno di componenti materiali,}
+	\set{spell/no-somatic-material}{senza bisogno di componenti somatiche o materiali,}
+	\set{spell/no-all}{senza bisogno di componenti,}
+	\set{spell/details}{\ (#1)}
+	\set{spell/save-dc}{CD del tiro salvezza sull'incantesimo~#1}
+	\set{spell/attack}{#1 al tiro per colpire degli attacchi con incantesimo}
+	\set{spell/cantrips}{Trucchetti:}
+	\set{spell/slots}{\RpgOrdinal{#1}~livello (\RpgPlural{#2}{slot}):}
+	\set{spell/level-at-will}{\RpgOrdinal{#1}~livello (a volontà):}
+	\set{spell/at-will}{A volontà:}
+	\set{spell/per-time}{#1/#2:}
+	\set{spell/per-time-each}{#1/#2 ciascuno:}
+
+	%% Legendary and mythic
+	\set{legendary/title}{Azioni leggendarie}
+	\set{legendary/uses-label}{Utilizzi di azioni leggendarie:}
+	\set{legendary/uses-lair}{#1 (#2 nella tana)}
+	\set{legendary/intro}{#1. Subito dopo il turno di un'altra creatura, #2 può consumare un utilizzo per effettuare una delle seguenti azioni. #3 recupera tutti gli utilizzi consumati all'inizio di ogni suo turno.}[#1]
+	\set{legendary/resistance-name}{Resistenza leggendaria (#1/giorno)}
+	%% no comma before `o', as in the SRD
+	\set{legendary/resistance-name-lair}{Resistenza leggendaria (#1/giorno o #2/giorno nella tana)}
+	\set{legendary/resistance}{Se #1 fallisce un tiro salvezza, può scegliere di superarlo comunque.}
+	\set{mythic/title}{Mostro mitico}
+	\set{mythic/narration-intro}{Quando il tratto mitico si attiva, leggi ad alta voce quanto segue:}
+	\set{mythic/gains}{Finché il suo tratto mitico è attivo, #1 ha i tratti seguenti.}
+	\set{mythic/gains-actions}{Finché il suo tratto mitico è attivo, #1 ha i tratti seguenti e può usare le azioni seguenti come azioni leggendarie.}
+
+	%% Spells. The SRD's headers: `Trucchetto di Invocazione', `Invocazione di 1º livello'
+	\set{spell/cantrip-header}{\RpgJoin{\ di\ }{Trucchetto}{#1}}
+	\set{spell/level-header}{\RpgJoin{\ di\ }{#2}{\RpgOrdinal{#1}~livello}}
+	\set{spell/classes}{~(#1)}[]
+	\set{spell/casting-time}{Tempo di lancio}[Lancio]
+	\set{spell/range}{Gittata}
+	\set{spell/area}{Area di effetto}
+	\set{spell/components}{Componenti}
+	\set{spell/duration}{Durata}
+	\set{spell/source}{Fonte}
+	\set{spell/higher-levels}{Utilizzo di uno slot incantesimo di livello superiore}[Livelli superiori]
+	\set{spell/upcast}{#1 #2 \RpgPlural*[per ogni #3 livelli di slot superiori]{#3}{per ogni slot di livello superiore} al~\RpgOrdinal{#4}.}
+	\set{spell/cantrip-scaling-label}{Trucchetto potenziato}
+	\set{spell/cantrip-damage-increase}{I danni aumentano di #1\RpgString{dice-letter}#2}
+	\set{spell/cantrip-scaling}{#1 quando l'incantatore raggiunge il \RpgOrdinal{5}~livello (#2), l'\RpgOrdinal{11}~livello (#3) e il \RpgOrdinal{17}~livello (#4).}
+
+	%% Feats: the SRD's `Talento Generale (prerequisito: 4º livello o superiore)'
+	\set{feat/origin}{Talento Origini}
+	\set{feat/fighting-style}{Talento Stile di combattimento}
+	\set{feat/general}{Talento Generale}
+	\set{feat/epic}{Talento Dono epico}
+	\set{feat/fighting-style-prereq}{privilegio Stile di combattimento}
+	\set{feat/general-prereq}{\RpgOrdinal{4}~livello o superiore}
+	\set{feat/epic-prereq}{\RpgOrdinal{19}~livello o superiore}
+
+	%% Items: `Arma (qualsiasi spada), rara (richiede sintonia con un paladino)'
+	\set{item/rarity-type}{\RpgJoin{, }{#2}{#1}}
+	\set{item/attunement}{(\RpgJoin{\ }{richiede sintonia}{#1})}[\RpgJoin{\ }{Richiede sintonia}{#1}]
+
+	%% Tactics
+	\set{tactics/spine}{Tattiche del mostro}
+	\set{tactics/engages}{Ingaggio}
+	\set{tactics/targets}{Bersagli}
+	\set{tactics/retreats}{Ritirata}
+}

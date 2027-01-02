@@ -10,13 +10,11 @@
 	{\RpgFontEmphasis #1}
 }
 
-\RpgIfFont{
-	\bool_if:NT \__rpg_OverrideEmph
+\bool_if:NT \__rpg_OverrideEmph
+{
+	\RenewDocumentCommand{\emph}{m}
 	{
-		\RenewDocumentCommand{\emph}{m}
-		{
-			\RpgKey{#1}
-		}
+		\RpgKey{#1}
 	}
 }
 % \end{noindent}

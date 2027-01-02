@@ -14,8 +14,8 @@
 \bool_new:N \__rpg_ShowFooterDecoration
 
 %% Use the key-wrappers to define the available options
-%% BoolKey: false by default -> true if present
-%% BoolKey*: true by default -> false if present
+%% BoolKey: false by default -> true if present (or =true; =false turns it off again)
+%% BoolKey*: true by default -> false if present (or =true)
 \RpgThemeKeys{ rpg / options }
 {
 	\RpgThemeBoolKey	{justified} {\__rpg_IsJustified}
@@ -25,7 +25,7 @@
 	\RpgThemeBoolKey*	{nomultitoc}{\__rpg_HasMulticolToc}
 
 	\RpgThemeTLKey		{size}		{\__rpg_FontSize}	{10pt}
-	\RpgThemeTLKey		{themepath}	{\__rpg_ThemePath}	{\RpgPackagePath/themes}
+	\RpgThemeTLKey		{themepath}	{\__rpg_ThemePath}	{}
 	\RpgThemeTLKey		{theme}		{\__rpg_Theme}		{default}
 
 	\RpgThemeTLMapKey	{columns}	{\__rpg_PageColumns}	{1,2}	{onecolumn,twocolumn} {2}

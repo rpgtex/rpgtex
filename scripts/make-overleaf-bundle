@@ -4,7 +4,7 @@
 ##
 ## Overleaf compiles documents in the top folder of a project, and does not search subfolders for classes, so:
 ##   - the classes are moved from classes/ up to the top folder, beside rpgtex.sty;
-##   - core/rpg-config.cfg is added, telling rpgtex that it is installed in the project's own folder;
+##   - the fonts are kept in fonts/, which the latexmkrc adds to XeTeX's font search (it searches only the top folder);
 ##   - a latexmkrc is added, so that the project compiles with XeLaTeX even though new Overleaf projects
 ##     default to pdfLaTeX (Overleaf builds with latexmk, which reads this file);
 ##   - the dnd example is included as a starting point, with its book as main.tex.
@@ -28,6 +28,7 @@ CONTENTS = [
 	("classes/", ""),
 	("core/", "core/"),
 	("themes/", "themes/"),
+	("fonts/", "fonts/"),
 	("example/dnd-example/dnd-book.tex", "main.tex"),
 	("example/dnd-example/dnd-handout.tex", "handout.tex"),
 	("example/dnd-example/village.tex", "village.tex"),
@@ -36,8 +37,7 @@ CONTENTS = [
 
 ## Files written into the bundle directly
 ## latexmk runs $pdflatex when Overleaf's compiler is set to pdfLaTeX (its default), so point that at xelatex
-LATEXMKRC = "# rpgtex needs XeLaTeX (or LuaLaTeX). Overleaf builds with latexmk, so compile with xelatex\n# even when the project's compiler is set to pdfLaTeX, the default for new projects\n$pdflatex = 'xelatex %O %S';\n"
-CONFIG = "%% Tells rpgtex that it is installed in the project's own folder (the folder Overleaf compiles in)\n\\edef\\RpgPackagePath{.}\n"
+LATEXMKRC = "# rpgtex needs XeLaTeX (or LuaLaTeX). Overleaf builds with latexmk, so compile with xelatex\n# even when the project's compiler is set to pdfLaTeX, the default for new projects\n$pdflatex = 'xelatex %O %S';\n# rpgtex's fonts are in fonts/: add it to the font searches (the trailing colon keeps the usual places)\n$ENV{'OPENTYPEFONTS'} = './fonts//:';\n$ENV{'TTFONTS'} = './fonts//:';\n"
 README = """rpgtex for Overleaf
 ===================
 
@@ -76,11 +76,10 @@ def main():
 				name = target + file[len(source):] if source.endswith("/") else target
 				bundle.write(os.path.join(ROOT, file), name)
 				added += 1
-		bundle.writestr("core/rpg-config.cfg", CONFIG)
 		bundle.writestr("latexmkrc", LATEXMKRC)
 		bundle.writestr("README.txt", README)
 
-	print(f"Wrote {os.path.relpath(output)} ({added + 3} files, {os.path.getsize(output) // 1024} KB)")
+	print(f"Wrote {os.path.relpath(output)} ({added + 2} files, {os.path.getsize(output) // 1024} KB)")
 
 
 if __name__ == "__main__":

@@ -152,10 +152,11 @@
 											\c_space_tl to~translate~it.}
 
 %% The language a name refers to: the language an alias names, or otherwise the name itself. Expandable
+%% (Not \cs_if_exist_use:cF, as \RpgString explains)
 %% Arguments:	#1 The name
 \cs_new:Npn \__rpg_languageName:n #1
 {
-	\cs_if_exist_use:cF {__rpg_LanguageAlias/#1} {#1}
+	\cs_if_exist:cTF {__rpg_LanguageAlias/#1} { \use:c {__rpg_LanguageAlias/#1} } {#1}
 }
 
 %% Whether a name refers to a declared language or dialect (directly, or as an alias)

@@ -2,9 +2,9 @@
 %% Strings: Core Strings
 %%%%%%%%%%%%%%%%%%%%%%%%%%
 %% The strings rpgtex itself uses, whatever the theme (such as page-reference). They are declared in
-%% core/english.strings.tex, and translated in core/<language>.strings.tex: loaded once here, and again by
+%% core/english.rpg-strings.tex, and translated in core/<language>.rpg-strings.tex: loaded once here, and again by
 %% \RpgStringReset, so that they are always declared, and never keep a previous theme's changes to them
-%% To translate the core strings into another language: write core/<language>.strings.tex (one \RpgStringBlock), and
+%% To translate the core strings into another language: write core/<language>.rpg-strings.tex (one \RpgStringBlock), and
 %% add the language to \__rpg_CoreStringLanguages
 \ExplSyntaxOn
 % \begin{noindent}
@@ -24,10 +24,10 @@
 {
 	\group_begin:
 	\ExplSyntaxOff
-	\input{core/modules/strings/core/english.strings.tex}
+	\input{core/modules/strings/core/english.rpg-strings.tex}
 	\clist_map_inline:Nn \__rpg_CoreStringLanguages
 	{
-		\RpgStringRegisterFile {##1} {core/modules/strings/core/##1.strings.tex}
+		\RpgStringRegisterFile {##1} {core/modules/strings/core/##1.rpg-strings.tex}
 	}
 	\group_end:
 }

@@ -133,6 +133,24 @@
 	seven & eight\SmokeCheck{\SmokeRowStyled}{plain} & nine
 \end{RpgTable}
 
+%% Row styles around nested tables: a table in a cell has its own rows, and leaves its container's row styles as they
+%% were (array 2.7 and later run the row hook for every table, nested ones included)
+\begin{RpgTable}{lX}
+	Head\SmokeCheck{\SmokeRowStyled}{styled} & Head
+	\\
+	one & \begin{tabular}{l} a \\ b \end{tabular}\SmokeCheck{\SmokeRowStyled}{plain}
+	\\
+	two\SmokeCheck{\SmokeRowStyled}{plain} & three
+	\\
+	\RpgRowStyle{\itshape}four & \begin{RpgTable}{ll}
+		Inner\SmokeCheck{\SmokeRowStyled}{styled} & Head
+		\\
+		five\SmokeCheck{\SmokeRowStyled}{plain} & six
+	\end{RpgTable}\SmokeCheck{\SmokeRowStyled}{styled}
+	\\
+	seven\SmokeCheck{\SmokeRowStyled}{plain} & eight
+\end{RpgTable}
+
 \section{Rule Environments}
 
 \begin{RpgItem}{An Item}[description={A test item}]
@@ -243,8 +261,9 @@ Ordinals: \RpgOrdinal{1}, \RpgOrdinal{12}, \RpgOrdinal{23}. Numbers: \RpgNumber{
 {\RpgSetLanguage{polish}\SmokeCheck{\SmokePluralForm{1}\SmokePluralForm{2}\SmokePluralForm{5}\SmokePluralForm{12}\SmokePluralForm{22}\SmokePluralForm{112}}{123323}}
 {\RpgSetLanguage{czech}\SmokeCheck{\SmokePluralForm{1}\SmokePluralForm{2}\SmokePluralForm{5}\SmokePluralForm{22}}{1233}}
 {\RpgSetLanguage{hungarian}\SmokeCheck{\SmokePluralForm{5}}{1}}
-%% a language in another script: its plural forms, and the fonts following it (to their fallbacks, and back afterwards)
-{\RpgSetLanguage{russian}\SmokeCheck{\SmokePluralForm{1}\SmokePluralForm{2}\SmokePluralForm{5}\SmokePluralForm{11}\SmokePluralForm{21}\SmokePluralForm{22}}{123312}\SmokeCheck{\SmokeFontScript}{cyrillic}Кириллица.}
+%% a language in another script: its plural forms, and the fonts following it (to their fallbacks, and back afterwards;
+%% not with font=false, where there are no fallbacks, and pdfLaTeX can't set Cyrillic)
+{\RpgSetLanguage{russian}\SmokeCheck{\SmokePluralForm{1}\SmokePluralForm{2}\SmokePluralForm{5}\SmokePluralForm{11}\SmokePluralForm{21}\SmokePluralForm{22}}{123312}\RpgIfFont{\SmokeCheck{\SmokeFontScript}{cyrillic}Кириллица.}}
 \SmokeCheck{\SmokeFontScript}{latin}
 %% number grouping: a language with its own (Spanish), and one which falls back to English's (Czech), after Spanish
 {\RpgSetLanguage{spanish}\SmokeCheck{\SmokeGroupDigits}{5}\RpgSetLanguage{czech}\SmokeCheck{\SmokeGroupDigits}{4}}

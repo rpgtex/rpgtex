@@ -1,0 +1,226 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% dnd Strings: Dutch
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% The Dutch text of the dnd strings declared in english.rpg-theme.tex. Read in normal syntax
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% TRANSLATED WITH AI, AND NOT YET CHECKED BY A HUMAN. If you speak this language, please check these translations,
+%% correct them, and then delete this notice.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% There is no official Dutch translation of the 5th edition, neither 2014 nor 2024: the terms are common Dutch ones,
+%% fitted to the 2024 rules (PK for pantserklasse, LP for levenspunten, MG for moeilijkheidsgraad, EP, reddingsworp,
+%% aanvalsworp, kunstje, spreukplaats, talent, hol for lair, emanatie for Emanation). Distances are metric
+%% Game terms stay lower case mid-sentence (slagschade, dag), as Dutch writes nouns, where the 2024 English capitalises
+%% them; a value that starts a field (Actie, Zelf) is capitalised as the start of a sentence
+%% The damage line: the language joins the damage type and `damage' into one word, so the author writes the whole
+%% phrase as the type (`dmg-type=snijschade', or `dmg-type={necrotische schade}'), and the strings add no word of their
+%% own
+%% Creatures that are het-words (het skelet, het monster) need `article=het'
+
+\RpgStringBlock{dutch}
+{
+	%% Top block
+	\set{ac-label}{PK}
+	\set{hp-label}{LP}
+	\set{speed-label}{Snelheid}
+	\set{initiative-label}{Initiatief}
+
+	%% Defaults
+	\set{default/size}{Middelgroot}
+	\set{default/type}{wezen}
+	\set{default/alignment}{neutraal}
+	\set{default/speed}{9~m}
+	\set{default/article}{de}
+	\set{default/multiattack}{Meervoudige aanval}
+	\set{default/reach}{1,5}
+	\set{default/range}{6/18}
+	\set{default/damage-type}{slagschade}
+	\set{default/plus-type}{snijschade}
+	\set{default/save-size}{18}
+	\set{default/line-width}{1,5}
+	\set{default/cylinder-height}{12}
+	\set{default/spellcasting}{Spreuken}
+	\set{default/recharge-time}{dag}
+	\set{default/mythic-trait-name}{Tweede fase}
+	\set{default/upcast-lead}{De schade neemt toe met}
+	\set{default/casting-time}{Actie}
+	\set{default/spell-range}{Zelf}
+	\set{default/components}{V,~S,~M}
+	\set{default/duration}{Onmiddellijk}
+	%% passive, so that no pronoun has to agree with the creature's name
+	\set{default/mythic-trait}{Als #1 tot 0~levenspunten zou dalen, worden in plaats daarvan alle levenspunten hersteld en eindigen alle toestanden.}
+
+	%% Abilities
+	\set{ability/str}{KRA}
+	\set{ability/dex}{BEH}
+	\set{ability/con}{CON}
+	\set{ability/int}{INT}
+	\set{ability/wis}{WIJ}
+	\set{ability/cha}{CHA}
+	\set{ability/strength}{Kracht}
+	\set{ability/dexterity}{Behendigheid}
+	\set{ability/constitution}{Constitutie}
+	\set{ability/intelligence}{Intelligentie}
+	\set{ability/wisdom}{Wijsheid}
+	\set{ability/charisma}{Charisma}
+	\set{ability/of-strength}{Kracht}
+	\set{ability/of-dexterity}{Behendigheid}
+	\set{ability/of-constitution}{Constitutie}
+	\set{ability/of-intelligence}{Intelligentie}
+	\set{ability/of-wisdom}{Wijsheid}
+	\set{ability/of-charisma}{Charisma}
+
+	%% Skills
+	\set{skill/athletics}{Atletiek}
+	\set{skill/acrobatics}{Acrobatiek}
+	\set{skill/sleight of hand}{Vingervlugheid}
+	\set{skill/stealth}{Sluipen}
+	\set{skill/arcana}{Arcana}
+	\set{skill/history}{Geschiedenis}
+	\set{skill/investigation}{Onderzoek}
+	\set{skill/nature}{Natuur}
+	\set{skill/religion}{Religie}
+	\set{skill/animal handling}{Dierenomgang}
+	\set{skill/insight}{Inzicht}
+	\set{skill/medicine}{Geneeskunde}
+	\set{skill/perception}{Waarneming}
+	\set{skill/survival}{Overleven}
+	\set{skill/deception}{Misleiding}
+	\set{skill/intimidation}{Intimidatie}
+	\set{skill/performance}{Optreden}
+	\set{skill/persuasion}{Overtuigen}
+
+	%% Ability table and details
+	\set{modifier-abbreviated}{mod}
+	\set{save-label}{RW}
+	\set{book-origin}{Bron: #1}
+	\set{subtitle}{\RpgJoin{, }{\RpgJoin{ }{#1}{#2}}{#3}}
+	\set{skills}{Vaardigheden}
+	\set{damage-vuln}{Kwetsbaarheden}
+	\set{damage-resist}{Weerstanden}
+	\set{damage-immune}{Immuniteiten}
+	\set{senses}{Zintuigen}
+	%% Dutch does not capitalise the adjective; the capital marks the skill
+	\set{passive-perception}{passieve Waarneming~#1}
+	\set{languages}{Talen}
+	\set{challenge}{Uitdaging}
+	%% `bekwaamheidsbonus' is too long for the column, and next to the CR a bare `bonus' is clear
+	\set{challenge-text}{#1 (#2; bonus #3)}
+	\set{xp-text}{#1~EP}
+	\set{xp-in-lair}{#1~EP of #2 in het hol}
+	\set{languages-none}{Geen}
+	\set{gear}{Uitrusting}
+
+	%% Actions
+	\set{action-cost}{(\RpgPlural[acties]{#1}{actie})}
+	\set{reaction/trigger}{Aanleiding:}
+	\set{reaction/response}{Reactie:}
+	\set{reaction/response-save}{Reactie---}
+
+	%% Attacks
+	\set{distance-unit}{~m}
+	\set{attack/type-weapon}{}
+	\set{attack/type-spell}{}
+	%% the type follows `met', as Dutch would otherwise compound it with `aanvalsworp' (a variant that sets it would
+	%% give `een spreuk')
+	\set{attack/label-melee}{\RpgJoin{\ met\ }{Aanvalsworp van dichtbij}{#1}:}
+	\set{attack/label-ranged}{\RpgJoin{\ met\ }{Aanvalsworp op afstand}{#1}:}
+	\set{attack/label-both}{\RpgJoin{\ met\ }{Aanvalsworp van dichtbij of op afstand}{#1}:}
+	%% `bereik' is the range, so the reach of a melee attack is `reikwijdte'
+	\set{attack/reach}{#1, reikwijdte #2}
+	\set{attack/range}{#1, bereik #2}
+	\set{attack/reach-or-range}{#1, reikwijdte #2 of bereik #3}
+	\set{attack/on-hit}{Raak:}
+	\set{attack/on-miss}{Mis:}
+	\set{attack/hit-or-miss}{Raak of mis:}
+	\set{attack/damage}{#1 #2}
+	\set{attack/damage-or}{, of \RpgJoin{\ }{#1 #2}{#3}}
+	\set{attack/damage-plus}{\ plus \RpgJoin{\ }{#1 #2}{#3}}
+
+	%% Saving throws
+	\set{dc}{MG~#1}
+	\set{save/label}{Reddingsworp op #2:}
+	\set{save/dc-target}{#1, #2}
+	\set{save/one-creature}{één wezen binnen #1~m}
+	\set{save/one-enemy}{één vijand binnen #1~m}
+	\set{save/each-creature}{elk wezen}
+	\set{save/each-enemy}{elke vijand}
+	\set{save/area}{#1 in een #2}
+	\set{save/cone}{kegel van #1~m}
+	\set{save/cube}{kubus van #1~m}
+	\set{save/cylinder}{cilinder met een straal van #1~m en een hoogte van #2~m}
+	\set{save/emanation}{emanatie van #1~m}
+	\set{save/line}{lijn van #1~m lang en #2~m breed}
+	\set{save/sphere}{bol met een straal van #1~m}
+	\set{save/centered-on}{met als middelpunt #1}
+	\set{save/originating-from}{vanuit #1}
+	\set{save/on-failure}{Mislukt:}
+	\set{save/on-success}{Geslaagd:}
+	\set{save/failure-or-success}{Mislukt of geslaagd:}
+
+	%% Spellcasting. The level goes inside the separable verb: `spreekt een van de volgende spreuken op niveau 3 uit'
+	\set{spell/intro}{#1 spreekt \RpgJoin{\ }{een van de volgende spreuken}{#2} uit, \RpgJoin{\ }{#3}{met #4 als spreukvermogen}#5:}
+	\set{spell/at-level}{op niveau~#1}
+	\set{spell/no-material}{zonder materiële componenten en}
+	\set{spell/no-somatic-material}{zonder somatische of materiële componenten en}
+	\set{spell/no-all}{zonder spreukcomponenten en}
+	\set{spell/details}{\ (#1)}
+	\set{spell/save-dc}{MG~#1 voor reddingsworpen}
+	\set{spell/attack}{#1 op spreukaanvallen}
+	\set{spell/cantrips}{Kunstjes:}
+	\set{spell/slots}{Niveau~#1 (\RpgPlural[plaatsen]{#2}{plaats}):}
+	\set{spell/level-at-will}{Niveau~#1 (naar believen):}
+	\set{spell/at-will}{Naar believen:}
+	\set{spell/per-time}{#1/#2:}
+	%% a trailing `elk' is English word order
+	\set{spell/per-time-each}{#1/#2 per spreuk:}
+
+	%% Legendary and mythic. No pronoun refers back to the creature, as its name may be of either gender
+	\set{legendary/title}{Legendarische acties}
+	\set{legendary/uses-label}{Gebruik van legendarische acties:}
+	\set{legendary/uses-lair}{#1 (#2 in het hol)}
+	\set{legendary/intro}{#1. Direct na de beurt van een ander wezen kan #2 één gebruik besteden om een van de volgende acties uit te voeren. #3 krijgt aan het begin van elke eigen beurt alle bestede gebruiken terug.}[#1]
+	\set{legendary/resistance-name}{Legendarische weerstand (#1/dag)}
+	\set{legendary/resistance-name-lair}{Legendarische weerstand (#1/dag, of #2/dag in het hol)}
+	\set{legendary/resistance}{Als #1 een reddingsworp niet haalt, kan ervoor worden gekozen dat die toch slaagt.}
+	\set{mythic/title}{Mythisch monster}
+	\set{mythic/narration-intro}{Wanneer de mythische eigenschap wordt geactiveerd, lees dan het volgende voor:}
+	\set{mythic/gains}{Zolang de mythische eigenschap actief is, heeft #1 de volgende eigenschappen.}
+	\set{mythic/gains-actions}{Zolang de mythische eigenschap actief is, heeft #1 de volgende eigenschappen en kunnen de volgende acties als legendarische acties worden gebruikt.}
+
+	%% Spells
+	\set{spell/cantrip-header}{\RpgJoin{,\ }{Kunstje}{#1}}
+	\set{spell/level-header}{\RpgJoin{,\ }{Niveau~#1}{#2}}
+	\set{spell/classes}{~(#1)}[]
+	\set{spell/casting-time}{Uitspreektijd}
+	\set{spell/range}{Bereik}
+	\set{spell/area}{Invloedsgebied}
+	\set{spell/components}{Componenten}
+	\set{spell/duration}{Duur}
+	\set{spell/source}{Bron}
+	\set{spell/higher-levels}{Spreukplaats van hoger niveau gebruiken}[Op hoger niveau]
+	%% `spreukplaatsniveau' is too long a compound to break well in a column
+	\set{spell/upcast}{#1 #2 per \RpgPlural*[#3 niveaus]{#3}{niveau} van de spreukplaats boven~#4.}
+	\set{spell/cantrip-scaling-label}{Kunstjesverbetering}
+	\set{spell/cantrip-damage-increase}{De schade neemt toe met #1\RpgString{dice-letter}#2}
+	\set{spell/cantrip-scaling}{#1 wanneer je niveau 5 (#2), 11 (#3) en 17 (#4) bereikt.}
+
+	%% Feats
+	\set{feat/origin}{Oorsprongstalent}
+	\set{feat/fighting-style}{Vechtstijltalent}
+	\set{feat/general}{Algemeen talent}
+	\set{feat/epic}{Talent van epische gunst}
+	%% lower case, as they follow `Vereiste:'
+	\set{feat/fighting-style-prereq}{kenmerk Vechtstijl}
+	\set{feat/general-prereq}{niveau 4+}
+	\set{feat/epic-prereq}{niveau 19+}
+
+	%% Items
+	\set{item/rarity-type}{\RpgJoin{,\ }{#2}{#1}}
+	\set{item/attunement}{(\RpgJoin{\ }{Vereist afstemming}{#1})}[\RpgJoin{\ }{Vereist afstemming}{#1}]
+
+	%% Tactics
+	\set{tactics/spine}{Monstertactieken}
+	\set{tactics/engages}{Gevecht}
+	\set{tactics/targets}{Doelwitten}
+	\set{tactics/retreats}{Terugtrekking}
+}

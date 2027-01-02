@@ -1,0 +1,113 @@
+
+\ExplSyntaxOn
+% \begin{noindent}
+%%% Sidebar
+% \end{noindent}
+\ExplSyntaxOff
+
+\tcbset{
+	rpgsidebar/.style={
+		frame hidden,
+		boxrule          = 0pt,
+		enhanced,
+		before skip      = 13pt plus 4pt minus 4pt,
+		toptitle         = 2pt,
+		boxsep           = 3pt,
+		left             = 6pt,
+		right            = 6pt,
+		top              = 0pt,
+		bottom           = 2pt,
+		fonttitle        = \RpgFontSidebarTitle,
+		fontupper        = \RpgFontSidebarBody,
+		fontlower        = \RpgFontSidebarBody,
+		sharp corners,
+		parbox           = false,
+		coltitle         = black,
+		fuzzy shadow     = {0mm} {-3.5pt} {-0.5pt} {0.4mm} {black!60!white},
+		%% the rules above and below, each with a small triangle rising from both ends. Each is a single filled outline (the
+		%% 1pt rule just inside the edge, and the triangles on it), rather than lines drawn separately, so that there are no
+		%% joins between the pieces
+		overlay          =
+		{
+			\fill [black]
+			(frame.north west) -- ([yshift=-1pt]frame.north west) -- ([yshift=-1pt]frame.north east) -- (frame.north east)
+			-- ([xshift=-7pt, yshift=3pt]frame.north east) -- ([xshift=-7pt]frame.north east)
+			-- ([xshift=7pt]frame.north west) -- ([xshift=7pt, yshift=3pt]frame.north west) -- cycle;
+			\fill [black]
+			(frame.south west) -- ([yshift=1pt]frame.south west) -- ([yshift=1pt]frame.south east) -- (frame.south east)
+			-- ([xshift=-7pt, yshift=-3pt]frame.south east) -- ([xshift=-7pt]frame.south east)
+			-- ([xshift=7pt]frame.south west) -- ([xshift=7pt, yshift=-3pt]frame.south west) -- cycle;
+		},
+		after skip       = 14pt plus 4pt minus 4pt,
+	}
+}
+
+%% narration
+
+\tcbset{
+	rpgnarration/.style={
+		enhanced jigsaw,
+		frame hidden,
+		boxrule         = 0pt,
+		breakable,
+		enhanced,
+		before skip     = 13pt plus 4pt minus 4pt,
+		boxsep          = 8pt,
+		top             = 0pt,
+		left            = 0pt,
+		right           = 0pt,
+		bottom          = 0pt,
+		sharp corners,
+		parbox          = false,
+		fontupper       = \RpgFontNarration,
+		fontlower       = \RpgFontNarration,
+		after skip      = 13pt plus 4pt minus 4pt,
+		borderline west = {1pt} {-0.5pt} {NarrationRule},
+		borderline east = {1pt} {-0.5pt} {NarrationRule},
+		overlay         =
+		{
+			\foreach\n   in   { {north east},{north west},{south east},{south west}}
+				{\draw [ NarrationRule, fill = NarrationRule ] ( frame.\n ) circle (1.5pt); }
+		},
+	}
+}
+
+%% tip
+\tcbset{
+	rpgtip/.style={
+		frame hidden,
+		boxrule      = 0pt,
+		breakable,
+		enhanced,
+		before skip  = 13pt plus 4pt minus 4pt,
+		toptitle     = 2pt,
+		boxsep       = 3pt,
+		left         = 6pt,
+		right        = 6pt,
+		top          = 0pt,
+		bottom       = 2pt,
+		sharp corners,
+		fonttitle    = \RpgFontTipTitle,
+		fontupper    = \RpgFontTipBody,
+		fontlower    = \RpgFontTipBody,
+		parbox       = false,
+		coltitle     = black,
+		after skip   = 13pt plus 4pt minus 4pt,
+		arc={2mm},
+		rounded corners,
+	}
+}
+
+%% The filigree box's style, replaced rather than added to, so as to drop the default theme's 2pt of padding inside the
+%% frame, which dnd's boxes do not have (the filigree itself is drawn in drawings/filigree.rpg-theme.tex). In expl3 syntax
+%% for the core's \rpg_Filigree:
+\ExplSyntaxOn
+% \begin{noindent}
+\tcbset{
+	rpgfiligree/.style={
+		overlay = { \rpg_Filigree: },
+		frame~hidden,
+	}
+}
+% \end{noindent}
+\ExplSyntaxOff

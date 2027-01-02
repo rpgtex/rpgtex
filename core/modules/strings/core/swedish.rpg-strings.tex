@@ -1,0 +1,31 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Core Strings: Swedish
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% The Swedish text of the core strings declared in english.rpg-strings.tex (see core_strings.rpg-code.tex). Read in normal
+%% syntax
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% TRANSLATED WITH AI, AND NOT YET CHECKED BY A HUMAN. If you speak this language, please check these translations
+%% (and the conventions: number separators, ordinals, the dice letter), correct them, and then delete this notice.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Check: ordinal: 1:a, 2:a, then :e (11:e and 12:e)
+
+\RpgStringBlock{swedish}{
+	%% Labels
+	\set{part-label}{Del~#1}
+	\set{chapter-label}{Kapitel~#1}
+	\set{appendix-label}{Bilaga~#1}
+	\set{page-reference}{sidan~#1}
+	\set{area-label}{Område~#1}
+	\set{secret/label-public}{Vanlig text}
+	\set{secret/label-secret}{Dold text}
+	\set{prerequisite}{Förutsättning: #1}
+	\set{label-separator}{:}
+	\set{list-separator}{;}
+	%% Numbers
+	\set{dice-letter}{T}
+	\set{number/ordinal-suffix}{\RpgByNumber{#1}{ {100}{11,12}{:e} {10}{1,2}{:a} }{:e}}
+	\set{number/group-separator}{\,}
+	\set{number/decimal-marker}{,}
+	%% Grammar
+	\set{plural-suffix}{}
+}
