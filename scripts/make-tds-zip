@@ -4,8 +4,10 @@
 ##   - the code (rpgtex.sty, classes/, core/, themes/) goes in tex/latex/rpgtex/, laid out as in the repository;
 ##   - the fonts go in fonts/opentype/public/rpgtex/ and fonts/truetype/public/rpgtex/, where XeTeX and LuaTeX
 ##     search for fonts (they never search tex/latex/), with their licences in doc/fonts/rpgtex/;
-##   - the documentation, README, changelog and licence go in doc/latex/rpgtex/.
-## The documentation sources, the examples, the scripts and the tests are left out.
+##   - the documentation, README, changelog and licence go in doc/latex/rpgtex/;
+##   - the scripts that made the modified font and the paper texture go in source/fonts/rpgtex/ and
+##     source/latex/rpgtex/, as their sources (CTAN asks that every file of the package is in the zip too).
+## The documentation sources, the examples, the other scripts and the tests are left out.
 ##
 ## Only files tracked by git are included, so build files and local clutter never end up in the zip.
 ##
@@ -28,6 +30,8 @@ CONTENTS = [
 	("docs/CHANGELOG.md", "doc/latex/rpgtex/CHANGELOG.md"),
 	("README.md", "doc/latex/rpgtex/README.md"),
 	("LICENSE", "doc/latex/rpgtex/LICENSE"),
+	("scripts/make-gilliusrpg", "source/fonts/rpgtex/make-gilliusrpg"),
+	("scripts/make-paper", "source/latex/rpgtex/make-paper"),
 ]
 
 ## Each font file goes by its extension; anything else in fonts/ (the licences) goes to the fonts' documentation

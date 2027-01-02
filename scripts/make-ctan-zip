@@ -1,0 +1,76 @@
+#!/usr/bin/python3
+## Builds rpgtex.zip, the archive to upload to CTAN. As CTAN asks, it holds two things side by side:
+##   - rpgtex/, the package as CTAN shows it, laid out as in the repository: the code, the fonts, the documentation,
+##     README, changelog and licence, and the scripts that made the modified font (GilliusRpg, whose licence calls for
+##     its source) and the paper texture;
+##   - rpgtex.tds.zip (built by scripts/make-tds-zip), the same files laid out for installing, which TeX Live and
+##     MiKTeX take as they are.
+## The documentation sources, the examples and the tests are left out.
+##
+## Only files tracked by git are included, so build files and local clutter never end up in the zip. CTAN's own
+## checker can then test the result: unzip it, and run  pkgcheck -d rpgtex -T rpgtex.tds.zip  beside the two.
+##
+## Usage:    scripts/make-ctan-zip [output.zip]      (default: dist/rpgtex.zip)
+
+import os
+import subprocess
+import sys
+import tempfile
+import zipfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+## What goes in rpgtex/, as paths in the repository (kept there); a trailing / copies a whole folder
+CONTENTS = [
+	"README.md",
+	"LICENSE",
+	"rpgtex.sty",
+	"classes/",
+	"core/",
+	"themes/",
+	"fonts/",
+	"docs/documentation.pdf",
+	"docs/CHANGELOG.md",
+	"scripts/make-gilliusrpg",
+	"scripts/make-paper",
+]
+
+
+def main():
+	output = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "dist", "rpgtex.zip"))
+	os.makedirs(os.path.dirname(output), exist_ok=True)
+
+	files = []
+	for source in CONTENTS:
+		found = trackedFiles(source)
+		if not found:
+			sys.exit(f"Error: nothing tracked by git at '{source}'")
+		files += found
+
+	with tempfile.TemporaryDirectory() as scratch:
+		tds = os.path.join(scratch, "rpgtex.tds.zip")
+		subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "make-tds-zip"), tds], check=True,
+			stdout=subprocess.DEVNULL)
+
+		## the TDS zip is already compressed, so it is stored as it is
+		with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as bundle:
+			for file in files:
+				bundle.write(os.path.join(ROOT, file), "rpgtex/" + file)
+			bundle.write(tds, "rpgtex.tds.zip", zipfile.ZIP_STORED)
+
+	print(f"Wrote {os.path.relpath(output)} ({len(files)} files and rpgtex.tds.zip, "
+		f"{os.path.getsize(output) // 1024} KB)")
+
+
+########################################
+## Helpers
+########################################
+
+def trackedFiles(path):
+	## the files tracked by git at (or below) the given path
+	result = subprocess.run(["git", "ls-files", "--", path], cwd=ROOT, capture_output=True, text=True, check=True)
+	return [line for line in result.stdout.splitlines() if line]
+
+
+if __name__ == "__main__":
+	main()

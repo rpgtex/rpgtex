@@ -1,0 +1,90 @@
+## Builds the zips for a release: rpgtex.zip, the archive to upload to CTAN (scripts/make-ctan-zip), and the
+## rpgtex.tds.zip inside it (scripts/make-tds-zip). It checks that the TDS zip works once unzipped into a fresh
+## TEXMFHOME, and checks the CTAN archive with CTAN's own checker, pkgcheck; on a release, it attaches both zips.
+##
+## Runs on every pull request into main (so the zips are tested before any release), on a published release, and by
+## hand from the Actions tab, which builds and tests the zips and makes them available to download as an artifact,
+## without touching any release.
+name: Release zips
+
+on:
+  pull_request:
+    branches: [main]
+  release:
+    types: [published]
+  workflow_dispatch:
+
+env:
+  ## CTAN's checker, pinned, with the checksum its release publishes
+  PKGCHECK_URL: https://codeberg.org/ManfredLotz/pkgcheck/releases/download/v1.10.4-2026-10-15/pkgcheck-x86_64-unknown-linux-musl
+  PKGCHECK_SHA256: 9050558c31a882ceceb3ff39e3e7c7abbd2bcf3783fa274d8463daec984de827
+
+jobs:
+  build:
+    name: Build and test the zips
+    runs-on: ubuntu-latest
+    container: texlive/texlive:latest
+    steps:
+      ## The zip scripts need git (to list the tracked files) and python3, and pkgcheck needs pdfinfo; install them
+      ## first if the TeX Live image lacks them, so that the checkout below is a real git repository
+      - name: Install git, python3 and pdfinfo
+        run: |
+          if ! command -v git >/dev/null || ! command -v python3 >/dev/null || ! command -v pdfinfo >/dev/null; then
+            apt-get update && apt-get install -y git python3 poppler-utils
+          fi
+
+      - uses: actions/checkout@v4
+
+      - name: Build the zips
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          python3 scripts/make-ctan-zip dist/rpgtex.zip
+          python3 -c "import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])" dist/rpgtex.zip dist/ctan
+
+      ## Unzip the TDS zip into TEXMFHOME and compile a document with each theme, from a folder outside the checkout,
+      ## so that everything must come from the installed copy
+      - name: Install and compile
+        run: |
+          home="$(kpsewhich -var-value TEXMFHOME)"
+          mkdir -p "$home" /tmp/check
+          python3 -c "import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])" dist/ctan/rpgtex.tds.zip "$home"
+          cp tests/smoke.tex /tmp/check/
+          cd /tmp/check
+          for theme in default dnd scifi; do
+            for pass in 1 2; do
+              xelatex -interaction=nonstopmode -halt-on-error -jobname="smoke-$theme" "\def\RpgCMD{theme=$theme}\input{smoke}"
+            done
+          done
+
+      ## Its warnings are reported but don't fail the job; its errors do
+      - name: Check the CTAN archive
+        run: |
+          python3 -c "import sys, urllib.request; urllib.request.urlretrieve(sys.argv[1], sys.argv[2])" "$PKGCHECK_URL" /tmp/pkgcheck
+          echo "$PKGCHECK_SHA256  /tmp/pkgcheck" | sha256sum -c -
+          chmod +x /tmp/pkgcheck
+          cd dist/ctan
+          /tmp/pkgcheck -d rpgtex -T rpgtex.tds.zip --warnings-no-errors
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rpgtex-zips
+          path: |
+            dist/rpgtex.zip
+            dist/ctan/rpgtex.tds.zip
+
+  publish:
+    name: Attach the zips to the release
+    if: github.event_name == 'release'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: rpgtex-zips
+
+      - name: Upload to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" rpgtex.zip ctan/rpgtex.tds.zip --clobber --repo "${{ github.repository }}"
