@@ -22,25 +22,35 @@
 		#2-style .initial:n = {},
 	}
 
-	%%Create the font-access command from the provided name (redefining it if the theme is loaded again)
-	\DeclareDocumentCommand{#1}{}{
-		\use:c {__rpg_font_#2_family} \use:c{__rpg_font_#2_style}
+	%% Create the font-access command from the provided name (redefining it if the theme is loaded again): the family,
+	%% then the style. Without the font option it applies only the style, so a family may use fontspec-only commands
+	%% (\addfontfeature), but a style must work without fontspec, as with pdfLaTeX
+	\RpgIfFontTF
+	{
+		\DeclareDocumentCommand{#1}{}{
+			\use:c {__rpg_font_#2_family} \use:c{__rpg_font_#2_style}
+		}
 	}
-	%%% We don't disable this command with RpgIfFont (that would be a lot of checks -- we just leave them blank)
+	{
+		\DeclareDocumentCommand{#1}{}{
+			\use:c{__rpg_font_#2_style}
+		}
+	}
 }
 
 %% Accepts key-value arguments corresponding to the 
 \NewDocumentCommand { \RpgThemeFont } { +m }
 {
-	%%% We do disable this: if the font option is not passed, this command does nothing, so the fonts stay as default
-	\RpgIfFont{
-		\keys_set:nn { rpg / fonts } { #1 }
+	\keys_set:nn { rpg / fonts } { #1 }
 
-		%% Call some global overrides to ensure everything remains in-sync
+	%% Call some global overrides to ensure everything remains in-sync (without the font option \normalfont stays
+	%% LaTeX's, which resets the typeface: \RpgFontBody would then be only a style)
+	\RpgIfFont
+	{
 		\renewcommand\normalfont{\RpgFontBody\mdseries\upshape}
-		\renewcommand{\FirstLineFont}{\RpgFontDropCapAfter}
 		\normalfont
 	}
+	\renewcommand{\FirstLineFont}{\RpgFontDropCapAfter}
 }
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%Available font elements

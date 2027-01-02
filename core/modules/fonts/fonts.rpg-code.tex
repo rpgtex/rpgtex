@@ -1,14 +1,13 @@
 \ExplSyntaxOn
 % \begin{noindent}
-% Spit out a warning if wrong compiler used
+\msg_new:nnn {rpg} {wrong-compiler} {The~current~options~require~xelatex~or~lualatex.~Switch~compilers~or~use~font=false}
+
+%% The fonts need fontspec, which pdfTeX can't run: after the error, carry on as with font=false
 \RpgIfFont{
 	\sys_if_engine_pdftex:T
 	{
-		\msg_new:nnn { rpg } { wrong-compiler }{#1}
-		\msg_error:nnx { rpg } { wrong-compiler }
-		{
-			rpgtex~requires~compilation~with~xelatex~or~lualatex
-		}
+		\msg_error:nn {rpg} {wrong-compiler}
+		\bool_set_false:N \__rpg_UseFontOption
 	}
 }
 \RpgIfFont{

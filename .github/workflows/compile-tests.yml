@@ -1,7 +1,8 @@
 ## Installs rpgtex from its .tds.zip on a fresh TeX installation, as the documentation tells users to, and compiles
-## tests/smoke.tex with each theme: on TeX Live 2023 (the oldest supported) and the latest, with both XeLaTeX and
-## LuaLaTeX, and on MiKTeX with XeLaTeX. The checkout itself is in no TeX tree, so everything must come from the
-## installed copy, which a later step checks. Each run uploads the logs and PDFs as an artifact.
+## tests/smoke.tex with each theme: on TeX Live 2023 (the oldest supported) and the latest, with XeLaTeX, LuaLaTeX, and
+## pdfLaTeX with font=false (so nothing else may need fontspec), and on MiKTeX with XeLaTeX. The checkout itself is in
+## no TeX tree, so everything must come from the installed copy, which a later step checks. Each run uploads the logs
+## and PDFs as an artifact.
 ##
 ## Runs on every push to dev (including merges into it), on every pull request into main (testing the result of the
 ## merge, before it is made), and by hand from the Actions tab for any other branch.
@@ -24,7 +25,7 @@ jobs:
         ## The oldest supported release (see core/rpgversion.def), and the newest
         texlive: [2023, latest]
         theme: [default, dnd, scifi]
-        engine: [xelatex, lualatex]
+        engine: [xelatex, lualatex, pdflatex]
     steps:
       ## The zip is built and unzipped on the runner, and only TeX runs in the TeX Live image (an old image can't
       ## install git or python3 reliably)
@@ -46,8 +47,9 @@ jobs:
           docker run --rm -v "$GITHUB_WORKSPACE:/w" -w /w/rpgtex/tests -e TEXMFHOME=/w/texmf -e TEXMFVAR=/tmp/texmf-var \
             -e ENGINE=${{ matrix.engine }} -e THEME=${{ matrix.theme }} "$image" sh -ec '
               kpsewhich rpgtex.sty GilliusRpg-Regular.otf Orbitron-Bold.ttf
+              options="theme=$THEME"; if [ "$ENGINE" = pdflatex ]; then options="$options,font=false"; fi
               for pass in 1 2; do
-                "$ENGINE" -interaction=nonstopmode -halt-on-error -jobname="smoke-$THEME" "\def\RpgCMD{theme=$THEME}\input{smoke}"
+                "$ENGINE" -interaction=nonstopmode -halt-on-error -jobname="smoke-$THEME" "\def\RpgCMD{$options}\input{smoke}"
               done'
 
       ## The theme must have been read from TEXMFHOME, not the checkout. TeX wraps long log lines, so they are joined

@@ -14,8 +14,8 @@
 \bool_new:N \__rpg_ShowFooterDecoration
 
 %% Use the key-wrappers to define the available options
-%% BoolKey: false by default -> true if present
-%% BoolKey*: true by default -> false if present
+%% BoolKey: false by default -> true if present (or =true; =false turns it off again)
+%% BoolKey*: true by default -> false if present (or =true)
 \RpgThemeKeys{ rpg / options }
 {
 	\RpgThemeBoolKey	{justified} {\__rpg_IsJustified}

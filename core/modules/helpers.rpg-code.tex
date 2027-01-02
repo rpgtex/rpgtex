@@ -4,7 +4,7 @@
 
 \ExplSyntaxOn
 % \begin{noindent}
-%% Inserts a new boolean key into the chosen keylist
+%% Inserts a new boolean key into the chosen keylist: a flag, which also takes true or false (or on/off, 1/0)
 %% Arguments:	#1: Starred? Unstarred default to false, become true. Starred defaults ot true, becomes false
 %%				#2: keylist name
 %%				#3 key name
@@ -21,15 +21,15 @@
 	{	%% If starred
 		\bool_set_true:N #4
 		\exp_args:Ne\keys_define:nn{#2}{
-			#3 .code:n = {\bool_set_false:N #4},
-			#3 .value_forbidden:n = true
+			#3 .code:n = { \__rpg_textBool:nnnTF {key} {#3} {##1} {\bool_set_false:N #4} {\bool_set_true:N #4} },
+			#3 .default:n = true
 		}
 	}
 	{
 		\bool_set_false:N #4
 		\exp_args:Ne\keys_define:nn{#2}{
-			#3 .code:n = {\bool_set_true:N #4},
-			#3 .value_forbidden:n = true
+			#3 .code:n = { \__rpg_textBool:nnnTF {key} {#3} {##1} {\bool_set_true:N #4} {\bool_set_false:N #4} },
+			#3 .default:n = true
 		}
 	}
 }
@@ -186,6 +186,28 @@
 	\cs_undefine:c {RpgThemeCodeKey~code}
 	\cs_undefine:c {RpgThemeCodeKey~defaults}
 
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Helpers
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\msg_new:nnn {rpg} {bad-bool} {The~#1~'#2'~must~be~true~or~false~(or~on/off,~1/0),~not~'#3'}
+
+%% Reads true/false text (true, True, on, On, 1; false, False, off, Off, 0), and errors on anything else
+%% Arguments:	#1 What is being set, for the error (key, switch)
+%%				#2 Its name
+%%				#3 The text
+%%				#4 Code for true
+%%				#5 Code for false
+\cs_new_protected:Npn \__rpg_textBool:nnnTF #1#2#3#4#5
+{
+	\str_case:nnF {#3}
+	{
+		{true}{#4} {True}{#4} {on}{#4} {On}{#4} {1}{#4}
+		{false}{#5} {False}{#5} {off}{#5} {Off}{#5} {0}{#5}
+	}
+	{ \msg_error:nnnnn {rpg} {bad-bool} {#1} {#2} {#3} }
 }
 % \end{noindent}
 \ExplSyntaxOff

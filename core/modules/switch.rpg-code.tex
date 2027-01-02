@@ -7,7 +7,6 @@
 \prop_new:N \__rpg_SwitchList
 \msg_new:nnn {rpg} {bad-switch} {Cannot~load~Switch~with~key~'#1':~key~not~in~registry}
 \msg_new:nnn {rpg} {bad-new-switch} {Switch~'#1'~already~exists,~cannot~call~RpgNewSwitch.}
-\msg_new:nnn {rpg} {bad-bool}	{Cannot~parse~'#1'~as~a~boolean}
 
 
 \NewDocumentCommand{\RpgNewSwitch}{m O{false}}
@@ -31,23 +30,11 @@
 \NewDocumentCommand{\RpgSwitch}{m m}
 {
 	\__rpg_checkSwitch:n{#1}
-	\str_case:nnF{#2}
-	{
-		{true}{ \prop_gput:Nnn \__rpg_SwitchList {#1} {\c_true_bool} }
-			{True}{ \prop_gput:Nnn \__rpg_SwitchList {#1} {\c_true_bool} }
-			{on}{ \prop_gput:Nnn \__rpg_SwitchList {#1} {\c_true_bool} }
-			{On}{ \prop_gput:Nnn \__rpg_SwitchList {#1} {\c_true_bool} }
-			{1}{ \prop_gput:Nnn \__rpg_SwitchList {#1} {\c_true_bool} }
-			{false}{ \prop_gput:Nnn \__rpg_SwitchList {#1} {\c_false_bool} }
-			{False}{ \prop_gput:Nnn \__rpg_SwitchList {#1} {\c_false_bool} }
-			{off}{ \prop_gput:Nnn \__rpg_SwitchList {#1} {\c_false_bool} }
-			{Off}{ \prop_gput:Nnn \__rpg_SwitchList {#1} {\c_false_bool} }
-			{0}{ \prop_gput:Nnn \__rpg_SwitchList {#1} {\c_false_bool} }
-	}
-	{
-		\msg_error:nnn{rpg}{bad-bool}{#2}
-	}
+	\__rpg_textBool:nnnTF {switch} {#1} {#2}
+		{ \prop_gput:Nnn \__rpg_SwitchList {#1} {\c_true_bool} }
+		{ \prop_gput:Nnn \__rpg_SwitchList {#1} {\c_false_bool} }
 }
+
 \NewDocumentCommand{\RpgIfSwitch}{m +m +m}
 {
 	\__rpg_checkSwitch:n{#1}

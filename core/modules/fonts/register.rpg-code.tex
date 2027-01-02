@@ -16,7 +16,7 @@
 %%				#3 fontspec's options
 \NewDocumentCommand\RpgThemeCreateFamily{m m O{}}
 {
-	\RpgIfFontTF
+	\__rpg_fontFound:nTF {#2}
 	{
 		\str_set:Ne \__rpg_fontName { \cs_to_str:N #1 }
 		\seq_if_in:NVF \__rpg_FontFamilies \__rpg_fontName
@@ -177,6 +177,41 @@
 \prg_generate_conditional_variant:Nnn \prop_if_in:Nn {Ne} {F}
 \prg_generate_conditional_variant:Nnn \prop_get:NnN {NeN} {F}
 \prg_generate_conditional_variant:Nnn \seq_if_in:Nn {NV} {T, F}
+
+\bool_new:N \__rpg_FontMissing
+\msg_new:nnnn {rpg} {font-missing} {The~font~'#1'~could~not~be~found.}
+{
+	A~theme~needs~it,~so~its~fonts~are~probably~not~installed.~rpgtex's~own~fonts~must~be~installed~with~it~(in~
+	TeX's~font~folders,~as~its~.tds.zip~puts~them),~or~TeX~pointed~at~them~(OPENTYPEFONTS~and~TTFONTS).~See~the~
+	installation~section~of~the~documentation.
+}
+
+%% Whether a family's font can be used: with the font option, and the font found. The first font not found is an
+%% error, and after it no family is loaded (when one font is missing, the rest most likely are too)
+%% Arguments:	#1 The font
+\prg_new_protected_conditional:Npnn \__rpg_fontFound:n #1 {TF}
+{
+	\RpgIfFontTF
+	{
+		\bool_if:NTF \__rpg_FontMissing
+		{ \prg_return_false: }
+		{
+			%% only a font named by its file (as rpgtex's own are) can be checked: others need their options
+			\tl_if_in:nnTF {#1} {.}
+			{
+				\fontspec_font_if_exist:nTF {#1}
+				{ \prg_return_true: }
+				{
+					\bool_gset_true:N \__rpg_FontMissing
+					\msg_error:nnn {rpg} {font-missing} {#1}
+					\prg_return_false:
+				}
+			}
+			{ \prg_return_true: }
+		}
+	}
+	{ \prg_return_false: }
+}
 
 % \end{noindent}
 \ExplSyntaxOff
