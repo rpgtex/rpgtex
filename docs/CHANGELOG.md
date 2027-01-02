@@ -47,7 +47,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 * dnd unnumbered chapters (`\chapter*`, the contents) follow the 2024 Player's Handbook's index: the name and rule without the label or its hooks, with the name where a numbered chapter's sits
 * dnd sidebars and tips are peach (`NotePeach`, #E8D7C4), as in the 2024 books, and tables are coloured by purpose: `TableColor` is `ClassTable` (pale blue, #DAE8ED), and `color=ItemTable` (peach) or `color=EquipmentTable` (warm grey) colours a single table. These replace the 2014 colours that changed from part to part
 * The dnd theme's page is the 2024 books' paler parchment (`Parchment`, #F1EEE8) rather than the 2014 books' tan, #F1E6D2.
-* dnd pages have the paper texture by default (left out in print mode), recoloured to the new page colour and reduced to 150 dpi, which makes it about a fifth of the size
+* dnd pages have the paper texture by default (left out in print mode), at 150 dpi, which makes it about a fifth of the size
+* The dnd theme's paper texture is new: rpgtex's own, generated from seeded noise by `scripts/make-paper` and tinted to the theme's page colour, in place of the texture inherited from the original template, whose terms did not allow it to be redistributed as it was
 * dnd statblocks take the 2024 Player's Handbook's colours: a background only a shade off the page (`StatblockBackground`, #F4F0EB, in place of tan #FDF1DC) and greyer ability cells, with mauve modifiers and saves
 * dnd sidebar text is as large as the body text and on its line pitch, with a larger title, as in the 2024 books (it was set about 10% smaller, on lines closer together)
 * dnd tips take the sidebar's text sizes, and tips and narration boxes are on the body's line pitch (they set their own, tighter and looser respectively)

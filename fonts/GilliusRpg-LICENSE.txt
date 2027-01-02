@@ -1,4 +1,4 @@
-GilliusRpg is built from two typefaces, by scripts/make-gilliusrpg, and its faces are under their licences:
+GilliusRpg is built from three typefaces, by scripts/make-gilliusrpg, and its faces are under their licences:
 
   GilliusRpg-Regular.otf, GilliusRpg-Italic.otf
     From Gillius ADF No2, version 1.009, by Hirwen Harendal (Arkandis Digital Foundry), as distributed in the gillius

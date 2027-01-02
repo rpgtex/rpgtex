@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+## Generates the paper texture of the dnd theme (themes/dnd/img/paper.jpg): a pale page, stained towards its edges.
+##
+## The texture is made from seeded noise, so it is rpgtex's own work, under rpgtex's licence, and the same seed always
+## gives the same image. It is built in layers:
+##   - a stained border: staining gathers towards the edges of the page, along a ragged, uneven line, and the middle,
+##     where the text is, stays clean;
+##   - broad, cloudy staining within the border;
+##   - mottling, a few pixels to about fifty across, mostly within the stained areas;
+##   - tide lines: the darker edges of a few dried water stains;
+##   - grain.
+## Stains take away more blue than red or green, so they are warmer than the page. The result is then tinted: each
+## colour channel is shifted and scaled so that its average is the theme's page colour (Parchment, #F1EEE8, the 2024
+## books' paler page) and its spread is SPREAD, which sets how strong the staining is.
+##
+## The page is US Letter at 150 dpi (1275 by 1650 pixels), as the earlier texture was; the theme scales it to the page.
+## Requires numpy and Pillow (pip install numpy pillow).
+##
+## Usage:    scripts/make-paper [output.jpg]      (default: themes/dnd/img/paper.jpg)
+import os
+import sys
+
+import numpy as np
+from PIL import Image
+
+SEED = 23									# the noise's seed: a different seed gives a different page
+WIDTH, HEIGHT = 1275, 1650					# US Letter at 150 dpi
+PARCHMENT = np.array([241.0, 238.0, 232.0])	# the average colour: the theme's Parchment, #F1EEE8
+SPREAD = np.array([3.0, 4.8, 8.6])			# the spread of each channel about it (the staining's strength)
+WARMTH = np.array([0.35, 0.56, 1.0])		# how much red, green and blue a stain takes away
+QUALITY = 90								# of the JPEG
+
+
+def main():
+	here = os.path.dirname(os.path.abspath(__file__))
+	default = os.path.join(here, '..', 'themes', 'dnd', 'img', 'paper.jpg')
+	out = os.path.normpath(sys.argv[1] if len(sys.argv) > 1 else default)
+	rng = np.random.default_rng(SEED)
+	noise = lambda cells: smoothNoise(rng, cells)
+	fbm = lambda base, octaves, gain=0.55: fractalNoise(noise, base, octaves, gain)
+	y, x = np.mgrid[0:HEIGHT, 0:WIDTH].astype(float)
+
+	# the stained border: the distance from the nearest edge, made ragged and uneven by noise (so that some edges
+	# stain further in than others)
+	edge = np.minimum.reduce([x, WIDTH - 1 - x, y, HEIGHT - 1 - y]) / (0.5 * min(WIDTH, HEIGHT))
+	edge = edge + 0.22 * fbm(260, 3) - 0.18 * (noise(900) + 1)
+	border = 1 - smoothStep(edge, 0.0, 0.6)
+
+	# broad, cloudy staining, within the border
+	cloud = smoothStep(fbm(380, 4), -0.6, 1.4)
+	stain = border * (0.55 + 0.45 * cloud)
+
+	# mottling, mostly within the stained areas (a quarter as strong in the clean middle)
+	mottle = 0.7 * noise(4) + 0.7 * noise(10) + 0.8 * noise(24) + 0.5 * noise(50)
+	mottle = mottle / mottle.std() * (0.25 + 0.75 * stain)
+
+	# tide lines: thin, darker lines where a wobbling field crosses a level, with a faint wash on one side
+	tides = np.zeros((HEIGHT, WIDTH))
+	for i in range(3):
+		field = fbm(300 + 120 * i, 4) + 0.035 * blur(rng.standard_normal((HEIGHT, WIDTH)), 6)
+		level = 0.9 + 0.2 * i
+		wash = smoothStep(field, level, level + 0.02)
+		line = np.exp(-((field - level) / 0.035) ** 2)
+		tides += (0.35 * wash + line) * (0.3 + 0.7 * border)
+
+	staining = stain + 0.12 * cloud * border + 0.156 * mottle + 0.252 * blur(tides, 0.8)
+	image = -staining[..., None] * WARMTH
+	image = image + 0.15 * rng.standard_normal((HEIGHT, WIDTH, 1)) * np.array([0.6, 0.8, 1.0])	# grain
+
+	# the tint: each channel's average and spread set to PARCHMENT and SPREAD
+	pixels = image.reshape(-1, 3)
+	image = (image - pixels.mean(0)) / pixels.std(0) * SPREAD + PARCHMENT
+	Image.fromarray(np.clip(np.round(image), 0, 255).astype(np.uint8)).save(out, quality=QUALITY, optimize=True)
+	print(f'Wrote {os.path.relpath(out)} ({WIDTH} by {HEIGHT}, seed {SEED})')
+
+
+#########################################################################################################################
+## Helpers
+#########################################################################################################################
+
+def smoothNoise(rng, cells):
+	## smooth noise with features about `cells` pixels across: a grid of random values, resized smoothly to the page,
+	## with an average of 0 and a spread of 1
+	grid = rng.standard_normal((max(2, int(HEIGHT / cells) + 2), max(2, int(WIDTH / cells) + 2))).astype(np.float32)
+	field = np.asarray(Image.fromarray(grid, 'F').resize((WIDTH, HEIGHT), Image.BICUBIC), float)
+	return (field - field.mean()) / field.std()
+
+
+def fractalNoise(noise, base, octaves, gain):
+	## fractal noise: octaves of smooth noise, each half the size of the last and `gain` times as strong, with an
+	## average of 0 and a spread of 1
+	field = sum(noise(base / 2 ** i) * gain ** i for i in range(octaves))
+	return (field - field.mean()) / field.std()
+
+
+def smoothStep(value, a, b):
+	## 0 below a, 1 above b, and a smooth curve between
+	t = np.clip((value - a) / (b - a), 0, 1)
+	return t * t * (3 - 2 * t)
+
+
+def blur(field, radius):
+	## a Gaussian blur of a two-dimensional array, with a spread of `radius` pixels (done in frequency space)
+	fy = np.fft.fftfreq(field.shape[0])[:, None]
+	fx = np.fft.rfftfreq(field.shape[1])[None, :]
+	return np.fft.irfft2(np.fft.rfft2(field) * np.exp(-2 * (np.pi * radius) ** 2 * (fx ** 2 + fy ** 2)), field.shape)
+
+
+if __name__ == '__main__':
+	main()
