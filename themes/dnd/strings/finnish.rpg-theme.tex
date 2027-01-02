@@ -1,0 +1,229 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% dnd Strings: Finnish
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% The Finnish text of the dnd strings declared in english.rpg-theme.tex. Read in normal syntax
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% TRANSLATED WITH AI, AND NOT YET CHECKED BY A HUMAN. If you speak this language, please check these translations,
+%% correct them, and then delete this notice.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% There is no official Finnish translation of the 5th edition, 2014 or 2024: the terms are common Finnish ones (PL for
+%% panssariluokka, OP for osumapisteet, VA for vaikeusaste, KP for kokemuspisteet, pelastusheitto, loitsutemppu).
+%% Myrrys's Legendoja & lohikäärmeitä (an OGL game) is the nearest published source, and some terms follow it
+%% (ulottuvuus, vastustuskyky); its others (Puolustus, SIT, Haaste, KOP) are not used here
+%% Finnish has no articles, so the creature's name stands alone (default/article is empty). Finnish marks case with
+%% endings, which cannot be added to the author's text: the name is always in the nominative, and sentences are built
+%% round it (lähtöpisteenä #1, not an elative). Sizes in saves are plain numbers, so the strings give the unit as a word
+%% in the case the sentence needs (18~metrin kartiossa). Counted nouns take the partitive (2 toimintoa) through
+%% \RpgPlural's list of forms
+%% Check: the saving throw is one compound word, the ability's name and the save (Ketteryyspelastusheitto)
+%% The damage line: the language joins the damage type and `damage' into one word, so the author writes the whole
+%% phrase as the type (`dmg-type=viiltovahinkoa', or `dmg-type={nekroottista vahinkoa}', in the partitive), and the
+%% strings add no word of their own
+
+\RpgStringBlock{finnish}
+{
+	%% Defaults
+	\set{default/size}{Keskikokoinen}
+	\set{default/type}{olento}
+	\set{default/alignment}{neutraali}
+	\set{default/speed}{9~m}
+	\set{default/article}{}
+	\set{default/multiattack}{Monihyökkäys}
+	\set{default/reach}{1,5}
+	\set{default/range}{6/18}
+	\set{default/damage-type}{ruhjevahinkoa}
+	\set{default/plus-type}{viiltovahinkoa}
+	\set{default/save-size}{18}
+	\set{default/line-width}{1,5}
+	\set{default/cylinder-height}{12}
+	\set{default/spellcasting}{Loitsiminen}
+	\set{default/recharge-time}{päivä}
+	\set{default/mythic-trait-name}{Toinen vaihe}
+	\set{default/upcast-lead}{Lisävahinko:}
+	%% values after a label are lower case in Finnish, as game terms are not capitalised
+	\set{default/casting-time}{toiminto}
+	\set{default/spell-range}{itse}
+	\set{default/components}{V,~S,~M}
+	\set{default/duration}{välitön}
+	\set{default/mythic-trait}{Jos #1 putoaisi 0~osumapisteeseen, se saa sen sijaan takaisin kaikki osumapisteensä, ja kaikki siihen vaikuttavat tilat päättyvät.}
+
+	%% Top block
+	\set{ac-label}{PL}
+	\set{hp-label}{OP}
+	\set{speed-label}{Nopeus}
+	\set{initiative-label}{Aloite}
+
+	%% Abilities
+	\set{ability/str}{VOI}
+	\set{ability/dex}{KET}
+	\set{ability/con}{KES}
+	\set{ability/int}{ÄLY}
+	\set{ability/wis}{VII}
+	\set{ability/cha}{KAR}
+	\set{ability/strength}{Voima}
+	\set{ability/dexterity}{Ketteryys}
+	\set{ability/constitution}{Kestävyys}
+	\set{ability/intelligence}{Älykkyys}
+	\set{ability/wisdom}{Viisaus}
+	\set{ability/charisma}{Karisma}
+	\set{ability/of-strength}{Voima}
+	\set{ability/of-dexterity}{Ketteryys}
+	\set{ability/of-constitution}{Kestävyys}
+	\set{ability/of-intelligence}{Älykkyys}
+	\set{ability/of-wisdom}{Viisaus}
+	\set{ability/of-charisma}{Karisma}
+
+	%% Skills
+	\set{skill/athletics}{Atletiikka}
+	\set{skill/acrobatics}{Akrobatia}
+	\set{skill/sleight of hand}{Näppäryys}
+	\set{skill/stealth}{Hiiviskely}
+	\set{skill/arcana}{Mystiikka}
+	\set{skill/history}{Historia}
+	\set{skill/investigation}{Tutkiminen}
+	\set{skill/nature}{Luonto}
+	\set{skill/religion}{Uskonto}
+	\set{skill/animal handling}{Eläinten käsittely}
+	\set{skill/insight}{Oivallus}
+	\set{skill/medicine}{Lääkintä}
+	\set{skill/perception}{Havainnointi}
+	\set{skill/survival}{Selviytyminen}
+	\set{skill/deception}{Harhautus}
+	\set{skill/intimidation}{Pelottelu}
+	\set{skill/performance}{Esiintyminen}
+	\set{skill/persuasion}{Suostuttelu}
+
+	%% Ability table and details
+	\set{modifier-abbreviated}{mod}
+	\set{save-label}{PH}
+	\set{book-origin}{Lähde: #1}
+	\set{subtitle}{\RpgJoin{, }{\RpgJoin{ }{#1}{#2}}{#3}}
+	\set{skills}{Taidot}
+	\set{damage-vuln}{Haavoittuvuudet}
+	\set{damage-resist}{Vastustuskyvyt}
+	\set{damage-immune}{Immuniteetit}
+	\set{senses}{Aistit}
+	\set{passive-perception}{passiivinen Havainnointi~#1}
+	\set{languages}{Kielet}
+	\set{challenge}{Haastetaso}
+	\set{challenge-text}{#1 (#2; pätevyysbonus~#3)}
+	\set{xp-text}{#1~KP}
+	\set{xp-in-lair}{#1~KP tai #2 pesässään}
+	\set{languages-none}{Ei mitään}
+	\set{gear}{Varusteet}
+
+	%% Actions
+	\set{action-cost}{(\RpgPlural[toimintoa]{#1}{toiminto})}
+	\set{reaction/trigger}{Laukaisija:}
+	\set{reaction/response}{Vaste:}
+	%% Finnish sets a spaced en dash where English has a closed em dash
+	\set{reaction/response-save}{Vaste~--\ }
+
+	%% Attacks
+	\set{distance-unit}{~m}
+	\set{attack/type-weapon}{}
+	\set{attack/type-spell}{}
+	%% the type (if any) is written in lower case, as the middle of one compound (Lähiloitsuhyökkäysheitto)
+	\set{attack/label-melee}{Lähi#1hyökkäysheitto:}
+	\set{attack/label-ranged}{Kauko#1hyökkäysheitto:}
+	\set{attack/label-both}{Lähi- tai kauko#1hyökkäysheitto:}
+	\set{attack/reach}{#1, ulottuvuus #2}
+	\set{attack/range}{#1, kantama #2}
+	\set{attack/reach-or-range}{#1, ulottuvuus #2 tai kantama #3}
+	\set{attack/on-hit}{Osuma:}
+	\set{attack/on-miss}{Ohi:}
+	\set{attack/hit-or-miss}{Osuma tai ohi:}
+	\set{attack/damage}{#1 #2}
+	%% no comma: Finnish puts none before `tai' joining phrases
+	\set{attack/damage-or}{\ tai \RpgJoin{\ }{#1 #2}{#3}}
+	\set{attack/damage-plus}{\ sekä \RpgJoin{\ }{#1 #2}{#3}}
+
+	%% Saving throws
+	\set{dc}{VA~#1}
+	\set{save/label}{#1pelastusheitto:}
+	\set{save/dc-target}{#1, #2}
+	\set{save/one-creature}{yksi olento enintään #1~metrin päässä}
+	\set{save/one-enemy}{yksi vihollinen enintään #1~metrin päässä}
+	\set{save/each-creature}{jokainen olento}
+	\set{save/each-enemy}{jokainen vihollinen}
+	%% the areas are in the inessive (kartiossa), so that they follow the target directly
+	\set{save/area}{#1 #2}
+	\set{save/cone}{#1~metrin kartiossa}
+	\set{save/cube}{#1~metrin kuutiossa}
+	\set{save/cylinder}{#1~metrin säteisessä ja #2~metrin korkuisessa sylinterissä}
+	\set{save/emanation}{#1~metrin emanaatiossa}
+	\set{save/line}{#1~metrin pituisella ja #2~metrin levyisellä viivalla}
+	\set{save/sphere}{#1~metrin säteisessä pallossa}
+	%% the essive leaves the origin, the author's text, in the nominative
+	\set{save/centered-on}{keskipisteenä #1}
+	\set{save/originating-from}{lähtöpisteenä #1}
+	\set{save/on-failure}{Epäonnistuminen:}
+	\set{save/on-success}{Onnistuminen:}
+	\set{save/failure-or-success}{Epäonnistuminen tai onnistuminen:}
+
+	%% Spellcasting
+	%% the ability gets a sentence of its own, as a clause like `using Charisma' would need it in the partitive
+	\set{spell/intro}{\RpgJoin{\ }{\RpgJoin{\ }{#1 loitsii yhden seuraavista loitsuista}{#2}}{#3}. Sen loitsimiskyky on #4#5:}
+	\set{spell/at-level}{tasolla~#1}
+	\set{spell/no-material}{ilman materiaalikomponentteja}
+	\set{spell/no-somatic-material}{ilman ele- ja materiaalikomponentteja}
+	\set{spell/no-all}{ilman loitsukomponentteja}
+	\set{spell/details}{\ (#1)}
+	\set{spell/save-dc}{pelastusheiton VA~#1}
+	\set{spell/attack}{#1 osumaan loitsuhyökkäyksillä}
+	\set{spell/cantrips}{Loitsutemput:}
+	\set{spell/slots}{Taso~#1 (\RpgPlural[paikkaa]{#2}{paikka}):}
+	\set{spell/level-at-will}{Taso~#1 (vapaasti):}
+	\set{spell/at-will}{Vapaasti:}
+	\set{spell/per-time}{#1/#2:}
+	\set{spell/per-time-each}{#1/#2 kukin:}
+
+	%% Legendary and mythic
+	\set{legendary/title}{Legendaariset toiminnot}
+	\set{legendary/uses-label}{Legendaaristen toimintojen käyttökerrat:}
+	\set{legendary/uses-lair}{#1 (#2 pesässä)}
+	\set{legendary/intro}{#1. Välittömästi toisen olennon vuoron jälkeen #2 voi kuluttaa yhden käyttökerran ja tehdä jonkin seuraavista toiminnoista. #3 saa kaikki kulutetut käyttökerrat takaisin jokaisen vuoronsa alussa.}[#1]
+	\set{legendary/resistance-name}{Legendaarinen vastustuskyky (#1/päivä)}
+	\set{legendary/resistance-name-lair}{Legendaarinen vastustuskyky (#1/päivä tai #2/päivä pesässä)}
+	\set{legendary/resistance}{Jos #1 epäonnistuu pelastusheitossa, se voi sen sijaan valita onnistuvansa.}
+	\set{mythic/title}{Myyttinen hirviö}
+	\set{mythic/narration-intro}{Kun myyttinen ominaisuus aktivoituu, lue seuraava ääneen:}
+	\set{mythic/gains}{Kun myyttinen ominaisuus on aktiivinen, #1 saa seuraavat ominaisuudet.}
+	\set{mythic/gains-actions}{Kun myyttinen ominaisuus on aktiivinen, #1 saa seuraavat ominaisuudet ja voi käyttää seuraavia toimintoja legendaarisina toimintoina.}
+
+	%% Spells
+	\set{spell/cantrip-header}{\RpgJoin{,\ }{Loitsutemppu}{#1}}
+	\set{spell/level-header}{\RpgJoin{,\ }{Taso~#1}{#2}}
+	\set{spell/classes}{~(#1)}[]
+	\set{spell/casting-time}{Loitsimisaika}
+	\set{spell/range}{Kantama}
+	\set{spell/area}{Vaikutusalue}
+	\set{spell/components}{Komponentit}
+	\set{spell/duration}{Kesto}
+	\set{spell/source}{Lähde}
+	\set{spell/higher-levels}{Korkeamman tason loitsupaikalla}[Korkeampi taso]
+	\set{spell/upcast}{#1 #2 \RpgPlural*[jokaista #3 loitsupaikan tasoa kohden]{#3}{kutakin loitsupaikan tasoa kohden} tason~#4 yläpuolella.}
+	\set{spell/cantrip-scaling-label}{Loitsutempun vahvistuminen}
+	%% `is added to the damage' keeps the dice in the nominative: `increases by' would need an ending on them
+	\set{spell/cantrip-damage-increase}{Vahinkoon lisätään #1\RpgString{dice-letter}#2}
+	\set{spell/cantrip-scaling}{#1 hahmosi saavuttaessa tasot 5 (#2), 11 (#3) ja 17 (#4).}
+
+	%% Feats
+	\set{feat/origin}{Alkuperän erikoiskyky}
+	\set{feat/fighting-style}{Taistelutyylin erikoiskyky}
+	\set{feat/general}{Yleinen erikoiskyky}
+	\set{feat/epic}{Eeppisen siunauksen erikoiskyky}
+	\set{feat/fighting-style-prereq}{Taistelutyylin luokkapiirre}
+	\set{feat/general-prereq}{Taso~4+}
+	\set{feat/epic-prereq}{Taso~19+}
+
+	%% Items
+	\set{item/rarity-type}{\RpgJoin{,\ }{#2}{#1}}
+	\set{item/attunement}{(\RpgJoin{\ }{vaatii virittäytymisen}{#1})}[\RpgJoin{\ }{Vaatii virittäytymisen}{#1}]
+
+	%% Tactics
+	\set{tactics/spine}{Hirviön taktiikat}
+	\set{tactics/engages}{Hyökkäys}
+	\set{tactics/targets}{Kohteet}
+	\set{tactics/retreats}{Vetäytyminen}
+}

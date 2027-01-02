@@ -1,0 +1,41 @@
+%% The scroll banner behind a magic item's name on its card (placed by item.rpg-theme.tex), #1 being the name: the name's
+%% panel with curved ends, a grey band beneath it, and a folded tail at each side. Its width follows the name, which is
+%% set once to measure it, then again over the banner
+\ExplSyntaxOn
+% \begin{noindent}
+\ifdefined\tempwidth \else \newlength\tempwidth \fi
+\cs_set_protected:Npn \__dnd_drawItemBanner:n #1
+{
+	\begin{tikzpicture}
+
+		% \begin{scope}[yshift=-0.1cm]
+		\def\makeText{
+			\node at (0,0) {\adjustbox{keepaspectratio,max~width=0.85\linewidth,gstore~width=\tempwidth}{\RpgFontSubsection #1}};
+		}
+		%%initial render to get size
+		\makeText{}
+
+		% \def\w{{\the\dimexpr\tempwidth+0.2cm\relax}}
+		\setlength\tempwidth{\dimexpr0.5\tempwidth+0.2cm\relax}
+		\def\w{\the\tempwidth}
+		\def\h{0.45cm}
+		\def\drop{0.15cm}
+		\def\sindent{0.3cm}
+		\def\sw{{(\sindent+0.2cm)}}
+		\def\indent{0.25cm}
+		\draw[thick,rounded~corners=1pt,fill=white] ({\w-\sindent},{\h-\drop})--++(\sw,0)--++({-\indent},-\h)--++({\indent},-\h)--++({-\sw},0)--cycle;
+
+		\draw[thick,rounded~corners=1pt,fill=white] ({-\w+\sindent},{\h-\drop})--++(-\sw,0)--++({\indent},-\h)--++({-\indent},-\h)--++({\sw},0)--cycle;
+
+		\draw[thick,fill=gray!30,rounded~corners=1pt] (-\w,-\h)--++(\sindent,-\drop)--++(0,1.3*\drop)--++({2*(\w-\sindent)},0)--++
+		(0,-1.3*\drop)--++(\sindent,\drop)--cycle;
+
+		\draw[thick,fill=white] (-\w,\h)--(\w,\h) to[out=250, in=110] (\w, -\h)--({\w},-\h) -- ({{-\w},-\h}) to[out=70,in=290] cycle;
+
+		%%second time to render on top
+		\makeText{}
+		% \end{scope}
+	\end{tikzpicture}
+}
+% \end{noindent}
+\ExplSyntaxOff

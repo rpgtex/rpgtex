@@ -29,9 +29,9 @@
 
 		If the theme configuration file separates out its concerns across multiple files, it must \cmd*{input} them by their full path: \TeX{} looks for an \cmd*{input} relative to the document being compiled, not to the file which contains it, and several themes have files of the same name. The directory of the file being read is given by \cmd*{CurrentFilePath}, which \LaTeX{} sets as each file is input, and so the default theme's configuration file begins:
 		\begin{Code}
-			\cmd*{input}\{\cmd*{CurrentFilePath}/colors.theme.tex\}
+			\cmd*{input}\{\cmd*{CurrentFilePath}/colors.rpg-theme.tex\}
 
-			\cmd*{input}\{\cmd*{CurrentFilePath}/utility.theme.tex\}
+			\cmd*{input}\{\cmd*{CurrentFilePath}/utility.rpg-theme.tex\}
 
 			\ldots
 		\end{Code}

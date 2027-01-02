@@ -1,0 +1,67 @@
+\ExplSyntaxOff
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Section formatting
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\RpgIfSections{
+	%% set explicitly, so that switching back from a theme which changes it (such as scifi) restores Roman numerals
+	\renewcommand{\thepart}{\Roman{part}}
+}
+
+% Part
+%% The part page's badge, which differs between the books (drawn in drawings/titles.rpg-theme.tex)
+\ExplSyntaxOn
+% \begin{noindent}
+\DeclareDocumentCommand\RpgThemeSetPHBParts{}
+{
+	\DeclareDocumentCommand\RpgThemePartPageTikz{} { \__dnd_drawPartBadgePHB: }
+}
+\DeclareDocumentCommand\RpgThemeSetDMGParts{}
+{
+	\DeclareDocumentCommand\RpgThemePartPageTikz{} { \__dnd_drawPartBadgeDMG: }
+}
+% \end{noindent}
+\ExplSyntaxOff
+
+\RpgThemeSetPHBParts{}
+\RpgThemePartPage
+{
+	\RpgPut[\paperwidth](t){0.5\paperwidth}{\paperheight+0.15cm}{
+		\RpgThemePartPageTikz
+	}
+
+	\RpgPut[0.4\paperwidth](t){0.5 \paperwidth}{\paperheight - 0.3cm}{
+		\RpgFontPart{} \MakeUppercase{\RpgString{part-label}{\Roman{part}}}
+	}
+	\RpgPut[0.4\paperwidth](t){0.5 \paperwidth}{\paperheight - 2.2cm}{
+		\RpgFontPartSubtitle{} #1
+	}
+}
+
+
+\ExplSyntaxOn
+% \begin{noindent}
+
+\RpgThemeTitleCover
+{
+	\RpgPut[0.9\paperwidth](t){0.5 \paperwidth}{\paperheight-3cm}{ \RpgContourIfDifferent[inner=TitleInner,outer=TitleOuter,style=\RpgFontTitle]{\RpgGetTitle*}
+		%% the red diamond beneath the title (drawn in drawings/titles.rpg-theme.tex)
+		\begin{center}
+			\__dnd_drawTitleDiamond:
+		\end{center}
+	}
+
+	\RpgPut[\paperwidth](b){0.5\paperwidth}{1cm}{
+		\begin{center}
+			\RpgContourIfDifferent[inner=SubtitleInner,outer=SubtitleOuter,style={\RpgFontSubTitle}]{\RpgGetSubtitle*}
+		\end{center}
+
+		\vspace{1cm}
+
+		{\RpgContourIfDifferent[inner=SubtitleInner,outer=SubtitleOuter,style={\RpgFontSubTitle\huge}]{\RpgGetAuthor*}}
+	}
+}
+
+% \end{noindent}
+\ExplSyntaxOff

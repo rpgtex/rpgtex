@@ -44,7 +44,7 @@
 
 			A few strings are used by \rpgtex{} itself, whatever the theme: \texttt{page-reference}, for example, gives the text of a page reference (``page~12''). These \textit{core strings} are always declared, along with their translations, and may be used (or translated, or reworded in English) by any theme.
 
-			The core strings are declared in \texttt{core/modules/strings/core/english.strings.tex}, and translated in a file for each language in the same folder, which is registered with \cmdref{RpgStringRegisterFile}, so that only the languages a document uses are read. A translation of them into a new language is a file containing a single \cmdref{RpgStringBlock}, along with the language's name in the list at the top of \texttt{core\_strings.rpg-code.tex}.
+			The core strings are declared in \texttt{core/modules/strings/core/english.rpg-strings.tex}, and translated in a file for each language in the same folder, which is registered with \cmdref{RpgStringRegisterFile}, so that only the languages a document uses are read. A translation of them into a new language is a file containing a single \cmdref{RpgStringBlock}, along with the language's name in the list at the top of \texttt{core\_strings.rpg-code.tex}.
 
 		\subsection{Resetting Strings}\label{S:ClearStrings}
 
@@ -156,9 +156,9 @@
 
 			The dnd theme, for example, reads its English strings straight away, since they declare the strings, and registers each of its translations:
 			\begin{Code}
-				\cmd*{input}\{\cmd*{CurrentFilePath}/strings/english.theme.tex\}
+				\cmd*{input}\{\cmd*{CurrentFilePath}/strings/english.rpg-theme.tex\}
 
-				\cmd*{RpgStringRegisterFile}\{french\}\{\cmd*{CurrentFilePath}/strings/french.theme.tex\}
+				\cmd*{RpgStringRegisterFile}\{french\}\{\cmd*{CurrentFilePath}/strings/french.rpg-theme.tex\}
 			\end{Code}
 
 		\subsection{Translating Card Forms}\label{S:CardFormsTranslating}

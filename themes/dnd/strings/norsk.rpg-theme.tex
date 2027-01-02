@@ -1,0 +1,222 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% dnd Strings: Norwegian
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% The Norwegian text of the dnd strings declared in english.rpg-theme.tex. Read in normal syntax
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% TRANSLATED WITH AI, AND NOT YET CHECKED BY A HUMAN. If you speak this language, please check these translations,
+%% correct them, and then delete this notice.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Terms follow no official source, as there is no Norwegian translation of the 2014 or 2024 rules: they are common
+%% Norwegian (bokmål) ones (RK for rustningsklasse, LP for livspoeng, VG for vanskelighetsgrad, EP, redningskast, triks,
+%% trylleformelplass), with coinings for the 2024 terms (angrepsslag, utstråling, bragd)
+%% Norwegian marks definiteness with an ending, not an article, so the creature's name stands alone (default/article
+%% is empty)
+%% The damage line: the language joins the damage type and `damage' into one word, so the author writes the whole
+%% phrase as the type (`dmg-type=huggskade', or `dmg-type={nekrotisk skade}'), and the strings add no word of their own
+%% Distances are in metres (1,5 m for each 5 ft.), so the sizes an author gives for areas are metres too
+
+\RpgStringBlock{norsk}
+{
+	%% Top block
+	\set{ac-label}{RK}
+	\set{hp-label}{LP}
+	\set{speed-label}{Fart}
+	\set{initiative-label}{Initiativ}
+
+	%% Defaults
+	\set{default/size}{Middels stor}
+	\set{default/type}{skapning}
+	\set{default/alignment}{nøytral}
+	\set{default/speed}{9~m}
+	\set{default/article}{}
+	\set{default/multiattack}{Flere angrep}
+	\set{default/reach}{1,5}
+	\set{default/range}{6/18}
+	\set{default/damage-type}{slagskade}
+	\set{default/plus-type}{huggskade}
+	\set{default/save-size}{18}
+	\set{default/line-width}{1,5}
+	\set{default/cylinder-height}{12}
+	\set{default/spellcasting}{Trylleformler}
+	\set{default/recharge-time}{dag}
+	\set{default/mythic-trait-name}{Andre fase}
+	\set{default/upcast-lead}{Skaden øker med}
+	\set{default/casting-time}{Handling}
+	\set{default/spell-range}{Selv}
+	\set{default/components}{V,~S,~M}
+	\set{default/duration}{Øyeblikkelig}
+	%% `skapningen' refers back to the creature, as a pronoun would need its gender
+	\set{default/mythic-trait}{Hvis #1 skulle komme ned i 0~livspoeng, får skapningen i stedet tilbake alle livspoengene sine og blir kvitt alle tilstander.}
+
+	%% Abilities
+	\set{ability/str}{STY}
+	\set{ability/dex}{SMI}
+	\set{ability/con}{UTH}
+	\set{ability/int}{INT}
+	\set{ability/wis}{VIS}
+	\set{ability/cha}{KAR}
+	\set{ability/strength}{Styrke}
+	\set{ability/dexterity}{Smidighet}
+	\set{ability/constitution}{Utholdenhet}
+	\set{ability/intelligence}{Intelligens}
+	\set{ability/wisdom}{Visdom}
+	\set{ability/charisma}{Karisma}
+	\set{ability/of-strength}{Styrke}
+	\set{ability/of-dexterity}{Smidighet}
+	\set{ability/of-constitution}{Utholdenhet}
+	\set{ability/of-intelligence}{Intelligens}
+	\set{ability/of-wisdom}{Visdom}
+	\set{ability/of-charisma}{Karisma}
+
+	%% Skills
+	\set{skill/athletics}{Atletikk}
+	\set{skill/acrobatics}{Akrobatikk}
+	\set{skill/sleight of hand}{Fingerferdighet}
+	\set{skill/stealth}{Sniking}
+	\set{skill/arcana}{Magisk kunnskap}
+	\set{skill/history}{Historie}
+	\set{skill/investigation}{Undersøkelse}
+	\set{skill/nature}{Natur}
+	\set{skill/religion}{Religion}
+	\set{skill/animal handling}{Dyrehåndtering}
+	\set{skill/insight}{Innsikt}
+	\set{skill/medicine}{Medisin}
+	\set{skill/perception}{Oppmerksomhet}
+	\set{skill/survival}{Overlevelse}
+	\set{skill/deception}{Bedrag}
+	\set{skill/intimidation}{Skremming}
+	\set{skill/performance}{Opptreden}
+	\set{skill/persuasion}{Overtalelse}
+
+	%% Ability table and details
+	\set{modifier-abbreviated}{mod}
+	\set{save-label}{redn.}
+	\set{book-origin}{Kilde: #1}
+	\set{subtitle}{\RpgJoin{, }{\RpgJoin{ }{#1}{#2}}{#3}}
+	\set{skills}{Ferdigheter}
+	\set{damage-vuln}{Sårbarheter}
+	\set{damage-resist}{Motstand}
+	\set{damage-immune}{Immuniteter}
+	\set{senses}{Sanser}
+	%% Norwegian does not capitalise each word of a phrase: only the skill keeps its capital, as in the Skills line
+	\set{passive-perception}{passiv Oppmerksomhet~#1}
+	\set{languages}{Språk}
+	\set{challenge}{Utfordring}
+	%% KB (kyndighetsbonus) mirrors the English PB: the full word made the line too long for a statblock column
+	\set{challenge-text}{#1 (#2; KB~#3)}
+	\set{xp-text}{#1~EP}
+	%% a lair is a den (hi), not a cave (hule); no comma before a plain `eller'
+	\set{xp-in-lair}{#1~EP eller #2 i hiet}
+	\set{languages-none}{Ingen}
+	\set{gear}{Utstyr}
+
+	%% Actions
+	\set{action-cost}{(\RpgPlural[handlinger]{#1}{handling})}
+	\set{reaction/trigger}{Utløser:}
+	\set{reaction/response}{Respons:}
+	%% a spaced en dash, as Norwegian sets a dash
+	\set{reaction/response-save}{Respons~--\ }
+
+	%% Attacks
+	\set{distance-unit}{~m}
+	%% a type, if a variant sets one, is a phrase after `Angrepsslag' (med trylleformel)
+	\set{attack/type-weapon}{}
+	\set{attack/type-spell}{}
+	\set{attack/label-melee}{\RpgJoin{\ }{Angrepsslag}{#1} i nærkamp:}
+	\set{attack/label-ranged}{\RpgJoin{\ }{Angrepsslag}{#1} på avstand:}
+	\set{attack/label-both}{\RpgJoin{\ }{Angrepsslag}{#1} i nærkamp eller på avstand:}
+	\set{attack/reach}{#1, rekkevidde #2}
+	\set{attack/range}{#1, avstand #2}
+	\set{attack/reach-or-range}{#1, rekkevidde #2 eller avstand #3}
+	\set{attack/on-hit}{Treff:}
+	\set{attack/on-miss}{Bom:}
+	\set{attack/hit-or-miss}{Treff eller bom:}
+	\set{attack/damage}{#1 #2}
+	\set{attack/damage-or}{, eller \RpgJoin{\ }{#1 #2}{#3}}
+	\set{attack/damage-plus}{\ pluss \RpgJoin{\ }{#1 #2}{#3}}
+
+	%% Saving throws. Every area is a common-gender noun, so save/area can give the article (en)
+	\set{dc}{VG~#1}
+	\set{save/label}{Redningskast med #2:}
+	\set{save/dc-target}{#1, #2}
+	\set{save/one-creature}{én skapning innenfor #1~m}
+	\set{save/one-enemy}{én fiende innenfor #1~m}
+	\set{save/each-creature}{hver skapning}
+	\set{save/each-enemy}{hver fiende}
+	\set{save/area}{#1 i en #2}
+	\set{save/cone}{kjegle på #1~m}
+	\set{save/cube}{kube på #1~m}
+	\set{save/cylinder}{sylinder med radius #1~m og høyde #2~m}
+	\set{save/emanation}{utstråling på #1~m}
+	\set{save/line}{linje som er #1~m lang og #2~m bred}
+	\set{save/sphere}{kule med radius #1~m}
+	\set{save/centered-on}{sentrert i #1}
+	\set{save/originating-from}{som utgår fra #1}
+	\set{save/on-failure}{Mislykket:}
+	\set{save/on-success}{Vellykket:}
+	\set{save/failure-or-success}{Mislykket eller vellykket:}
+
+	%% Spellcasting
+	\set{spell/intro}{\RpgJoin{\ }{#1 kaster en av følgende trylleformler}{#2}, \RpgJoin{\ }{#3}{med #4 som trylleformelevne}#5:}
+	\set{spell/at-level}{på nivå~#1}
+	\set{spell/no-material}{uten materielle komponenter og}
+	\set{spell/no-somatic-material}{uten somatiske eller materielle komponenter og}
+	\set{spell/no-all}{uten komponenter og}
+	\set{spell/details}{\ (#1)}
+	\set{spell/save-dc}{redningskast VG~#1}
+	\set{spell/attack}{#1 for å treffe med trylleformelangrep}
+	\set{spell/cantrips}{Triks:}
+	\set{spell/slots}{Nivå~#1 (\RpgPlural[plasser]{#2}{plass}):}
+	\set{spell/level-at-will}{Nivå~#1 (etter ønske):}
+	\set{spell/at-will}{Etter ønske:}
+	\set{spell/per-time}{#1/#2:}
+	\set{spell/per-time-each}{#1/#2 hver:}
+
+	%% Legendary and mythic
+	\set{legendary/title}{Legendariske handlinger}
+	\set{legendary/uses-label}{Antall legendariske handlinger:}
+	\set{legendary/uses-lair}{#1 (#2 i hiet)}
+	\set{legendary/intro}{#1. Umiddelbart etter en annen skapnings tur kan #2 bruke én av dem på en av handlingene nedenfor. #3 får tilbake alle brukte legendariske handlinger ved starten av hver av sine turer.}[#1]
+	\set{legendary/resistance-name}{Legendarisk motstand (#1/dag)}
+	\set{legendary/resistance-name-lair}{Legendarisk motstand (#1/dag eller #2/dag i hiet)}
+	\set{legendary/resistance}{Hvis #1 mislykkes med et redningskast, kan skapningen velge å lykkes i stedet.}
+	\set{mythic/title}{Mytisk monster}
+	\set{mythic/narration-intro}{Når den mytiske egenskapen aktiveres, les følgende høyt:}
+	\set{mythic/gains}{Mens den mytiske egenskapen er aktiv, har #1 følgende egenskaper.}
+	\set{mythic/gains-actions}{Mens den mytiske egenskapen er aktiv, har #1 følgende egenskaper og kan bruke følgende handlinger som legendariske handlinger.}
+
+	%% Spells
+	\set{spell/cantrip-header}{\RpgJoin{,\ }{Triks}{#1}}
+	\set{spell/level-header}{\RpgJoin{,\ }{Nivå~#1}{#2}}
+	\set{spell/classes}{~(#1)}[]
+	\set{spell/casting-time}{Kastetid}
+	\set{spell/range}{Rekkevidde}
+	\set{spell/area}{Virkningsområde}
+	\set{spell/components}{Komponenter}
+	\set{spell/duration}{Varighet}
+	\set{spell/source}{Kilde}
+	\set{spell/higher-levels}{Med en trylleformelplass på høyere nivå}[Høyere nivå]
+	\set{spell/upcast}{#1 #2 \RpgPlural*[per #3 plassnivåer]{#3}{per plassnivå} over~#4.}
+	\set{spell/cantrip-scaling-label}{Triksforbedring}
+	\set{spell/cantrip-damage-increase}{Skaden øker med #1\RpgString{dice-letter}#2}
+	\set{spell/cantrip-scaling}{#1 når du oppnår nivå 5 (#2), 11 (#3) og 17 (#4).}
+
+	%% Feats
+	\set{feat/origin}{Opprinnelsesbragd}
+	\set{feat/fighting-style}{Kampstilbragd}
+	\set{feat/general}{Generell bragd}
+	\set{feat/epic}{Episk velsignelsesbragd}
+	\set{feat/fighting-style-prereq}{Klasseevnen Kampstil}
+	\set{feat/general-prereq}{Nivå 4+}
+	\set{feat/epic-prereq}{Nivå 19+}
+
+	%% Items
+	\set{item/rarity-type}{\RpgJoin{,\ }{#2}{#1}}
+	\set{item/attunement}{(\RpgJoin{\ }{Krever tilknytning}{#1})}[\RpgJoin{\ }{Krever tilknytning}{#1}]
+
+	%% Tactics
+	\set{tactics/spine}{Monstertaktikk}
+	\set{tactics/engages}{Kamp}
+	\set{tactics/targets}{Mål}
+	\set{tactics/retreats}{Tilbaketrekning}
+}

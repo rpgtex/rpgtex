@@ -1,0 +1,228 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% dnd Strings: Danish
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% The Danish text of the dnd strings declared in english.rpg-theme.tex. Read in normal syntax
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% TRANSLATED WITH AI, AND NOT YET CHECKED BY A HUMAN. If you speak this language, please check these translations,
+%% correct them, and then delete this notice.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% There is no official Danish translation of the 5th edition (2014 or 2024), nor a Danish SRD: the terms follow the
+%% 2024 English structure, in common Danish fan usage (RK for rustningsklasse, LP for livspoint, SV for sværhedsgrad,
+%% UG for udfordringsgrad, EP, redningskast, angrebsslag, trick, besværgelsesplads, talent for feat)
+%% Danish marks definiteness with an ending, not an article, so the creature's name stands alone (default/article is
+%% empty). Where a sentence must refer back to the creature, it says `skabningen', as a pronoun would have to agree with
+%% the grammatical gender of a name the strings cannot see
+%% The damage line: the language joins the damage type and `damage' into one word, so the author writes the whole
+%% phrase as the type (`dmg-type=hugskade', or `dmg-type={nekrotisk skade}'), and the strings add no word of their own
+%% The save label is `Redningskast med Behændighed', as the compound (Behændighedsredningskast) needs a linking s that
+%% depends on the ability
+
+\RpgStringBlock{danish}
+{
+	%% Top block
+	\set{ac-label}{RK}
+	\set{hp-label}{LP}
+	\set{speed-label}{Fart}
+	\set{initiative-label}{Initiativ}
+
+	%% Defaults (values after a label are lower case, as is usual in Danish)
+	\set{default/size}{Mellemstor}
+	\set{default/type}{skabning}
+	\set{default/alignment}{neutral}
+	\set{default/speed}{9~m}
+	\set{default/article}{}
+	\set{default/multiattack}{Flere angreb}
+	\set{default/reach}{1,5}
+	\set{default/range}{6/18}
+	\set{default/damage-type}{slagskade}
+	\set{default/plus-type}{hugskade}
+	\set{default/save-size}{18}
+	\set{default/line-width}{1,5}
+	\set{default/cylinder-height}{12}
+	\set{default/spellcasting}{Besværgelser}
+	\set{default/recharge-time}{dag}
+	\set{default/mythic-trait-name}{Anden fase}
+	\set{default/upcast-lead}{Skaden øges med}
+	\set{default/casting-time}{handling}
+	\set{default/spell-range}{selv}
+	\set{default/components}{V,~S,~M}
+	\set{default/duration}{øjeblikkelig}
+	\set{default/mythic-trait}{Hvis #1 ville komme ned på 0~livspoint, genvinder skabningen i stedet alle sine livspoint og fjerner alle tilstande fra sig selv.}
+
+	%% Abilities
+	\set{ability/str}{STY}
+	\set{ability/dex}{BEH}
+	\set{ability/con}{UDH}
+	\set{ability/int}{INT}
+	\set{ability/wis}{VIS}
+	\set{ability/cha}{KAR}
+	\set{ability/strength}{Styrke}
+	\set{ability/dexterity}{Behændighed}
+	\set{ability/constitution}{Udholdenhed}
+	\set{ability/intelligence}{Intelligens}
+	\set{ability/wisdom}{Visdom}
+	\set{ability/charisma}{Karisma}
+	\set{ability/of-strength}{Styrke}
+	\set{ability/of-dexterity}{Behændighed}
+	\set{ability/of-constitution}{Udholdenhed}
+	\set{ability/of-intelligence}{Intelligens}
+	\set{ability/of-wisdom}{Visdom}
+	\set{ability/of-charisma}{Karisma}
+
+	%% Skills
+	\set{skill/athletics}{Atletik}
+	\set{skill/acrobatics}{Akrobatik}
+	\set{skill/sleight of hand}{Fingerfærdighed}
+	\set{skill/stealth}{Snigen}
+	\set{skill/arcana}{Magisk viden}
+	\set{skill/history}{Historie}
+	\set{skill/investigation}{Undersøgelse}
+	\set{skill/nature}{Natur}
+	\set{skill/religion}{Religion}
+	\set{skill/animal handling}{Dyrehåndtering}
+	\set{skill/insight}{Indsigt}
+	\set{skill/medicine}{Medicin}
+	\set{skill/perception}{Opmærksomhed}
+	\set{skill/survival}{Overlevelse}
+	\set{skill/deception}{Bedrag}
+	\set{skill/intimidation}{Intimidering}
+	\set{skill/performance}{Optræden}
+	\set{skill/persuasion}{Overtalelse}
+
+	%% Ability table and details
+	\set{modifier-abbreviated}{mod}
+	\set{save-label}{redn.}
+	\set{book-origin}{Kilde: #1}
+	\set{subtitle}{\RpgJoin{, }{\RpgJoin{ }{#1}{#2}}{#3}}
+	\set{skills}{Færdigheder}
+	%% plural, like its neighbours (Modstand is a mass noun); Legendarisk modstand keeps the idiomatic word
+	\set{damage-vuln}{Sårbarheder}
+	\set{damage-resist}{Resistenser}
+	\set{damage-immune}{Immuniteter}
+	\set{senses}{Sanser}
+	%% Danish does not capitalise the adjective; the skill keeps its capital
+	\set{passive-perception}{passiv Opmærksomhed~#1}
+	\set{languages}{Sprog}
+	\set{challenge}{UG}
+	%% the proficiency bonus is spelled out, as no Danish abbreviation for it is in use
+	\set{challenge-text}{#1 (#2; kyndighedsbonus~#3)}
+	\set{xp-text}{#1~EP}
+	\set{xp-in-lair}{#1~EP eller #2~EP i hulen}
+	\set{languages-none}{Ingen}
+	\set{gear}{Udstyr}
+
+	%% Actions
+	\set{action-cost}{(\RpgPlural[handlinger]{#1}{handling})}
+	\set{reaction/trigger}{Udløser:}
+	\set{reaction/response}{Reaktion:}
+	\set{reaction/response-save}{Reaktion---}
+
+	%% Attacks
+	\set{distance-unit}{~m}
+	\set{attack/type-weapon}{}
+	\set{attack/type-spell}{}
+	%% the type follows after a comma, as Danish would otherwise need it joined into the compound
+	\set{attack/label-melee}{\RpgJoin{,\ }{Angrebsslag i nærkamp}{#1}:}
+	\set{attack/label-ranged}{\RpgJoin{,\ }{Angrebsslag på afstand}{#1}:}
+	\set{attack/label-both}{\RpgJoin{,\ }{Angrebsslag i nærkamp eller på afstand}{#1}:}
+	\set{attack/reach}{#1, rækkevidde #2}
+	\set{attack/range}{#1, afstand #2}
+	\set{attack/reach-or-range}{#1, rækkevidde #2 eller afstand #3}
+	%% two nouns, as a pair
+	\set{attack/on-hit}{Træf:}
+	\set{attack/on-miss}{Bom:}
+	\set{attack/hit-or-miss}{Træf eller bom:}
+	\set{attack/damage}{#1 #2}
+	%% no comma before eller when it joins two noun phrases
+	\set{attack/damage-or}{\ eller \RpgJoin{\ }{#1 #2}{#3}}
+	\set{attack/damage-plus}{\ plus \RpgJoin{\ }{#1 #2}{#3}}
+
+	%% Saving throws
+	\set{dc}{SV~#1}
+	\set{save/label}{Redningskast med #2:}
+	\set{save/dc-target}{#1, #2}
+	\set{save/one-creature}{én skabning inden for #1~m}
+	\set{save/one-enemy}{én fjende inden for #1~m}
+	\set{save/each-creature}{hver skabning}
+	\set{save/each-enemy}{hver fjende}
+	%% every shape is a common-gender noun, so `en' fits all of them
+	\set{save/area}{#1 i en #2}
+	\set{save/cone}{kegle på #1~m}
+	\set{save/cube}{terning på #1~m}
+	\set{save/cylinder}{cylinder med en radius på #1~m og en højde på #2~m}
+	\set{save/emanation}{udstråling på #1~m}
+	\set{save/line}{#1~m lang og #2~m bred linje}
+	\set{save/sphere}{kugle med en radius på #1~m}
+	\set{save/centered-on}{med centrum i #1}
+	\set{save/originating-from}{udgående fra #1}
+	%% two nouns, as a pair
+	\set{save/on-failure}{Fiasko:}
+	\set{save/on-success}{Succes:}
+	\set{save/failure-or-success}{Fiasko eller succes:}
+
+	%% Spellcasting
+	\set{spell/intro}{\RpgJoin{\ }{#1 kaster en af følgende besværgelser}{#2}, \RpgJoin{\ }{#3}{med #4 som besværgelsesevne}#5:}
+	\set{spell/at-level}{på niveau~#1}
+	\set{spell/no-material}{uden brug af materialekomponenter og}
+	\set{spell/no-somatic-material}{uden brug af somatiske komponenter eller materialekomponenter og}
+	\set{spell/no-all}{uden brug af komponenter og}
+	\set{spell/details}{\ (#1)}
+	\set{spell/save-dc}{SV~#1 for redningskast}
+	\set{spell/attack}{#1 for at ramme med besværgelsesangreb}
+	\set{spell/cantrips}{Tricks:}
+	\set{spell/slots}{Niveau~#1 (\RpgPlural[pladser]{#2}{plads}):}
+	\set{spell/level-at-will}{Niveau~#1 (efter behag):}
+	\set{spell/at-will}{Efter behag:}
+	\set{spell/per-time}{#1/#2:}
+	\set{spell/per-time-each}{#1/#2 hver:}
+
+	%% Legendary and mythic
+	\set{legendary/title}{Legendariske handlinger}
+	\set{legendary/uses-label}{Anvendelser af legendariske handlinger:}
+	\set{legendary/uses-lair}{#1 (#2 i hulen)}
+	\set{legendary/intro}{#1. Umiddelbart efter en anden skabnings tur kan #2 bruge en anvendelse til at udføre en af følgende handlinger. #3 genvinder alle brugte anvendelser ved starten af hver af sine ture.}[#1]
+	\set{legendary/resistance-name}{Legendarisk modstand (#1/dag)}
+	\set{legendary/resistance-name-lair}{Legendarisk modstand (#1/dag eller #2/dag i hulen)}
+	\set{legendary/resistance}{Hvis #1 mislykkes med et redningskast, kan skabningen i stedet vælge at klare det.}
+	\set{mythic/title}{Mytisk monster}
+	\set{mythic/narration-intro}{Når den mytiske egenskab aktiveres, læs følgende højt:}
+	\set{mythic/gains}{Mens den mytiske egenskab er aktiv, har #1 følgende egenskaber.}
+	\set{mythic/gains-actions}{Mens den mytiske egenskab er aktiv, har #1 følgende egenskaber og kan bruge følgende handlinger som legendariske handlinger.}
+
+	%% Spells
+	\set{spell/cantrip-header}{\RpgJoin{,\ }{Trick}{#1}}
+	\set{spell/level-header}{\RpgJoin{,\ }{Niveau~#1}{#2}}
+	\set{spell/classes}{~(#1)}[]
+	\set{spell/casting-time}{Kastetid}
+	\set{spell/range}{Rækkevidde}
+	%% the full label is too wide for half a card
+	\set{spell/area}{Virkningsområde}[Område]
+	\set{spell/components}{Komponenter}
+	\set{spell/duration}{Varighed}
+	\set{spell/source}{Kilde}
+	\set{spell/higher-levels}{Brug af en højere besværgelsesplads}[Højere niveau]
+	%% hvert 2. pladsniveau: Danish counts `every second' with an ordinal
+	\set{spell/upcast}{#1 #2 for \RpgPlural*[hvert #3.~pladsniveau]{#3}{hvert pladsniveau} over~#4.}
+	\set{spell/cantrip-scaling-label}{Trickforbedring}
+	\set{spell/cantrip-damage-increase}{Skaden øges med #1\RpgString{dice-letter}#2}
+	\set{spell/cantrip-scaling}{#1, når du opnår niveau 5 (#2), 11 (#3) og 17 (#4).}
+
+	%% Feats
+	\set{feat/origin}{Oprindelsestalent}
+	\set{feat/fighting-style}{Kampstilstalent}
+	\set{feat/general}{Generelt talent}
+	\set{feat/epic}{Episk velsignelse}
+	\set{feat/fighting-style-prereq}{Klasseegenskaben Kampstil}
+	\set{feat/general-prereq}{Niveau~4+}
+	\set{feat/epic-prereq}{Niveau~19+}
+
+	%% Items
+	\set{item/rarity-type}{\RpgJoin{,\ }{#2}{#1}}
+	\set{item/attunement}{(\RpgJoin{\ }{Kræver tilknytning}{#1})}[\RpgJoin{\ }{Kræver tilknytning}{#1}]
+
+	%% Tactics
+	\set{tactics/spine}{Monstertaktik}
+	\set{tactics/engages}{Kamp}
+	\set{tactics/targets}{Mål}
+	\set{tactics/retreats}{Tilbagetog}
+}

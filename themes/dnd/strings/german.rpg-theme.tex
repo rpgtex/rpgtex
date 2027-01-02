@@ -1,0 +1,233 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% dnd Strings: German
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% The German text of the dnd strings declared in english.rpg-theme.tex. Read in normal syntax
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% TRANSLATED WITH AI, AND NOT YET CHECKED BY A HUMAN. If you speak this language, please check these translations,
+%% correct them, and then delete this notice.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Terms follow the official German SRD 5.2.1 (2024 rules): RK, TP, SG, HG, EP, ÜB, Nahkampfangriffswurf, Rettungswurf,
+%% Ausströmung, Zaubertrick, Grad, Herkunftstalent, Anwendungen legendärer Aktionen, 3-mal täglich
+%% The creature's name only ever appears in the nominative, since its article (der, die, das: set by the author) cannot
+%% be declined; sentences are worded around it, without pronouns, which would need the name's gender. For the same
+%% reason the origin of an area is given as `(Ursprung: ...)', where the books decline it (die vom Lich ausgeht)
+%% The damage line: German joins the damage type and `Schaden' into one word, so the author writes the whole phrase as
+%% the type (`dmg-type=Hiebschaden', or `dmg-type={nekrotischer Schaden}'), and the strings add no word of their own
+%% German names a save by a compound (Geschicklichkeitsrettungswurf), so the ability/of- keys hold the compound's stem,
+%% with its linking s; nothing else uses them
+
+\RpgStringBlock{german}
+{
+	%% Top block
+	\set{ac-label}{RK}
+	\set{hp-label}{TP}
+	\set{speed-label}{Bewegungsrate}
+	\set{initiative-label}{Initiative}
+
+	%% Defaults
+	\set{default/size}{Mittelgroße}
+	\set{default/type}{Kreatur}
+	\set{default/alignment}{neutral}
+	\set{default/speed}{9~m}
+	\set{default/article}{der}
+	\set{default/multiattack}{Mehrfachangriff}
+	\set{default/reach}{1,5}
+	\set{default/range}{6/18}
+	\set{default/damage-type}{Wuchtschaden}
+	\set{default/plus-type}{Hiebschaden}
+	\set{default/save-size}{18}
+	\set{default/line-width}{1,5}
+	\set{default/cylinder-height}{12}
+	\set{default/spellcasting}{Zauberwirken}
+	%% an adverb, as the books write uses as `2-mal täglich' (see spell/per-time)
+	\set{default/recharge-time}{täglich}
+	\set{default/mythic-trait-name}{Zweite Phase}
+	\set{default/upcast-lead}{Der Schaden erhöht sich um}
+	\set{default/casting-time}{Aktion}
+	\set{default/spell-range}{Selbst}
+	\set{default/components}{V,~G,~M}
+	\set{default/duration}{Unmittelbar}
+	\set{default/mythic-trait}{Wenn #1 auf 0~Trefferpunkte sinken würde, werden stattdessen alle Trefferpunkte wiederhergestellt, und alle Zustände enden.}
+
+	%% Abilities
+	\set{ability/str}{STÄ}
+	\set{ability/dex}{GES}
+	\set{ability/con}{KON}
+	\set{ability/int}{INT}
+	\set{ability/wis}{WEI}
+	\set{ability/cha}{CHA}
+	\set{ability/strength}{Stärke}
+	\set{ability/dexterity}{Geschicklichkeit}
+	\set{ability/constitution}{Konstitution}
+	\set{ability/intelligence}{Intelligenz}
+	\set{ability/wisdom}{Weisheit}
+	\set{ability/charisma}{Charisma}
+	\set{ability/of-strength}{Stärke}
+	\set{ability/of-dexterity}{Geschicklichkeits}
+	\set{ability/of-constitution}{Konstitutions}
+	\set{ability/of-intelligence}{Intelligenz}
+	\set{ability/of-wisdom}{Weisheits}
+	\set{ability/of-charisma}{Charisma}
+
+	%% Skills
+	\set{skill/athletics}{Athletik}
+	\set{skill/acrobatics}{Akrobatik}
+	\set{skill/sleight of hand}{Fingerfertigkeit}
+	\set{skill/stealth}{Heimlichkeit}
+	\set{skill/arcana}{Arkane Kunde}
+	\set{skill/history}{Geschichte}
+	\set{skill/investigation}{Nachforschungen}
+	\set{skill/nature}{Naturkunde}
+	\set{skill/religion}{Religion}
+	\set{skill/animal handling}{Mit Tieren umgehen}
+	\set{skill/insight}{Motiv erkennen}
+	\set{skill/medicine}{Heilkunde}
+	\set{skill/perception}{Wahrnehmung}
+	\set{skill/survival}{Überlebenskunst}
+	\set{skill/deception}{Täuschen}
+	\set{skill/intimidation}{Einschüchtern}
+	\set{skill/performance}{Auftreten}
+	\set{skill/persuasion}{Überzeugen}
+
+	%% Ability table and details
+	\set{modifier-abbreviated}{Mod}
+	\set{save-label}{RW}
+	\set{book-origin}{Quelle: #1}
+	\set{subtitle}{\RpgJoin{, }{\RpgJoin{ }{#1}{#2}}{#3}}
+	\set{skills}{Fertigkeiten}
+	\set{damage-vuln}{Anfälligkeiten}
+	\set{damage-resist}{Resistenzen}
+	\set{damage-immune}{Immunitäten}
+	\set{senses}{Sinne}
+	%% capitalised, as in the books, after the `; ' that follows the senses
+	\set{passive-perception}{Passive Wahrnehmung~#1}
+	\set{languages}{Sprachen}
+	\set{challenge}{HG}
+	\set{challenge-text}{#1 (#2; ÜB~#3)}
+	\set{xp-text}{EP~#1}
+	%% no comma before `oder' between two phrases
+	\set{xp-in-lair}{EP~#1 oder #2 im Hort}
+	%% the books print a dash, not `Keine'
+	\set{languages-none}{--}
+	\set{gear}{Ausrüstung}
+
+	%% Actions
+	\set{action-cost}{(kostet \RpgPlural[Aktionen]{#1}{Aktion})}
+	\set{reaction/trigger}{Auslöser:}
+	\set{reaction/response}{Antwort:}
+	%% the books set the dash between spaces (Antwort – Weisheitsrettungswurf)
+	\set{reaction/response-save}{Antwort~--\ }
+
+	%% Attacks. The label is one compound (Nahkampfangriffswurf); a type, if a variant sets one, joins it with a hyphen
+	%% (Nahkampf-Zauberangriffswurf). The discretionary hyphens let the long compounds break
+	\set{distance-unit}{~m}
+	\set{attack/type-weapon}{}
+	\set{attack/type-spell}{}
+	\set{attack/label-melee}{\RpgJoin{-}{Nahkampf}{#1}\-angriffswurf:}
+	\set{attack/label-ranged}{\RpgJoin{-}{Fernkampf}{#1}\-angriffswurf:}
+	\set{attack/label-both}{Nah- oder \RpgJoin{-}{Fernkampf}{#1}\-angriffswurf:}
+	%% German uses `Reichweite' for both reach and range, and repeats it (Reichweite 1,5 m oder Reichweite 6/18 m)
+	\set{attack/reach}{#1, Reichweite #2}
+	\set{attack/range}{#1, Reichweite #2}
+	\set{attack/reach-or-range}{#1, Reichweite #2 oder Reichweite #3}
+	\set{attack/on-hit}{Treffer:}
+	\set{attack/on-miss}{Fehlschlag:}
+	\set{attack/hit-or-miss}{Treffer oder Fehlschlag:}
+	\set{attack/damage}{#1 #2}
+	%% no comma before `oder' between two phrases
+	\set{attack/damage-or}{\ oder \RpgJoin{\ }{#1 #2}{#3}}
+	\set{attack/damage-plus}{\ plus \RpgJoin{\ }{#1 #2}{#3}}
+
+	%% Saving throws: `Geschicklichkeitsrettungswurf: SG 12; jede Kreatur in einem Kegel von 18 Metern.' The areas
+	%% carry their article, in the dative that follows save/area's `in'
+	\set{dc}{SG~#1}
+	\set{save/label}{#2\-rettungswurf:}
+	\set{save/dc-target}{#1; #2}
+	\set{save/one-creature}{eine Kreatur im Abstand von bis zu #1~Metern}
+	\set{save/one-enemy}{ein Gegner im Abstand von bis zu #1~Metern}
+	\set{save/each-creature}{jede Kreatur}
+	\set{save/each-enemy}{jeder Gegner}
+	\set{save/area}{#1 in #2}
+	\set{save/cone}{einem Kegel von #1~Metern}
+	\set{save/cube}{einem Würfel von #1~Metern Kantenlänge}
+	\set{save/cylinder}{einem #2~Meter hohen Zylinder mit einem Radius von #1~Metern}
+	\set{save/emanation}{einer Ausströmung von #1~Metern}
+	\set{save/line}{einer #1~Meter langen, #2~Meter breiten Linie}
+	\set{save/sphere}{einer Kugel mit einem Radius von #1~Metern}
+	%% the origin, author text or the creature's name, is set off so that it stays in the nominative
+	\set{save/centered-on}{(Mittelpunkt: #1)}
+	\set{save/originating-from}{(Ursprung: #1)}
+	\set{save/on-failure}{Misserfolg:}
+	\set{save/on-success}{Erfolg:}
+	%% the books put success first
+	\set{save/failure-or-success}{Erfolg oder Misserfolg:}
+
+	%% Spellcasting: `Der Lich wirkt einen der folgenden Zauber mit Intelligenz als Attribut zum Zauberwirken, ohne
+	%% Materialkomponenten zu benötigen (Zauberrettungswurf-SG 20):'. The components clause comes last, as in the books
+	\set{spell/intro}{\RpgJoin{,\ }{\RpgJoin{\ }{#1 wirkt einen der folgenden Zauber}{#2} mit #4 als Attribut zum Zauberwirken}{#3}#5:}
+	\set{spell/at-level}{in der Version des \RpgOrdinal{#1}~Grades}
+	\set{spell/no-material}{ohne Materialkomponenten zu benötigen}
+	\set{spell/no-somatic-material}{ohne Gesten- oder Materialkomponenten zu benötigen}
+	\set{spell/no-all}{ohne Zauberkomponenten zu benötigen}
+	\set{spell/details}{\ (#1)}
+	\set{spell/save-dc}{Zauberrettungswurf-SG~#1}
+	\set{spell/attack}{#1 auf Treffer mit Zauberangriffen}
+	\set{spell/cantrips}{Zaubertricks:}
+	\set{spell/slots}{\RpgOrdinal{#1}~Grad (\RpgPlural[Plätze]{#2}{Platz}):}
+	\set{spell/level-at-will}{\RpgOrdinal{#1}~Grad (beliebig oft):}
+	\set{spell/at-will}{Beliebig oft:}
+	%% with default/recharge-time: 2-mal täglich
+	\set{spell/per-time}{#1-mal #2:}
+	\set{spell/per-time-each}{Je #1-mal #2:}
+
+	%% Legendary and mythic
+	\set{legendary/title}{Legendäre Aktionen}
+	\set{legendary/uses-label}{Anwendungen legendärer Aktionen:}
+	\set{legendary/uses-lair}{#1 (#2 im Hort)}
+	\set{legendary/intro}{#1. Unmittelbar nach dem Zug einer anderen Kreatur kann #2 eine Anwendung aufwenden, um eine der folgenden Aktionen auszuführen. #3 erhält zu Beginn jedes eigenen Zuges alle aufgewendeten Anwendungen zurück.}[#1]
+	\set{legendary/resistance-name}{Legendäre Resistenz (#1-mal täglich)}
+	\set{legendary/resistance-name-lair}{Legendäre Resistenz (#1-mal täglich, im Hort #2-mal täglich)}
+	\set{legendary/resistance}{Wenn #1 bei einem Rettungswurf scheitert, kann der Wurf nach eigener Wahl stattdessen als bestanden gelten.}
+	\set{mythic/title}{Mythisches Monster}
+	\set{mythic/narration-intro}{Wenn das mythische Merkmal aktiviert wird, lies Folgendes vor:}
+	\set{mythic/gains}{Solange das mythische Merkmal aktiv ist, hat #1 die folgenden Merkmale.}
+	\set{mythic/gains-actions}{Solange das mythische Merkmal aktiv ist, hat #1 die folgenden Merkmale und kann die folgenden Aktionen als legendäre Aktionen ausführen.}
+
+	%% Spells. The books build the header on the school (Hervorrufungszauber 3. Grades, Zaubertrick der
+	%% Hervorrufung), a compound one string cannot make from the school's name; the genitive works for every school, as
+	%% all eight are feminine
+	\set{spell/cantrip-header}{\RpgJoin{\ der\ }{Zaubertrick}{#1}}
+	\set{spell/level-header}{\RpgJoin{,\ }{\RpgJoin{\ der\ }{Zauber}{#2}}{\RpgOrdinal{#1}~Grad}}
+	\set{spell/classes}{~(#1)}[]
+	\set{spell/casting-time}{Zeitaufwand}
+	\set{spell/range}{Reichweite}
+	\set{spell/area}{Wirkungsbereich}
+	\set{spell/components}{Komponenten}
+	\set{spell/duration}{Wirkungsdauer}
+	\set{spell/source}{Quelle}
+	\set{spell/higher-levels}{Verwenden von Zauberplätzen höheren Grades}[Höhere Grade]
+	%% the ordinal's full stop ends the sentence (über dem 3.)
+	\set{spell/upcast}{#1 #2 \RpgPlural*[für je #3 Zauberplatzgrade]{#3}{für jeden Zauberplatzgrad} über dem~\RpgOrdinal{#4}}
+	\set{spell/cantrip-scaling-label}{Zaubertrick-Aufwertung}
+	\set{spell/cantrip-damage-increase}{Der Schaden wird um jeweils #1\RpgString{dice-letter}#2 erhöht}
+	\set{spell/cantrip-scaling}{#1, wenn du die 5.~(#2), die 11.~(#3) und die 17.~(#4) Stufe erreichst.}
+
+	%% Feats
+	\set{feat/origin}{Herkunftstalent}
+	\set{feat/fighting-style}{Kampfstil-Talent}
+	\set{feat/general}{Allgemeines Talent}
+	\set{feat/epic}{Epische-Gabe-Talent}
+	\set{feat/fighting-style-prereq}{Kampfstil-Merkmal}
+	\set{feat/general-prereq}{min.~4.~Stufe}
+	\set{feat/epic-prereq}{min.~19.~Stufe}
+
+	%% Items: `Waffe (beliebiges Schwert), legendär (erfordert Einstimmung durch einen Paladin)'
+	\set{item/rarity-type}{\RpgJoin{,\ }{#2}{#1}}
+	\set{item/attunement}{(\RpgJoin{\ }{erfordert Einstimmung}{#1})}[\RpgJoin{\ }{Erfordert Einstimmung}{#1}]
+
+	%% Tactics
+	\set{tactics/spine}{Monstertaktiken}
+	\set{tactics/engages}{Kampfbeginn}
+	\set{tactics/targets}{Ziele}
+	\set{tactics/retreats}{Rückzug}
+}

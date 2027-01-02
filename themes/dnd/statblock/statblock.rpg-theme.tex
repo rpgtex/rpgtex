@@ -1,0 +1,131 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Stat environments
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Stat block made to look like stat blocks in the PHB.
+% Some some modifications made to include 2024 updates
+
+%% only used in this file, so \CurrentFilePath is this folder
+\DeclareDocumentCommand\statInclude{m}{\input{\CurrentFilePath/#1}}
+
+\statInclude{processing.rpg-theme.tex}
+\statInclude{abilitystyles.rpg-theme.tex}
+\statInclude{appearance.rpg-theme.tex}
+\statInclude{commands.rpg-theme.tex}
+\statInclude{attack.rpg-theme.tex}
+\statInclude{spells.rpg-theme.tex}
+\statInclude{saves.rpg-theme.tex}
+\statInclude{legendary.rpg-theme.tex}
+
+\ExplSyntaxOn
+% \begin{noindent}
+
+\RpgThemeStatFormat{
+	\group_begin:
+	%%initial value processing
+	\__dnd_statPreprocessing:
+	\__dnd_checkNickname:n{#1}
+	\__dnd_appearancePreprocessing:
+
+	%%define functions remappings inside environment
+	\__dnd_remap_functions:
+	\__stat_begin:
+	%% This is the main magic of the environment
+	%% the header block ends in the body font
+	\RpgHeaderBlock{#1}
+	{#2}
+	\__stat_end:
+	\group_end:
+}
+%
+%% Narrow statblocks set the ability table as two blocks of three, rather than three of two, for widths too narrow for
+%% the printed table. Cards are always narrow: if the switch is off, the card turns it on, and back off at its end, so
+%% the switch stays the one record of the layout
+\RpgProvideSwitch{UseNarrowStats}
+\bool_if_exist:NF \__dnd_statCardNarrowed { \bool_new:N \__dnd_statCardNarrowed }
+
+\RpgThemeStatCardFormat{
+
+	\group_begin:
+	\RpgFontStatBlockBody %% cards do not use rpgstatbox, whose fontupper sets the body font
+	\bool_set_false:N \__dnd_statCardNarrowed
+	\RpgIfSwitch{UseNarrowStats}{}
+	{
+		\RpgSwitch{UseNarrowStats}{on}
+		\bool_set_true:N \__dnd_statCardNarrowed
+	}
+
+	%%initial value processing
+	\__dnd_statPreprocessing:
+	\__dnd_checkNickname:n{#1}
+	\__dnd_appearancePreprocessing:
+
+	%%define functions remappings inside environment
+	\__dnd_remap_functions:
+
+	%% the header block ends in the body font
+	\RpgHeaderBlock{#1}
+
+	{#2}
+
+	\bool_if:NT \__dnd_statCardNarrowed { \RpgSwitch{UseNarrowStats}{off} }
+	\group_end:
+
+}
+
+\bool_set_false:N \__dnd_statIsBig
+
+
+
+\DeclareDocumentEnvironment{RpgStat*}{O{} m O{} +b}
+{
+	\bool_set_true:N \__dnd_statIsBig
+	\begin{RpgStat}[#1]{#2}[float-type=figure*,#3,twocolumn]
+		#4
+	\end{RpgStat}
+}
+{
+}
+
+%%%%%%%%%%%%%%%%%%%
+% Float management
+%%%%%%%%%%%%%%%%%%%
+
+\cs_set_protected_nopar:Npn \__stat_begin:
+{
+	%% A wide statblock on a two-column page floats to the top or bottom of a page unless placed otherwise. float=h
+	%% places it here instead, in a cuted strip: that rebalances the columns above it, which fails (silently, or by
+	%% overflowing the page) if they hold unbreakable boxes such as other statblocks.
+	\bool_if:NT \__dnd_statIsBig
+	{
+		\str_if_eq:VnT \__rpg_PageColumns {twocolumn}
+		{
+			\tl_if_blank:eT {\__dnd_statFloat} { \tl_set:Nn \__dnd_statFloat {tb} }
+			\str_if_eq:VnT \__dnd_statFloat {h} { \tl_set:Nn \__dnd_statFloatType {strip} }
+		}
+	}
+
+	\tl_if_blank:eF{\__dnd_statFloat}
+	{
+		\str_if_eq:VnTF \__dnd_statFloatType {strip}
+		{ \begin{strip} }
+		{
+			\edef\floatbegin{\noexpand\begin{\__dnd_statFloatType}[\__dnd_statFloat]}%
+			\floatbegin
+		}
+	}
+
+	\begin{RpgStatBox}[\__dnd_statBoxOptions]
+}
+
+\cs_set_protected_nopar:Npn\__stat_end:
+{
+		\__dnd_statColumnsEnd:
+	\end{RpgStatBox}
+
+	\tl_if_blank:eF{\__dnd_statFloat}
+	{
+		\expandafter\end\expandafter{\__dnd_statFloatType}
+	}
+}
+% \end{noindent}
+\ExplSyntaxOff
